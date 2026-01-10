@@ -1,0 +1,10 @@
+.featured-blog {
+  padding-top: var(--featured-blog-top-padding-mobile);
+  padding-bottom: var(--featured-blog-bottom-padding-mobile);
+}
+@media (min-width: 768px) {
+  .featured-blog {
+    padding-top: var(--featured-blog-top-padding);
+    padding-bottom: var(--featured-blog-bottom-padding);
+  }
+}

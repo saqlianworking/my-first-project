@@ -1,0 +1,134 @@
+{% comment %}
+  ============================================================================
+  MULTIPLE PRODUCT SNIPPET
+  ============================================================================
+
+  Renders a product card within the multiple grid section, displaying
+  the product's featured image, vendor, title, inventory status, and price.
+
+  Parameters:
+  - block: Block object containing product settings and configuration
+
+  Key Features:
+  - Responsive product card layout
+  - Featured image display with fallback
+  - Optional vendor display
+  - Optional inventory status
+  - Configurable text alignment, padding, and title size
+  - Semantic price markup for accessibility
+  - Accessible with semantic HTML and ARIA labels
+
+  Dependencies:
+  - Snippet: image.liquid (for image rendering)
+
+  Related Files:
+  - theme/sections/multiple-grid.liquid
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION & SETTINGS
+  ============================================================================
+{% endcomment %}
+
+{% liquid
+  assign grid_product = all_products[block.settings.selected_product]
+  assign show_vendor = block.settings.show_vendor
+  assign show_inventory = block.settings.show_inventory
+  assign title_size = block.settings.title_size
+  assign padding_size = block.settings.padding_size
+  assign content_alignment = block.settings.content_alignment
+%}
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+{% if grid_product %}
+  <article
+    class="product-grid shadow-md hover:shadow-lg transition overflow-hidden promo-item block-animate"
+    id="id_{{ block.id }}"
+    role="listitem"
+    itemscope
+    itemtype="https://schema.org/Product"
+  >
+    <div class="product-grid__inner mx-auto flex flex-wrap h-full">
+      <a
+      href="{{ grid_product.url }}"
+      class="product-grid__link block w-full"
+      aria-label="View {{ grid_product.title | default: 'product' }}"
+      >
+      <div class="product-grid__item relative w-full h-full flex flex-col">
+          {% comment %} Product Featured Image {% endcomment %}
+          <div class="product-grid__image-wrapper w-full flex-1">
+            <div class="product-grid__image overflow-hidden grid_product__featured_image h-full">
+              {% if grid_product.featured_image != blank %}
+                {% render 'image',
+                  image: grid_product.featured_image,
+                  class: 'w-full h-full object-cover',
+                  alt: grid_product.title | default: 'Product image'
+                %}
+              {% else %}
+                {% comment %} Fallback placeholder image {% endcomment %}
+                {{ 'product-1' | placeholder_svg_tag: 'w-full h-full object-cover' }}
+              {% endif %}
+            </div>
+          </div>
+          {% comment %} Product Content {% endcomment %}
+              <div class="product-grid__content space-y-1 flex flex-col {{ content_alignment }} {{ padding_size }}">
+                {% if show_vendor and grid_product.vendor %}
+                    <span class="product-grid__vendor grid_product_vendor text-base font-medium" itemprop="brand">
+                      {{ grid_product.vendor }}
+                    </span>
+                {% endif %}
+                  <h3
+                    class="product-grid__title {{ title_size }} font-semibold leading-tight"
+                    itemprop="name"
+                    >
+                    {% if grid_product.title != blank %}
+                      {{ grid_product.title }}
+                      {% else %}
+                          Product Title
+                    {% endif %}
+                  </h3>
+                  {% if show_inventory %}
+                    <p
+                      class="product-grid__inventory inventory text-xs sm:text-sm md:text-base"
+                      role="status"
+                      aria-live="polite"
+                    >
+                      {% if grid_product.available %}
+                        <span class="product-grid__availability--in-stock" aria-label="Available for purchase">
+                          In stock
+                        </span>
+                      {% else %}
+                        <span class="product-grid__availability--out-of-stock" aria-label="Not available for purchase">
+                          Out of stock
+                        </span>
+                      {% endif %}
+                    </p>
+                  {% endif %}
+
+                {% comment %} Product Price with Schema.org markup {% endcomment %}
+                <div
+                  class="product-grid__price-wrapper"
+                  itemprop="offers"
+                  itemscope
+                  itemtype="https://schema.org/Offer"
+                >
+                  <p class="product-grid__price price text-sm sm:text-base md:text-lg font-bold">
+                    <span itemprop="price" content="{{ grid_product.price | money_without_currency }}">
+                      {{ grid_product.price | money }}
+                    </span>
+                  </p>
+                  <meta itemprop="priceCurrency" content="{{ cart.currency.iso_code }}">
+                  <link itemprop="availability" href="https://schema.org/{% if grid_product.available %}InStock{% else %}OutOfStock{% endif %}">
+                </div>
+              </div>
+          </div>
+        </a>
+    </div>
+  </article>
+{% endif %}

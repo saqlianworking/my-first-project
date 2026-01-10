@@ -1,0 +1,158 @@
+// ============================================================================
+// VIDEO LOOPING - SCSS
+// ============================================================================
+// Styles for the video-looping section with shoppable video slider
+// Uses BEM (Block–Element–Modifier) naming convention
+//
+// Block: .video-looping
+// Elements: __wrapper, __header, __grid, __item, __video, __product-card, etc.
+// Modifiers: --active, --prev, --next
+// ============================================================================
+
+// =======================
+// Multiple Grid (SCSS)
+// =======================
+// ======================================
+// Multiple Grid Section (SCSS)
+// ======================================
+
+.multiple-grid {
+
+  // Image block background when SVG exists
+  .multiple-block__image {
+    &:has(svg) {
+      background-color: #e4e4e4;
+    }
+  }
+
+  // Common block animation (used with JS: .is-visible)
+  .block-animate {
+    opacity: 0;
+    transform: translateY(32px) scale(0.97);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+
+    &.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+    /* Heading animation */
+    .multiple-grid__heading.block-animate {
+      opacity: 0;
+      transform: translateY(30px);
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Description animation (softer + delay feel) */
+    .multiple-grid__description.block-animate {
+      opacity: 0;
+      transform: translateY(35px);
+      transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* When visible */
+    .block-animate.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+  // Primary button hover effect
+    .primary-button:hover {
+      opacity: 0.9;
+    }
+
+    // Hide mobile image by default (desktop first)
+    .image-mob {
+      display: none;
+    }
+    strong,
+    em {
+      font-weight: 400;
+      text-decoration: underline;
+      text-underline-offset: 8px;
+      text-decoration-thickness: 2px;
+    }
+
+  // ======================================
+  // Button & Text Utilities
+  // ======================================
+
+  // Tertiary button underline style
+  .tertiary-button {
+    text-decoration: underline;
+  }
+
+  // Label text sizes
+  .label-text-small {
+    font-weight: 400;
+  }
+
+  .label-text-medium {
+    font-weight: 500;
+  }
+
+  .label-text-large {
+    font-weight: 600;
+  }
+
+  // ======================================
+  // Collection Image Placeholder
+  // ======================================
+
+  .grid_collection__featured_image {
+    background-color: #c9c9c9;
+  }
+  // ======================================
+  // Product Image Placeholder
+  // ======================================
+  .grid_product__featured_image {
+    background-color: #c9c9c9;
+  }
+  // ==========================
+  // Mobile styles
+  // ==========================
+
+  @media screen and (max-width: 767px) {
+    // Hide desktop image on mobile
+    .image-des {
+      display: none;
+    }
+
+    // Show mobile image
+    .image-mob {
+      display: block;
+    }
+  }
+
+  // ==========================
+  // Desktop styles
+  // ==========================
+  @media screen and (min-width: 768px) {
+
+    // Button hover effect
+    .tertiary-button:hover {
+      opacity: 0.7;
+    }
+  }
+}
+
+// ======================================
+// Fade-up animation (must be outside)
+// ======================================
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,33 @@
+.position_aware-animation ripple-effect {
+  position: absolute;
+  inset: 0;
+  display: block;
+  .aware-animation {
+    position: absolute;
+    inset: 0;
+    display: block;
+    border-radius: 50%;
+    background-color: var(--button-animation-background-color);
+    transition:
+      width 0.4s ease-in-out,
+      height 0.4s ease-in-out;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    width: 0;
+    height: 0;
+  }
+
+  &:hover {
+    color: var(--button-background-color);
+    transition: 0.3s ease-in-out;
+
+    .aware-animation {
+      width: 225%;
+      height: calc(500 / 16 * 1rem);
+    }
+  }
+
+  &:active {
+    background-color: var(--button-background-color);
+  }
+}

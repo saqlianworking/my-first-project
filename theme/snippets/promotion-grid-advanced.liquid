@@ -1,0 +1,225 @@
+{% comment %}
+  ============================================================================
+  PROMOTION GRID ADVANCED BLOCK
+  ============================================================================
+
+  Renders an advanced promotional block with customizable content, imagery,
+  and video support. Features flexible positioning and multiple button options.
+
+  Parameters:
+  - block: Section block object containing settings and configuration
+
+  Key Features:
+  - Image or video background support
+  - Customizable overlay opacity
+  - Flexible content positioning (9 positions)
+  - Text alignment options
+  - Dual button support with primary/secondary styles
+  - Responsive width options (50% or 100%)
+
+  Accessibility:
+  - Semantic HTML structure
+  - ARIA labels for interactive elements
+  - Descriptive alt text for images
+  - Keyboard accessible buttons
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION
+  ============================================================================
+{% endcomment %}
+
+{% liquid
+  assign text_position = block.settings.text_position
+  assign text_alignment = block.settings.text_alignment
+  assign button_style = block.settings.button_style
+  assign width = block.settings.width
+  assign overlay = block.settings.overlay
+%}
+
+{% comment %}
+  ============================================================================
+  WIDTH CONFIGURATION
+  ============================================================================
+  Map width percentage to CSS classes
+{% endcomment %}
+
+{% case width %}
+  {% when '50%' %}
+    {% assign width = 'promotion-grid-advanced--half-width flex-1' %}
+  {% when '100%' %}
+    {% assign width = 'promotion-grid-advanced--full-width' %}
+{% endcase %}
+
+{% comment %}
+  ============================================================================
+  CONTENT POSITION CONFIGURATION
+  ============================================================================
+  Map position setting to Tailwind utility classes
+{% endcomment %}
+
+{% case text_position %}
+  {% when 'top-left' %}
+    {% assign position = 'justify-start items-start text-left' %}
+  {% when 'top-center' %}
+    {% assign position = 'justify-center items-start text-center' %}
+  {% when 'top-right' %}
+    {% assign position = 'justify-end items-start text-right' %}
+  {% when 'center-left' %}
+    {% assign position = 'justify-start items-center text-left' %}
+  {% when 'center' %}
+    {% assign position = 'justify-center items-center text-center' %}
+  {% when 'center-right' %}
+    {% assign position = 'justify-end items-center text-right' %}
+  {% when 'bottom-left' %}
+    {% assign position = 'justify-start items-end text-left' %}
+  {% when 'bottom-right' %}
+    {% assign position = 'justify-end items-end text-right' %}
+  {% when 'bottom-center' %}
+    {% assign position = 'justify-center items-end text-right' %}
+{% endcase %}
+
+{% comment %}
+  ============================================================================
+  TEXT ALIGNMENT CONFIGURATION
+  ============================================================================
+{% endcomment %}
+
+{% case text_alignment %}
+  {% when 'left' %}
+    {% assign alignment = 'justify-start items-start text-left items-start' %}
+  {% when 'center' %}
+    {% assign alignment = 'justify-center items-center text-center items-center' %}
+  {% when 'right' %}
+    {% assign alignment = 'justify-end items-end text-right items-end' %}
+{% endcase %}
+
+{% comment %}
+  ============================================================================
+  BUTTON STYLE CONFIGURATION
+  ============================================================================
+{% endcomment %}
+
+{% case button_style %}
+  {% when 'primary_button' %}
+    {% assign button_style_class = 'primary-button' %}
+  {% when 'secondary_button' %}
+    {% assign button_style_class = 'secondary-button' %}
+{% endcase %}
+
+{% comment %}
+  ============================================================================
+  MAIN BLOCK RENDERING
+  ============================================================================
+{% endcomment %}
+
+<div
+  class="promotion-grid-advanced__block main-banner-block {{ width }} relative block-id-{{ block.id }}"
+  role="listitem"
+  js-video-play
+>
+  {% comment %}
+    ==========================================================================
+    BACKGROUND IMAGE/VIDEO
+    ==========================================================================
+  {% endcomment %}
+
+  <div class="promotion-grid-advanced__main-image relative" js-video>
+    {% if block.settings.video != blank %}
+      {% render 'video',
+        video: block.settings.video,
+        autoplay: true,
+        loop: true,
+        muted: true,
+        controls: false,
+        class: 'size-full object-cover block',
+        video_title: 'Promotional video background'
+      %}
+    {% elsif block.settings.image_desktop != blank or block.settings.image_mobile != blank %}
+      {% render 'picture',
+        mobile_image: block.settings.image_mobile,
+        desktop_image: block.settings.image_desktop,
+        picture_classes: 'size-full block',
+        image_classes: 'size-full object-cover block',
+        default_loading: 'lazy',
+        fetch_priority: 'auto'
+      %}
+    {% else %}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'size-full object-cover block' }}
+    {% endif %}
+    <div
+      class="promotion-grid-advanced__overlay absolute inset-0 pionter-event-none"
+      style="background: rgba(0,0,0,{{ overlay | divided_by: 100.0 }});"
+      aria-hidden="true"
+    ></div>
+  </div>
+
+  {% comment %}
+    ==========================================================================
+    CONTENT WRAPPER
+    ==========================================================================
+    Only render if at least one content field is populated
+  {% endcomment %}
+
+  {% if block.settings.sub_heading != blank
+    or block.settings.heading != blank
+    or block.settings.content != blank
+    or block.settings.button_label_1 != blank
+    or block.settings.button_label_2 != blank
+  %}
+    <div class="promotion-grid-advanced__content-wrap size-full max-w-full absolute top-0 left-0 bottom-0 ">
+      <div class="promotion-grid-advanced__content-flex {{ position }} flex w-full h-full p-3 md:p-6">
+        <div class="promotion-grid-advanced__text-wrap {{ alignment }} p-2 md:p-4 flex-1 md:max-w-sm max-w-full flex flex-col gap-2 md:gap-3">
+          {% comment %} Sub-heading {% endcomment %}
+          {% if block.settings.sub_heading != blank %}
+            <p class="promotion-grid-advanced__sub-title block text-base font-normal uppercase">
+              {{ block.settings.sub_heading }}
+            </p>
+          {% endif %}
+
+          {% comment %} Main heading {% endcomment %}
+          {% if block.settings.heading != blank %}
+            <h2 class="promotion-grid-advanced__heading text-2xl md:text-4xl font-normal uppercase tracking-normal">
+              {{ block.settings.heading }}
+            </h2>
+          {% endif %}
+
+          {% comment %} Body content {% endcomment %}
+          {% if block.settings.content != blank %}
+            <div class="promotion-grid-advanced__content text-base font-light tracking-normal">
+              {{ block.settings.content }}
+            </div>
+          {% endif %}
+
+          {% comment %} Call-to-action buttons {% endcomment %}
+          {% if block.settings.button_label_1 != blank or block.settings.button_label_2 != blank %}
+            <div class="btn-wrapper flex items-center gap-2">
+              {% assign button_class = 'promotion-grid-advanced__button ' | append: button_style_class %}
+              {% for i in (1..2) %}
+                {% capture label_key %}button_label_{{ i }}{% endcapture %}
+                {% capture url_key %}button_url_{{ i }}{% endcapture %}
+                {% assign label = block.settings[label_key] %}
+                {% assign url   = block.settings[url_key] %}
+                {% if label != blank %}
+                  {% assign button_attributes = '' %}
+                  {% if url == blank %}
+                    {% assign button_attributes = 'role="button" aria-disabled="true"' %}
+                  {% endif %}
+                  {% render 'button',
+                    btn_label: label,
+                    link: url,
+                    class: button_class,
+                    open_in_new_tab: false,
+                    aria_label: block.settings.heading,
+                    attributes: button_attributes
+                  %}
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>

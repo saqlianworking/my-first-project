@@ -1,0 +1,22 @@
+.diagonal_swipe-animation {
+  &:before {
+    content: "";
+    transition: 0.5s ease-in-out;
+    position: absolute;
+    inset: 0;
+    right: calc(-50 / 16 * 1rem);
+    border-right: calc(20 / 16 * 1rem) solid transparent;
+    border-bottom: calc(var(--button-height) / 16 * 1rem) solid
+      var(--button-animation-background-color);
+    transform: translateX(-100%);
+  }
+
+  &:hover {
+    transition: 0.3s ease-in-out;
+    color: var(--button-background-color);
+
+    &:before {
+      transform: translateX(0);
+    }
+  }
+}

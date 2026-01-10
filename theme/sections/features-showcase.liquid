@@ -1,0 +1,1370 @@
+{% comment %}
+  ============================================================================
+  FEATURES SHOWCASE SECTION
+  ============================================================================
+
+  Responsive features showcase with grid or carousel layout options.
+
+  Key Features:
+  - Grid or carousel layout for desktop and mobile
+  - Background images with overlay support
+  - Customizable card content alignment
+  - Multiple button styles
+  - Accessible carousel with ARIA support
+  - Responsive image handling
+
+  Dependencies:
+  - Splide.js carousel library (loaded from CDN)
+
+  Accessibility:
+  - ARIA carousel pattern with proper roles and labels
+  - Keyboard navigation support
+  - Semantic HTML with proper heading hierarchy
+  - Descriptive link labels
+  - Screen reader friendly carousel controls
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  INLINE STYLES
+  ============================================================================
+{% endcomment %}
+
+<style>
+  .features-showcase-{{ section.id }} {
+    --section-padding-top: {{ section.settings.section_spacing_top }}px;
+    --section-padding-bottom: {{ section.settings.section_spacing_bottom }}px;
+    --font-heading-size: {{ section.settings.heading_size}}px;
+    --font-description-size: {{ section.settings.description_size }}px;
+    --card-grid-column-desktop: {{ section.settings.grid_column }};
+    --section-background-overlay: {{ section.settings.overlay_color_bg }};
+    --section-background-opacity: {{ section.settings.overlay_opacity_bg }};
+    --card-height-desktop: {{ section.settings.min_height_desktop }}px;
+    --card-height-mobile: {{ section.settings.min_height_mobile }}px;
+    --card-custom-heading-size: {{ section.settings.custom_heading_size }}px;
+    --card-custom-heading-size-mobile: {{ section.settings.custom_heading_size_mobile }}px;
+    --card-description-font-size: {{section.settings.card_description_size}}px;
+      /* Dark Primary */
+    {%- if section.settings.primary_dark_background_color contains '#' -%}
+      --primary-dark-background-color: {{ section.settings.primary_dark_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_button_text_color contains '#' -%}
+      --primary-dark-button-text-color: {{ section.settings.primary_dark_button_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_heading_color contains '#' -%}
+      --primary-dark-heading-color: {{ section.settings.primary_dark_heading_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_text_color contains '#' -%}
+      --primary-dark-text-color: {{ section.settings.primary_dark_text_color }};
+    {%- endif -%}
+    /* Dark Secondary */
+    {%- if section.settings.secondary_dark_background_color contains '#' -%}
+      --secondary-dark-background-color: {{ section.settings.secondary_dark_background_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_dark_button_text_color contains '#' -%}
+      --secondary-dark-button-text-color: {{ section.settings.secondary_dark_button_text_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_dark_heading_color contains '#' -%}
+      --secondary-dark-heading-color: {{ section.settings.secondary_dark_heading_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_dark_text_color contains '#' -%}
+      --secondary-dark-text-color: {{ section.settings.secondary_dark_text_color }};
+    {%- endif -%}
+    /* Light Primary */
+    {%- if section.settings.primary_light_background_color contains '#' -%}
+      --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_button_text_color contains '#' -%}
+      --primary-light-button-text-color: {{ section.settings.primary_light_button_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_heading_color contains '#' -%}
+      --primary-light-heading-color: {{ section.settings.primary_light_heading_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_text_color contains '#' -%}
+      --primary-light-text-color: {{ section.settings.primary_light_text_color }};
+    {%- endif -%}
+    /* Light Secondary */
+    {%- if section.settings.secondary_light_background_color contains '#' -%}
+      --secondary-light-background-color: {{ section.settings.secondary_light_background_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_light_button_background_color contains '#' -%}
+      --secondary-light-button-background-color: {{ section.settings.secondary_light_button_background_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_light_button_border_color contains '#' -%}
+      --seconday-light-button-border-color: {{ section.settings.secondary_light_button_border_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_light_button_text_color contains '#' -%}
+      --secondary-light-button-text-color: {{ section.settings.secondary_light_button_text_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_light_heading_color contains '#' -%}
+      --secondary-light-heading-color: {{ section.settings.secondary_light_heading_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_light_text_color contains '#' -%}
+      --secondary-light-text-color: {{ section.settings.secondary_light_text_color }};
+    {%- endif -%}
+  }
+  .dark-theme .features-showcase-{{ section.id }} {
+    --primary-light-background-color:var(--primary-dark-background-color);
+    --secondary-light-background-color:var(--secondary-dark-background-color);
+    --primary-light-heading-color:var(--primary-dark-heading-color);
+    --secondary-light-heading-color:var(--secondary-dark-heading-color);
+    --primary-light-text-color:var(--primary-dark-text-color);
+    --secondary-light-text-color:var(--secondary-dark-text-color);
+    --primary-light-button-text-color:var(--primary-dark-button-text-color);
+    --secondary-light-button-text-color:var(--secondary-dark-button-text-color);
+  }
+
+  {% comment %} Block-specific styles {% endcomment %}
+  {%- for block in section.blocks -%}
+    .block-id-{{ block.id }} {
+      --card-background-overlay: {{ block.settings.image_overlay_color }};
+      --card-opacity: {{ block.settings.image_overlay_color_opacity }};
+      --card-padding-inline-desktop: {{ block.settings.content_padding }}px;
+      --card-padding-inline-mobile: {{ block.settings.content_padding_mobile }}px;
+      {%- if section.settings.show_card_shadow -%}
+        box-shadow: 1px 2px 4px 3px rgb(235 235 235 / 50%);
+      {%- endif -%}
+    }
+
+    .block-id-{{ block.id }} .features-showcase__card--overlay {
+      background-color: var(--card-background-overlay);
+      opacity: var(--card-opacity);
+    }
+
+    .block-id-{{ block.id }} .features-showcase__card--content {
+      padding-inline: var(--card-padding-inline-desktop);
+    }
+
+    @media screen and (max-width: 767px) {
+      .block-id-{{ block.id }} .features-showcase__card--content {
+        padding-inline: var(--card-padding-inline-mobile);
+      }
+    }
+    .block-id-{{ block.id }} .features-showcase__icon {
+      --features-showcase-icon-width: {{ block.settings.stats_counter_width_icon }}px;
+      {%- unless block.settings.stats_counter_icon == 'none' -%}
+        {%- if block.settings.stats_counter_icon_background_color contains '#' -%}
+          --features-showcase-background-color: {{ block.settings.stats_counter_icon_background_color }};
+        {%- endif -%}
+      {%- endunless -%}
+    }
+
+    {%- if block.settings.stats_counter_svg_color contains '#' -%}
+      .block-id-{{ block.id }} .features-showcase__icon svg {
+        --features-showcase-icon-color: {{ block.settings.stats_counter_svg_color }};
+      }
+      .block-id-{{ block.id }} .features-showcase__icon svg {
+        color : var(--features-showcase-icon-color);
+      }
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if section.settings.card_heading_size == 'custom' -%}
+    .features-showcase__card--title.card__title--desktop {
+      font-size: var(--card-custom-heading-size);
+    }
+  {%- endif -%}
+  @media screen and (max-width:767px) {
+    .features-showcase-{{ section.id }} {
+      --section-padding-top: {{ section.settings.section_spacing_top | times: 0.5 | round:0 }}px;
+      --section-padding-bottom: {{ section.settings.section_spacing_bottom| times: 0.5 | round:0  }}px;
+    }
+    {%- if section.settings.card_heading_size_mobile == 'custom' -%}
+      .features-showcase__card--title.card__title--mobile {
+        font-size: var(--card-custom-heading-size-mobile);
+      }
+    {%- endif -%}
+  }
+
+</style>
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION & SETTINGS
+  ============================================================================
+{% endcomment %}
+
+{%- liquid
+  # Section configuration
+  assign grid_column_mobile = section.settings.grid_column_mobile
+  assign page_width = section.settings.page_width
+  assign link_more_size = section.settings.link_more_size
+  assign header_alignment = section.settings.header_alignment
+  assign header_alignment_mobile = section.settings.header_alignment_mobile
+  assign heading_width = section.settings.heading_width
+  assign desktop_layout = section.settings.desktop_layout
+  assign layout_mobile = section.settings.layout_mobile
+  assign view_more_link_style = section.settings.view_more_link_style
+
+
+  # Map mobile grid columns
+  case grid_column_mobile
+    when '1'
+      assign grid_class_mobile = 'grid-cols-1'
+    when '2'
+      assign grid_class_mobile = 'grid-cols-2'
+  endcase
+
+  # Map page width
+  case page_width
+    when 'page-width'
+      assign page_width_class = 'page-width'
+    when 'full-width'
+      assign page_width_class = 'px-5'
+  endcase
+
+  # Map link size to Tailwind classes
+  case link_more_size
+    when '2xl'
+      when '2xs'
+      assign link_more_size_class = 'text-sm'
+      assign view_more_max_w = 'w-3.5'
+      assign view_more_max_h = 'h-3.5'
+    when 'xs'
+      assign link_more_size_class = 'text-base'
+      assign view_more_max_w = 'w-4'
+      assign view_more_max_h = 'h-4'
+    when 's'
+      assign link_more_size_class = 'text-lg'
+      assign view_more_max_w = 'w-4.5'
+      assign view_more_max_h = 'h-4.5'
+    when 'm'
+      assign link_more_size_class = 'text-xl'
+      assign view_more_max_w = 'w-5'
+      assign view_more_max_h = 'h-5'
+    when 'l'
+      assign link_more_size_class = 'text-2xl'
+      assign view_more_max_w = 'w-6'
+      assign view_more_max_h = 'h-6'
+    when 'xl'
+      assign link_more_size_class = 'text-3xl'
+      assign view_more_max_w = 'w-7.5'
+      assign view_more_max_h = 'h-7.5'
+    when '2xl'
+      assign link_more_size_class = 'text-4xl'
+      assign view_more_max_w = 'w-9'
+      assign view_more_max_h = 'h-9'
+  endcase
+
+  comment
+    Map view more link style to CSS text-transform
+  endcomment
+  case view_more_link_style
+    when 'standard'
+      assign view_more_link_style_class = 'initial'
+    when 'capitalize'
+      assign view_more_link_style_class = 'capitalize'
+    when 'uppercase'
+      assign view_more_link_style_class = 'uppercase'
+  endcase
+
+  # Map header alignment for desktop
+  case header_alignment
+    when 'left'
+      assign header_alignment_class = 'md:text-left md:items-start md:justify-start'
+    when 'center'
+      assign header_alignment_class = 'md:text-center md:items-center md:justify-center'
+    when 'right'
+      assign header_alignment_class = 'md:text-right md:items-end md:justify-end'
+  endcase
+
+  # Map header alignment for mobile
+  case header_alignment_mobile
+    when 'left'
+      assign header_alignment_mobile_class = 'text-left items-start justify-start'
+    when 'center'
+      assign header_alignment_mobile_class = 'text-center items-center justify-center'
+    when 'right'
+      assign header_alignment_mobile_class = 'text-right items-end justify-end'
+  endcase
+
+  # Map heading width
+  case heading_width
+    when 'xs'
+      assign heading_width_class = 'max-w-xs'
+    when 's'
+      assign heading_width_class = 'max-w-sm'
+    when 'm'
+      assign heading_width_class = 'max-w-md'
+    when 'l'
+      assign heading_width_class = 'max-w-lg'
+    when 'xl'
+      assign heading_width_class = 'max-w-xl'
+  endcase
+
+  # Map layout types
+  case desktop_layout
+    when 'carousel'
+      assign layout_items = 'carousel'
+    when 'grid'
+      assign layout_items = 'grid'
+  endcase
+
+  case layout_mobile
+    when 'carousel'
+      assign layout_items_mobile = 'carousel'
+    when 'grid'
+      assign layout_items_mobile = 'grid'
+  endcase
+-%}
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+ {{ 'features-showcase.css' | asset_url | stylesheet_tag }}
+
+<section class="features-showcase overflow-hidden relative features-showcase-{{ section.id }}">
+  {% comment %} Background image with overlay {% endcomment %}
+  {%- if section.settings.bg_image != blank -%}
+    <div class="max-w-full h-full absolute w-full top-0 left-0" aria-hidden="true">
+      <div class="features-showcase__background-overlay absolute top-0 left-0 w-full h-full max-w-full"></div>
+      {% render 'image',
+        image: section.settings.bg_image,
+        class: 'size-full object-cover block',
+        alt: section.settings.bg_image.alt,
+        default_loading: 'eager'
+      %}
+    </div>
+  {%- endif -%}
+
+  <div class="relative">
+    <div class="{{ page_width_class }}">
+      <div class="features-showcase__wrapper">
+        {% comment %} Section header {% endcomment %}
+        <div class="features-showcase__header mb-5 md:mb-8 flex flex-col {{ header_alignment_class }} {{ header_alignment_mobile_class }}">
+          <div class="{{ heading_width_class }} mb-3 md:mb-6">
+            {%- if section.settings.title != blank -%}
+              <h2 class="features-showcase__title leading-tight mb-2 md:mb-4">{{ section.settings.title }}</h2>
+            {%- endif -%}
+            {%- if section.settings.description != blank -%}
+              <div class="features-showcase__description leading-tight">
+                {{ section.settings.description }}
+              </div>
+            {%- endif -%}
+          </div>
+
+          {% comment %} View more link {% endcomment %}
+          {%- if section.settings.link_text != blank or section.settings.link_url != blank -%}
+            <a
+              class="features-showcase__btn {{ view_more_link_style_class }} flex items-center gap-1 md:gap-2"
+              href="{{- section.settings.link_url -}}"
+              aria-label="{{ section.settings.link_text }}"
+            >
+              <span class="block leading-tight {{link_more_size_class}}">
+                {{- section.settings.link_text -}}
+              </span>
+              <div class="{{ view_more_max_w }} {{ view_more_max_h }}" aria-hidden="true">
+                {%- render 'svg', icon_name: 'button-icon' -%}
+              </div>
+            </a>
+          {%- endif -%}
+        </div>
+
+        {% comment %} Desktop layout {% endcomment %}
+        {% render 'features-showcase-cards',
+          blocks: section.blocks,
+          layout: layout_items,
+          grid_class: grid_class_mobile,
+          is_mobile: false,
+          show_icon_bottom: section.settings.show_icon_bottom,
+          section_id: section.id
+        %}
+
+        {% comment %} Mobile layout {% endcomment %}
+        {% render 'features-showcase-cards',
+          blocks: section.blocks,
+          layout: layout_items_mobile,
+          grid_class: grid_class_mobile,
+          is_mobile: true,
+          show_icon_bottom: section.settings.show_icon_bottom,
+          section_id: section.id
+        %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% comment %}
+  ============================================================================
+  CAROUSEL FUNCTIONALITY (JavaScript)
+  ============================================================================
+
+  Implements accessible carousel with:
+  - Responsive initialization (desktop/mobile)
+  - Proper cleanup and re-initialization
+  - Error handling for missing dependencies
+  - Performance optimization with resize debouncing
+{% endcomment %}
+
+<script>
+  (function () {
+    'use strict';
+
+    // Wait for DOM and Splide library to be available
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCarousels);
+    } else {
+      initCarousels();
+    }
+
+    function initCarousels() {
+      let desktopSlider, mobileSlider;
+      let resizeTimeout;
+
+      /**
+       * Initialize or destroy carousels based on screen size
+       */
+      function handleCarousels() {
+        // Check if Splide is available
+        if (typeof Splide === 'undefined') {
+          console.warn('Splide library not loaded. Carousel functionality disabled.');
+          return;
+        }
+
+        const isMobile = window.innerWidth <= 768;
+
+        // Handle desktop carousel
+        const desktopEl = document.querySelector('[js-plide-slider-desktop]');
+        if (desktopEl && !isMobile && !desktopEl.classList.contains('mounted')) {
+          const perPageDesktop = parseInt(getComputedStyle(desktopEl)
+          .getPropertyValue('--card-grid-column-desktop')) || 4;
+          try {
+            desktopEl.classList.add('mounted');
+            desktopSlider = new Splide(desktopEl, {
+              type: 'slide',
+              perPage: perPageDesktop,
+              gap: '1rem',
+              arrows: true,
+              pagination: false,
+              keyboard: true,
+              drag: true,
+              ariaLabel: 'Features carousel',
+              ariaLabelledby: 'features-heading',
+            }).mount();
+          } catch (error) {
+            console.error('Error initializing desktop carousel:', error);
+          }
+        }
+
+        // Handle mobile carousel
+        const mobileEl = document.querySelector('[js-plide-slider-mobile]');
+        if (mobileEl && isMobile && !mobileEl.classList.contains('mounted')) {
+          try {
+            mobileEl.classList.add('mounted');
+            mobileSlider = new Splide(mobileEl, {
+              type: 'loop',
+              perPage: 1,
+              gap: '0.5rem',
+              arrows: false,
+              pagination: true,
+              keyboard: true,
+              drag: true,
+              ariaLabel: 'Features carousel',
+              ariaLabelledby: 'features-heading',
+            }).mount();
+          } catch (error) {
+            console.error('Error initializing mobile carousel:', error);
+          }
+        }
+      }
+
+      /**
+       * Debounced resize handler for better performance
+       */
+      function handleResize() {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(handleCarousels, 250);
+      }
+
+      // Initialize on load
+      handleCarousels();
+
+      // Re-initialize on resize (debounced)
+      window.addEventListener('resize', handleResize);
+    }
+  })();
+</script>
+
+{% comment %}
+  ============================================================================
+  SCHEMA
+  ============================================================================
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Features Showcase",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Grid/carousel"
+    },
+    {
+      "type": "select",
+      "id": "desktop_layout",
+      "label": "Desktop layout",
+      "options": [
+        {
+          "value": "carousel",
+          "label": "Carousel"
+        },
+        {
+          "value": "grid",
+          "label": "Grid"
+        }
+      ],
+      "default": "carousel"
+    },
+    {
+      "type": "select",
+      "label": "Mobile layout",
+      "id": "layout_mobile",
+      "options": [
+        {
+          "value": "carousel",
+          "label": "Carousel"
+        },
+        {
+          "value": "grid",
+          "label": "Grid"
+        }
+      ],
+      "default": "carousel"
+    },
+    {
+      "type": "range",
+      "label": "Number of columns on desktop",
+      "id": "grid_column",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "grid_column_mobile",
+      "label": "Number of columns on mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "header",
+      "content": "page width"
+    },
+    {
+      "type": "select",
+      "label": "Page Width",
+      "id": "page_width",
+      "options": [
+        {
+          "value": "full-width",
+          "label": "Full Width"
+        },
+        {
+          "value": "page-width",
+          "label": "Page Width"
+        },
+
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "label": "Background image",
+      "id": "bg_image"
+    },
+    {
+      "type": "color",
+      "label": "Overlay color",
+      "id": "overlay_color_bg",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "label": "Overlay opacity",
+      "id": "overlay_opacity_bg",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Header layout"
+    },
+    {
+      "type": "select",
+      "label": "Maximum heading width",
+      "id": "heading_width",
+      "options": [
+        {
+          "value": "xs",
+          "label": "XS"
+        },
+        {
+          "value": "s",
+          "label": "S"
+        },
+        {
+          "value": "m",
+          "label": "M"
+        },
+        {
+          "value": "l",
+          "label": "L"
+        },
+        {
+          "value": "xl",
+          "label": "XL"
+        }
+      ],
+      "default": "m"
+    },
+    {
+      "type": "select",
+      "label": "Heading alignment on desktop",
+      "id": "header_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "label": "Heading alignment on mobile",
+      "id": "header_alignment_mobile",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "label": "Heading",
+      "id": "title"
+    },
+    {
+      "type": "range",
+      "label": "Heading size",
+      "id": "heading_size",
+      "min": 16,
+      "max": 72,
+      "step": 1,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "Description"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Text"
+    },
+    {
+      "type": "range",
+      "label": "Text size",
+      "id": "description_size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "View more"
+    },
+    {
+      "type": "url",
+      "label": "View more link",
+      "id": "link_url"
+    },
+    {
+      "type": "text",
+      "label": "View more link text",
+      "id": "link_text"
+    },
+    {
+      "type": "select",
+      "label": "View more link size",
+      "id": "link_more_size",
+      "options": [
+        {
+          "value": "2xs",
+          "label": "2XS"
+        },
+        {
+          "value": "xs",
+          "label": "XS"
+        },
+        {
+          "value": "s",
+          "label": "S"
+        },
+        {
+          "value": "m",
+          "label": "M"
+        },
+        {
+          "value": "l",
+          "label": "L"
+        },
+        {
+          "value": "xl",
+          "label": "XL"
+        },
+        {
+          "value": "2xl",
+          "label": "2XL"
+        }
+      ],
+      "default": "m"
+    },
+    {
+      "type": "select",
+      "id": "view_more_link_style",
+      "label": "View more link style",
+      "options": [
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "header",
+      "content": "Card layout"
+    },
+    {
+      "type": "range",
+      "label": "Minimum height on desktop",
+      "id": "min_height_desktop",
+      "min": 0,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 450
+    },
+    {
+      "type": "range",
+      "id": "min_height_mobile",
+      "label": "Minimum height on mobile",
+      "min": 0,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 350
+    },
+    {
+      "type": "select",
+      "label": "Heading tag",
+      "id": "card_heading_tag",
+      "options": [
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "label": "Heading size",
+      "id": "card_heading_size",
+      "options": [
+        {
+          "value": "xs",
+          "label": "XS"
+        },
+        {
+          "value": "s",
+          "label": "S"
+        },
+        {
+          "value": "m",
+          "label": "M"
+        },
+        {
+          "value": "l",
+          "label": "L"
+        },
+        {
+          "value": "xl",
+          "label": "XL"
+        },
+        {
+          "value": "2xl",
+          "label": "2XL"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ],
+      "default": "custom"
+    },
+    {
+      "type": "range",
+      "label": "Custom heading size",
+      "id": "custom_heading_size",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ section.settings.card_heading_size == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "label": "Heading size (mobile)",
+      "id": "card_heading_size_mobile",
+      "options": [
+        {
+          "value": "xs",
+          "label": "XS"
+        },
+        {
+          "value": "s",
+          "label": "S"
+        },
+        {
+          "value": "m",
+          "label": "M"
+        },
+        {
+          "value": "l",
+          "label": "L"
+        },
+        {
+          "value": "xl",
+          "label": "XL"
+        },
+        {
+          "value": "2xl",
+          "label": "2XL"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ],
+      "default": "custom"
+    },
+    {
+      "type": "range",
+      "label": "Custom heading size (mobile)",
+      "id": "custom_heading_size_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ section.settings.card_heading_size_mobile == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "label": "Description size",
+      "id": "card_description_size",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16,
+    },
+    {
+      "type": "checkbox",
+      "label": "Icons show at the bottom",
+      "id": "show_icon_bottom",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "label": "Card shadow",
+      "id": "show_card_shadow",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "range",
+      "label": "Top section spacing",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Bottom section spacing",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Colors (Light Theme)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_light_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Link",
+      "id": "primary_light_button_text_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_light_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "secondary_light_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "secondary_light_button_border_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Color",
+      "id": "secondary_light_button_text_color"
+    },
+    {
+      "type": "header",
+      "content": "Colors (Dark Theme)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_dark_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Link",
+      "id": "primary_dark_button_text_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_dark_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Link",
+      "id": "secondary_dark_button_text_color"
+    },
+  ],
+  "blocks": [
+    {
+      "name": "Card",
+      "type": "card",
+      "settings": [
+        {
+          "type": "select",
+          "label": "Content alignment",
+          "id": "content_alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "label": "Content vertical alignment",
+          "id": "content_alignment_vertical",
+          "options": [
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "middle",
+              "label": "Middle"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "label": "Content padding desktop",
+          "id": "content_padding",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 15,
+          "info": "This will scale according to screen size"
+        },
+        {
+          "type": "range",
+          "label": "Content padding mobile",
+          "id": "content_padding_mobile",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "default": 10
+        },
+        {
+          "type": "header",
+          "content": "Image"
+        },
+        {
+          "type": "image_picker",
+          "label": "Image",
+          "id": "image"
+        },
+        {
+          "type": "color",
+          "label": "Image overlay color",
+          "id": "image_overlay_color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "label": "Image overlay opacity",
+          "id": "image_overlay_color_opacity",
+          "min": 0,
+          "max": 1,
+          "step": 0.1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "icon"
+        },
+        {
+          "type": "image_picker",
+          "label": "Icon image",
+          "id": "icon_image",
+        },
+        {
+          "type": "html",
+          "label": "Icon svg",
+          "id": "icon_svg",
+        },
+        {
+          "type": "select",
+          "label": "Icon background",
+          "id": "stats_counter_icon",
+          "visible_if":"{{ block.settings.icon_svg != blank }}",
+          "options": [
+            {
+            "value": "none",
+            "label": "None"
+            },
+            {
+            "value": "circle",
+            "label": "Circle"
+            },
+            {
+            "value": "rounded",
+            "label": "Rounded"
+            },
+            {
+            "value": "square",
+            "label": "Square"
+            }
+          ],
+          "default": "square",
+        },
+        {
+          "type": "range",
+          "label": "Icon size",
+          "id": "stats_counter_width_icon",
+          "min": 24,
+          "max": 160,
+          "step": 2,
+          "unit": "px",
+          "default": 40,
+          "visible_if":"{{ block.settings.icon_svg != blank }}",
+        },
+        {
+          "type": "color",
+          "label": "Icon color",
+          "id": "stats_counter_svg_color",
+          "info": "Set to transparent to use text color.",
+          "visible_if":"{{ block.settings.icon_svg != blank }}",
+        },
+        {
+          "type": "color",
+          "label": "Background color",
+          "id": "stats_counter_icon_background_color",
+          "visible_if":"{{ block.settings.icon_svg != blank }}",
+        },
+        {
+          "type": "header",
+          "content": "Heading"
+        },
+        {
+          "type": "inline_richtext",
+          "label": "Heading",
+          "id": "card_title"
+        },
+        {
+          "type": "header",
+          "content": "Text"
+        },
+        {
+          "type": "richtext",
+          "label": "Description",
+          "id": "description"
+        },
+        {
+          "type": "header",
+          "content": "Link"
+        },
+        {
+          "type": "url",
+          "label": "Card link",
+          "id": "card_url",
+          "info": "Turns the entire card into a link. Doesn't apply when a button is added or when the text contains a link"
+        },
+        {
+          "type": "header",
+          "content": "Button"
+        },
+        {
+          "type": "text",
+          "label": "Button label",
+          "id": "button_text",
+          "info": "Leave the label blank to hide the button."
+        },
+        {
+          "type": "url",
+          "label": "Button link",
+          "id": "button_url"
+        },
+        {
+          "type": "select",
+          "label": "Button size",
+          "id": "button_size",
+          "options": [
+            {
+              "value": "2xs",
+              "label": "2XS"
+            },
+            {
+              "value": "xs",
+              "label": "XS"
+            },
+            {
+              "value": "s",
+              "label": "S"
+            },
+            {
+              "value": "m",
+              "label": "M"
+            },
+            {
+              "value": "l",
+              "label": "L"
+            },
+            {
+              "value": "xl",
+              "label": "XL"
+            },
+            {
+              "value": "2xl",
+              "label": "2XL"
+            }
+          ],
+          "default": "m"
+        },
+        {
+          "type": "select",
+          "label": "Button style",
+          "id": "button_style",
+          "options": [
+            {
+              "value": "primary",
+              "label": "Primary"
+            },
+            {
+              "value": "secondary",
+              "label": "Secondary"
+            },
+            {
+              "value": "link",
+              "label": "Link"
+            }
+          ],
+          "default": "primary"
+        },
+        {
+          "type": "checkbox",
+          "label": "Show arrow",
+          "id": "show_arrow"
+        },
+        {
+          "type": "select",
+          "id": "button_text_transform",
+          "label": "View more link style",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "capitalize",
+              "label": "Capitalize"
+            },
+            {
+              "value": "uppercase",
+              "label": "Uppercase"
+            }
+          ],
+          "default": "standard"
+        },
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Features Showcase"
+    }
+  ]
+}
+{% endschema %}

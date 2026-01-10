@@ -1,0 +1,88 @@
+{% comment %}
+  ============================================================================
+  MULTIPLE COLLECTION SNIPPET
+  ============================================================================
+
+  Renders a collection card within the multiple grid section, displaying
+  the collection's featured image and title as a clickable link.
+
+  Parameters:
+  - block: Block object containing collection settings and configuration
+
+  Key Features:
+  - Responsive collection card layout
+  - Featured image display with fallback
+  - Configurable text alignment and padding
+  - Customizable title size
+  - Accessible with semantic HTML and ARIA labels
+
+  Dependencies:
+  - Snippet: image.liquid (for image rendering)
+
+  Related Files:
+  - theme/sections/multiple-grid.liquid
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION & SETTINGS
+  ============================================================================
+{% endcomment %}
+
+{% liquid
+  assign grid_collection = block.settings.selected_collection
+  assign padding_size = block.settings.padding_size
+  assign content_alignment = block.settings.content_alignment
+  assign title_size = block.settings.title_size
+%}
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+{% if grid_collection %}
+  <article
+    class="collection-grid overflow-hidden shadow-md hover:shadow-lg transition promo-item block-animate"
+    id="id_{{ block.id }}"
+    role="listitem"
+  >
+    <div class="collection-grid__inner mx-auto flex flex-wrap h-full">
+      <a
+      href="{{ grid_collection.url }}"
+      class="collection-grid__link block w-full"
+      aria-label="View {{ grid_collection.title | default: 'collection' }}"
+      >
+      <div class="collection-grid__item relative w-full flex flex-col h-full">
+          {% comment %} Collection Featured Image {% endcomment %}
+          <div class="collection-grid__image-wrapper w-full flex-1">
+            <div class="collection-grid__image overflow-hidden grid_collection__featured_image h-full">
+              {% if grid_collection.featured_image != blank %}
+                {% render 'image',
+                  image: grid_collection.featured_image,
+                  class: 'w-full h-full object-cover',
+                  alt: grid_collection.title | default: 'Collection image'
+                %}
+              {% else %}
+                {% comment %} Fallback placeholder image {% endcomment %}
+                {{ 'collection-1' | placeholder_svg_tag: 'w-full h-full object-cover' }}
+              {% endif %}
+            </div>
+          </div>
+
+          {% comment %} Collection Content {% endcomment %}
+          <div class="collection-grid__content font-semibold {{ padding_size }} {{ content_alignment }}">
+            <h3 class="collection-grid__title {{ title_size }}">
+              {% if grid_collection.title != blank %}
+                {{ grid_collection.title }}
+              {% else %}
+                  Collection Title
+              {% endif %}
+            </h3>
+          </div>
+          </div>
+        </a>
+    </div>
+  </article>
+{% endif %}

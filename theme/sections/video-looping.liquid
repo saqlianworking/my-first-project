@@ -1,0 +1,687 @@
+{% comment %}
+  ============================================================================
+  VIDEO LOOPING SECTION
+  ============================================================================
+
+  A shoppable video carousel section that displays looping product videos
+  with associated product information in an interactive slider format.
+
+  Key Features:
+  - Shoppable video carousel with Splide slider
+  - Coverflow effect with center focus
+  - Auto-playing videos with progress indicators
+  - Product card overlay with image, title, and pricing
+  - Customizable navigation arrows
+  - Responsive design with mobile optimization
+  - Accessible with semantic HTML, ARIA labels, and keyboard navigation
+
+  Dependencies:
+  - Styles: video-looping.css
+  - Library: Splide.js (carousel)
+
+  Related Files:
+  - src/styles/scss/sections/video-looping.scss
+
+  Accessibility Features:
+  - Semantic HTML structure (section, article, nav)
+  - ARIA labels for screen readers
+  - Keyboard-accessible navigation
+  - Video accessibility attributes
+  - Descriptive alt text for images
+  - Proper heading hierarchy
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  INLINE STYLES - CSS CUSTOM PROPERTIES
+  ============================================================================
+{% endcomment %}
+
+{%- liquid
+  assign bg_color = section.settings.background_color
+  assign border_color = section.settings.border_color
+  assign text_color = section.settings.text_color
+  assign price_sale_color = section.settings.price_sale_color
+  assign price_regular_color = section.settings.price_regular_color
+  assign arrow_color = section.settings.arrow_color
+
+  assign card_bg_color = section.settings.card_background_color
+  assign card_border_color = section.settings.card_border_color
+  assign card_text_color = section.settings.card_text_color
+  assign card_media_bg_color = section.settings.card_media_bg_color
+-%}
+
+<style>
+  {% comment %} CSS Custom Properties for theme customization {% endcomment %}
+  .video-looping {
+    --vl-bg: {{ bg_color }};
+    --vl-text: {{ text_color }};
+    --vl-border: {{ border_color }};
+    --vl-price-sale: {{ price_sale_color }};
+    --vl-price-regular: {{ price_regular_color }};
+    --vl-arrow-color: {{ arrow_color }};
+    --vl-arrow-size: {{ section.settings.arrow_size }}px;
+
+    --vl-card-bg: {{ card_bg_color }};
+    --vl-card-border: {{ card_border_color }};
+    --vl-card-text: {{ card_text_color }};
+    --vl-card-media-bg: {{ card_media_bg_color }};
+    --vl-pagination-dot-bg: #e1e3e1;
+    --vl-pagination-dot-active-bg: #fff;
+
+    --vl-pt-mobile: {{ section.settings.mobile_padding_top }}px;
+    --vl-pb-mobile: {{ section.settings.mobile_padding_bottom }}px;
+    --vl-pt-desktop: {{ section.settings.desktop_padding_top }}px;
+    --vl-pb-desktop: {{ section.settings.desktop_padding_bottom }}px;
+  }
+</style>
+
+{{ 'video-looping.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION & SETTINGS
+  ============================================================================
+{% endcomment %}
+
+{%- liquid
+  # Heading Alignment Configuration
+  case section.settings.heading_allignment
+    when 'text-left'
+      assign header_layout_classes = 'flex items-center justify-between gap-4'
+      assign heading_text_class = 'text-left'
+      assign arrows_wrap_classes = 'flex gap-3 order-2'
+      assign heading_wrap_classes = 'order-1'
+    when 'text-right'
+      assign header_layout_classes = 'flex items-center justify-between flex-row-reverse gap-4'
+      assign heading_text_class = 'text-right'
+      assign arrows_wrap_classes = 'flex gap-3 order-2'
+      assign heading_wrap_classes = 'order-1'
+    else
+      assign header_layout_classes = 'flex flex-col items-center gap-4'
+      assign heading_text_class = 'text-center'
+      assign arrows_wrap_classes = 'flex gap-3'
+      assign heading_wrap_classes = ''
+  endcase
+-%}
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+<section
+  class="video-looping"
+  aria-label="{{ section.settings.heading | default: 'Video looping carousel' }}"
+>
+  <div class="page-width">
+    <div class="video-looping__wrapper">
+      {% comment %} Section Header {% endcomment %}
+      <header class="video-looping__header mb-6 {{ header_layout_classes }}">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="text-3xl font-semibold {{ heading_text_class }} {{ heading_wrap_classes }}">
+            {{ section.settings.heading }}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.show_arrows -%}
+          <nav class="{{ arrows_wrap_classes }}" aria-label="Carousel navigation">
+            <button
+              class="video-looping__arrow video-looping__arrow--prev inline-grid place-items-center w-[var(--vl-arrow-size)] h-[var(--vl-arrow-size)] rounded-full border shadow-sm transition-transform hover:scale-105 text-[color:var(--vl-arrow-color)]"
+              style="background: color-mix(in oklab, var(--vl-bg) 92%, black 0%); border-color: var(--vl-border);"
+              type="button"
+              aria-label="Previous slide"
+            >
+              <span class="w-1/2 h-1/2 leading-none scale-x-[-1]" aria-hidden="true">
+                <svg
+                  style="fill: none"
+                  width="100%"
+                  height="100%"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M8.84937 2.3173L17.9103 11.3783C18.3334 11.8013 18.3334 12.4873 17.9103 12.9103L8.84937 21.9712C8.4263 22.3944 7.74038 22.3944 7.31731 21.9712C6.89424 21.5482 6.89424 20.8623 7.31731 20.4392L14.5289 13.2276C14.5289 13.2276 16.061 12.2208 14.529 11.061L7.3173 3.84937C6.89423 3.4263 6.89423 2.74036 7.3173 2.3173C7.74037 1.89423 8.4263 1.89423 8.84937 2.3173Z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </span>
+            </button>
+            <button
+              class="video-looping__arrow video-looping__arrow--next inline-grid place-items-center w-[var(--vl-arrow-size)] h-[var(--vl-arrow-size)] rounded-full border shadow-sm transition-transform hover:scale-105 text-[color:var(--vl-arrow-color)]"
+              style="background: color-mix(in oklab, var(--vl-bg) 92%, black 0%); border-color: var(--vl-border);"
+              type="button"
+              aria-label="Next slide"
+            >
+              <span class="w-1/2 h-1/2 leading-none" aria-hidden="true">
+                <svg
+                  style="fill: none"
+                  width="100%"
+                  height="100%"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M8.84937 2.3173L17.9103 11.3783C18.3334 11.8013 18.3334 12.4873 17.9103 12.9103L8.84937 21.9712C8.4263 22.3944 7.74038 22.3944 7.31731 21.9712C6.89424 21.5482 6.89424 20.8623 7.31731 20.4392L14.5289 13.2276C14.5289 13.2276 16.061 12.2208 14.529 11.061L7.3173 3.84937C6.89423 3.4263 6.89423 2.74036 7.3173 2.3173C7.74037 1.89423 8.4263 1.89423 8.84937 2.3173Z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </span>
+            </button>
+          </nav>
+        {%- endif -%}
+      </header>
+
+      {% comment %} Video Carousel {% endcomment %}
+      <div
+        class="video-looping__grid splide"
+        id="videoLoopingSlider-{{ section.id }}"
+        data-show-progress="{{ section.settings.show_progress_bar }}"
+        data-show-arrows="{{ section.settings.show_arrows }}"
+        role="region"
+        aria-label="Video carousel with {{ section.blocks.size }} shoppable videos"
+      >
+        <div class="splide__track">
+          <ul class="video-looping__grid-inner splide__list items-center">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'shoppable_video' -%}
+                {%- liquid
+                  assign card_product = block.settings.choose_product
+                  assign slide_index = forloop.index
+                -%}
+
+                <li
+                  class="grayscale video-looping__item splide__slide transition-transform duration-500 ease-out transform-gpu will-change-transform"
+                  role="group"
+                  aria-label="Video {{ slide_index }} of {{ section.blocks.size }}"
+                >
+                  <article class="video-looping__item-inner flex flex-col">
+                    {% comment %} Video Container {% endcomment %}
+                    <div class="video-looping__video rounded-2xl overflow-hidden relative">
+                      {%- if block.settings.video != blank -%}
+                        {{
+                          block.settings.video
+                          | video_tag:
+                            image_size: '400X',
+                            autoplay: false,
+                            loop: false,
+                            controls: false,
+                            muted: true,
+                            title: card_product.title | default: 'Product video'
+                        }}
+                      {%- else -%}
+                        {{ 'image' | placeholder_svg_tag: 'w-full h-full' }}
+                      {%- endif -%}
+                    </div>
+
+                    {% comment %} Product Card {% endcomment %}
+                    <div class="video-looping__product-card border rounded-2xl p-3 mt-3">
+                      {%- if card_product != blank -%}
+                        <div class="video-looping__card-inner flex items-center gap-4">
+                          <a
+                            href="{{ card_product.url }}"
+                            class="video-looping__product-media w-16 rounded-lg overflow-hidden"
+                            aria-label="View {{ card_product.title }}"
+                          >
+                            {%- if card_product.featured_image != blank -%}
+                              {{
+                                card_product.featured_image
+                                | image_url: width: 70
+                                | image_tag: alt: card_product.title, loading: 'lazy'
+                              }}
+                            {%- else -%}
+                              {{ 'product-1' | placeholder_svg_tag: 'w-full h-full' }}
+                            {%- endif -%}
+                          </a>
+
+                          <div class="video-looping__product-info flex-1">
+                            <div class="video-looping__product-content">
+                              <a href="{{ card_product.url }}" class="block">
+                                <h3 class="video-looping__product-title text-base font-medium line-clamp-1">
+                                  {{ card_product.title }}
+                                </h3>
+                              </a>
+
+                              <div class="video-looping__product-price flex items-center gap-2 mt-1">
+                                {%- if card_product.compare_at_price > card_product.price -%}
+                                  <span class="font-semibold price--sale">{{ card_product.price | money }}</span>
+                                  <span class="line-through text-sm price--regular">
+                                    {{ card_product.compare_at_price | money }}
+                                  </span>
+                                {%- else -%}
+                                  <span class="font-semibold price--regular">{{ card_product.price | money }}</span>
+                                {%- endif -%}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      {%- else -%}
+                        {% comment %} Placeholder Product Card {% endcomment %}
+                        <div class="video-looping__card-inner flex items-center gap-4">
+                          <div class="video-looping__product-media w-16 rounded-lg overflow-hidden">
+                            {{ 'product-1' | placeholder_svg_tag: 'w-full h-full' }}
+                          </div>
+                          <div class="video-looping__product-info flex-1">
+                            <div class="video-looping__product-content">
+                              <h3 class="text-base font-medium">Example Product Title</h3>
+                              <div class="flex items-center gap-2 mt-1">
+                                <span class="font-semibold price--sale">{{ 19.99 | money }}</span>
+                                <span class="line-through text-sm price--regular">{{ 30.22 | money }}</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      {%- endif -%}
+                    </div>
+                  </article>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+
+        {% comment %} Pagination Dots {% endcomment %}
+        <div
+          class="splide__pagination !mt-6 flex justify-center gap-1 !relative"
+          role="tablist"
+          aria-label="Slide pagination"
+        ></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% comment %}
+  ============================================================================
+  JAVASCRIPT - SPLIDE CAROUSEL INITIALIZATION
+  ============================================================================
+
+  Initializes the Splide carousel with coverflow effect, video playback,
+  and progress tracking functionality.
+
+  Features:
+  - Coverflow effect with center focus and scaling
+  - Auto-playing videos with progress indicators
+  - Custom arrow navigation
+  - Responsive breakpoints for different screen sizes
+  - Mobile-optimized with orientation change handling
+{% endcomment %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const sliderEl = document.querySelector('#videoLoopingSlider-{{ section.id }}');
+    if (!sliderEl) return;
+
+    const showProgress = sliderEl.dataset.showProgress === 'true';
+    const showArrows = sliderEl.dataset.showArrows === 'true';
+
+    /**
+     * Initialize Splide carousel
+     */
+    const splide = new Splide(sliderEl, {
+      type: 'loop',
+      perPage: 5,
+      focus: 'center',
+      gap: '1.5rem',
+      autoplay: false,
+      pagination: true,
+      arrows: false,
+      padding: { left: 0, right: 0 },
+      breakpoints: {
+        1536: { perPage: 5, gap: '1.25rem' },
+        1280: { perPage: 5, gap: '1rem' },
+        1024: { perPage: 4, gap: '0.75rem' },
+        768: { perPage: 1, gap: '0.5rem', padding: { left: '1rem', right: '1rem' } },
+        480: { perPage: 1, gap: '0.5rem', padding: { left: '0.75rem', right: '0.75rem' } },
+      },
+      classes: {
+        pagination: 'splide__pagination',
+        page: 'splide__pagination__page',
+      },
+    });
+
+    // Slide elements and coverflow classes
+    const slides = Array.from(sliderEl.querySelectorAll('.splide__slide'));
+    const cCenter = ['scale-100', 'opacity-100', 'z-[3]', 'translate-y-0'];
+    const cNear = ['scale-95', 'opacity-90', 'z-[2]', 'translate-y-1'];
+    const cFar = ['scale-90', 'opacity-70', 'z-[1]', 'translate-y-2'];
+    const cMobile = ['scale-100', 'opacity-100', 'z-[0]', 'translate-y-0'];
+
+    /**
+     * Check if viewport is mobile
+     */
+    function isMobile() {
+      return window.matchMedia('(max-width: 767px)').matches;
+    }
+
+    /**
+     * Reset slide classes
+     */
+    function reset(el) {
+      el.classList.remove(...cCenter, ...cNear, ...cFar, ...cMobile);
+    }
+
+    /**
+     * Apply classes to element
+     */
+    function apply(el, cls) {
+      cls.forEach(c => el.classList.add(c));
+    }
+
+    /**
+     * Calculate circular distance between two indices
+     */
+    function dist(a, b, len) {
+      const d = Math.abs(a - b);
+      return Math.min(d, len - d);
+    }
+
+    /**
+     * Update coverflow effect based on active slide
+     */
+    function updateCoverflow() {
+      const len = slides.length;
+      const idx = splide.index;
+      slides.forEach(s => reset(s));
+
+      if (isMobile()) {
+        slides.forEach(s => apply(s, cMobile));
+        return;
+      }
+
+      slides.forEach((s, i) => {
+        const d = dist(i, idx, len);
+        if (d === 0) apply(s, cCenter);
+        else if (d === 1) apply(s, cNear);
+        else apply(s, cFar);
+      });
+    }
+
+    /**
+     * Play active video and show progress
+     */
+    function playActiveVideo() {
+      // Pause all videos
+      slides.forEach(slide => {
+        const video = slide.querySelector('video');
+        if (video) {
+          video.pause();
+          video.currentTime = 0;
+        }
+      });
+
+      const activeSlide = slides[splide.index];
+      const activeVideo = activeSlide ? activeSlide.querySelector('video') : null;
+      const dots = sliderEl.querySelectorAll('.splide__pagination__page');
+
+      // Remove existing progress bars
+      dots.forEach(dot => {
+        const progress = dot.querySelector('.progress');
+        if (progress) progress.remove();
+      });
+
+      // Play active video with progress tracking
+      if (activeVideo && showProgress) {
+        const activeDot = dots[splide.index];
+        if (activeDot) {
+          const progressBar = document.createElement('div');
+          progressBar.className =
+            'progress absolute left-0 top-0 h-full w-0 bg-black rounded-full transition-all duration-200';
+          activeDot.appendChild(progressBar);
+
+          activeVideo.play();
+
+          const updateProgress = () => {
+            if (activeVideo.duration && !isNaN(activeVideo.duration)) {
+              const percent = (activeVideo.currentTime / activeVideo.duration) * 100;
+              progressBar.style.width = percent + '%';
+            }
+            if (!activeVideo.paused && !activeVideo.ended) {
+              requestAnimationFrame(updateProgress);
+            }
+            if (activeVideo.ended) {
+              splide.go('>');
+            }
+          };
+          requestAnimationFrame(updateProgress);
+        }
+      }
+    }
+
+    // Event listeners
+    splide.on('mounted move resized', function () {
+      updateCoverflow();
+      playActiveVideo();
+    });
+
+    splide.mount();
+
+    // Custom arrow navigation
+    if (showArrows) {
+      const root = sliderEl.closest('.video-looping') || document;
+      const prev = root.querySelector('.video-looping__arrow--prev');
+      const next = root.querySelector('.video-looping__arrow--next');
+      if (prev) prev.addEventListener('click', () => splide.go('<'));
+      if (next) next.addEventListener('click', () => splide.go('>'));
+    }
+
+    // Handle orientation changes
+    window.addEventListener('orientationchange', () => setTimeout(() => splide.refresh(), 200));
+  });
+</script>
+
+{% comment %}
+  ============================================================================
+  SCHEMA
+  ============================================================================
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Video Looping",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Video Looping"
+    },
+    {
+      "type": "select",
+      "id": "heading_allignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "text-left", "label": "Left" },
+        { "value": "text-center", "label": "Center" },
+        { "value": "text-right", "label": "Right" }
+      ],
+      "default": "text-center"
+    },
+    {
+      "type": "header",
+      "content": "Colors - Section"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#f9f9f9"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#111111"
+    },
+    {
+      "type": "header",
+      "content": "Colors - Product Card"
+    },
+    {
+      "type": "color",
+      "id": "card_background_color",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card border",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Card text",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "card_media_bg_color",
+      "label": "Product media background",
+      "default": "#f3f4f6"
+    },
+    {
+      "type": "header",
+      "content": "Colors - Pricing"
+    },
+    {
+      "type": "color",
+      "id": "price_sale_color",
+      "label": "Sale price color",
+      "default": "#dc2626"
+    },
+    {
+      "type": "color",
+      "id": "price_regular_color",
+      "label": "Regular price color",
+      "default": "#6b7280"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile padding top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile padding bottom",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop padding top",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop padding bottom",
+      "default": 64
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_progress_bar",
+      "label": "Show progress on active dot",
+      "info": "Displays video progress on pagination dots",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show navigation arrows",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "arrow_color",
+      "label": "Arrow color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "arrow_size",
+      "min": 24,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "label": "Arrow size",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Shoppable video",
+      "type": "shoppable_video",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "product",
+          "id": "choose_product",
+          "label": "Choose Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video Looping",
+      "blocks": [
+        { "type": "shoppable_video" },
+        { "type": "shoppable_video" },
+        { "type": "shoppable_video" },
+        { "type": "shoppable_video" },
+        { "type": "shoppable_video" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,93 @@
+{% comment %}
+============================================================================
+Media Content ============================================================================
+
+Generic image + content layout for theme sections.
+CMS driven, reusable, Splide compatible.
+
+Layout:
+- Left: Media (image)
+- Right: Content (icon, heading, text, meta blocks)
+
+============================================================================
+{% endcomment %}
+
+{% liquid
+  assign media_image = block.settings.image
+  assign media_icon  = block.settings.icon
+  assign heading     = block.settings.title
+  assign description = block.settings.text
+
+  assign meta_1_title = block.settings.source_1_title
+  assign meta_1_text  = block.settings.source_1_text
+  assign meta_2_title = block.settings.source_2_title
+  assign meta_2_text  = block.settings.source_2_text
+%}
+
+{% if heading != blank or description != blank %}
+<div class="media w-full">
+  <div class="media__wrapper w-full mx-auto">
+    <div class="media__grid flex flex-col items-center gap-6 xl:gap-20 md:flex-row md:gap-10">
+      {%- comment -%} Media Area {%- endcomment -%}
+      <div class="media__image-wrap relative overflow-hidden flex-1">
+        {% if media_image != blank %}
+          {% render 'image',
+            image: media_image,
+            class: 'media__image w-full h-full object-cover',
+            default_loading: 'lazy'
+          %}
+        {% else %}
+          {{ 'image' | placeholder_svg_tag: 'w-full h-full block object-cover' }}
+        {% endif %}
+      </div>
+
+      {%- comment -%} Content Area {%- endcomment -%}
+      <div class="media__content flex-1">
+        {% if media_icon != blank %}
+          <div class="media__icon md:mb-4 mb-3">
+            {% render 'image',
+              image: media_icon,
+              class: 'md:w-16 md:h-16 w-8 h-8',
+              default_loading: 'lazy'
+            %}
+          </div>
+        {% endif %}
+        {% if heading != blank %}
+          <h2 class="media__heading">
+            {{ heading }}
+          </h2>
+        {% endif %}
+        {% if description != blank %}
+          <div class="media__text mt-6 text-base md:text-md lg:text-lg xl:text-xl leading-tight max-w-xl">
+            {{ description }}
+          </div>
+        {% endif %}
+        {% if meta_1_title != blank or meta_2_title != blank %}
+          <div class="media__meta mt-5 space-y-6">
+            {% if meta_1_title != blank %}
+              <div class="media__meta-item mb-4">
+                <h4 class="media__meta-title md:text-base md:text-md text-lg font-semibold">
+                  {{ meta_1_title }}
+                </h4>
+                <p class="media__meta-text md:text-base md:text-md text-lg  leading-tight opacity-80">
+                  {{ meta_1_text }}
+                </p>
+              </div>
+            {% endif %}
+            {% if meta_2_title != blank %}
+              <div class="media__meta-item">
+                <h4 class="media__meta-title text-lg  font-semibold">
+                  {{ meta_2_title }}
+                </h4>
+                <p class="media__meta-text text-lg  leading-tight opacity-80">
+                  {{ meta_2_text }}
+                </p>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}

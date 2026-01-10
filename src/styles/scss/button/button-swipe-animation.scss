@@ -1,0 +1,19 @@
+.swipe-animation {
+  &:before {
+    content: "";
+    transition: 0.5s ease-in-out;
+    position: absolute;
+    inset: 0;
+    background-color: var(--button-animation-background-color);
+    transform: translateX(-100%);
+  }
+
+  &:hover {
+    transition: 0.3s ease-in-out;
+    color: var(--button-background-color);
+
+    &:before {
+      transform: translateX(0);
+    }
+  }
+}

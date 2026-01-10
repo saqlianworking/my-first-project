@@ -1,0 +1,41 @@
+.horizontal_overlap-animation {
+  &:before,
+  &:after,
+  span:before,
+  span:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 0;
+    height: calc(var(--button-height) / 16 * 1rem);
+    background-color: var(--button-animation-background-color);
+    transition: 0.4s;
+  }
+
+  &:after,
+  span:before {
+    left: auto;
+    right: 0;
+  }
+
+  span:before,
+  span:after {
+    transition-delay: 0.4s;
+  }
+
+  &:hover {
+    color: var(--button-background-color);
+    transition: 0.3s ease-in-out;
+
+    &:before,
+    &:after,
+    span:before,
+    span:after {
+      width: calc(200 / 16 * 1rem);
+    }
+  }
+
+  &:active {
+    background-color: var(--button-background-color);
+  }
+}

@@ -1,0 +1,97 @@
+// ============================================================================
+// VIDEO LOOPING - SCSS
+// ============================================================================
+// Styles for the video-looping section with shoppable video slider
+// Uses BEM (Block–Element–Modifier) naming convention
+//
+// Block: .video-looping
+// Elements: __wrapper, __header, __grid, __item, __video, __product-card, etc.
+// Modifiers: --active, --prev, --next
+// ============================================================================
+
+.video-looping {
+  // ============================================================================
+  // Block Base Styles
+  // ============================================================================
+  background-color: var(--vl-bg);
+  color: var(--vl-text);
+
+  // ============================================================================
+  // Section Wrapper
+  // ============================================================================
+  &__wrapper {
+    padding-top: var(--vl-pt-mobile);
+    padding-bottom: var(--vl-pb-mobile);
+
+    @media (min-width: 768px) {
+      padding-top: var(--vl-pt-desktop);
+      padding-bottom: var(--vl-pb-desktop);
+    }
+  }
+
+  // ============================================================================
+  // Video Container
+  // ============================================================================
+  &__video {
+    background: color-mix(in oklab, var(--vl-text) 8%, transparent);
+  }
+
+  // ============================================================================
+  // Product Card
+  // ============================================================================
+  &__product-card {
+    background-color: var(--vl-card-bg);
+    border-color: var(--vl-card-border);
+    color: var(--vl-card-text);
+
+    a {
+      color: inherit;
+    }
+  }
+
+  &__product-media {
+    background: var(--vl-card-media-bg);
+  }
+
+  // ============================================================================
+  // Price Elements
+  // ============================================================================
+  .price--sale {
+    color: var(--vl-price-sale);
+  }
+
+  .price--regular {
+    color: var(--vl-price-regular);
+  }
+
+  // ============================================================================
+  // Navigation Arrows
+  // ============================================================================
+  // Note: Arrow base styles and modifiers are handled in Liquid inline styles
+
+  // ============================================================================
+  // Splide Pagination Overrides
+  // ============================================================================
+  .splide__pagination__page {
+    height: 12px;
+    width: 12px;
+    margin: 0;
+    background-color: var(--vl-pagination-dot-bg);
+    overflow: hidden;
+
+    &.is-active {
+      width: 80px;
+      border-radius: 16px;
+      transform: unset;
+    }
+  }
+
+  // ============================================================================
+  // Active Item State
+  // ============================================================================
+  &__item {
+    &.is-active {
+      filter: unset;
+    }
+  }
+}

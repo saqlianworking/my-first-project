@@ -1,0 +1,128 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "grid_gallery_hmxwxV": {
+      "type": "grid-gallery",
+      "blocks": {
+        "card_gPx4Hb": {
+          "type": "Card",
+          "settings": {
+            "wide": true,
+            "tall": false,
+            "content_alignment": "justify-start",
+            "content_vertical_alignment": "justify-start",
+            "maximum_text_width": "max-w-l",
+            "background_image": "shopify://shop_images/slide33.webp",
+            "image_overlay_opacity": 0,
+            "card_heading": "<p>Heading</p>",
+            "card_description": "<p>Description</p>",
+            "button_label": "Learn More",
+            "button_link": "",
+            "show_arrow": false,
+            "card_link": ""
+          }
+        },
+        "card_aTqaqc": {
+          "type": "Card",
+          "settings": {
+            "wide": false,
+            "tall": true,
+            "content_alignment": "justify-start",
+            "content_vertical_alignment": "justify-start",
+            "maximum_text_width": "max-w-l",
+            "image_overlay_opacity": 100,
+            "card_heading": "<p>Heading</p>",
+            "card_description": "<p>Description</p>",
+            "button_label": "Learn More",
+            "button_link": "",
+            "show_arrow": true,
+            "card_link": ""
+          }
+        },
+        "card_Pd3yjf": {
+          "type": "Card",
+          "settings": {
+            "wide": false,
+            "tall": false,
+            "content_alignment": "justify-start",
+            "content_vertical_alignment": "justify-start",
+            "maximum_text_width": "max-w-l",
+            "image_overlay_opacity": 100,
+            "card_heading": "<p>Heading</p>",
+            "card_description": "<p>Description</p>",
+            "button_label": "Learn More",
+            "button_link": "",
+            "show_arrow": true,
+            "card_link": ""
+          }
+        },
+        "card_U69AzG": {
+          "type": "Card",
+          "settings": {
+            "wide": false,
+            "tall": false,
+            "content_alignment": "justify-start",
+            "content_vertical_alignment": "justify-start",
+            "maximum_text_width": "max-w-l",
+            "image_overlay_opacity": 100,
+            "card_heading": "<p>Heading</p>",
+            "card_description": "<p>Heading</p>",
+            "button_label": "Learn More",
+            "button_link": "",
+            "show_arrow": true,
+            "card_link": ""
+          }
+        }
+      },
+      "block_order": ["card_gPx4Hb", "card_aTqaqc", "card_Pd3yjf", "card_U69AzG"],
+      "name": "Grid Gallery",
+      "settings": {
+        "number_of_column": 3,
+        "corner_rounding_on_desktop": "outer",
+        "gap_on_desktop": 23,
+        "gap_on_mobile": 18,
+        "content_padding": 3.8,
+        "minimum_height_on_desktop": 240,
+        "minimum_height_on_mobile": 340,
+        "mobile_layout": "stack",
+        "full_width": false,
+        "maximum_heading_width": "max-w-xs",
+        "heading_alignment_on_mobile": "items-center text-center",
+        "heading_alignment_on_desktop": "md:text-start md:items-start",
+        "heading": "<h1><strong>This is Heading</strong></h1>",
+        "description": "<p>This is Description</p>",
+        "view_more": "VIew More",
+        "view_more_link": "",
+        "top_section_spacing": "pt-s1",
+        "bottom_section_spacing": "pb-s1",
+        "primary_light_heading_color": "#a52424",
+        "primary_light_text_color": "#2b2b2b",
+        "primary_light_text_link_color": "#0031f1",
+        "primary_dark_heading_color": "#cbcbcb",
+        "primary_dark_text_color": "#3d3636",
+        "primary_dark_text_link_color": "#3d3636",
+        "secondary_light_background_color": "#cbcbcb",
+        "secondary_light_heading_color": "#333333",
+        "secondary_light_text_color": "#2b2b2b",
+        "secondary_light_text_link_color": "#8e3030",
+        "secondary_light_button_background_color": "#2b2b2b",
+        "secondary_light_button_text_color": "#e4dfdf",
+        "secondary_dark_background_color": "#cbcbcb",
+        "secondary_dark_heading_color": "#963434",
+        "secondary_dark_text_color": "#c92d2d",
+        "secondary_dark_text_link_color": "#000000",
+        "secondary_dark_button_background_color": "#000000",
+        "secondary_dark_button_text_color": "#3d3636"
+      }
+    }
+  },
+  "order": ["grid_gallery_hmxwxV"]
+}

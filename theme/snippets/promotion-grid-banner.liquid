@@ -1,0 +1,145 @@
+{% comment %}
+  ============================================================================
+  PROMOTION GRID BANNER BLOCK
+  ============================================================================
+
+  Renders a simple banner block with centered image and overlay content.
+  Designed for promotional messaging with optional call-to-action button.
+
+  Parameters:
+  - block: Section block object containing settings and configuration
+
+  Key Features:
+  - Image background support
+  - Centered content layout
+  - Text alignment options (left, center, right)
+  - Single button with primary/secondary styles
+  - Responsive width options (50% or 100%)
+
+  Accessibility:
+  - Semantic HTML with proper heading hierarchy
+  - ARIA labels for interactive elements
+  - Descriptive alt text for images
+  - Keyboard accessible buttons
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION
+  ============================================================================
+{% endcomment %}
+
+{% liquid
+  assign text_alignment = block.settings.text_alignment
+  assign button_style = block.settings.button_style
+  assign width = block.settings.width
+%}
+
+{% comment %}
+  ============================================================================
+  WIDTH CONFIGURATION
+  ============================================================================
+  Map width percentage to CSS classes
+{% endcomment %}
+
+{% case width %}
+  {% when '50%' %}
+    {% assign width = 'promotion-grid-advanced--half-width flex-1' %}
+  {% when '100%' %}
+    {% assign width = 'promotion-grid-advanced--full-width' %}
+{% endcase %}
+
+{% comment %}
+  ============================================================================
+  TEXT ALIGNMENT CONFIGURATION
+  ============================================================================
+{% endcomment %}
+
+{% case text_alignment %}
+  {% when 'left' %}
+    {% assign alignment = 'md:justify-start md:items-start text-left items-start' %}
+  {% when 'center' %}
+    {% assign alignment = 'md:justify-center md:items-center text-center items-center' %}
+  {% when 'right' %}
+    {% assign alignment = 'md:justify-end md:items-end text-right items-end' %}
+{% endcase %}
+
+{% comment %}
+  ============================================================================
+  BUTTON STYLE CONFIGURATION
+  ============================================================================
+{% endcomment %}
+
+{% case button_style %}
+  {% when 'primary_button' %}
+    {% assign button_style_class = 'primary-button' %}
+  {% when 'secondary_button' %}
+    {% assign button_style_class = 'secondary-button' %}
+{% endcase %}
+
+{% comment %}
+  ============================================================================
+  MAIN BLOCK RENDERING
+  ============================================================================
+{% endcomment %}
+
+<div
+  class="promotion-grid-advanced__block banner-block {{ width }} size-full flex justify-center items-center relative block-id-{{ block.id }}"
+  role="listitem"
+>
+  {% comment %}
+    ==========================================================================
+    BACKGROUND IMAGE
+    ==========================================================================
+  {% endcomment %}
+
+  <div class="promotion-grid-advanced__main-image relative max-w-30 md:max-w-50">
+    {% if block.settings.image != blank %}
+      {% comment %} Background image with descriptive alt text {% endcomment %}
+      {% render 'image',
+        image: block.settings.image,
+        class: 'size-full object-cover block',
+        alt: block.settings.heading | default: 'Promotional banner'
+      %}
+    {% else %}
+      {% comment %} Placeholder image for editor preview {% endcomment %}
+      {{ 'image' | placeholder_svg_tag: 'size-full object-cover block' }}
+    {% endif %}
+  </div>
+
+  {% comment %}
+    ==========================================================================
+    CONTENT OVERLAY
+    ==========================================================================
+    Only render if at least one content field is populated
+  {% endcomment %}
+
+  {% if block.settings.heading != blank or block.settings.content != blank or block.settings.button_label != blank %}
+    <div class="promotion-grid-advanced__col {{ alignment }} max-w-fit px-5 md:px-6 py-3 flex flex-col gap-2 md:gap-3">
+      {% comment %} Main heading {% endcomment %}
+      {% if block.settings.heading != blank %}
+        <h2 class="promotion-grid-advanced__heading text-xl font-normal uppercase leading-6 tracking-normal md:text-2xl">
+          {{ block.settings.heading }}
+        </h2>
+      {% endif %}
+      {% comment %} Body content {% endcomment %}
+      {% if block.settings.content != blank %}
+        <div class="promotion-grid-advanced__content text-base justify-center leading-6 font-light tracking-normal">
+          {{ block.settings.content }}
+        </div>
+      {% endif %}
+
+      {% comment %} Call-to-action button {% endcomment %}
+      {% if block.settings.button_label != blank %}
+        {% assign button_class = 'promotion-grid-advanced__button ' | append: button_style_class %}
+        {% render 'button',
+          btn_label: block.settings.button_label,
+          link: block.settings.button_url,
+          class: button_class,
+          open_in_new_tab: false,
+          attributes: 'role="button" aria-disabled="true"'
+        %}
+      {% endif %}
+      </div>
+  {% endif %}
+</div>

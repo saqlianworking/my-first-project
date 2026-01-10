@@ -1,0 +1,122 @@
+// ============================================================================
+// Image With Collapsed Rows - Section Styles
+// ============================================================================
+
+// ============================================================================
+// Base Styles
+// ============================================================================
+
+.image-with-collapsed-rows {
+  // ============================================================================
+  // Section Elements
+  // ============================================================================
+
+  &__heading {
+    color: var(--primary-light-heading-color);
+  }
+  &__description {
+    color: var(--primary-light-text-color);
+  }
+  &__description {
+    p {
+      margin: 0 0;
+    }
+  }
+
+  &__image {
+    img {
+      opacity: var(--image-with-collapsed-rows-img-opacity);
+    }
+  }
+  // Element: button
+
+  &.primary-button {
+    background: var(--primary-light-button-background-color);
+    color: var(--primary-light-button-text-color);
+    border-color: var(--primary-light-button-border-color);
+  }
+
+  &.secondary-button {
+    background: var(--seconday-light-button-background-color);
+    color: var(--seconday-light-button-text-color);
+    border-color: var(--seconday-light-button-border-color);
+  }
+
+  // ============================================================================
+  // Accordion Components
+  // ============================================================================
+
+  &__accordion {
+    box-shadow:
+      0 0 1px 1px #000f1e03,
+      0 2px 7px #000f1e08,
+      0 1px 3px #000f1e03;
+  }
+
+  &__accordion-item {
+    &.active {
+      padding-bottom: 20px;
+    }
+  }
+
+  &__accordion-panel {
+    interpolate-size: allow-keywords;
+  }
+
+  // ============================================================================
+  // SVG and Placeholder Elements
+  // ============================================================================
+
+  &__placeholder {
+    svg {
+      display: block;
+      fill: #999;
+      background-color: #e1e1e1;
+      border: 2px solid #fff;
+    }
+  }
+
+  &__svg-image {
+    svg {
+      stroke: #121212;
+      display: block;
+      width: 100%;
+      height: 100%;
+      stroke-width: 24px;
+    }
+  }
+  .image-with-collapsed-rows__accordion {
+    background: var(--secondary-light-background-color);
+
+    .image-with-collapsed-rows__accordion-header {
+      color: var(--secondary-light-heading-color);
+    }
+    .image-with-collapsed-rows__icon {
+      color: currentColor;
+    }
+    .image-with-collapsed-rows__text {
+      color: var(--secondary-light-text-color);
+    }
+  }
+
+  // ============================================================================
+  // Responsive - Desktop
+  // ============================================================================
+
+  @media (min-width: 768px) {
+    padding-top: var(--image-with-collapsed-rows-top-padding);
+    padding-bottom: var(--image-with-collapsed-rows-bottom-padding);
+  }
+
+  // ============================================================================
+  // Responsive - Mobile
+  // ============================================================================
+
+  @media (max-width: 767px) {
+    .image-with-collapsed-rows__description {
+      p {
+        display: inline;
+      }
+    }
+  }
+}

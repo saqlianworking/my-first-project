@@ -1,0 +1,294 @@
+{% comment %}
+  ============================================================================
+  SLIDE BANNER SNIPPET
+  ============================================================================
+
+  A standard hero banner slide layout with media background and content overlay.
+
+  Key Features:
+  - Background media (image or video) with lazy loading
+  - Content overlay with heading, subheading, and description
+  - CTA buttons (primary and secondary styles)
+  - Optional product card integration
+  - Media-with-text layout variant (split screen)
+  - Fully accessible with semantic HTML and ARIA labels
+
+  Usage:
+  {% render 'slide-banner',
+    block: block,
+    slideshow_product: product,
+    slide_index: 1,
+    total_slides: 5
+  %}
+
+  Parameters:
+  - block: {Object} Required - Block object with slide settings
+  - slideshow_product: {Object} Optional - Product object to display
+  - slide_index: {Number} Optional - Current slide index for ARIA labels
+  - total_slides: {Number} Optional - Total number of slides
+
+  Accessibility:
+  - Semantic HTML (article, header)
+  - Descriptive alt text on images
+  - External link security
+  - Keyboard accessible buttons
+  - Screen reader-only text
+  - Disabled link handling
+  - Product card with proper ARIA labels
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  SLIDE CONTAINER
+  ============================================================================
+{% endcomment %}
+
+<article class="slide-banner h-full {% if block.settings.media_with_text %} media-with-text {% endif %}">
+  {% comment %}
+    ============================================================================
+    MEDIA SECTION (Background Image or Video)
+    ============================================================================
+  {% endcomment %}
+
+  <div class="slide-banner__grid-item h-full">
+    {% if block.settings.video or block.settings.video_url != blank %}
+      {% comment %} Video background {% endcomment %}
+      {% render 'hero-banner-video',
+        video: block.settings.video,
+        video_url: block.settings.video_url,
+        autoplay: block.settings.autoplay,
+        video_alt: block.settings.video_alt,
+        className: 'h-full w-full object-cover'
+      %}
+    {% else %}
+      {% comment %} Image background with desktop and mobile variants {% endcomment %}
+      <div class="image-slide h-full">
+        {% comment %} Desktop image {% endcomment %}
+        {% if block.settings.desktop_image != blank %}
+          {%
+            render 'picture',
+            id: block.id,
+            desktop_image: block.settings.desktop_image,
+            className: 'hero-banner__image desktop_image h-full hidden md:block w-full object-cover',
+            alt: block.settings.heading | strip_html | default: 'Hero banner image'
+          %}
+        {% else %}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'hero-banner__image hidden md:block desktop_image w-full h-full' }}
+        {% endif %}
+
+        {% comment %} Mobile image {% endcomment %}
+        {% if block.settings.mobile_image != blank %}
+          {%
+            render 'picture',
+            id: block.id,
+            mobile_image: block.settings.mobile_image,
+            className: 'hero-banner__image mobile_image block md:hidden h-full w-full object-cover',
+            alt: block.settings.heading | strip_html | default: 'Hero banner mobile image'
+          %}
+        {% else %}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'hero-banner__image block md:hidden mobile_image w-full h-full' }}
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  {% comment %}
+    ============================================================================
+    SLIDE LINK OVERLAY
+    ============================================================================
+  {% endcomment %}
+
+  {% assign link = block.settings.image_url %}
+  {% if link != blank %}
+    <a
+      class="image_url absolute inset-0 h-full w-full z-10"
+      href="{{ link }}"
+      aria-label="{% if block.settings.heading != blank %}{{ block.settings.heading | strip_html }}{% else %}View slide details{% endif %}"
+    ></a>
+  {% else %}
+    {% comment %} Disabled link - no action {% endcomment %}
+    <div
+      class="image_url absolute inset-0 h-full w-full z-10"
+      aria-hidden="true"
+    ></div>
+  {% endif %}
+
+  {% comment %}
+    ============================================================================
+    CONTENT OVERLAY SECTION
+    ============================================================================
+  {% endcomment %}
+
+  <div class="slide-banner__content inset-0 h-full">
+    <div class="page-width h-full">
+      <div class="slide-banner__content-inner flex flex-col h-full  py-8">
+        {% comment %}
+          ============================================================================
+          TEXT CONTENT GROUP
+          ============================================================================
+        {% endcomment %}
+
+        <div class="slide-banner__content-text-group  relative z-10">
+          {% comment %} Subheading {% endcomment %}
+          {% if block.settings.subheading != blank %}
+            <{{ block.settings.subheading_tag }} class="slide-banner__content-subheading mb-2">
+              {{ block.settings.subheading }}
+            </{{ block.settings.subheading_tag }}>
+          {% endif %}
+
+          {% comment %} Main heading {% endcomment %}
+          {% if block.settings.heading != blank %}
+            <{{ block.settings.heading_tag }} class="slide-banner__content-heading mb-2">
+              {{ block.settings.heading }}
+            </{{ block.settings.heading_tag }}>
+          {% endif %}
+
+          {% comment %} Description text {% endcomment %}
+          {% if block.settings.text != blank %}
+            <div
+              class="slide-banner__content-text mb-4 text-md leading-relaxed tracking-wide font-medium  md:text-lg md:leading-normal md:tracking-normal md:font-normal"
+            >
+              {{ block.settings.text }}
+            </div>
+          {% endif %}
+        </div>
+
+        {% comment %}
+          ============================================================================
+          CALL TO ACTION BUTTONS
+          ============================================================================
+        {% endcomment %}
+
+        <div class="slide-banner__content-buttons flex items-center gap-4 relative z-10">
+          {% comment %} Primary button {% endcomment %}
+          {% if block.settings.btn_permary != blank %}
+            <a
+              href="{{ block.settings.btn_permary_url }}"
+              class="
+                btn inline-flex items-center justify-center py-2 px-4 md:px-6 text-md font-medium no-underline sm:px-5 sm:py-2.5 sm:text-md
+                font-normal btn--{{ block.settings.btn_permary_style }}
+              "
+              {% if block.settings.btn_permary_new_window %}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="{{ block.settings.btn_permary }} (opens in new window)"
+              {% endif %}
+            >
+              {{ block.settings.btn_permary }}
+            </a>
+          {% endif %}
+
+          {% comment %} Secondary button {% endcomment %}
+          {% if block.settings.btn_secondary != blank %}
+            <a
+              href="{{ block.settings.btn_secondary_url }}"
+              class="
+                btn inline-flex items-center justify-center py-2 px-4 text-md font-medium no-underline sm:px-5 sm:py-2.5 sm:text-md
+                font-normal btn--{{ block.settings.btn_secondary_style }}
+              "
+              {% if block.settings.btn_secondary_new_window %}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="{{ block.settings.btn_secondary }} (opens in new window)"
+              {% endif %}
+            >
+              {{ block.settings.btn_secondary }}
+            </a>
+          {% endif %}
+        </div>
+
+        {% comment %}
+          ============================================================================
+          PRODUCT CARD (Optional)
+          ============================================================================
+        {% endcomment %}
+
+        {%- liquid
+          assign open_new_tab = block.settings.open_new_window
+        -%}
+
+        {%- if slideshow_product != blank -%}
+          <aside
+            class="slide-banner__product-card flex flex-col mt-3 relative z-10 w-full pt-4 border-t border-white"
+            aria-label="Featured product"
+          >
+            {% comment %} Product card label {% endcomment %}
+            {%- if block.settings.product_text != blank -%}
+              <p class="slide-banner__product-card-text text-md mb-2 font-semibold">
+                {{ block.settings.product_text }}
+              </p>
+            {%- endif -%}
+
+            {% comment %} Product details card {% endcomment %}
+            <div class="slide-banner__card-inner flex gap-2 p-2 max-w-fit">
+              {% comment %} Product image {% endcomment %}
+              <a
+                href="{{ slideshow_product.url }}"
+                class="slide-banner__product-media w-16 overflow-hidden"
+                aria-label="View {{ slideshow_product.title }}"
+                {% if open_new_tab %}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                {% endif %}
+              >
+                {%- if slideshow_product.featured_image != blank -%}
+                  {{
+                    slideshow_product.featured_image
+                    | image_url: width: 70
+                    | image_tag: alt: slideshow_product.title, loading: 'lazy', class: 'w-full h-full object-cover'
+                  }}
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'w-full h-full', role: 'img' }}
+                {%- endif -%}
+              </a>
+
+              {% comment %} Product info {% endcomment %}
+              <div class="slide-banner__product-info flex-1">
+                <div class="slide-banner__product-content">
+                  {% comment %} Product title {% endcomment %}
+                  <a
+                    href="{{ slideshow_product.url }}"
+                    class="block"
+                    {% if open_new_tab %}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="View {{ slideshow_product.title }} (opens in new window)"
+                    {% endif %}
+                  >
+                    <h3 class="slide-banner__product-title text-left text-base font-medium line-clamp-1">
+                      {{ slideshow_product.title }}
+                    </h3>
+                  </a>
+
+                  {% comment %} Product rating (if enabled) {% endcomment %}
+                  {%- if block.settings.show_rating -%}
+                    <div class="mt-1 text-sm flex items-center gap-1" aria-label="Rating: 4.8 out of 5 stars">
+                      <span class="text-sm" aria-hidden="true">⭐⭐⭐⭐</span>
+                      <span class="text-sm  opacity-70">(4.8)</span>
+                    </div>
+                  {%- endif -%}
+
+                  {% comment %} Product price {% endcomment %}
+                  <div class="slide-banner__product-price flex items-center gap-2 mt-1">
+                    {%- if slideshow_product.compare_at_price > slideshow_product.price -%}
+                      <span class="font-semibold price--sale">
+                        {{ slideshow_product.price | money }}
+                      </span>
+                      <span class="line-through text-sm price--regular" aria-label="Original price">
+                        {{ slideshow_product.compare_at_price | money }}
+                      </span>
+                    {%- else -%}
+                      <span class="font-semibold price--regular">
+                        {{ slideshow_product.price | money }}
+                      </span>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</article>

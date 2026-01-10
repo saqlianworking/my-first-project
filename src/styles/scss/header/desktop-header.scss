@@ -1,0 +1,44 @@
+.header {
+  &__wrapper {
+    color: var(--haader-content-color);
+    font-weight: var(--header-font-weight);
+    margin: 0 auto;
+  }
+
+  &__bg-layer {
+    background-color: var(--header-background-color);
+  }
+
+  &__top {
+    padding-top: var(--header-top-padding);
+    padding-bottom: var(--header-bottom-padding);
+
+    .header__menu-link {
+      padding-top: calc(10px + var(--header-top-padding));
+      padding-bottom: calc(10px + var(--header-bottom-padding));
+      margin-top: calc(0px - var(--header-top-padding));
+      margin-bottom: calc(0px - var(--header-bottom-padding));
+    }
+  }
+
+  &__menu-link {
+    padding-inline: var(--menu-link-inline-spacing);
+  }
+
+  &__bottom-wrapper {
+    margin-inline: calc(0px - var(--menu-link-inline-spacing));
+    width: calc(100% + (var(--menu-link-inline-spacing) * 2));
+  }
+
+  &__bottom {
+    color: var(--header-menu-bottom-content-color);
+
+    .header__menu-link {
+      padding-block: var(--menu-link-block-spacing);
+    }
+  }
+
+  &__bg-bottom-layer {
+    background-color: var(--header-menu-bottom-background-color);
+  }
+}

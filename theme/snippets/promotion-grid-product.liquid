@@ -1,0 +1,231 @@
+{% comment %}
+  ============================================================================
+  PROMOTION GRID PRODUCT BLOCK
+  ============================================================================
+
+  Renders a product showcase block featuring a selected product with
+  customizable content, pricing display, and product imagery. Ideal for
+  highlighting featured or promotional products.
+
+  Parameters:
+  - block: Section block object containing settings and configuration
+
+  Key Features:
+  - Product selection with automatic image display
+  - Dual product image layout (featured + secondary)
+  - Optional badge and price display
+  - Text content with heading and description
+  - Call-to-action button with styling options
+  - Image position toggle (left/right)
+  - Text alignment options
+  - Responsive width options (50% or 100%)
+
+  Accessibility:
+  - Semantic HTML with proper heading hierarchy
+  - Descriptive product image alt text
+  - ARIA labels for interactive elements
+  - Keyboard accessible product links
+  - Optional price visibility for screen readers
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION
+  ============================================================================
+{% endcomment %}
+
+{% liquid
+  assign product = all_products[block.settings.product]
+  assign text_alignment = block.settings.text_alignment
+  assign button_style = block.settings.button_style
+  assign width = block.settings.width
+%}
+
+{% comment %}
+  ============================================================================
+  TEXT ALIGNMENT CONFIGURATION
+  ============================================================================
+{% endcomment %}
+
+{% case text_alignment %}
+  {% when 'left' %}
+    {% assign alignment = 'md:justify-start md:items-start text-left items-start' %}
+  {% when 'center' %}
+    {% assign alignment = 'md:justify-center md:items-center text-center items-center' %}
+  {% when 'right' %}
+    {% assign alignment = 'md:justify-end md:items-end text-right items-end' %}
+{% endcase %}
+
+{% comment %}
+  ============================================================================
+  WIDTH CONFIGURATION
+  ============================================================================
+  Map width percentage to CSS classes
+{% endcomment %}
+
+{% case width %}
+  {% when '50%' %}
+    {% assign width = 'promotion-grid-advanced--half-width flex-1' %}
+  {% when '100%' %}
+    {% assign width = 'promotion-grid-advanced--full-width' %}
+{% endcase %}
+
+{% comment %}
+  ============================================================================
+  BUTTON STYLE CONFIGURATION
+  ============================================================================
+{% endcomment %}
+
+{% case button_style %}
+  {% when 'primary_button' %}
+    {% assign button_style_class = 'primary-button' %}
+  {% when 'secondary_button' %}
+    {% assign button_style_class = 'secondary-button' %}
+{% endcase %}
+
+{% comment %}
+  ============================================================================
+  MAIN BLOCK RENDERING
+  ============================================================================
+{% endcomment %}
+
+<div
+  class="promotion-grid-advanced__block product-block {{ width }} relative flex items-center flex-wrap flex-col-reverse md:flex-row block-id-{{ block.id }} {% if block.settings.image_left %} md:flex-row-reverse {% endif %}"
+  role="listitem"
+>
+  {% comment %}
+    ==========================================================================
+    TEXT CONTENT SECTION
+    ==========================================================================
+  {% endcomment %}
+
+  <div class="promotion-grid-advanced__inner {{ alignment }} relative py-5 px-3 md:px-10 flex flex-col gap-2 w-full md:w-1/2 md:gap-3">
+    {% comment %} Sub-heading {% endcomment %}
+    {% if block.settings.sub_heading != blank %}
+      <p class="promotion-grid-advanced__sub-title block text-base md:text-lg font-normal uppercase tracking-normal">
+        {{ block.settings.sub_heading }}
+      </p>
+    {% endif %}
+
+    {% comment %} Main heading {% endcomment %}
+    {% if block.settings.heading != blank %}
+      <h2 class="promotion-grid-advanced__heading md:text-2xl lg:text-3xl font-normal uppercase tracking-normal text-2xl">
+        {{ block.settings.heading }}
+      </h2>
+    {% endif %}
+
+    {% comment %} Body content {% endcomment %}
+    {% if block.settings.content != blank %}
+      <div class="promotion-grid-advanced__content text-base md:text-lg justify-center font-light tracking-normal">
+        {{ block.settings.content }}
+      </div>
+    {% endif %}
+
+    {% comment %} Call-to-action button {% endcomment %}
+    {% if block.settings.button_label != blank %}
+      {% assign button_class = 'promotion-grid-advanced__button flex items-center gap-1 ' | append: button_style_class %}
+      {% assign button_class = 'promotion-grid-advanced__button ' | append: button_style_class %}
+        {% render 'button',
+          btn_label: block.settings.button_label,
+          link: block.settings.button_url,
+          class: button_class,
+          open_in_new_tab: false,
+          attributes: 'role="button" aria-disabled="true"'
+        %}
+    {% endif %}
+  </div>
+
+  {% comment %}
+    ==========================================================================
+    PRODUCT IMAGE SECTION
+    ==========================================================================
+  {% endcomment %}
+
+  <div class="promotion-grid-advanced__main-image relative w-full md:w-1/2">
+    {% if product != blank %}
+      {% comment %} Render actual product with images, badge, and price {% endcomment %}
+      <div class="promotion-grid-advanced__product-wrapper relative max-h-200 overflow-hidden p-3">
+        <a
+          href="{{ product.url }}"
+          class="block md:w-full relative h-full"
+          aria-label="View {{ product.title }}"
+        >
+          {% comment %} Featured product image {% endcomment %}
+          {% if product.featured_image %}
+            {% render 'image',
+              image: product.featured_image,
+              class: 'w-full h-auto object-cover',
+              alt: product.title
+            %}
+          {% endif %}
+
+          {% comment %}
+            ====================================================================
+            BADGE AND PRICE OVERLAY
+            ====================================================================
+          {% endcomment %}
+
+          {% if block.settings.label != blank or product.price != blank %}
+            <div class="promotion-grid__inner-wrap absolute top-0 right-0 w-fit flex flex-col items-end">
+              {% comment %} Custom badge label {% endcomment %}
+              {% if block.settings.label != blank %}
+                <span class="promotion-grid__badge text-base md:text-lg px-3 py-1 block w-fit font-medium">
+                  {{ block.settings.label }}
+                </span>
+              {% endif %}
+
+              {% comment %} Product price with visibility toggle {% endcomment %}
+              {% if product.price != blank %}
+                <span class="price text-base md:text-lg bg-white text-green-900 px-3 py-1 font-medium {% if block.settings.show_price %} block {% else %} hidden {% endif %}">
+                  {{ product.price | money }}
+                </span>
+              {% endif %}
+            </div>
+          {% endif %}
+        </a>
+
+        {% comment %}
+          ====================================================================
+          SECONDARY PRODUCT IMAGE
+          ====================================================================
+          Display second product image if available
+        {% endcomment %}
+
+        {% if product.images.size > 1 %}
+          <div class="absolute bottom-10 right-0 w-1/3 max-h-100">
+            <a
+              href="{{ product.url }}"
+              aria-label="View {{ product.title }} - alternate view"
+            >
+              {% render 'image',
+                image: product.images[1],
+                class: 'w-full h-full object-cover',
+                alt: product.title | append: ' - alternate view'
+              %}
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    {% else %}
+      {% comment %}
+        ====================================================================
+        PLACEHOLDER PRODUCT IMAGES
+        ====================================================================
+        Display placeholders for editor preview when no product is selected
+      {% endcomment %}
+
+      <div class="promotion-grid-advanced__product-wrapper relative">
+        <div class="block w-3/4 relative">
+          <div class="w-full h-auto object-cover">
+            {{ 'product-1' | placeholder_svg_tag: 'w-full h-auto object-cover' }}
+          </div>
+        </div>
+        <div class="absolute bottom-10 right-0 w-1/3">
+          <div class="w-full h-full object-cover">
+            {{ 'product-2' | placeholder_svg_tag: 'w-full h-full object-cover' }}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>

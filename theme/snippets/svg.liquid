@@ -1,0 +1,237 @@
+{% comment %}
+  ============================================================================
+  SVG Icon Library
+  ============================================================================
+
+  Centralized SVG icon rendering snippet for consistent iconography.
+
+  Usage:
+    {% render 'svg', icon_name: 'search-icon' %}
+    {% render 'svg', icon_name: 'caret-icon', classes: 'ml-1' %}
+
+  Available Icons:
+  - account-icon: User account/profile icon
+  - search-icon: Search magnifying glass
+  - caret-icon: Dropdown arrow (supports custom classes)
+  - cart-icon: Shopping cart/bag
+  - copy-icon: Copy to clipboard
+  - loader-icon: Loading spinner animation
+  - theme-color-swatcher-icon: Dark/light mode toggle (half-filled circle)
+
+  Parameters:
+  - icon_name: Name of the icon to render (required)
+  - classes: Additional CSS classes for styling (optional, used by caret-icon)
+
+  Accessibility:
+  - All SVG icons use aria-hidden="true" when used decoratively
+  - Parent elements should provide accessible labels via aria-label
+  - Icons use currentColor for theme compatibility
+
+  Styling:
+  - Icons inherit color from parent via currentColor
+  - Size controlled by parent container or CSS classes
+{% endcomment %}
+
+{% case icon_name %}
+  {% when 'account-icon' %}
+    {% comment %} User account profile icon {% endcomment %}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <circle
+        cx="10"
+        cy="6.5"
+        r="2.75"
+        stroke="currentColor"
+        stroke-width="1"
+      ></circle>
+      <path
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1"
+        d="m5.172 14.591-.437.786a.588.588 0 0 0 .514.873h9.502a.588.588 0 0 0 .514-.873l-.437-.786a5.523 5.523 0 0 0-9.656 0"
+      ></path>
+    </svg>
+
+  {% when 'search-icon' %}
+    {% comment %} Search magnifying glass icon {% endcomment %}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <circle cx="9" cy="9" r="4.75" stroke="currentColor" stroke-width="1"></circle>
+      <path
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1"
+        d="m12.5 12.5 3.25 3.25"
+      ></path>
+    </svg>
+
+  {% when 'caret-icon' %}
+    {% comment %} Dropdown caret/chevron icon (supports custom classes) {% endcomment %}
+    <svg
+      class="{{ classes }}"
+      width="18"
+      height="18"
+      viewBox="0 0 14 14"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path d="M11 5.5L7 9.5L3 5.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+
+  {% when 'cart-icon' %}
+    {% comment %} Shopping cart/bag icon {% endcomment %}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1"
+        d="M3.392 6.875h13.216v8.016c0 .567-.224 1.112-.624 1.513-.4.402-.941.627-1.506.627H5.522a2.13 2.13 0 0 1-1.506-.627 2.15 2.15 0 0 1-.624-1.513zM8.818 2.969h2.333c.618 0 1.211.247 1.649.686a2.35 2.35 0 0 1 .683 1.658v1.562H6.486V5.313c0-.622.246-1.218.683-1.658a2.33 2.33 0 0 1 1.65-.686"
+      ></path>
+    </svg>
+
+  {% when 'copy-icon' %}
+    {% comment %} Copy to clipboard icon {% endcomment %}
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 115.77 122.88"
+      fill="var(--coupon-code-text-color)"
+      aria-hidden="true"
+    >
+      <path
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1"
+        d="M89.62,13.96v7.73h12.19h0.01v0.02c3.85,0.01,7.34,1.57,9.86,4.1c2.5,2.51,4.06,5.98,4.07,9.82h0.02v0.02 v73.27v0.01h-0.02c-0.01,3.84-1.57,7.33-4.1,9.86c-2.51,2.5-5.98,4.06-9.82,4.07v0.02h-0.02h-61.7H40.1v-0.02 c-3.84-0.01-7.34-1.57-9.86-4.1c-2.5-2.51-4.06-5.98-4.07-9.82h-0.02v-0.02V92.51H13.96h-0.01v-0.02c-3.84-0.01-7.34-1.57-9.86-4.1 c-2.5-2.51-4.06-5.98-4.07-9.82H0v-0.02V13.96v-0.01h0.02c0.01-3.85,1.58-7.34,4.1-9.86c2.51-2.5,5.98-4.06,9.82-4.07V0h0.02h61.7 h0.01v0.02c3.85,0.01,7.34,1.57,9.86,4.1c2.5,2.51,4.06,5.98,4.07,9.82h0.02V13.96L89.62,13.96z M79.04,21.69v-7.73v-0.02h0.02 c0-0.91-0.39-1.75-1.01-2.37c-0.61-0.61-1.46-1-2.37-1v0.02h-0.01h-61.7h-0.02v-0.02c-0.91,0-1.75,0.39-2.37,1.01 c-0.61,0.61-1,1.46-1,2.37h0.02v0.01v64.59v0.02h-0.02c0,0.91,0.39,1.75,1.01,2.37c0.61,0.61,1.46,1,2.37,1v-0.02h0.01h12.19V35.65 v-0.01h0.02c0.01-3.85,1.58-7.34,4.1-9.86c2.51-2.5,5.98-4.06,9.82-4.07v-0.02h0.02H79.04L79.04,21.69z M105.18,108.92V35.65v-0.02 h0.02c0-0.91-0.39-1.75-1.01-2.37c-0.61-0.61-1.46-1-2.37-1v0.02h-0.01h-61.7h-0.02v-0.02c-0.91,0-1.75,0.39-2.37,1.01 c-0.61,0.61-1,1.46-1,2.37h0.02v0.01v73.27v0.02h-0.02c0,0.91,0.39,1.75,1.01,2.37c0.61,0.61,1.46,1,2.37,1v-0.02h0.01h61.7h0.02 v0.02c0.91,0,1.75-0.39,2.37-1.01c0.61-0.61,1-1.46,1-2.37h-0.02V108.92L105.18,108.92z"/>
+    </svg>
+
+  {% when 'loader-icon' %}
+    {% comment %} Loading spinner animation icon {% endcomment %}
+    <svg
+      version="1.0"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 512.000000 512.000000"
+      preserveAspectRatio="xMidYMid meet"
+      aria-hidden="true"
+    >
+      <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="currentcolor" stroke="none">
+        <path d="M2474 4676 c-43 -19 -101 -81 -115 -123 -18 -56 -7 -145 24 -190 52 -75 79 -85 262 -99 90 -7 207 -22 260 -33 436 -92 824 -352 1070 -721 521  -781 321 -1824 -453 -2358 -501 -345 -1172 -393 -1715 -121 -700 350 -1075  1118 -917 1876 37 180 86 305 209 536 51 96 54 147 15 226 -37 73 -86 104 -174 109 -105 6 -151 -24 -224 -145 -137 -230 -241 -543 -276 -833 -13 -110  -13 -355 1 -478 52 -475 268 -922 614 -1267 351 -352 787 -560 1284 -615 171  -19 442 -8 615 24 423 80 802 282 1111 591 407 407 625 931 625 1505 0 574  -218 1098 -625 1505 -296 296 -654 493 -1055 579 -210 45 -470 61 -536 32z"></path>
+      </g>
+    </svg>
+
+  {% when 'theme-color-swatcher-icon' %}
+    {% comment %} Dark/light mode toggle icon (half-filled circle) {% endcomment %}
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="100%"
+      height="100%"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5229 6.47715 22 12 22C17.5229 22 22 17.5229 22 12C22 6.47715 17.5229 2 12 2ZM12 20.75C7.1675 20.75 3.25 16.8325 3.25 12C3.25 7.1675 7.1675 3.25 12 3.25C16.8325 3.25 20.75 7.1675 20.75 12C20.75 16.8325 16.8325 20.75 12 20.75Z" fill="currentColor"></path>
+      <path d="M12 5.125C11.6548 5.125 11.375 5.4048 11.375 5.75V18.25C11.375 18.5952 11.6548 18.875 12 18.875C15.797 18.875 18.875 15.797 18.875 12C18.875 8.20305 15.797 5.125 12 5.125Z" fill="currentColor"></path>
+    </svg>
+
+  {% when 'quote-icon' %}
+    {% comment %} quote icon {% endcomment %}
+    <svg class="w-6 h-6 text-gray-600" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M7.17 6A5.17 5.17 0 0 0 2 11.17V18h6v-6H5.17A3.17 3.17 0 0 1 8.34 9H10V6H7.17zm9 0A5.17 5.17 0 0 0 11 11.17V18h6v-6h-2.83A3.17 3.17 0 0 1 17.34 9H19V6h-2.83z"/>
+    </svg>
+
+  {% when 'star-icon' %}
+    {% comment %} star icon {% endcomment %}
+    <svg class="w-4 h-4 text-yellow-500" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 .587l3.668 7.568L24 9.75l-6 5.847L19.335 24 12 20.02 4.665 24 6 15.597 0 9.75l8.332-1.595z"/>
+    </svg>
+
+  {% when 'icon-pack-markers' %}
+    {% comment %} pack marker icon {% endcomment %}
+    <svg
+      width="40"
+      height="40"
+      viewBox="0 0 44 44"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class="icon icon-pack-markers"
+    >
+      <rect width="44" height="44" rx="22" fill="currentColor" fill-opacity="0.24"></rect>
+      <rect x="16" y="16" width="12" height="12" rx="6" fill="#ffffff"></rect>
+    </svg>
+
+  {% when 'button-icon' %}
+    {% comment %} button icon {% endcomment %}
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 14 14"
+      fill="none"
+      class="icon icon-small-arrow"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path d="M5.25 3.5L8.75 7L5.25 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  {% when 'collection-card-icon' %}
+    <svg
+      class="icon collection-card-icon"
+      viewBox="0 0 21 20"
+      width="22"
+      height="22"
+      stroke="currentColor"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 10H18M18 10L12.1667 4.16675M18 10L12.1667 15.8334"></path>
+    </svg>
+  {% when 'button-arrow-icon' %}
+    <svg width="18" height="16" viewBox="0 0 14 14" fill="none" class="icon icon-small-arrow" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5.25 3.5L8.75 7L5.25 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  {% when 'facebook' %}
+    <svg xmlns="http://www.w3.org/2000/svg" fill="#000000" width="800px" height="800px" viewBox="0 0 32 32">
+      <path d="M21.95 5.005l-3.306-.004c-3.206 0-5.277 2.124-5.277 5.415v2.495H10.05v4.515h3.317l-.004 9.575h4.641l.004-9.575h3.806l-.003-4.514h-3.803v-2.117c0-1.018.241-1.533 1.566-1.533l2.366-.001.01-4.256z"/>
+    </svg>
+  {% when 'tiktok' %}
+    <svg xmlns="http://www.w3.org/2000/svg" fill="#000000" width="800px" height="800px" viewBox="0 0 24 24">
+      <path d="M6.977,15.532a2.791,2.791,0,0,0,2.791,2.792,2.859,2.859,0,0,0,2.9-2.757L12.7,3h2.578A4.8,4.8,0,0,0,19.7,7.288v2.995h0c-.147.014-.295.022-.443.022a4.8,4.8,0,0,1-4.02-2.172v7.4a5.469,5.469,0,1,1-5.469-5.469c.114,0,.226.01.338.017v2.7a2.909,2.909,0,0,0-.338-.034A2.791,2.791,0,0,0,6.977,15.532Z"/>
+    </svg>
+  {% when 'instagram' %}
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="#000000"
+      width="800px"
+      height="800px"
+      viewBox="-7 0 32 32"
+      version="1.1"
+    >
+      <title>instagram</title>
+      <path d="M14.48 11.28c0 0.48-0.4 0.84-0.84 0.84-0.48 0-0.84-0.4-0.84-0.84 0-0.48 0.4-0.84 0.84-0.84 0.44-0.040 0.84 0.36 0.84 0.84zM17.76 11.64v8.72c0 2.48-2.040 4.52-4.52 4.52h-8.72c-2.48 0-4.52-2.040-4.52-4.52v-8.72c0-2.48 2.040-4.52 4.52-4.52h8.72c2.52 0 4.52 2.040 4.52 4.52zM16.080 11.64c0-1.56-1.28-2.84-2.84-2.84h-8.72c-1.56 0-2.84 1.28-2.84 2.84v8.72c0 1.56 1.28 2.84 2.84 2.84h8.72c1.6 0 2.88-1.28 2.88-2.84l-0.040-8.72zM13.52 16c0-2.56-2.080-4.64-4.64-4.64s-4.64 2.080-4.64 4.64 2.080 4.64 4.64 4.64 4.64-2.080 4.64-4.64zM11.84 16c0 1.64-1.32 2.96-2.96 2.96s-2.96-1.32-2.96-2.96 1.32-2.96 2.96-2.96 2.96 1.32 2.96 2.96z"/>
+    </svg>
+  {% when 'pinterest' %}
+    <svg xmlns="http://www.w3.org/2000/svg" fill="#000000" width="800px" height="800px" viewBox="0 0 32 32">
+      <path d="M16.292 5C10.536 5 7.48 8.866 7.48 13.077c0 1.955 1.039 4.392 2.707 5.168.253.118.387.064.443-.18.047-.185.273-1.089.373-1.511a.402.402 0 0 0-.095-.386c-.55-.667-.988-1.896-.988-3.041 0-2.942 2.228-5.787 6.021-5.787 3.28 0 5.571 2.23 5.571 5.426 0 3.61-1.82 6.108-4.191 6.108-1.309 0-2.291-1.081-1.978-2.413.378-1.584 1.106-3.298 1.106-4.438 0-1.026-.552-1.883-1.685-1.883-1.341 0-2.415 1.385-2.415 3.241 0 1.182.4 1.978.4 1.978s-1.323 5.593-1.563 6.634c-.413 1.765.051 4.625.094 4.876.021.134.172.18.252.066.129-.175 1.725-2.565 2.174-4.292l.828-3.171c.439.829 1.707 1.531 3.061 1.531 4.021 0 6.923-3.703 6.923-8.299C24.52 8.301 20.92 5 16.292 5z"/>
+    </svg>
+    </svg>
+  {% when 'twitter' %}
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="#000000"
+      class="bi bi-twitter-x"
+      viewBox="0 0 16 16"
+      id="Twitter-X--Streamline-Bootstrap"
+      height="16"
+      width="16"
+    >
+      <desc>
+        Twitter X Streamline Icon: https://streamlinehq.com
+      </desc>
+      <path d="M12.6 0.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867 -5.07 -4.425 5.07H0.316l5.733 -6.57L0 0.75h5.063l3.495 4.633L12.601 0.75Zm-0.86 13.028h1.36L4.323 2.145H2.865z" stroke-width="1"/>
+    </svg>
+  {% when 'play-icon' %}
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 5v14l11-7z"/>
+    </svg>
+{% endcase %}

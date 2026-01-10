@@ -1,0 +1,48 @@
+.alternate-animation {
+  &:before,
+  &:after,
+  span:before,
+  span:after {
+    content: "";
+    transition: 0.5s ease-in-out;
+    position: absolute;
+    inset: 0;
+    width: 25.25%;
+    height: 0;
+    background-color: var(--button-animation-background-color);
+  }
+
+  &:before {
+    left: 0;
+  }
+  &:after {
+    left: 50%;
+  }
+
+  span {
+    &:before,
+    &:after {
+      top: auto;
+      bottom: 0;
+    }
+
+    &:before {
+      left: 25%;
+    }
+    &:after {
+      left: 75%;
+    }
+  }
+
+  &:hover {
+    color: var(--button-background-color);
+    transition: 0.3s ease-in-out;
+
+    &:before,
+    &:after,
+    span:before,
+    span:after {
+      height: calc(var(--button-height) / 16 * 1rem);
+    }
+  }
+}

@@ -1,0 +1,256 @@
+{% style %}
+  {% comment %} ========================================================================== {% endcomment %}
+    {% comment %} Primary Color Scheme (Light Mode) {% endcomment %}
+  {% comment %} ========================================================================== {% endcomment %}
+
+  .primary {
+    --button-background-color: {{ settings.primary_light_button_background_color }};
+    --button-text-color: {{ settings.primary_light_button_text_color }};
+    --button-border-color: {%- if settings.primary_light_button_border_color != blank -%}{{ settings.primary_light_button_border_color }}{%- else -%}transparent{%- endif -%};
+    --button-animation-background-color: {{ settings.primary_light_button_animation_background_color }};
+
+    {% if settings.button_animation == 'vertical_overlap' or settings.button_animation == 'horizontal_overlap' %}
+      {% assign hex_color = settings.primary_light_button_animation_background_color %}
+      {% assign rgba_color = hex_color | color_to_rgb | replace_last: ')', ',0.50)' | replace_first: 'rgb', 'rgba' %}
+      --button-animation-background-color: {{ rgba_color }};
+    {% endif %}
+  }
+
+  {% comment %} ========================================================================== {% endcomment %}
+    {% comment %} Secondary Color Scheme (Light Mode) {% endcomment %}
+  {% comment %} ========================================================================== {% endcomment %}
+
+  .secondary {
+    --button-background-color: {{ settings.secondary_light_button_background_color }};
+    --button-text-color: {{ settings.secondary_light_button_text_color }};
+    --button-border-color: {%- if settings.secondary_light_button_border_color != blank -%}{{ settings.secondary_light_button_border_color }}{%- else -%}transparent{%- endif -%};
+    --button-animation-background-color: {{ settings.secondary_light_button_animation_background_color }};
+
+    {% if settings.button_animation == 'vertical_overlap' or settings.button_animation == 'horizontal_overlap' %}
+      {% assign hex_color = settings.secondary_light_button_animation_background_color %}
+      {% assign rgba_color = hex_color | color_to_rgb | replace_last: ')', ',0.50)' | replace_first: 'rgb', 'rgba' %}
+      --button-animation-background-color: {{ rgba_color }};
+    {% endif %}
+  }
+
+  .dark-theme .primary {
+    {% comment %} ========================================================================== {% endcomment %}
+    {% comment %} Primary Color Scheme (Dark Mode) {% endcomment %}
+    {% comment %} ========================================================================== {% endcomment %}
+    --button-background-color: {{ settings.primary_dark_button_background_color }};
+    --button-text-color: {{ settings.primary_dark_button_text_color }};
+    --button-border-color: {%- if settings.primary_dark_button_border_color != blank -%}{{ settings.primary_dark_button_border_color }}{%- else -%}transparent{%- endif -%};
+    --button-animation-background-color: {{ settings.primary_dark_button_animation_background_color }};
+
+    {% if settings.button_animation == 'vertical_overlap' or settings.button_animation == 'horizontal_overlap' %}
+      {% assign hex_color = settings.primary_dark_button_animation_background_color %}
+      {% assign rgba_color = hex_color | color_to_rgb | replace_last: ')', ',0.50)' | replace_first: 'rgb', 'rgba' %}
+      --button-animation-background-color: {{ rgba_color }};
+    {% endif %}
+  }
+
+  .dark-theme .secondary {
+    {% comment %} ========================================================================== {% endcomment %}
+    {% comment %} Secondary Color Scheme (Dark Mode) {% endcomment %}
+    {% comment %} ========================================================================== {% endcomment %}
+
+    --button-background-color: {{ settings.secondary_dark_button_background_color }};
+    --button-text-color: {{ settings.secondary_dark_button_text_color }};
+    --button-border-color: {%- if settings.secondary_dark_button_border_color != blank -%}{{ settings.secondary_dark_button_border_color }}{%- else -%}transparent{%- endif -%};
+    --button-animation-background-color: {{ settings.secondary_dark_button_animation_background_color }};
+
+    {% if settings.button_animation == 'vertical_overlap' or settings.button_animation == 'horizontal_overlap' %}
+      {% assign hex_color = settings.secondary_dark_button_animation_background_color %}
+      {% assign rgba_color = hex_color | color_to_rgb | replace_last: ')', ',0.50)' | replace_first: 'rgb', 'rgba' %}
+      --button-animation-background-color: {{ rgba_color }};
+    {% endif %}
+  }
+  .button {
+    font-weight: {{ settings.button_font_weight }};
+    text-transform: {{ settings.button_text_transform }};
+    letter-spacing: calc({{ settings.button_letter_spacing }} * 0.002rem);
+  }
+{% endstyle %}
+
+{% case settings.button_animation %}
+  {% when 'blob' %}
+    {{ 'button-blob-animation.css' | asset_url | stylesheet_tag }}
+  {% when 'swipe' %}
+    {{ 'button-swipe-animation.css' | asset_url | stylesheet_tag }}
+  {% when 'diagonal_swipe' %}
+    {{ 'button-diagonal-swipe-animation.css' | asset_url | stylesheet_tag }}
+  {% when 'double_swipe' %}
+    {{ 'button-double-swipe-animation.css' | asset_url | stylesheet_tag }}
+  {% when 'diagonal_close' %}
+    {{ 'button-diagonal-close-animation.css' | asset_url | stylesheet_tag }}
+  {% when 'zoming_in' %}
+    {{ 'button-zoming-in-animation.css' | asset_url | stylesheet_tag }}
+  {% when 'corners_4' %}
+    {{ 'button-corners-4-animation.css' | asset_url | stylesheet_tag }}
+  {% when 'slice' %}
+    {{ 'button-slice-animation.css' | asset_url | stylesheet_tag }}
+  {% when 'position_aware' %}
+    {{ 'button-position-aware-animation.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'button-position-aware-animation.js' | asset_url }}" defer></script>
+  {% when 'alternate' %}
+    {{ 'button-alternate-animation.css' | asset_url | stylesheet_tag }}
+  {% when 'smoosh' %}
+    {{ 'button-smoosh-animation.css' | asset_url | stylesheet_tag }}
+  {% when 'vertical_overlap' %}
+    {{ 'button-vertical-overlap-animation.css' | asset_url | stylesheet_tag }}
+  {% when 'horizontal_overlap' %}
+    {{ 'button-horizontal-overlap-animation.css' | asset_url | stylesheet_tag }}
+  {% when 'collision' %}
+    {{ 'button-collision-animation.css' | asset_url | stylesheet_tag }}
+{% endcase %}
+
+{% stylesheet %}
+  .button:before,
+  .button:after,
+  .button *:before,
+  .button *:after {
+    z-index: -1;
+  }
+
+  .button-link {
+    color: var(--button-text-color);
+  }
+
+  .button-link:hover {
+    color: var(--button-animation-background-color);
+    transition: color 0.3s ease-in-out;
+  }
+
+  .button.primary .button_layer {
+    background-color: var(--button-background-color);
+  }
+  .button.primary {
+    color: var(--button-text-color);
+  }
+
+  .button.secondary .button_layer {
+    background-color: var(--button-background-color);
+  }
+  .button.secondary {
+    color: var(--button-text-color);
+  }
+
+  /* button shape styleing start */
+  .button.igloo {
+    border-top-left-radius: calc(30 / 16 * 1rem);
+    border-top-right-radius: calc(30 / 16 * 1rem);
+  }
+  .button.igloo.XXS {
+    border-top-left-radius: calc(15 / 16 * 1rem);
+    border-top-right-radius: calc(15 / 16 * 1rem);
+  }
+  .button.igloo.XS {
+    border-top-left-radius: calc(20 / 16 * 1rem);
+    border-top-right-radius: calc(20 / 16 * 1rem);
+  }
+
+  .button.leaf_left {
+    border-top-left-radius: calc(30 / 16 * 1rem);
+    border-bottom-right-radius: calc(30 / 16 * 1rem);
+  }
+
+  .button.leaf_right {
+    border-top-right-radius: calc(30 / 16 * 1rem);
+    border-bottom-left-radius: calc(30 / 16 * 1rem);
+  }
+
+  .button.capsule {
+    border-radius: calc(30 / 16 * 1rem);
+  }
+
+  .button.with_radius {
+    border-radius: calc(8 / 16 * 1rem);
+  }
+  /* button shape styleing end */
+
+  .button.XXS {
+    padding: calc(6 / 16 * 1rem) calc(14 / 16 * 1rem);
+    font-size: calc(14 / 16 * 1rem);
+    --button-height: 32;
+  }
+
+  .button.XS {
+    padding: calc(8 / 16 * 1rem) calc(16 / 16 * 1rem);
+    font-size: calc(14 / 16 * 1rem);
+    --button-height: 35;
+  }
+
+  .button.S {
+    padding: calc(10 / 16 * 1rem) calc(18 / 16 * 1rem);
+    font-size: calc(16 / 16 * 1rem);
+    --button-height: 42;
+  }
+
+  .button.M {
+    padding: calc(12 / 16 * 1rem) calc(20 / 16 * 1rem);
+    font-size: calc(16 / 16 * 1rem);
+    --button-height: 46;
+  }
+
+  .button.L {
+    padding: calc(14 / 16 * 1rem) calc(24 / 16 * 1rem);
+    font-size: calc(18 / 16 * 1rem);
+    --button-height: 52;
+  }
+
+  .button.XL {
+    padding: calc(16 / 16 * 1rem) calc(28 / 16 * 1rem);
+    font-size: calc(18 / 16 * 1rem);
+    --button-height: 56;
+  }
+
+  .button.XXL {
+    padding: calc(16 / 16 * 1rem) calc(30 / 16 * 1rem);
+    font-size: calc(20 / 16 * 1rem);
+    --button-height: 60;
+  }
+
+  @media (max-width: 767px) {
+    .button.XXS {
+      padding: calc(4 / 16 * 1rem) calc(12 / 16 * 1rem);
+      font-size: calc(13 / 16 * 1rem);
+      --button-height: 32;
+    }
+
+    .button.XS {
+      padding: calc(6 / 16 * 1rem) calc(14 / 16 * 1rem);
+      font-size: calc(13 / 16 * 1rem);
+      --button-height: 35;
+    }
+
+    .button.S {
+      padding: calc(8 / 16 * 1rem) calc(16 / 16 * 1rem);
+      font-size: calc(15 / 16 * 1rem);
+      --button-height: 42;
+    }
+
+    .button.M {
+      padding: calc(10 / 16 * 1rem) calc(18 / 16 * 1rem);
+      font-size: calc(15 / 16 * 1rem);
+      --button-height: 46;
+    }
+
+    .button.L {
+      padding: calc(12 / 16 * 1rem) calc(22 / 16 * 1rem);
+      font-size: calc(17 / 16 * 1rem);
+      --button-height: 52;
+    }
+
+    .button.XL {
+      padding: calc(14 / 16 * 1rem) calc(24 / 16 * 1rem);
+      font-size: calc(17 / 16 * 1rem);
+      --button-height: 56;
+    }
+
+    .button.XXL {
+      padding: calc(14 / 16 * 1rem) calc(36 / 16 * 1rem);
+      font-size: calc(19 / 16 * 1rem);
+      --button-height: 60;
+    }
+  }
+{% endstylesheet %}

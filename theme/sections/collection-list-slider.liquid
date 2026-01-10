@@ -1,0 +1,459 @@
+{{ 'collection-list-slider.css' | asset_url | stylesheet_tag }}
+{% assign section_id = 'collection-list-slider-id-' | append: section.id %}
+<style>
+   /* Section Colors */
+   /* Primary */
+   .{{ section_id }} {
+     {% if section.settings.primary_light_background_color contains "#" %}
+       --background-color: {{ section.settings.primary_light_background_color }};
+     {% endif %}
+     {% if section.settings.primary_light_text_color contains "#"%}
+       --text-color: {{ section.settings.primary_light_text_color }};
+     {% endif %}
+   }
+   /* Dark Primary */
+   .dark-theme  .{{ section_id }} {
+      {% if section.settings.primary_dark_background_color != blank %}
+       --background-color: {{ section.settings.primary_dark_background_color }};
+     {% endif %}
+      {% if section.settings.primary_dark_text_color != blank %}
+       --text-color: {{ section.settings.primary_dark_text_color }};
+     {% endif %}
+   }
+  /* Secondary */
+  .{{ section_id }} .secondary {
+     /* Light Secondary */
+     {%- if section.settings.secondary_light_background_color != blank -%}
+       --background-color:{{ section.settings.secondary_light_background_color }};
+     {%- endif -%}
+     {%- if section.settings.secondary_light_text_color != blank -%}
+       --text-color: {{ section.settings.secondary_light_text_color }};
+     {%- endif -%}
+   }
+     /* Dark Secondary */
+   .dark-theme .{{ section_id }} .secondary {
+     {%- if section.settings.secondary_dark_background_color != blank -%}
+       --background-color: {{ section.settings.secondary_dark_background_color }};
+     {%- endif -%}
+     {%- if section.settings.secondary_dark_text_color != blank -%}
+       --text-color: {{ section.settings.secondary_dark_text_color }};
+     {%- endif -%}
+   }
+</style>
+<div class="collection-list-slider {{ section_id }} primary">
+  <div class="splide" js-collection-list-slider>
+    <!-- Main Slider -->
+    <div class="collection-list-slider__wrapper md:grid md:grid-cols-2">
+      <div class="collection-list-slider__alpha">
+        <div class="splide__track h-full">
+          <ul class="splide__list">
+            {% for block in section.blocks %}
+              {%- if block.type == 'block' -%}
+                <li class="splide__slide">
+                  <div class="collection-list-slider__large-image relative w-full h-full {{ section.settings.large_image_size }}">
+                    {% render 'image',
+                      image: block.settings.large_image,
+                      default_loading: 'lazy',
+                      class: 'block w-full h-full object-cover absolute top-0 left-0'
+                    %}
+                  </div>
+                </li>
+              {%- endif -%}
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      <div class="collection-list-slider__beta flex flex-col justify-center items-center p-5 md:p-8">
+        {%- if section.settings.heading != blank -%}
+          <div class="collection-list-slider__section-title text-center">
+            {% render 'heading',
+              heading_tag: section.settings.heading_tag,
+              heading_text: section.settings.heading,
+              desktop_margin_bottom: section.settings.desktop_heading_margin_bottom,
+              mobile_margin_bottom: section.settings.mobile_heading_margin_bottom,
+              desktop_font_size: section.settings.desktop_heading_font_size,
+              mobile_font_size: section.settings.mobile_heading_font_size,
+              light_color: section.settings.light_heading_color,
+              dark_color: section.settings.dark_heading_color,
+              light_highlights_color: section.settings.light_highlights_heading_color,
+              dark_highlights_color: section.settings.dark_highlights_heading_color,
+              max_width: section.settings.heading_max_width,
+              section_id: section_id
+            %}
+          </div>
+        {%- endif -%}
+        <!-- Thumbnail Slider -->
+        <div class="splide" js-collection-list-thumbnail-slider>
+          <div class="collection-list-slider__slider-inner--wrapper w-70 md:w-56 lg:w-72 2xl:w-96 max-w-fit mx-auto relative">
+            <div class="splide__track">
+              <ul class="splide__list">
+                {% for block in section.blocks %}
+                  {%- if block.type == 'block' -%}
+                    <li class="splide__slide">
+                      {%- assign slider_collection = block.settings.select_collection -%}
+                      <div class="collection-list-slider__slide-item">
+                        {%- if block.settings.small_image != blank -%}
+                          <div
+                            class="collection-list-slider__small-image  h-full block"
+                          >
+                            {% render 'image',
+                              image: block.settings.small_image,
+                              default_loading: 'lazy',
+                              class: 'block w-full h-full object-cover'
+                            %}
+                          </div>
+                        {%- else -%}
+                          <a
+                            href="{{ slider_collection.url }}"
+                            class="collection-list-slider__small-image {{ section.settings.small_image_size }} h-full block"
+                          >
+                            {% render 'image',
+                              image: slider_collection.featured_image,
+                              default_loading: 'lazy',
+                              class: 'block w-full h-full object-cover'
+                            %}
+                          </a>
+                        {%- endif -%}
+                        {%- if block.settings.slide_text != blank -%}
+                          <h2
+                            class="
+                              collection-list-slider__slide-text text-base relative w-fit pb-px mx-auto mb-4 lg:mb-5 font-semibold uppercase text-center tracking-normal pt-4 lg:pt-5 after:content-['']
+                              after:absolute after:bottom-0 after:left-0
+                              after:w-full after:h-px
+                              after:scale-x-100 after:origin-left
+                            "
+                          >
+                            {{ block.settings.slide_text }}
+                          </h2>
+                        {%- else -%}
+                          <a
+                            href="{{ slider_collection.url }}"
+                            class="
+                              collection-list-slider__slide-text text-base relative w-fit pb-px mx-auto mb-4 lg:mb-5 font-semibold uppercase text-center tracking-normal pt-4  lg:pt-5 block after:content-['']
+                              after:absolute after:bottom-0 after:left-0
+                              after:w-full after:h-px
+                              after:scale-x-100 after:origin-left
+                            "
+                          >
+                            {{ slider_collection.title }}
+                          </a>
+                        {%- endif -%}
+                      </div>
+                    </li>
+                  {%- endif -%}
+                {% endfor %}
+              </ul>
+            </div>
+            <div class="collection-list-slider__badge-wrapper secondary absolute top-6 -right-8 md:-right-10 lg:-right-15">
+              {% for block in section.blocks %}
+                {%- if block.type == 'badge' -%}
+                  <div
+                    class="collection-list-slider__rotating-badge w-20 lg:w-32 aspect-square secondary relative flex justify-center items-center rounded-full p-4"
+                    aria-label="Customers love us badge"
+                  >
+                    <!-- Center image -->
+                    <div class="collection-list-slider__rotating-badge--center w-8 h-8 lg:w-12 lg:h-12 rounded-full">
+                      {% render 'image',
+                        image: block.settings.badge_image,
+                        default_loading: 'lazy',
+                        class: 'block w-full h-full object-contain'
+                      %}
+                    </div>
+                    <svg
+                      class="collection-list-slider__rotating-badge--svg absolute inset-0 w-full h-full"
+                      viewBox="0 0 200 200"
+                      role="img"
+                      aria-hidden="true"
+                    >
+                      <defs> <path id="badgeCirclePath" d="M 100, 100 m -72, 0 a 72,72 0 1,1 144,0 a 72,72 0 1,1 -144,0" /> </defs> <text class="collection-list-slider__rotating-badge--text text-base lg:text-lg tracking-widest uppercase font-bold"> <textPath href="#badgeCirclePath" startOffset="50%" text-anchor="middle"> {{ block.settings.badge_text }} </textPath> </text>
+                    </svg>
+                  </div>
+                {%- endif -%}
+              {% endfor %}
+            </div>
+          </div>
+          <div class="splide__arrows flex items-center justify-between w-fit mx-auto">
+            <div class="splide__pagination"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Splide JS -->
+<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.2.7/dist/js/splide.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var main = new Splide('[js-collection-list-slider]', {
+      type: 'fade',
+      heightRatio: 0.75,
+      pagination: false,
+      arrows: false,
+      cover: true,
+    }).mount();
+    var thumbs = new Splide('[js-collection-list-thumbnail-slider]', {
+      perPage: 1,
+      isNavigation: true,
+      gap: 0,
+      focus: 'center',
+      arrows: '.collection-list-slider__beta .splide__arrows',
+      pagination: '.collection-list-slider__beta .splide__pagination',
+      cover: true,
+    }).mount();
+    main.sync(thumbs);
+  });
+</script>
+{% schema %}
+{
+  "name": "Collection List Slider",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading Settings"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Wrap your text between [] to add heading highlights. E.g: Adding [marker] will underline [highlight] text."
+    },
+    {
+      "type": "range",
+      "id": "desktop_heading_font_size",
+      "label": "Desktop Heading Size",
+      "min": 50,
+      "max": 250,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_font_size",
+      "label": "Mobile Heading Size",
+      "min": 50,
+      "max": 200,
+      "step": 5,
+      "unit": "%",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "heading_max_width",
+      "label": "Heading max-width",
+      "min": 400,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "default": 600
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading tag",
+      "options": [
+        {
+          "label": "H1",
+          "value": "h1"
+        },
+        {
+          "label": "H2",
+          "value": "h2"
+        },
+        {
+          "label": "H3",
+          "value": "h3"
+        },
+        {
+          "label": "H4",
+          "value": "h4"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "range",
+      "id": "desktop_heading_margin_bottom",
+      "label": "Desktop Heading Margin Bottom",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_margin_bottom",
+      "label": "Mobile Heading Margin Bottom",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "light_heading_color",
+      "label": "Heading Color (Light Mode)"
+    },
+    {
+      "type": "color",
+      "id": "dark_heading_color",
+      "label": "Heading Color (Dark Mode)"
+    },
+    {
+      "type": "color",
+      "id": "light_highlights_heading_color",
+      "label": "Highlights Heading Color (Light Mode)"
+    },
+    {
+      "type": "color",
+      "id": "dark_highlights_heading_color",
+      "label": "Highlights Heading Color (Dark Mode)"
+    },
+    {
+      "type": "header",
+      "content": "Large Image"
+    },
+    {
+      "type": "select",
+      "id": "large_image_size",
+      "label": "Image Size",
+      "options": [
+        { "value": "large", "label": "Large" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "adapt", "label": "Adapt Image" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "Cards Image"
+    },
+    {
+      "type": "select",
+      "id": "small_image_size",
+      "label": "Image Size",
+      "options": [
+        { "value": "aspect-auto", "label": "Large" },
+        { "value": "aspect-square", "label": "Medium" },
+        { "value": "aspect-video", "label": "Adapt Image" }
+      ],
+      "default": "aspect-square"
+    },
+    {
+      "type": "header",
+      "content": "Primary Light"
+    },
+    {
+      "type": "color",
+      "id": "primary_light_background_color",
+      "label": "Bakcground Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_light_text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "header",
+      "content": "Dark Primary"
+    },
+    {
+      "type": "color",
+      "id": "primary_dark_background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_dark_text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Light"
+    },
+    {
+      "type": "color",
+      "id": "secondary_light_background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_light_text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Dark"
+    },
+    {
+      "type": "color",
+      "id": "secondary_dark_background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_dark_text_color",
+      "label": "Text Color"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "block",
+      "name": "Slide",
+      "limit": 10,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "large_image",
+          "label": "Large Image"
+        },
+        {
+          "type": "header",
+          "content": "Thumbnail Settings"
+        },
+        {
+          "type": "collection",
+          "id": "select_collection",
+          "label": "Select Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "small_image",
+          "label": "Custom Image"
+        },
+        {
+          "type": "text",
+          "id": "slide_text",
+          "label": "Custom Text"
+        }
+      ]
+    },
+    {
+      "type": "badge",
+      "name": "Rotating Badge",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "badge_image",
+          "label": "Badge Image"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge Text",
+          "default": "thats why Customers love us!"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection List Slider"
+    }
+  ]
+}
+{% endschema %}

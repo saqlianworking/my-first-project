@@ -1,0 +1,122 @@
+{% comment %}
+  ============================================================================
+  Three Card Slider
+  ============================================================================
+
+  Renders a three-card layout with image and content.
+  Each card supports conditional rendering and image fallback.
+
+  Features:
+  - Conditional card rendering
+  - Shopify native image snippet support
+  - Placeholder image fallback when image is missing
+  - Clean BEM-based class structure
+  - Tailwind utility classes
+
+{% endcomment %}
+
+<div class="three-card-slider w-full">
+  <div class="three-card-slider__wrapper">
+    <div class="three-card-slider__track flex flex-col justify-center gap-6 md:flex-row md:gap-3">
+      {%- comment -%} Card 1 {%- endcomment -%}
+      {% if block.settings.card_1_image != blank or block.settings.card_1_title != blank or block.settings.card_1_text != blank %}
+        <div class="three-card-slider__card shadow-md flex-shrink-0 flex flex-col">
+          {% if block.settings.card_1_image != blank %}
+            <div class="three-card-slider__card--image relative h-fit overflow-hidden">
+              {% render 'image',
+                image: block.settings.card_1_image,
+                alt: block.settings.card_1_title,
+                class: 'three-card-slider__image w-full object-cover',
+                default_loading: 'lazy'
+              %}
+            </div>
+          {% else %}
+            <div class="three-card-slider__card--image relative h-fit overflow-hidden">
+              {{ 'image' | placeholder_svg_tag: 'w-full h-full block object-cover' }}
+            </div>
+          {% endif %}
+          {% if block.settings.card_1_title != blank or block.settings.card_1_text != blank %}
+            <div class="three-card-slider__content md:p-3 p-4 flex-1">
+              {% if block.settings.card_1_title != blank %}
+                <h3 class="three-card-slider__title text-lg font-semibold">
+                  {{ block.settings.card_1_title }}
+                </h3>
+              {% endif %}
+              {% if block.settings.card_1_text != blank %}
+                <p class="three-card-slider__text mt-2 md:text-sm text-md leading-relaxed">
+                  {{ block.settings.card_1_text }}
+                </p>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+      {%- comment -%} Card 2 {%- endcomment -%}
+      {% if block.settings.card_2_image != blank or block.settings.card_2_title != blank or block.settings.card_2_text != blank %}
+        <div class="three-card-slider__card shadow-md flex-shrink-0 flex flex-col">
+          {% if block.settings.card_2_image != blank %}
+            <div class="three-card-slider__card--image relative h-fit overflow-hidden">
+              {% render 'image',
+                image: block.settings.card_2_image,
+                alt: block.settings.card_2_title,
+                class: 'three-card-slider__image w-full object-cover',
+                default_loading: 'lazy'
+              %}
+            </div>
+          {% else %}
+            <div class="three-card-slider__card--image relative h-fit overflow-hidden">
+              {{ 'image' | placeholder_svg_tag: 'w-full h-full block object-cover' }}
+            </div>
+          {% endif %}
+          {% if block.settings.card_2_title != blank or block.settings.card_2_text != blank %}
+            <div class="three-card-slider__content p-4 flex-1">
+              {% if block.settings.card_2_title != blank %}
+                <h3 class="three-card-slider__title text-lg font-semibold">
+                  {{ block.settings.card_2_title }}
+                </h3>
+              {% endif %}
+              {% if block.settings.card_2_text != blank %}
+                <p class="three-card-slider__text mt-2 text-md leading-snug leading-relaxed">
+                  {{ block.settings.card_2_text }}
+                </p>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+      {%- comment -%} Card 3 {%- endcomment -%}
+      {% if block.settings.card_3_image != blank or block.settings.card_3_title != blank or block.settings.card_3_text != blank %}
+        <div class="three-card-slider__card shadow-md flex-shrink-0 flex flex-col">
+          {% if block.settings.card_3_image != blank %}
+            <div class="three-card-slider__card--image relative h-fit leading-snug overflow-hidden">
+              {% render 'image',
+                image: block.settings.card_3_image,
+                alt: block.settings.card_3_title,
+                class: 'three-card-slider__image w-full object-cover',
+                default_loading: 'lazy'
+              %}
+            </div>
+          {% else %}
+            <div class="three-card-slider__card--image relative h-fit leading-snug overflow-hidden">
+              {{ 'image' | placeholder_svg_tag: 'w-full h-full block object-cover' }}
+            </div>
+          {% endif %}
+          {% if block.settings.card_3_title != blank or block.settings.card_3_text != blank %}
+            <div class="three-card-slider__content p-4 flex-1">
+              {% if block.settings.card_3_title != blank %}
+                <h3 class="three-card-slider__title text-lg font-semibold">
+                  {{ block.settings.card_3_title }}
+                </h3>
+              {% endif %}
+              {% if block.settings.card_3_text != blank %}
+                <p class="three-card-slider__text mt-2 text-md leading-snug leading-relaxed">
+                  {{ block.settings.card_3_text }}
+                </p>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

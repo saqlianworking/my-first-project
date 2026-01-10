@@ -1,0 +1,67 @@
+{% comment %}
+  ============================================================================
+  Header Logo
+  ============================================================================
+
+  Renders the store logo with responsive sizing and positioning.
+  Links to the homepage for easy navigation.
+
+  Parameters:
+  - section.settings.logo: Logo image object
+  - section.settings.logo_width: Maximum logo width in pixels
+  - section.settings.logo_position: left or center alignment
+  - section.settings.menu_horizontal_position: Affects logo margin
+  - section.settings.menu_row_position: top or bottom (affects layout)
+
+  Dependencies:
+  - Snippet: image (for rendering logo or shop name fallback)
+
+  Accessibility:
+  - aria-label identifies link as home page navigation
+  - Alt text defaults to shop name for logo image
+  - Eager loading for LCP optimization
+
+  Layout Logic:
+  - Dynamically calculates margin classes based on menu position
+  - Adapts spacing when menu is in top row vs bottom row
+{% endcomment %}
+
+{% liquid
+  assign logo_width = 'max-width: ' | append: section.settings.logo_width | append: 'px;'
+  assign menu_horizontal_position = section.settings.menu_horizontal_position
+  assign menu_row_position = section.settings.menu_row_position
+  assign logo_position = section.settings.logo_position
+%}
+
+{% comment %} Calculate positioning classes based on menu layout {% endcomment %}
+{% assign classes = '' %}
+{% liquid
+  case logo_position
+    when 'left'
+      assign classes = 'mr-7'
+    when 'center'
+      if menu_row_position == 'top'
+        case menu_horizontal_position
+          when 'center'   
+            assign classes = 'ml-7'
+          when 'right'
+            assign classes = 'mr-7 ml-auto'
+        endcase
+      endif
+  endcase
+%}
+
+<a
+  href="{{ routes.root_url }}"
+  class="flex items-center w-full {{ classes }}"
+  style="{{ logo_width }}"
+  aria-label="Return to home page"
+>
+  {% render 'image',
+    image: section.settings.logo,
+    class: 'w-full object-contain',
+    text: shop.name,
+    alt: shop.name,
+    default_loading: 'eager'
+  %}
+</a>

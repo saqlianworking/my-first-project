@@ -1,0 +1,97 @@
+// ============================================================================
+// EMPLOYEE WELLNESS - SCSS
+// ============================================================================
+// Styles for employee wellness section with Splide slider
+// Uses BEM (Block–Element–Modifier) naming convention
+//
+// Block: .employee-wellness
+// Elements: __wrapper, __main-grid, __image, __img
+// ============================================================================
+
+.employee-wellness {
+// ==========================================================================
+  // Main Grid
+  // ==========================================================================
+  .wellness-content__main-grid {
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+  .wellness-content__main-grid.left {
+      flex-direction: row-reverse;
+  }
+  
+  // ==========================================================================
+  // Image Wrapper
+  // ==========================================================================
+  .wellness-content__image {
+    max-width: 65%;
+    flex: 65%;
+    padding-bottom: 51%;
+
+    // When SVG exists
+    &:has(svg) {
+      background-color: #edeff7;
+    }
+  }
+  .wellness-content__image::after {
+    content: "";
+    // background-color:#ffffff;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  // ==========================================================================
+  // Image Element
+  // ==========================================================================
+
+  .wellness-content__img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  @media screen and (max-width:1279px) {
+    .wellness-content__image {
+        max-width: 60%;
+        flex: 60%;
+        padding-bottom: 48%;
+    }
+  }
+  @media screen and (max-width:990x) {
+    .splide__arrow {
+      opacity: 1;
+      height: 4em;
+      width: 3em;
+    }
+    .employee-wellness .wellness-content__image {
+      padding-bottom: 55%;
+    }
+  }
+  @media screen and (max-width:767px) {
+    .wellness-content__main-grid {
+      flex-direction: column-reverse;
+    }
+    .wellness-content__main-grid.left {
+      flex-direction: column;
+    }
+    .wellness-content__image {
+      width: 100%;
+      max-width: 100%;
+      flex: 100%;
+      padding-bottom: 100%;
+    }
+    .wellness-content__contents {
+      flex: unset;
+      width: 100%;
+      max-width: 100%;
+    }
+    .wellness-content__main-grid {
+      padding-inline:0;
+    }
+  }
+}

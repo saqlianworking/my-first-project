@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "types": ["bun-types"],
+    "removeComments": false,
+    "preserveConstEnums": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@plugins/*": ["./plugins/*"],
+      "@utils/*": ["./utils/*"]
+    }
+  },
+  "include": [
+    "src/**/*",
+    "plugins/**/*",
+    "utils/**/*",
+    "build.ts",
+    "build.config.ts",
+    "tailwind.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "theme"
+  ]
+}

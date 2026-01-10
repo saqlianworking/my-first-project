@@ -1,0 +1,263 @@
+{% comment %}
+  ============================================================================
+  HERO BANNER VIDEO SNIPPET
+  ============================================================================
+
+  A video player component for hero banners supporting hosted videos and embedded content.
+  Handles autoplay, play/pause controls, and responsive video display.
+
+  Key Features:
+  - Shopify-hosted video support with native video tag
+  - YouTube and Vimeo embed support with iframe API
+  - Autoplay with mute (respects browser policies)
+  - Play/pause controls with visual icon
+  - Intersection Observer for auto-pause when scrolled out of view
+  - Keyboard accessible controls
+  - Mobile-optimized with playsinline
+
+  Usage:
+  {% render 'hero-banner-video',
+    video: section.settings.video,
+    video_url: section.settings.video_url,
+    autoplay: section.settings.autoplay,
+    video_alt: section.settings.video_alt
+  %}
+
+  Parameters:
+  - video: {Object} Optional - Shopify-hosted video object
+  - video_url: {String} Optional - YouTube or Vimeo embed URL
+  - autoplay: {Boolean} Optional - Enable autoplay (default: false)
+  - video_alt: {String} Optional - Descriptive text for accessibility
+
+  Accessibility:
+  - Keyboard accessible play/pause button
+  - ARIA labels for all interactive elements
+  - Descriptive iframe titles
+  - Screen reader announcements for video state
+  - Focus visible states for keyboard navigation
+
+  Browser Support:
+  - Autoplay requires muted video (browser policy)
+  - IntersectionObserver for modern browsers
+  - Fallback to manual controls if autoplay blocked
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION
+  ============================================================================
+{% endcomment %}
+
+{% liquid
+  assign hosted_video = video
+  assign embed_url = video_url
+  assign autoplay = autoplay | default: false
+  assign alt = video_alt | escape | default: 'Video content'
+%}
+
+{% comment %}
+  ============================================================================
+  VIDEO WRAPPER CONTAINER
+  ============================================================================
+{% endcomment %}
+
+<div
+  class="hero-video-wrapper w-full h-full relative z-50"
+  data-autoplay="{{ autoplay }}"
+  role="region"
+  aria-label="{% if alt != blank %}{{ alt }}{% else %}Hero video player{% endif %}"
+>
+  {% comment %}
+    ============================================================================
+    HOSTED VIDEO (Shopify Upload)
+    ============================================================================
+  {% endcomment %}
+
+  {%- if hosted_video != blank -%}
+    {{
+      hosted_video
+      | video_tag:
+        autoplay: autoplay,
+        loop: true,
+        muted: autoplay,
+        controls: false,
+        playsinline: true,
+        preload: 'metadata',
+        image_size: '2000x',
+        class: 'hero-video w-full h-full object-cover',
+        alt: alt
+    }}
+
+  {% comment %}
+    ============================================================================
+    EMBEDDED VIDEO (YouTube or Vimeo)
+    ============================================================================
+  {% endcomment %}
+
+  {%- elsif embed_url != blank -%}
+    {% comment %} Vimeo embed {% endcomment %}
+    {% if embed_url contains 'vimeo' %}
+      <iframe
+        class="hero-video w-full h-full"
+        src="https://player.vimeo.com/video/{{ embed_url | split: '/' | last }}?autoplay={{ autoplay | plus: 0 }}&muted={{ autoplay | plus: 0 }}&loop=1"
+        allow="autoplay; fullscreen"
+        allowfullscreen
+        loading="lazy"
+        title="{{ alt | default: 'Vimeo video player' }}"
+        aria-label="{{ alt | default: 'Vimeo video content' }}"
+      >
+      </iframe>
+
+    {% comment %} YouTube embed {% endcomment %}
+    {% elsif embed_url contains 'youtube' or embed_url contains 'youtu.be' %}
+      {% assign yt_id = embed_url | split: 'v=' | last | split: '&' | first %}
+      <iframe
+        class="hero-video w-full h-full"
+        src="https://www.youtube.com/embed/{{ yt_id }}?autoplay={{ autoplay | plus: 0 }}&mute={{ autoplay | plus: 0 }}&loop=1&playlist={{ yt_id }}"
+        allow="autoplay; encrypted-media"
+        allowfullscreen
+        loading="lazy"
+        title="{{ alt | default: 'YouTube video player' }}"
+        aria-label="{{ alt | default: 'YouTube video content' }}"
+      >
+      </iframe>
+    {% endif %}
+  {%- endif -%}
+
+  {% comment %}
+    ============================================================================
+    PLAY/PAUSE CONTROL BUTTON
+    ============================================================================
+  {% endcomment %}
+
+  <button
+    type="button"
+    class="play-icon absolute top-1/2 left-1/2 z-50 max-w-10 md:max-w-16 cursor-pointer -translate-x-1/2 -translate-y-1/2 border-0 bg-transparent p-0"
+    aria-label="Play video"
+    aria-pressed="false"
+  >
+    {% render 'play-icon' %}
+    <span class="sr-only">Play video</span>
+  </button>
+</div>
+
+{% comment %}
+  ============================================================================
+  VIDEO CONTROL SCRIPT
+  ============================================================================
+
+  TODO: Extract this to external TypeScript module (hero-banner-video.ts)
+  per CLAUDE.md guidelines for better maintainability and type safety.
+{% endcomment %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.hero-video-wrapper').forEach(wrapper => {
+      const video = wrapper.querySelector('video');
+      const iframe = wrapper.querySelector('iframe');
+      const playIcon = wrapper.querySelector('.play-icon');
+      const autoplay = wrapper.dataset.autoplay === 'true';
+
+      /* ================= INITIAL STATE ================= */
+      /* Hide play button if autoplay is enabled, show if manual control */
+      if (!autoplay && playIcon) {
+        playIcon.style.display = 'block';
+        playIcon.setAttribute('aria-label', 'Play video');
+        playIcon.setAttribute('aria-pressed', 'false');
+      } else if (autoplay && playIcon) {
+        playIcon.style.display = 'none';
+      }
+
+      /* ================= PLAY FUNCTION ================= */
+      /**
+       * Starts video playback for both native video and iframe embeds
+       * Updates ARIA attributes and hides play button
+       */
+      function playVideo() {
+        // Native HTML5 video
+        if (video) {
+          video.play();
+        }
+
+        // YouTube/Vimeo iframe (using postMessage API)
+        if (iframe) {
+          iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+        }
+
+        // Update UI and accessibility state
+        if (playIcon) {
+          playIcon.style.display = 'none';
+          playIcon.setAttribute('aria-label', 'Pause video');
+          playIcon.setAttribute('aria-pressed', 'true');
+        }
+      }
+
+      /* ================= PAUSE FUNCTION ================= */
+      /**
+       * Pauses video playback for both native video and iframe embeds
+       * Updates ARIA attributes and shows play button (if not autoplay)
+       */
+      function pauseVideo() {
+        // Native HTML5 video
+        if (video) {
+          video.pause();
+        }
+
+        // YouTube/Vimeo iframe (using postMessage API)
+        if (iframe) {
+          iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+        }
+
+        // Update UI and accessibility state (only if manual control)
+        if (!autoplay && playIcon) {
+          playIcon.style.display = 'block';
+          playIcon.setAttribute('aria-label', 'Play video');
+          playIcon.setAttribute('aria-pressed', 'false');
+        }
+      }
+
+      /* ================= PLAY BUTTON INTERACTION ================= */
+      /* Handle play button click and keyboard activation (Enter/Space) */
+      if (playIcon) {
+        playIcon.addEventListener('click', function (e) {
+          e.stopPropagation();
+          playVideo();
+        });
+
+        // Keyboard accessibility (Enter or Space key)
+        playIcon.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            e.stopPropagation();
+            playVideo();
+          }
+        });
+      }
+
+      /* ================= VIDEO WRAPPER CLICK ================= */
+      /* Click anywhere on video to pause (only if not autoplay) */
+      wrapper.addEventListener('click', function () {
+        if (!autoplay) {
+          pauseVideo();
+        }
+      });
+
+      /* ================= INTERSECTION OBSERVER ================= */
+      /* Auto-pause video when scrolled out of view (only if not autoplay) */
+      if (!autoplay) {
+        const observer = new IntersectionObserver(
+          entries => {
+            entries.forEach(entry => {
+              if (!entry.isIntersecting) {
+                pauseVideo();
+              }
+            });
+          },
+          { threshold: 0.3 } // Pause when less than 30% visible
+        );
+
+        observer.observe(wrapper);
+      }
+    });
+  });
+</script>

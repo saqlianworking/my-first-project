@@ -1,0 +1,454 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "promotion_grid_aXRAcy": {
+      "type": "promotion-grid",
+      "blocks": {
+        "grid_item_cQUJrb": {
+          "type": "grid_item",
+          "settings": {
+            "grid_url": "shopify://collections/hydrogen",
+            "open_new_window_tab": false,
+            "youtube_video_url": "",
+            "enable_youtube_video_autopay": false,
+            "icon": "",
+            "icon_size": 2,
+            "subtitle": "",
+            "title": "Promotion title",
+            "title_size": 2,
+            "description": "<p>Top sale in this week. Fresh Looks For Sunny Days.</p>",
+            "btn_text": "Shop now",
+            "btn_url": "",
+            "open_new_tab": false,
+            "btn_style": "primary",
+            "content_position": "center",
+            "content_align": "center",
+            "columns_number": 2,
+            "row_number": 2,
+            "line_1": "save up to",
+            "size_line_1": 12,
+            "line_2": "50%",
+            "size_line_2": 39,
+            "line_3": "",
+            "size_line_3": 8,
+            "sale_badge_position": "top-left",
+            "badge_light_background_color": "#c92d2d",
+            "secondary_light_text_color": "#ffffff",
+            "badge_dark_background_color": "#c92d2d",
+            "secondary_dark_text_color": "#ffffff"
+          }
+        },
+        "grid_item_4kf64N": {
+          "type": "grid_item",
+          "settings": {
+            "grid_url": "",
+            "open_new_window_tab": false,
+            "youtube_video_url": "",
+            "enable_youtube_video_autopay": false,
+            "icon": "",
+            "icon_size": 2,
+            "subtitle": "",
+            "title": "Promotion title",
+            "title_size": 2,
+            "description": "<p>Top sale in this week. Fresh Looks For Sunny Days.</p>",
+            "btn_text": "Shop now",
+            "btn_url": "",
+            "open_new_tab": false,
+            "btn_style": "primary",
+            "content_position": "center",
+            "content_align": "center",
+            "columns_number": 1,
+            "row_number": 1,
+            "line_1": "",
+            "size_line_1": 12,
+            "line_2": "",
+            "size_line_2": 18,
+            "line_3": "",
+            "size_line_3": 10,
+            "sale_badge_position": "top-left",
+            "badge_light_background_color": "",
+            "secondary_light_text_color": "",
+            "badge_dark_background_color": "",
+            "secondary_dark_text_color": ""
+          }
+        },
+        "grid_item_Wc6WgL": {
+          "type": "grid_item",
+          "settings": {
+            "grid_url": "",
+            "open_new_window_tab": false,
+            "youtube_video_url": "",
+            "enable_youtube_video_autopay": false,
+            "icon": "",
+            "icon_size": 2,
+            "subtitle": "",
+            "title": "Promotion title",
+            "title_size": 2,
+            "description": "<p>Top sale in this week. Fresh Looks For Sunny Days.</p>",
+            "btn_text": "Shop now",
+            "btn_url": "",
+            "open_new_tab": false,
+            "btn_style": "primary",
+            "content_position": "center",
+            "content_align": "center",
+            "columns_number": 1,
+            "row_number": 1,
+            "line_1": "",
+            "size_line_1": 12,
+            "line_2": "",
+            "size_line_2": 18,
+            "line_3": "",
+            "size_line_3": 10,
+            "sale_badge_position": "top-left",
+            "badge_light_background_color": "",
+            "secondary_light_text_color": "",
+            "badge_dark_background_color": "",
+            "secondary_dark_text_color": ""
+          }
+        }
+      },
+      "block_order": ["grid_item_cQUJrb", "grid_item_4kf64N", "grid_item_Wc6WgL"],
+      "name": "Promotion grid",
+      "settings": {
+        "heading": "Promotion Grid <em>hello</em>",
+        "heading_size": 3,
+        "heading_tag": "h2",
+        "heading_position": "center",
+        "enable_mobile_slider": false,
+        "row_numbers": 3,
+        "spacing": 12,
+        "row_height": 350,
+        "block_ratio": false,
+        "section_divider": false,
+        "full_width": false,
+        "enable_padding": false,
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "number_of_grid_items_mobile": "1",
+        "grid_spacing_mobile": 23,
+        "row_height_mobile": 300,
+        "padding_top_mobile": 26,
+        "padding_bottom_mobile": 30,
+        "primary_light_background_color": "#b68f14",
+        "primary_light_heading_color": "#000000",
+        "primary_light_heading_highlight_color": "#b63131",
+        "primary_light_text_color": "#9e3636",
+        "primary_light_text_link_color": "",
+        "primary_light_button_background_color": "#b63131",
+        "primary_light_button_text_color": "#000000",
+        "primary_light_button_border_color": "",
+        "secondary_light_background_color": "#ffffff",
+        "secondary_light_heading_color": "#c92d2d",
+        "secondary_light_heading_highlight_color": "",
+        "secondary_light_text_color": "",
+        "secondary_light_text_link_color": "",
+        "secondary_light_button_background_color": "",
+        "secondary_light_button_text_color": "",
+        "secondary_light_button_border_color": "",
+        "primary_dark_background_color": "#232323",
+        "primary_dark_heading_color": "#ffffff",
+        "primary_dark_heading_highlight_color": "",
+        "primary_dark_text_color": "#ffffff",
+        "primary_dark_text_link_color": "",
+        "primary_dark_button_background_color": "#b68f14",
+        "primary_dark_button_text_color": "#ffffff",
+        "primary_dark_button_border_color": "#b68f14",
+        "secondary_dark_background_color": "#3d3636",
+        "secondary_dark_heading_color": "#b68f14",
+        "secondary_dark_heading_highlight_color": "",
+        "secondary_dark_text_color": "#ffffff",
+        "secondary_dark_text_link_color": "",
+        "secondary_dark_button_background_color": "",
+        "secondary_dark_button_text_color": "",
+        "secondary_dark_button_border_color": ""
+      }
+    },
+    "collection_showcase_gkQ4wr": {
+      "type": "collection-showcase",
+      "blocks": {
+        "collection_dQEAc9": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "heading": "Active tops",
+            "subheading": "Your style, your happy place",
+            "text": "<p>Discover the latest arrivals, solve your style dilemmas, and create the perfect outfit for any occasion—effortless fashion and lasting confidence start here.</p>",
+            "link_label": "Shop all items"
+          }
+        },
+        "collection_kUemDy": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "heading": "Working girl",
+            "subheading": "Where fashion meets happiness",
+            "text": "<p>Stay ahead of trends with expert-curated outfits, must-have essentials, and bold statement fashion finds designed to make you feel and look your absolute best.</p>",
+            "link_label": "Shop all items"
+          }
+        },
+        "collection_bbQFQP": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "heading": "Classic",
+            "subheading": "Effortless style, endless confidence",
+            "text": "<p>From trendsetting pieces to wardrobe staples, we help you find looks you love while making style decisions easy, exciting, and truly stress-free every day.</p>",
+            "link_label": "Shop all items"
+          }
+        },
+        "collection_kkmcVD": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "heading": "Biker shorts",
+            "subheading": "Perfectly curated selection for you",
+            "text": "<p>Unlock a world of fashion tailored to your unique style as you shop fresh arrivals, refine your wardrobe, and fully embrace confidence with every outfit choice.</p>",
+            "link_label": "Shop all items"
+          }
+        }
+      },
+      "block_order": [
+        "collection_dQEAc9",
+        "collection_kUemDy",
+        "collection_bbQFQP",
+        "collection_kkmcVD"
+      ],
+      "name": "Collections showcase",
+      "settings": {
+        "container": "fixed",
+        "heading": "<p>hello</p>",
+        "subheading": "Customer favorites",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 32,
+        "min_heading_font_size": 24,
+        "max_heading_font_size": 60,
+        "min_collection_title_font_size": 18,
+        "max_collection_title_font_size": 60,
+        "min_collection_heading_font_size": 24,
+        "max_collection_heading_font_size": 56,
+        "heading_font_weight": 500,
+        "heading_line_height": 1.3,
+        "heading_text_transform": "uppercase",
+        "body_font_family": "poppins_i5",
+        "body_font_weight": 500,
+        "body_line_height": 1.3,
+        "primary_light_background_color": "#f6f3ee",
+        "primary_light_heading_color": "",
+        "primary_light_heading_highlight_color": "",
+        "primary_light_text_color": "",
+        "secondary_light_heading_color": "",
+        "secondary_light_text_color": "",
+        "secondary_light_button_background_color": "#000000",
+        "secondary_light_button_text_color": "#ffffff",
+        "secondary_light_button_border_color": "",
+        "primary_dark_background_color": "",
+        "primary_dark_heading_color": "",
+        "primary_dark_heading_highlight_color": "",
+        "primary_dark_text_color": "",
+        "secondary_dark_heading_color": "",
+        "secondary_dark_text_color": "",
+        "secondary_dark_button_background_color": "",
+        "secondary_dark_button_text_color": "",
+        "secondary_dark_button_border_color": ""
+      }
+    },
+    "image_with_text_mgidt9": {
+      "type": "image-with-text",
+      "name": "Image with text",
+      "settings": {
+        "subheading": "lorem ipsum",
+        "heading_text": "Main Title",
+        "heading_tag": "h2",
+        "description": "<p><em>Lorem ipsum is placeholder text</em>commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.</p>",
+        "image_one": "shopify://shop_images/199564aa3f909608241f4f60b03d640a0600c153.webp",
+        "image_one_shape": "none",
+        "image_two": "shopify://shop_images/Group_5.webp",
+        "image_two_shape": "square",
+        "image_size": "medium",
+        "image_position": "right",
+        "content_alignment": "text-left",
+        "content_position": "center-left",
+        "button_label": "Read more",
+        "button_link": "",
+        "button_style": "primary",
+        "background_color": "",
+        "heading_color": "",
+        "text_color": "",
+        "top_padding": 80,
+        "bottom_padding": 80,
+        "top_padding_mobile": 40,
+        "bottom_padding_mobile": 40
+      }
+    },
+    "collection_list_TjKBw9": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_list_M4FEk3": {
+          "type": "collection_list",
+          "settings": {
+            "collection": "frontpage",
+            "image": "shopify://shop_images/Rectangle_5.png",
+            "title": "Home page",
+            "description": "<p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</p>",
+            "content_alignment": "left"
+          }
+        },
+        "collection_list_4nmLgy": {
+          "type": "collection_list",
+          "settings": {
+            "collection": "frontpage",
+            "image": "shopify://shop_images/Frame_1197136779_2.png",
+            "title": "About",
+            "description": "<p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</p>",
+            "content_alignment": "left"
+          }
+        }
+      },
+      "block_order": ["collection_list_M4FEk3", "collection_list_4nmLgy"],
+      "name": "Collection List",
+      "settings": {
+        "card_style": "standard",
+        "show_image": "collection",
+        "image_aspect_ratio": "portrait",
+        "columns_on_desktop": 3,
+        "slider_desktop": false,
+        "overlay_color": "",
+        "overlay": 0,
+        "columns_on_mobile": "1_column",
+        "slider_mobile": false,
+        "sub_heading": "Lorem ipsum",
+        "heading": "Collection List",
+        "heading_size": "medium",
+        "text_alignment": "center",
+        "heading_tag": "h2",
+        "description": "<p>lorem ipdum id emit dollar sign</p>",
+        "enable_button": true,
+        "button_label": "view all",
+        "button_url": "",
+        "show_arrow": false,
+        "button_style": "primary_button",
+        "top_padding": 40,
+        "bottom_padding": 40,
+        "top_padding_mobile": 20,
+        "bottom_padding_mobile": 20,
+        "primary_light_background_color": "rgba(0,0,0,0)",
+        "primary_light_heading_color": "#9e3636",
+        "primary_light_text_color": "#3f5e4c",
+        "secondary_light_background_color": "#232323",
+        "secondary_light_heading_color": "#9e3636",
+        "secondary_light_text_color": "",
+        "primary_light_button_background_color": "#9e3636",
+        "primary_light_button_text_color": "#ffffff",
+        "primary_light_button_border_color": "#000000",
+        "secondary_light_button_background_color": "#232323",
+        "secondary_light_button_text_color": "#ffffff",
+        "secondary_light_button_border_color": "",
+        "primary_dark_background_color": "",
+        "primary_dark_heading_color": "",
+        "primary_dark_text_color": "",
+        "secondary_dark_background_color": "",
+        "secondary_dark_heading_color": "",
+        "secondary_dark_text_color": "",
+        "primary_dark_button_background_color": "",
+        "primary_dark_button_text_color": "",
+        "primary_dark_button_border_color": "",
+        "secondary_dark_button_background_color": "",
+        "secondary_dark_button_text_color": "",
+        "secondary_dark_button_border_color": ""
+      }
+    },
+    "image_with_collapsed_rows_wEWYqK": {
+      "type": "image-with-collapsed-rows",
+      "blocks": {
+        "accordion_block_ARWy4K": {
+          "type": "accordion_block",
+          "settings": {
+            "sub_title": "What is Lorem Ipsum?",
+            "image": "shopify://shop_images/Group_5.webp",
+            "text": "<p>Lorem Ipsum<strong> </strong>is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book</p>",
+            "page_content": "",
+            "button_label": "Read more",
+            "button_url": "",
+            "show_arrow": true,
+            "button_style": "primary_button"
+          }
+        },
+        "accordion_block_yepD6F": {
+          "type": "accordion_block",
+          "settings": {
+            "sub_title": "What is Lorem Ipsum?",
+            "image": "shopify://shop_images/199564aa3f909608241f4f60b03d640a0600c153.webp",
+            "text": "<p>Lorem Ipsum<strong> </strong>is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book</p>",
+            "page_content": "",
+            "button_label": "",
+            "button_url": "",
+            "show_arrow": false,
+            "button_style": "primary_button"
+          }
+        },
+        "accordion_block_wCVcqR": {
+          "type": "accordion_block",
+          "settings": {
+            "sub_title": "What is Lorem Ipsum?",
+            "text": "<p>Lorem Ipsum<strong> </strong>is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book</p>",
+            "page_content": "",
+            "button_label": "",
+            "button_url": "",
+            "show_arrow": false,
+            "button_style": "primary_button"
+          }
+        }
+      },
+      "block_order": ["accordion_block_ARWy4K", "accordion_block_yepD6F", "accordion_block_wCVcqR"],
+      "name": "Image with Collapsed Rows",
+      "settings": {
+        "heading_text": "Image with collapsed row",
+        "heading_tag": "h2",
+        "heading_size": "medium",
+        "description": "<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>",
+        "show_over_image": false,
+        "content_position": "center-left",
+        "show_separate_line": false,
+        "layout_style": "separate",
+        "image_placement": "right",
+        "image_opacity": 100,
+        "image_height_desktop": 680,
+        "image_height_mobile": 300,
+        "content_alignment": "text-left",
+        "primary_light_background_color": "rgba(0,0,0,0)",
+        "primary_light_heading_color": "rgba(0,0,0,0)",
+        "primary_light_text_color": "rgba(0,0,0,0)",
+        "secondary_light_background_color": "rgba(0,0,0,0)",
+        "secondary_light_heading_color": "#232323",
+        "secondary_light_text_color": "#232323",
+        "primary_dark_background_color": "#232323",
+        "primary_dark_heading_color": "#ffffff",
+        "primary_dark_text_color": "#ffffff",
+        "secondary_dark_background_color": "#232323",
+        "secondary_dark_heading_color": "",
+        "secondary_dark_text_color": "",
+        "top_padding": 80,
+        "bottom_padding": 80,
+        "top_padding_mobile": 40,
+        "bottom_padding_mobile": 40
+      }
+    }
+  },
+  "order": [
+    "promotion_grid_aXRAcy",
+    "collection_showcase_gkQ4wr",
+    "image_with_text_mgidt9",
+    "collection_list_TjKBw9",
+    "image_with_collapsed_rows_wEWYqK"
+  ]
+}

@@ -1,0 +1,40 @@
+{% comment %}
+  <template id="mega-menu">
+    <div js-container style="height:400px; bacground-color: #ddd;">mega menu</div>
+  </template>
+{% endcomment %}
+
+{% stylesheet %}
+  mega-menu {
+    display: block;
+  }
+{% endstylesheet %}
+
+{% comment %}
+  <script>
+    customElements.define(
+      'mega-menu',
+      class extends HTMLElement {
+        constructor() {
+          super();
+          let template = document.getElementById('mega-menu');
+          let templateContent = template.content;
+
+          const shadowRoot = this.attachShadow({ mode: 'open' });
+          shadowRoot.appendChild(templateContent.cloneNode(true));
+        }
+        connectedCallback() {
+          const container = this.shadowRoot.querySelector('[js-container]');
+          console.log('container', container);
+        }
+      }
+    );
+  </script>
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Mega Menu",
+  "settings": []
+}
+{% endschema %}

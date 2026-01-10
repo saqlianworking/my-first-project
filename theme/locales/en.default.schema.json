@@ -1,0 +1,15 @@
+{
+  "names": {
+    "header": "Header"
+  },
+  "settings": {
+    "show_search": "Show search icon",
+    "show_cart": "Show cart icon",
+    "position": "Position"
+  },
+  "options": {
+    "left": "Left",
+    "center": "Center",
+    "right": "Right"
+  }
+}

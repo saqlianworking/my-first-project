@@ -1,0 +1,47 @@
+{
+  "name": "bun-build-system",
+  "version": "1.0.0",
+  "description": "Fast Shopify theme build system using Bun - compiles SCSS to Liquid, TypeScript, and Tailwind CSS",
+  "type": "module",
+  "scripts": {
+    "build": "bun run build.ts",
+    "build:prod": "bun run build.ts --production",
+    "build:clean": "bun run build.ts --clean",
+    "build:watch": "bun run build.ts --watch",
+    "shopify:dev": "shopify theme dev",
+    "shopify:push": "shopify theme push",
+    "shopify:pull": "shopify theme pull",
+    "dev": "bun run dev/dev-server.ts",
+    "dev:old": "concurrently --names \"BUILD,SHOPIFY\" --prefix-colors \"cyan,magenta\" \"bun run build:watch\" \"bun run shopify:dev\"",
+    "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,scss,css}\" \"theme/**/*.liquid\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,js,jsx,scss,css}\" \"theme/**/*.liquid\""
+  },
+  "devDependencies": {
+    "@shopify/prettier-plugin-liquid": "^1.10.0",
+    "@tailwindcss/postcss": "^4.1.18",
+    "@types/bun": "latest",
+    "autoprefixer": "^10.4.19",
+    "concurrently": "^9.2.1",
+    "cssnano": "^7.0.1",
+    "postcss": "^8.4.38",
+    "prettier": "^3.7.4",
+    "sass": "^1.77.0",
+    "tailwindcss": "^4.1.18"
+  },
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "keywords": [
+    "bun",
+    "bundler",
+    "scss",
+    "sass",
+    "tailwind",
+    "typescript",
+    "build-system"
+  ],
+  "license": "MIT",
+  "engines": {
+    "bun": ">=1.0.0"
+  }
+}

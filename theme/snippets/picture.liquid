@@ -1,0 +1,32 @@
+<picture class="{{ picture_classes }}">
+  <!-- Mobile image -->
+  <source
+    media="(max-width: 749px)"
+    type="image/webp"
+    srcset="
+      {{ mobile_image | image_url: width: 375 }} 375w,
+      {{ mobile_image | image_url: width: 550 }} 550w,
+      {{ mobile_image | image_url: width: 750 }} 750w
+    "
+    sizes="100vw"
+  >
+
+  <!-- Desktop image -->
+  <source
+    media="(min-width: 750px)"
+    type="image/webp"
+    srcset="
+      {{ desktop_image | image_url: width: 750 }} 750w,
+      {{ desktop_image | image_url: width: 1100 }} 1100w,
+      {{ desktop_image | image_url: width: 1500 }} 1500w
+    "
+    sizes="100vw"
+  >
+
+  {% render 'image',
+    image: desktop_image,
+    default_loading: default_loading,
+    fetch_priority: fetch_priority,
+    class: image_classes
+  %}
+</picture>

@@ -1,0 +1,128 @@
+.collection-list-slider {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  &__alpha {
+    .splide__slide {
+      height: auto !important;
+    }
+  }
+  &__large-image.large {
+    padding: 0 0 120%;
+  }
+  &__large-image.medium {
+    padding: 0 0 100%;
+  }
+  &__large-image.adapt {
+    padding: 0 0 80%;
+  }
+  &__large-image {
+    @media screen and (max-width: 767px) {
+      padding: 0 0 100% !important;
+    }
+  }
+  &__beta {
+    .splide__pagination {
+      position: unset;
+      padding: 0;
+      order: 2;
+    }
+    .splide__arrow.splide__arrow--prev {
+      order: 1;
+    }
+    .splide__arrow.splide__arrow--next {
+      order: 3;
+    }
+    .splide__pagination__page {
+      margin: 0;
+      background: var(--text-color);
+    }
+    .splide__arrow:disabled {
+      opacity: 0.7;
+    }
+    .splide__arrow {
+      position: unset;
+      background: unset;
+      width: 44px;
+      height: 44px;
+      transform: unset;
+      opacity: 1;
+      svg {
+        width: 12px;
+        height: 12px;
+        fill: var(--text-color);
+      }
+    }
+    .splide__pagination {
+      li {
+        max-width: 20px;
+        min-width: 20px;
+        height: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+    }
+  }
+  .splide__track--nav > .splide__list > .splide__slide {
+    border: unset;
+  }
+  .splide__pagination__page.is-active {
+    transform: unset;
+    opacity: 1;
+  }
+  &__slide-text:hover::after {
+    animation: underline-swap 0.8s ease forwards;
+  }
+  &__slide-text::after {
+    background-color: var(--text-color);
+  }
+  @keyframes underline-swap {
+    0% {
+      transform: scaleX(1);
+      transform-origin: right;
+    }
+    50% {
+      transform: scaleX(0);
+      transform-origin: right;
+    }
+    51% {
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    100% {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+  &__rotating-badge {
+    background-color: var(--background-color);
+    color: var(--text-color);
+  }
+  &__rotating-badge--svg {
+    animation: badge-rotate 8s linear infinite;
+  }
+  @keyframes badge-rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  &__rotating-badge:hover .collection-list-slider__rotating-badge--svg {
+    animation-play-state: paused;
+  }
+  @media screen and (max-width: 991px) {
+    .splide__arrow {
+      width: 32px;
+      height: 32px;
+    }
+    .splide__pagination {
+      li {
+        max-width: 16px;
+        min-width: 16px;
+        height: 16px;
+      }
+    }
+  }
+}

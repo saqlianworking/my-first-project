@@ -1,0 +1,84 @@
+// ============================================================================
+// Featured Categories Section
+// ============================================================================
+
+.featured-categories {
+  background-color: var(--primary-light-background-color);
+  color: var(--primary-light-text-color);
+  // Image Styles
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  // SVG Placeholder Styles
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .featured-categories__title {
+    color: var(--primary-light-heading-color);
+  }
+  // Light Seconday Color
+  .featured-categories__collection-item {
+    background-color: var(--secondary-light-background-color);
+    color: var(--secondary-light-text-color);
+  }
+  .featured-categories__product-unit {
+    font-size: clamp(14px, 1.11vw, 20px);
+  }
+  // Category Item Link - Accessible Focus States
+  &__collection-item {
+    // Smooth transitions for hover and focus states
+    transition:
+      opacity 0.3s ease,
+      outline-offset 0.2s ease;
+
+    // Focus-visible for keyboard navigation (removes default outline)
+    &:focus {
+      outline: none;
+    }
+
+    // Custom focus styles for better visibility
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    // Hover state enhancement
+    &:hover {
+      .featured-categories__collection-media {
+        // Subtle scale effect on image hover (optionl)
+        img {
+          transform: scale(1.02);
+          transition: transform 0.3s ease;
+        }
+      }
+    }
+  }
+
+  // Category Image Container
+  &__collection-media {
+    overflow: hidden;
+
+    img {
+      transition: transform 0.3s ease;
+    }
+  }
+}
+.dark-mode .featured-categories {
+  background-color: var(--primary-dark-background-color);
+  color: var(--primary-dark-text-color);
+  .featured-categories__title {
+    color: var(--primary-dark-heading-color);
+  }
+  // Dark Seconday Color
+  .featured-categories__collection-item {
+    background-color: var(--secondary-dark-background-color);
+    color: var(--secondary-dark-text-color);
+  }
+}

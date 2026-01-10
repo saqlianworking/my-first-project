@@ -1,0 +1,217 @@
+{% comment %}
+  ============================================================================
+  MULTIPLE BLOCK SNIPPET
+  ============================================================================
+
+  Renders a promotional content block with image/video, sale label, text content,
+  and call-to-action button within the multiple grid section.
+
+  Parameters:
+  - block: Block object containing settings and configuration
+
+  Key Features:
+  - Supports both image and video backgrounds
+  - Responsive image handling (separate desktop/mobile images)
+  - Customizable sale label with two text lines
+  - Flexible content alignment and sizing
+  - Multiple button styles (primary, secondary, tertiary)
+  - Accessible with semantic HTML and ARIA labels
+
+  Dependencies:
+  - Snippet: video.liquid (for video rendering)
+  - Snippet: image.liquid (for image rendering)
+
+  Related Files:
+  - theme/sections/multiple-grid.liquid
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION & SETTINGS
+  ============================================================================
+{% endcomment %}
+
+{% liquid
+  assign justify_content = block.settings.justify_content
+  assign align_items = block.settings.align_items
+  assign button_style = block.settings.button_style
+  assign has_content = false
+
+  if block.settings.cell_text != blank or block.settings.cell_title != blank or block.settings.cell_subtext != blank or block.settings.btn_text != blank
+    assign has_content = true
+  endif
+
+  assign has_sale_label = false
+  if block.settings.line_1 != blank or block.settings.line_2 != blank
+    assign has_sale_label = true
+  endif
+%}
+
+{% comment %} Map alignment settings to Tailwind classes {% endcomment %}
+{% case justify_content %}
+  {% when 'start' %}
+    {% assign jc = 'justify-start' %}
+  {% when 'center' %}
+    {% assign jc = 'justify-center' %}
+  {% when 'between' %}
+    {% assign jc = 'justify-between' %}
+  {% when 'end' %}
+    {% assign jc = 'justify-end' %}
+{% endcase %}
+
+{% case align_items %}
+  {% when 'start' %}
+    {% assign ai = 'items-start' %}
+  {% when 'center' %}
+    {% assign ai = 'items-center' %}
+  {% when 'end' %}
+    {% assign ai = 'items-end' %}
+{% endcase %}
+
+{% case button_style %}
+  {% when 'primary' %}
+    {% assign button_style_class = 'primary-button' %}
+  {% when 'secondary' %}
+    {% assign button_style_class = 'secondary-button' %}
+  {% when 'tertiary' %}
+    {% assign button_style_class = 'tertiary-button' %}
+  {% else %}
+    {% assign button_style_class = '' %}
+{% endcase %}
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+<article
+  id="id_{{ block.id }}"
+  class="multiple-block overflow-hidden promo-item"
+  role="listitem"
+>
+  <div class="multiple-block__wrapper relative h-full block-animate">
+    {% comment %}
+      ============================================================================
+      BACKGROUND IMAGE/VIDEO
+      ============================================================================
+    {% endcomment %}
+    <div class="multiple-block__inner h-full">
+      <div class="multiple-block__image h-full " aria-hidden="true">
+        {% if block.settings.uploaded_video != blank %}
+          {% comment %} Render video background {% endcomment %}
+          {% render 'video',
+            uploaded_video: block.settings.uploaded_video,
+            class: 'w-full h-full object-cover',
+            video_title: 'Background video for promotional block'
+          %}
+        {% else %}
+          {% comment %} Render responsive images {% endcomment %}
+          {% if block.settings.image_des != blank %}
+            {% render 'image',
+              image: block.settings.image_des,
+              class: 'image-des w-full h-full object-cover hidden md:block',
+              alt: block.settings.cell_title | default: 'Promotional image'
+            %}
+          {% else %}
+            {{ 'product-1' | placeholder_svg_tag: 'image-des h-full w-full object-cover max-w-sm mx-auto hidden md:block' }}
+          {% endif %}
+
+          {% if block.settings.image_mob != blank %}
+            {% render 'image',
+              image: block.settings.image_mob,
+              class: 'image-mob w-full h-full object-cover block md:hidden',
+              alt: block.settings.cell_title | default: 'Promotional image'
+            %}
+          {% else %}
+            {{ 'product-1' | placeholder_svg_tag: 'image-mob h-full w-full object-cover block md:hidden' }}
+          {% endif %}
+
+        {% else %}
+          {% comment %} Fallback placeholder {% endcomment %}
+          {{ 'collection-6' | placeholder_svg_tag: 'w-full h-full max-w-sm mx-auto image-des object-cover' }}
+        {% endif %}
+      </div>
+    </div>
+
+    {% comment %}
+      ============================================================================
+      CONTENT OVERLAY
+      ============================================================================
+    {% endcomment %}
+    <div class="multiple-block__content-wrapper absolute inset-0 flex gap-4 flex-col {{ jc }} {{ ai }} p-2 md:p-4">
+      {% if has_sale_label %}
+        {% comment %} Sale/Promotion Label {% endcomment %}
+        <div
+          class="multiple-block__sale-label w-full aspect-square rounded-full flex flex-col items-center justify-center pointer-events-auto text-center z-20 sale-label-{{ block.id }}"
+          role="status"
+          aria-label="Special offer: {% if block.settings.line_1 %}{{ block.settings.line_1 }}{% endif %} {% if block.settings.line_2 %}{{ block.settings.line_2 }}{% endif %}"
+        >
+          {% if block.settings.line_1 != blank %}
+            <span
+              class="multiple-block__label-line-1 label-text anm-fade-element is-visible
+              {% case block.settings.line1_size %}
+                {% when 'small' %} label-text-small
+                {% when 'medium' %} label-text-medium
+                {% when 'large' %} label-text-large
+              {% endcase %}"
+            >
+              {{ block.settings.line_1 }}
+            </span>
+          {% endif %}
+          {% if block.settings.line_2 != blank %}
+            <span
+              class="multiple-block__label-line-2 label-text anm-fade-element is-visible
+              {% case block.settings.line2_size %}
+                {% when 'small' %} label-text-small
+                {% when 'medium' %} label-text-medium
+                {% when 'large' %} label-text-large
+              {% endcase %}"
+            >
+              {{ block.settings.line_2 }}
+            </span>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if has_content %}
+        {% comment %} Main Content Area {% endcomment %}
+        <div class="multiple-block__content flex flex-col {{ ai }}">
+          {% if block.settings.cell_text != blank %}
+            <p class="multiple-block__text cell_text leading-tight text-sm sm:text-base leading-relaxed mb-1">
+              {{ block.settings.cell_text }}
+            </p>
+          {% endif %}
+          {% if block.settings.cell_title != blank %}
+            <h3
+              class="multiple-block__title cell_title
+              {% case block.settings.title_size %}
+                {% when 'small' %} text-base sm:text-lg lg:text-xl
+                {% when 'medium' %} text-lg sm:text-xl lg:text-2xl
+                {% when 'large' %} text-xl sm:text-2xl lg:text-3xl
+              {% endcase %}
+              leading-tight
+              font-semibold leading-snug mb-2"
+            >
+              {{ block.settings.cell_title }}
+            </h3>
+          {% endif %}
+          {% if block.settings.cell_subtext != blank %}
+            <p class="multiple-block__subtext cell_subtext text-sm leading-tight sm:text-base md:text-lg leading-relaxed mb-4">
+              {{ block.settings.cell_subtext }}
+            </p>
+          {% endif %}
+          {% if block.settings.btn_text != blank %}
+            <a
+              href="{{ block.settings.btn_url }}"
+              class="multiple-block__button btn_text leading-tight inline-block px-4 py-2 text-center sm:px-5 sm:py-2.5 md:px-6 md:py-3 rounded-lg text-sm sm:text-base md:text-lg font-medium transition-all duration-200 {{ button_style_class }}"
+              aria-label="{{ block.settings.btn_text }}{% if block.settings.cell_title != blank %} - {{ block.settings.cell_title }}{% endif %}"
+            >
+              {{ block.settings.btn_text }}
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</article>

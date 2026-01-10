@@ -1,0 +1,23 @@
+{% comment %}
+  ============================================================================
+  Global Scripts
+  ============================================================================
+
+  Loads global JavaScript dependencies required across the entire theme.
+  Scripts are preloaded for optimal performance and deferred for non-blocking load.
+
+  Dependencies:
+  - Script: splide.min.js (Splide carousel/slider library)
+
+  Usage:
+  This snippet is included in theme.liquid layout file and runs on every page.
+  Additional page-specific scripts should be loaded in their respective templates.
+
+  Performance:
+  - preload_tag improves loading performance by hinting to the browser
+  - defer attribute ensures scripts don't block page rendering
+{% endcomment %}
+
+{% comment %} Splide carousel library - used for sliders throughout the theme {% endcomment %}
+{{ 'splide.min.js' | asset_url | preload_tag: as: 'script' }}
+<script src="{{ 'splide.min.js' | asset_url }}" defer></script>

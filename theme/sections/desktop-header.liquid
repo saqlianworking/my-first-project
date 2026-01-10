@@ -1,0 +1,656 @@
+{% comment %}
+  ============================================================================
+  Desktop Header Section
+  ============================================================================
+
+  Main header component with flexible layout options for desktop viewports.
+  Supports multiple configurations for logo and menu positioning.
+
+  Layout Features:
+  - Logo positioning: left or center
+  - Menu positioning: top/bottom row with left/center/right alignment
+  - Search and localization controls
+  - Account and cart icons
+  - Responsive width: narrow (with border radius) or wide (full width)
+
+  Components:
+  - Logo: Brand image or shop name
+  - Navigation: Multi-level dropdown menu (via desktop_menu snippet)
+  - Search: Search icon button
+  - Localization: Country/language selector
+  - Account: User account link (if enabled)
+  - Cart: Shopping cart link
+
+  Dependencies:
+  - Snippet: header_logo (logo rendering)
+  - Snippet: desktop_menu (navigation menu)
+  - Snippet: search_btn (search button)
+  - Snippet: account_btn (account link)
+  - Snippet: cart_btn (cart link)
+  - Snippet: localization_btn (country/language selector)
+  - Stylesheet: desktop-header.css
+
+  Accessibility:
+  - role="banner" identifies header landmark
+  - Semantic HTML structure
+  - ARIA labels on interactive elements (via snippets)
+
+  Complex Logic:
+  - Dynamic grid layout based on logo/menu/icons positioning
+  - CSS variable system for theming
+  - Conditional rendering based on menu row position
+{% endcomment %}
+
+{% comment %} ========================================================================== {% endcomment %}
+{% comment %} Configuration Variables {% endcomment %}
+{% comment %} ========================================================================== {% endcomment %}
+
+{% liquid
+  assign menu_row_position = section.settings.menu_row_position
+  assign menu_horizontal_position = section.settings.menu_horizontal_position
+  assign brightness = section.settings.background_color | color_brightness
+%}
+
+{% comment %} ========================================================================== {% endcomment %}
+{% comment %} CSS Custom Properties & Dynamic Styles {% endcomment %}
+{% comment %} ========================================================================== {% endcomment %}
+
+<style>
+  .header {
+    --menu-link-inline-spacing: 20px;
+    --menu-link-block-spacing: 14px;
+    --header-top-padding: {{ section.settings.header-top-padding }}px;
+    --header-bottom-padding: {{ section.settings.header-bottom-padding }}px;
+    --header-background-color: {{ section.settings.header_background_color }};
+    --header-content-color: {{ section.settings.header_content_color }};
+    --header-menu-bottom-content-color: {{ section.settings.bottom_menu_content_color }};
+    --header-menu-bottom-background-color: {{ section.settings.bottom_menu_background_color }};
+    --header-font-weight: {{ section.settings.header_font_weight }};
+    --header-border-top-right-radius: {{ section.settings.border_radius_top_right }}px;
+    --header-border-top-left-radius: {{ section.settings.border_radius_top_left }}px;
+    --header-border-bottom-right-radius: {{ section.settings.border_radius_bottom_right }}px;
+    --header-border-bottom-left-radius: {{ section.settings.border_radius_bottom_left }}px;
+  }
+  .header__bottom {
+  {% if brightness > 128 %}
+    border-color: oklch(from var(--header-background-color) calc(l - 0.2) c h);
+  {% else %}
+    border-color: oklch(from var(--header-background-color) calc(l + 0.2) c h);
+  {% endif %}
+  }
+  {% if section.settings.bottom_menu_display_border != true %}
+    .header .header_bottom {
+      border-top: none;
+    }
+  {% endif %}
+  {% if menu_row_position == 'top' and menu_horizontal_position == 'left' %}
+  .header__top-menu--wrapper {
+    margin-left: calc(0px - var(--menu-link-inline-spacing));
+  }
+  {% endif %}
+  .header__menu-child-list,
+  .header__menu-grand-child-list {
+    {% if menu_row_position == 'top' %}
+      background-color: var(--header-background-color);
+    {% else %}
+      background-color: var(--header-menu-bottom-background-color);
+    {% endif %}
+  }
+  .header__menu-child-list {
+    {% if menu_row_position == 'top' %}
+      top: calc(100% + var(--header-top-padding));
+    {% else %}
+      top: 100%;
+    {% endif %}
+  }
+  {% if section.settings.header_width == 'narrow' %}
+    .header__wrapper {
+      max-width: 1360px;
+    }
+    .header {
+      padding-inline: 20px;
+      top: {{ section.settings.space_from_top }}px;
+    }
+    .header__bg-layer {
+      border-top-right-radius: var(--header-border-top-right-radius);
+      border-top-left-radius: var(--header-border-top-left-radius);
+      border-bottom-right-radius: var(--header-border-bottom-right-radius);
+      border-bottom-left-radius: var(--header-border-bottom-left-radius);
+    }
+    .header__bg-bottom-layer {
+      border-bottom-right-radius: var(--header-border-bottom-right-radius);
+      border-bottom-left-radius: var(--header-border-bottom-left-radius);
+    }
+    .header__menu-child-list,
+    .header__menu-grand-child-list {
+      border-top-right-radius: calc(var(--header-border-top-right-radius) / 3);
+      border-top-left-radius: calc(var(--header-border-top-left-radius) / 3);
+      border-bottom-right-radius: calc(var(--header-border-bottom-right-radius) / 3);
+      border-bottom-left-radius: calc(var(--header-border-bottom-left-radius) / 3);
+    }
+  {% endif %}
+</style>
+
+{{ 'desktop-header.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign menu_row_position = section.settings.menu_row_position
+  assign menu_horizontal_position = section.settings.menu_horizontal_position
+  assign logo_position = section.settings.logo_position
+  assign search_localization_position = section.settings.search_localization_position
+%}
+
+{% if menu_row_position == 'top' %}
+  {% assign search_localization_position = 'right' %}
+{% endif %}
+
+{% capture header_logo %}
+  {% render 'header_logo', section: section %}
+{% endcapture %}
+
+{% capture desktop_menu %}
+  <div class="header__top-menu--wrapper flex items-center
+    {% if menu_horizontal_position == 'left'  %}
+      justify-start
+    {% elsif menu_horizontal_position == 'center'%}
+      justify-center
+    {% elsif menu_horizontal_position == 'right' %}
+      justify-end
+    {% endif %}
+    ">
+    {% render 'desktop_menu', section: section %}
+  </div>
+{% endcapture %}
+
+{% capture search_btn %}
+  {% render 'search_btn', section: section %}
+{% endcapture %}
+
+{% capture account_btn %}
+  {% render 'account_btn', section: section %}
+{% endcapture %}
+
+{% capture cart_btn %}
+  {% render 'cart_btn', section: section %}
+{% endcapture %}
+
+{% capture localization_btn %}
+  {% render 'localization_btn', section: section %}
+{% endcapture %}
+
+{% capture header_icons_right %}
+      <div class="ml-7 flex items-center gap-3 justify-end">
+        {% if search_localization_position == 'right' %}
+          {{ localization_btn }}
+          {{ search_btn }}
+        {% endif %}
+        {{ account_btn }}
+        {{ cart_btn }}
+      </div>
+{% endcapture %}
+
+{% capture header_icons_left %}
+      <div class="flex items-center gap-3 justify-start mr-7">
+        {{ localization_btn }}
+        {{ search_btn }}
+      </div>
+{% endcapture %}
+
+{% capture header_bottom %}
+    <div class="header__bottom border-t relative">
+      <div
+        class="header__bg-bottom-layer absolute top-0 left-0 size-full overflow-hidden"
+      ></div>
+      <div class="page-width">
+        <div class="header__bottom-wrapper flex items-center w-full
+        {% if menu_horizontal_position == 'left'  %}
+          justify-start
+        {% elsif menu_horizontal_position == 'center'%}
+          justify-center
+        {% elsif menu_horizontal_position == 'right' %}
+          justify-end
+        {% endif %}
+        ">
+          {{ desktop_menu }}
+        </div>
+      </div>
+    </div>
+{% endcapture %}
+
+{% assign header_horizontal_order = '' %}
+
+{% liquid
+  case menu_row_position
+    when 'top'
+      assign header_horizontal_order = header_horizontal_order | prepend: menu_horizontal_position | prepend: '__' | prepend: 'menu'
+  endcase
+
+  case logo_position
+    when 'left'
+      assign header_horizontal_order = header_horizontal_order | prepend: '/' | prepend: logo_position | prepend: '__' | prepend: 'logo'
+    when 'center'
+      case menu_horizontal_position
+        when 'left'
+          assign header_horizontal_order = header_horizontal_order | append: '/' | append: 'logo' | append: '__' | append: logo_position
+        when 'center'
+          assign header_horizontal_order = header_horizontal_order | append: '/' | append: 'logo' | append: '__' | append: logo_position
+        when 'right'
+          assign header_horizontal_order = header_horizontal_order | prepend: '/' | prepend: logo_position | prepend: '__' | prepend: 'logo'
+      endcase
+  endcase
+
+  case search_localization_position
+    when 'left'
+      assign header_horizontal_order = header_horizontal_order | prepend: '/' | prepend: search_localization_position | prepend: '__' | prepend: 'icons_position_left'
+    when 'right'
+      assign header_horizontal_order = header_horizontal_order | append: '/' | append: 'icons_position_right' | append: '__' | append: search_localization_position
+  endcase
+%}
+
+{% assign header_positions = header_horizontal_order | split: '/' %}
+{% assign header_positions_order = '' %}
+{% assign header_positions_name = '' %}
+
+{% for position in header_positions %}
+  {% assign position_order = position | split: '__' | last %}
+  {% assign position_name = position | split: '__' | first %}
+
+  {% if forloop.index == 1 %}
+    {% assign header_positions_name = header_positions_name | append: position_name %}
+    {% assign header_positions_order = header_positions_order | append: position_order %}
+  {% else %}
+    {% assign header_positions_name = header_positions_name | append: '/' | append: position_name %}
+    {% assign header_positions_order = header_positions_order | append: '/' | append: position_order %}
+  {% endif %}
+{% endfor %}
+
+{% assign header_positions_name_array = header_positions_name | split: '/' %}
+
+{% assign header_top_classes = '' %}
+{% liquid
+  if menu_row_position == 'top'
+    case menu_horizontal_position
+      when 'left'
+        case logo_position
+          when 'left'
+            assign header_top_classes = 'grid-cols-[max-content_max-content_1fr]'
+          when 'center'
+            assign header_top_classes = 'grid-cols-[1fr_max-content_1fr]'
+        endcase
+      when 'center'
+        assign header_top_classes = 'grid-cols-[1fr_max-content_1fr]'
+      when 'right'
+        assign header_top_classes = 'grid-cols-[1fr_max-content_max-content]'
+    endcase
+  else
+    case logo_position
+      when 'left'
+        assign header_top_classes = 'grid-cols-[max-content_max-content_1fr]'
+      when 'center'
+        assign header_top_classes = 'grid-cols-[1fr_max-content_1fr]'
+    endcase
+  endif
+%}
+
+{% assign is_logo_and_menu_have_same_horizontal_position = false %}
+{% if menu_row_position == 'top' %}
+  {% assign header_positions_order_array = header_positions_order | split: '/' %}
+  {% if header_positions_order_array[0] == header_positions_order_array[1] %}
+    {% assign is_logo_and_menu_have_same_horizontal_position = true %}
+  {% endif %}
+{% endif %}
+
+{% if is_logo_and_menu_have_same_horizontal_position %}
+  {% assign header_top_classes = 'grid-cols-[1fr_max-content]' %}
+{% endif %}
+
+{% capture header_top %}
+    <div class="header__top relative">
+      <div class="page-width">
+        <div class="grid w-full {{ header_top_classes }}">
+          {% if is_logo_and_menu_have_same_horizontal_position %}
+            <div class="flex {% if menu_horizontal_position == 'center' %} justify-center {% elsif menu_horizontal_position == 'right' %} justify-end {% endif %}">
+              {% for position_name in header_positions_name_array %}
+                {% case position_name %}
+                  {% when 'logo' %}
+                    {{ header_logo }}
+                  {% when 'menu' %}
+                    {{ desktop_menu }}
+                {% endcase %}
+              {% endfor %}
+            </div>
+            {{ header_icons_right }}
+          {% else %}
+            {% if search_localization_position == 'right' and  menu_row_position == 'bottom'  %}
+              <div></div>
+            {% endif %}
+            {% for position_name in header_positions_name_array %}
+              {% case position_name %}
+                {% when 'logo' %}
+                  {{ header_logo }}
+                {% when 'menu' %}
+                  {% if menu_row_position == 'top' %}
+                    {{ desktop_menu }}
+                  {% endif %}
+                {% when 'icons_position_left' %}
+                  {{ header_icons_left }}
+                {% when 'icons_position_right' %}
+                  {{ header_icons_right }}
+              {% endcase %}
+            {% endfor %}
+            {% if search_localization_position == 'left' %}
+              {{ header_icons_right }}
+            {% endif %}
+            {% endif %}
+        </div>
+      </div>
+    </div>
+{% endcapture %}
+
+<header class="header relative max-md:hidden" role="banner">
+  <div class="relative header__wrapper">
+    <div
+      class="header__bg-layer absolute top-0 left-0 size-full overflow-hidden {% if section.settings.header_box_shadow %}shadow-lg{% endif %}"
+    ></div>
+    {{ header_top }}
+    {% if menu_row_position == 'bottom' %}
+      {{ header_bottom }}
+    {% endif %}
+  </div>
+
+  <mega-menu></mega-menu>
+</header>
+
+{% schema %}
+{
+  "name": "Desktop Header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "label": "Logo Image",
+      "id": "logo"
+    },
+    {
+      "type": "range",
+      "label": "Logo Width",
+      "id": "logo_width",
+      "default": 160,
+      "min": 100,
+      "max": 250,
+      "step": 2
+    },
+    {
+      "type": "select",
+      "label": "Position",
+      "id": "logo_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Menu"
+    },
+    {
+      "type": "link_list",
+      "label": "Select Menu",
+      "id": "menu"
+    },
+    {
+      "type": "select",
+      "label": "Position",
+      "id": "menu_horizontal_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "label": "Row",
+      "id": "menu_row_position",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "color",
+      "label": "Bottom Menu Background Color",
+      "id": "bottom_menu_background_color",
+      "default": "#232323",
+      "visible_if": "{{ section.settings.menu_row_position == 'bottom' }}"
+    },
+    {
+      "type": "color",
+      "label": "Bottom Menu Content Color",
+      "id": "bottom_menu_content_color",
+      "default": "#ffffff",
+      "visible_if": "{{ section.settings.menu_row_position == 'bottom' }}"
+    },
+    {
+      "type": "checkbox",
+      "label": "Bottom Menu Display Border",
+      "id": "bottom_menu_display_border",
+      "default": true,
+      "visible_if": "{{ section.settings.menu_row_position == 'bottom' }}"
+    },
+    {
+      "type": "header",
+      "content": "Search"
+    },
+    {
+      "type": "checkbox",
+      "label": "Search Icon",
+      "id": "show_search_icon",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Localization"
+    },
+    {
+      "type": "checkbox",
+      "label": "Country/Region",
+      "id": "show_country_selector",
+      "info": "[Manage countries/regions](/admin/settings/markets)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "label": "Flag",
+      "id": "show_flag",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "label": "Language selector",
+      "id": "show_language_selector",
+      "info": "[Manage languages](/admin/settings/languages)",
+      "default": true
+    },
+    {
+      "type": "select",
+      "label": "Search And Localization Position",
+      "id": "search_localization_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "right",
+      "visible_if": "{{ section.settings.menu_row_position == 'bottom' }}"
+    },
+    {
+      "type": "header",
+      "content": "Customer account"
+    },
+    {
+      "type": "checkbox",
+      "label": "Account Icon",
+      "id": "show_account_icon",
+      "default": true
+    },
+    {
+      "type": "paragraph",
+      "content": "[Manage visibility](/admin/settings/customer_accounts) in customer account settings. Legacy accounts not supported."
+    },
+    {
+      "type": "range",
+      "label": "Header Top Padding",
+      "id": "header-top-padding",
+      "min": 0,
+      "max": 36,
+      "step": 4,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "label": "Header Bottom Padding",
+      "id": "header-bottom-padding",
+      "min": 0,
+      "max": 36,
+      "step": 4,
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Header styles"
+    },
+    {
+      "type": "color",
+      "label": "Background Color",
+      "id": "header_background_color",
+      "default": "#232323"
+    },
+    {
+      "type": "color",
+      "label": "Content Color",
+      "id": "header_content_color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "checkbox",
+      "label": "Box Shadow",
+      "id": "header_box_shadow",
+      "default": true
+    },
+    {
+      "type": "range",
+      "label": "Font Weight",
+      "id": "header_font_weight",
+      "default": 500,
+      "min": 100,
+      "max": 900,
+      "step": 100
+    },
+    {
+      "type": "select",
+      "label": "Header Width",
+      "id": "header_width",
+      "options": [
+        {
+          "value": "narrow",
+          "label": "Narrow"
+        },
+        {
+          "value": "wide",
+          "label": "Wide"
+        }
+      ],
+      "default": "wide"
+    },
+    {
+      "type": "range",
+      "label": "Border Radius Top Left",
+      "id": "border_radius_top_left",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "default": 20,
+      "visible_if": "{{ section.settings.header_width == 'narrow' }}"
+    },
+    {
+      "type": "range",
+      "label": "Border Radius Top Right",
+      "id": "border_radius_top_right",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "default": 20,
+      "visible_if": "{{ section.settings.header_width == 'narrow' }}"
+    },
+    {
+      "type": "range",
+      "label": "Border Radius Bottom Left",
+      "id": "border_radius_bottom_left",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "default": 20,
+      "visible_if": "{{ section.settings.header_width == 'narrow' }}"
+    },
+    {
+      "type": "range",
+      "label": "Border Radius Bottom Right",
+      "id": "border_radius_bottom_right",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "default": 20,
+      "visible_if": "{{ section.settings.header_width == 'narrow' }}"
+    },
+    {
+      "type": "range",
+      "label": "Space From Top",
+      "id": "space_from_top",
+      "min": 0,
+      "max": 80,
+      "step": 10,
+      "default": 30,
+      "visible_if": "{{ section.settings.header_width == 'narrow' }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header",
+      "category": "Header"
+    }
+  ]
+}
+{% endschema %}

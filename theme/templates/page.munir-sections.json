@@ -1,0 +1,407 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "carousel_collection_list_YdbAC9": {
+      "type": "carousel-collection-list",
+      "blocks": {
+        "collection_item_VFtJLf": {
+          "type": "collection_item",
+          "settings": {
+            "collection_list": "frontpage",
+            "custom_collection_title": ""
+          }
+        },
+        "collection_item_LqAne6": {
+          "type": "collection_item",
+          "settings": {
+            "collection_list": "",
+            "collection_video": "shopify://files/videos/abb19d463a3f437e9f3e703cc3e469d7.HD-1080p-4.8Mbps-50145554.mp4",
+            "custom_collection_title": "custom video"
+          }
+        },
+        "collection_item_UyRLYw": {
+          "type": "collection_item",
+          "settings": {
+            "collection_list": "",
+            "collection_image": "shopify://shop_images/Screenshot_2025-12-30_103647.png",
+            "custom_collection_title": "custom image"
+          }
+        },
+        "collection_item_WPqFpp": {
+          "type": "collection_item",
+          "settings": {
+            "collection_list": "",
+            "collection_video": "shopify://files/videos/54d0c7ed97894ab0bdefa8059c62acf2.HD-1080p-2.5Mbps-50145553.mp4",
+            "custom_collection_title": "custom video"
+          }
+        },
+        "collection_item_KffUJW": {
+          "type": "collection_item",
+          "settings": {
+            "collection_list": "hydrogen",
+            "custom_collection_title": "custom video"
+          }
+        },
+        "collection_item_kbRcMN": {
+          "type": "collection_item",
+          "settings": {
+            "collection_list": "",
+            "collection_video": "shopify://files/videos/4618127c0dd349f49bb4db38e23d063c.HD-1080p-7.2Mbps-50145583.mp4",
+            "custom_collection_title": "custom video"
+          }
+        },
+        "collection_item_tygyhN": {
+          "type": "collection_item",
+          "settings": {
+            "collection_list": "testing",
+            "custom_collection_title": "custom video"
+          }
+        },
+        "collection_item_hBzjth": {
+          "type": "collection_item",
+          "settings": {
+            "collection_list": "",
+            "collection_image": "shopify://shop_images/collections-showcase-3.webp",
+            "custom_collection_title": "custom image"
+          }
+        }
+      },
+      "block_order": [
+        "collection_item_VFtJLf",
+        "collection_item_LqAne6",
+        "collection_item_UyRLYw",
+        "collection_item_WPqFpp",
+        "collection_item_KffUJW",
+        "collection_item_kbRcMN",
+        "collection_item_tygyhN",
+        "collection_item_hBzjth"
+      ],
+      "name": "Carousel Collection List",
+      "settings": {
+        "texts_direction": "row",
+        "texts_position": "center",
+        "text_alignment": "left",
+        "title": "section title",
+        "section_title_size": 32,
+        "section_title_size_mobile": 24,
+        "sub_title": "sub title",
+        "sub_title_size": "medium",
+        "sub_title_size_mobile": "medium",
+        "content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec lacinia felis et aliquet lobortis.</p>",
+        "button_label": "show more",
+        "button_url": "#",
+        "choose_button": "primary",
+        "texts_gap": 40,
+        "texts_gap_mob": 32,
+        "per_page": 5,
+        "per_page_middle": 4,
+        "per_page_mobile_middle": 3,
+        "per_page_mobile": 2,
+        "per_page_small_mobile": 1,
+        "show_arrow": true,
+        "show_bullet": true,
+        "image_shape": "rounded",
+        "aspect_ratio": "aspect-square",
+        "image_size": "cover",
+        "collection_title_size": "medium",
+        "collection_title_size_mobile": "medium",
+        "padding_top_desktop": 80,
+        "padding_bottom_desktop": 80,
+        "padding_top_mobile": 60,
+        "padding_bottom_mobile": 60,
+        "primary_light_background_color": "#000000",
+        "primary_light_text_color": "#ffffff",
+        "primary_light_button_background_color": "#f1f1f1",
+        "primary_light_button_text_color": "#000000",
+        "primary_light_button_border_color": "",
+        "primary_dark_background_color": "",
+        "primary_dark_text_color": "",
+        "primary_dark_button_background_color": "",
+        "primary_dark_button_text_color": "",
+        "primary_dark_button_border_color": "",
+        "secondary_light_button_background_color": "#d92f6d",
+        "secondary_light_button_text_color": "#ffffff",
+        "secondary_light_button_border_color": "",
+        "secondary_dark_button_background_color": "",
+        "secondary_dark_button_text_color": "",
+        "secondary_dark_button_border_color": ""
+      }
+    },
+    "collection_list_with_image_QULbeP": {
+      "type": "collection-list-with-image",
+      "blocks": {
+        "collection_yEdH69": {
+          "type": "collection",
+          "settings": {
+            "collection_list": "frontpage"
+          }
+        },
+        "collection_KEHYkR": {
+          "type": "collection",
+          "settings": {
+            "collection_list": "hydrogen"
+          }
+        },
+        "collection_8Mw4pA": {
+          "type": "collection",
+          "settings": {
+            "collection_list": "automated-collection"
+          }
+        },
+        "collection_gbzJhm": {
+          "type": "collection",
+          "settings": {
+            "collection_list": "testing"
+          }
+        }
+      },
+      "block_order": [
+        "collection_yEdH69",
+        "collection_KEHYkR",
+        "collection_8Mw4pA",
+        "collection_gbzJhm"
+      ],
+      "name": "Collection List & Image",
+      "settings": {
+        "title": "Shop by Category",
+        "title_size": "title_large",
+        "mob_title_size": "mob_title_large",
+        "content": "<p>Lorem Ipsum has been the industry's standard dummy text ever since the 1500s</p>",
+        "text_size": "text_medium",
+        "mob_text_size": "mob_text_medium",
+        "button_label": "View All",
+        "button_url": "#",
+        "change_button": "primary_button",
+        "collections_title": "medium",
+        "collections_title_mobile": "medium",
+        "image": "shopify://shop_images/autumn-season-still-life.jpg",
+        "image_size": "medium",
+        "image_radious": "rounded",
+        "image_checkbox": false,
+        "reverse_direction": false,
+        "change_alignment": "aligns_center",
+        "text_alignment": "text-left",
+        "mob_text_alignment": "text-left",
+        "padding_top_desktop": 80,
+        "padding_bottom_desktop": 80,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "primary_light_background_color": "#000000",
+        "primary_light_text_color": "#ffffff",
+        "primary_light_heading_color": "",
+        "primary_light_button_background_color": "#ffffff",
+        "primary_light_button_text_color": "#000000",
+        "primary_light_button_border_color": "",
+        "primary_dark_background_color": "",
+        "primary_dark_text_color": "",
+        "primary_dark_heading_color": "",
+        "primary_dark_button_background_color": "",
+        "primary_dark_button_text_color": "",
+        "primary_dark_button_border_color": "",
+        "secondary_light_button_background_color": "#c71877",
+        "secondary_light_button_text_color": "",
+        "secondary_light_button_border_color": "#000000",
+        "secondary_dark_button_background_color": "",
+        "secondary_dark_button_text_color": "",
+        "secondary_dark_button_border_color": ""
+      }
+    },
+    "collection_list_slider_j9gU3i": {
+      "type": "collection-list-slider",
+      "blocks": {
+        "badge_qN73RG": {
+          "type": "badge",
+          "settings": {
+            "badge_image": "shopify://shop_images/me_strawberry_left_image.png",
+            "badge_text": "thats why Customers love us Loved by customers!"
+          }
+        },
+        "block_WaYHp6": {
+          "type": "block",
+          "settings": {
+            "large_image": "shopify://shop_images/pretty-woman-wearing-tshirt_5.jpg",
+            "select_collection": "frontpage"
+          }
+        },
+        "block_4BB8CK": {
+          "type": "block",
+          "settings": {
+            "large_image": "shopify://shop_images/download_-_2026-01-03T151948.851.jpg",
+            "select_collection": "automated-collection"
+          }
+        },
+        "block_aecxTg": {
+          "type": "block",
+          "settings": {
+            "large_image": "shopify://shop_images/fashionable-young-woman-standing-row-lighted-equipment.jpg",
+            "select_collection": "hydrogen"
+          }
+        },
+        "block_NAitFR": {
+          "type": "block",
+          "settings": {
+            "large_image": "shopify://shop_images/download_-_2026-01-03T153020.737.jpg",
+            "select_collection": "testing"
+          }
+        }
+      },
+      "block_order": [
+        "badge_qN73RG",
+        "block_WaYHp6",
+        "block_4BB8CK",
+        "block_aecxTg",
+        "block_NAitFR"
+      ],
+      "name": "Collection List Slider",
+      "settings": {
+        "heading": "Main [title]",
+        "desktop_heading_font_size": 100,
+        "mobile_heading_font_size": 80,
+        "heading_max_width": 600,
+        "heading_tag": "h2",
+        "desktop_heading_margin_bottom": 24,
+        "mobile_heading_margin_bottom": 20,
+        "light_heading_color": "",
+        "dark_heading_color": "",
+        "light_highlights_heading_color": "",
+        "dark_highlights_heading_color": "",
+        "primary_light_background_color": "",
+        "primary_light_text_color": "",
+        "primary_dark_background_color": "",
+        "primary_dark_text_color": "",
+        "secondary_light_background_color": "",
+        "secondary_light_text_color": "",
+        "secondary_dark_background_color": "",
+        "secondary_dark_text_color": ""
+      }
+    },
+    "featured_categories_YPBjYc": {
+      "type": "featured-categories",
+      "blocks": {
+        "category_CEkrFE": {
+          "type": "category",
+          "settings": {
+            "select_collection": "hydrogen",
+            "collection_title": ""
+          }
+        },
+        "category_6Jan7d": {
+          "type": "category",
+          "settings": {
+            "select_collection": "testing",
+            "collection_title": ""
+          }
+        },
+        "category_Pax676": {
+          "type": "category",
+          "settings": {
+            "select_collection": "testing",
+            "collection_title": ""
+          }
+        },
+        "category_CmKxCN": {
+          "type": "category",
+          "settings": {
+            "select_collection": "",
+            "collection_title": "category",
+            "collection_image": "shopify://shop_images/jon-koop-khYVyHiNZo0-unsplash_1.webp"
+          }
+        }
+      },
+      "block_order": ["category_CEkrFE", "category_6Jan7d", "category_Pax676", "category_CmKxCN"],
+      "name": "Featured Categories",
+      "settings": {
+        "title": "Featured categories",
+        "heading_tag": "h2",
+        "heading_size": 30,
+        "heading_size_mob": 20,
+        "heading_alignment": "text_center",
+        "inner_width": 800,
+        "change_direction": false,
+        "title_size": 24,
+        "title_size_mobile": 18,
+        "show_item": true,
+        "show_border": true,
+        "image_radious": "image-square",
+        "image_height": "aspect-video",
+        "image_width": 120,
+        "mob_image_width": 80,
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "mob_padding_top": 40,
+        "mob_padding_bottom": 40,
+        "primary_light_background_color": "#000000",
+        "primary_light_text_color": "#ffffff",
+        "primary_light_heading_color": "#ffffff",
+        "primary_dark_background_color": "",
+        "primary_dark_text_color": "",
+        "primary_dark_heading_color": "",
+        "secondary_light_background_color": "#ffffff",
+        "secondary_light_text_color": "#000000",
+        "secondary_dark_background_color": "",
+        "secondary_dark_text_color": ""
+      }
+    },
+    "large_image_with_text_box_w7aRjr": {
+      "type": "large-image-with-text-box",
+      "name": "Large Image With Text Box",
+      "settings": {
+        "section_height": 820,
+        "section_mob_height": 420,
+        "image": "shopify://shop_images/jon-koop-khYVyHiNZo0-unsplash_1.webp",
+        "texts_width": 600,
+        "text_position": "top-left",
+        "text_alignments": "left",
+        "enable_parallex": true,
+        "frame_box": false,
+        "sub_title": "Impressive",
+        "sub_title_size": "medium",
+        "sub_title_size_mobile": "medium",
+        "main_title": "Large image with text box",
+        "title_size": "small",
+        "title_size_mobile": "medium",
+        "content": "<p>Pair large text with a full-width image to draw attention to an important detail of your brand or product line</p>",
+        "choose_button": "primary_button",
+        "btn_label": "Show More",
+        "btn_url": "#",
+        "primary_light_background_color": "#000000",
+        "primary_light_text_color": "#f6e3e3",
+        "primary_light_button_background_color": "#000000",
+        "primary_light_button_text_color": "#ffffff",
+        "primary_light_button_border_color": "rgba(0,0,0,0)",
+        "primary_dark_background_color": "#000000",
+        "primary_dark_text_color": "#ffffff",
+        "primary_dark_button_background_color": "#000000",
+        "primary_dark_button_text_color": "#ffffff",
+        "primary_dark_button_border_color": "rgba(0,0,0,0)",
+        "secondary_light_background_color": "#ffffff",
+        "secondary_light_text_color": "#000000",
+        "secondary_light_heading_color": "rgba(0,0,0,0)",
+        "secondary_light_button_background_color": "#c91869",
+        "secondary_light_button_text_color": "#ffffff",
+        "secondary_light_button_border_color": "rgba(0,0,0,0)",
+        "secondary_dark_background_color": "",
+        "secondary_dark_text_color": "",
+        "secondary_dark_heading_color": "",
+        "secondary_dark_button_background_color": "",
+        "secondary_dark_button_text_color": "",
+        "secondary_dark_button_border_color": ""
+      }
+    }
+  },
+  "order": [
+    "carousel_collection_list_YdbAC9",
+    "collection_list_with_image_QULbeP",
+    "collection_list_slider_j9gU3i",
+    "featured_categories_YPBjYc",
+    "large_image_with_text_box_w7aRjr"
+  ]
+}

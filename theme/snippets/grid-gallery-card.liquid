@@ -1,0 +1,77 @@
+{% comment %}
+  Renders a gallery card with image, heading, description, and button
+
+  Accepts:
+  - block: {Object} Block object with settings
+  - section: {Object} Section object with settings
+  - card_classes: {String} Additional CSS classes for the card
+  - is_mobile: {Boolean} Whether this is a mobile card (affects button sizing)
+
+  Usage:
+  {% render 'grid-gallery-card',
+    block: block,
+    section: section,
+    card_classes: 'rounded-2xl',
+    is_mobile: false
+  %}
+{% endcomment %}
+{%- capture captured_icon -%}
+  <span>
+    {% render 'svg', icon_name: 'arrow-icon'  %}
+  </span>
+{%- endcapture -%}
+
+<div
+  class="grid-gallery__card flex {{ block.settings.content_vertical_alignment }} {{ card_classes }}"
+  style="
+    --minimum_height_on_desktop: {{ section.settings.minimum_height_on_desktop }}px;
+    --minimum_height_on_mobile: {{ section.settings.minimum_height_on_mobile }}px;
+    --overlay-opacity: {{ block.settings.image_overlay_opacity | divided_by: 100.0 }};
+  "
+>
+  {%- comment %} Background Image {%- endcomment %}
+  {%- if block.settings.background_image != blank -%}
+    <div class="grid-gallery__image-wrapper absolute inset-0">
+      {%- render 'image',
+        image: block.settings.background_image,
+        alt: block.settings.card_heading,
+        class: 'object-cover w-full h-full',
+        loading: 'lazy'
+      -%}
+    </div>
+
+    <div class="grid-gallery__image-overlay"></div>
+  {%- endif -%}
+
+  {%- comment %} Card Content {%- endcomment %}
+  <div
+    class="content_padding max-w-2xl relative z-1 h-full flex flex-col {{ block.settings.content_alignment }} {{ block.settings.maximum_text_width }}"
+    style="--content_padding: {{ section.settings.content_padding }}rem;"
+  >
+    <div class="mb-1">
+      {%- comment %} Card Heading {%- endcomment %}
+      {%- if block.settings.card_heading != blank -%}
+        <div class="font-bold text-4xl  mb-3  grid-gallery__card-heading {{block.settings.maximum_text_width}} ">
+          {{ block.settings.card_heading }}
+        </div>
+      {%- endif -%}
+
+      {%- comment %} Card Description {%- endcomment %}
+      {%- if block.settings.card_description != blank -%}
+        <div class="grid-gallery__card-description text-base mb-1 {{block.settings.maximum_text_width}}">
+          {{ block.settings.card_description }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment %} Button {%- endcomment %}
+    {%- if block.settings.button_label != blank -%}
+      {%- render 'button',
+        btn_label: block.settings.button_label,
+        show_arrow: block.settings.show_arrow,
+        btn_icon: captured_icon,
+        class: 'flex gap-4 grid-gallery__card-button'
+      -%}
+    {%- endif -%}
+  </div>
+</div>

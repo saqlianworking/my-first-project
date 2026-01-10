@@ -1,0 +1,61 @@
+{% comment %}
+  Flexible Video Snippet
+  - Shopify uploaded video OR YouTube URL
+  - Autoplay, loop, muted
+  - Custom class & accessible title
+  - No preview image
+{% endcomment %}
+
+{% liquid
+  assign video_classes = class
+  assign video_title_text = video_title
+  assign autoplay = autoplay | default: false
+  assign loop = loop | default: false
+  assign muted = muted | default: true
+  assign controls = controls | default: false
+%}
+
+{% assign alt = video_title_text | default: video.alt | default: "video" %}
+
+{% if video_url != blank %}
+  {% assign media_iframe = video_url %}
+{% else %}
+  {% assign media_video = video %}
+{% endif %}
+
+{% if media_iframe or media_video %}
+  <div class="video-wrapper w-full h-full" aria-label="{{ video_title_text | escape }}">
+    {% if media_iframe %}
+      {% comment %}
+        YouTube ID extraction
+      {% endcomment %}
+      {% if media_iframe contains 'youtube.com' or media_iframe contains 'youtu.be' %}
+        {% if media_iframe contains 'v=' %}
+          {% assign youtube_id = media_iframe | split: 'v=' | last | split: '&' | first %}
+        {% else %}
+          {% assign youtube_id = media_iframe | split: '/' | last | split: '?' | first %}
+        {% endif %}
+        <iframe
+          src="https://www.youtube.com/embed/{{ youtube_id }}?autoplay={{ autoplay | plus: 0 }}&mute=1{% if loop %}&loop=1&playlist={{ youtube_id }}{% endif %}&controls=0&rel=0"
+          allow="autoplay; encrypted-media"
+          allowfullscreen
+          class="{{ video_classes }}"
+          title="{{ video_title_text | escape }}"
+        ></iframe>
+      {% else %}
+        <p>Invalid YouTube URL</p>
+      {% endif %}
+
+    {% elsif media_video %}
+      {{ media_video | video_tag:
+        autoplay: autoplay,
+        loop: loop,
+        muted: muted,
+        controls: controls,
+        image_size: '1400x',
+        class: video_classes,
+        alt: alt
+      }}
+    {% endif %}
+  </div>
+{% endif %}

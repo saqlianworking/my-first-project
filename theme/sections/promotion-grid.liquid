@@ -1,0 +1,1526 @@
+{% comment %}
+  ============================================================================
+  PROMOTION GRID SECTION
+  ============================================================================
+
+  A flexible grid layout for promotional content with support for:
+  - Multiple grid items (banners, products, collections, advanced cards)
+  - Full-width or contained layouts
+  - Mobile carousel support
+  - Dynamic theming (light/dark modes)
+  - Customizable spacing and layout
+  - Video backgrounds (Shopify-hosted or YouTube/Vimeo)
+
+  Key Features:
+  - Responsive grid with customizable columns
+  - Mobile-specific layout options
+  - Splide carousel integration for mobile
+  - Dynamic CSS custom properties for theming
+  - Semantic HTML with ARIA labels
+  - External link security (rel="noopener noreferrer")
+
+  Dependencies:
+  - Script: Inline Splide initialization (at bottom of file)
+  - Styles: promotion-grid.css
+  - Library: Splide (loaded globally via splide.min.js)
+
+  Related Files:
+  - src/styles/scss/sections/promotion-grid.scss - Main styles
+  - theme/snippets/promotion-grid-css.liquid - Additional styles
+  - theme/snippets/promotion-grid-*.liquid - Grid item variations
+
+  Accessibility:
+  - Semantic HTML (section, article elements)
+  - ARIA labels for carousel controls
+  - Descriptive button labels
+  - Keyboard navigation support
+  - External link security attributes
+{% endcomment %}
+
+{% comment %} ============================================================================ {% endcomment %}
+{% comment %} CONFIGURATION & VARIABLES {% endcomment %}
+{% comment %} ============================================================================ {% endcomment %}
+
+{% liquid
+  # Layout Configuration
+  assign heading_tag = section.settings.heading_tag
+  assign full_page_width = section.settings.full_width
+  assign show_side_paddings = section.settings.enable_padding
+
+  # Grid Configuration
+  assign number_of_grid_items = section.settings.row_numbers
+  assign grid_spacing = section.settings.spacing
+  assign number_of_grid_items_mobile = section.settings.number_of_grid_items_mobile
+  assign grid_spacing_mobile = section.settings.grid_spacing_mobile
+
+  # Mobile Carousel
+  assign enable_mobile_slider = section.settings.enable_mobile_slider
+%}
+
+{% comment %} ============================================================================ {% endcomment %}
+{% comment %} INLINE STYLES - Section-Specific CSS Custom Properties {% endcomment %}
+{% comment %} ============================================================================ {% endcomment %}
+
+<style>
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+  {% comment %} Section-Level Custom Properties {% endcomment %}
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+
+  .promotion-grid.promotion-{{ section.id }} {
+    {% comment %} Spacing & Dimensions {% endcomment %}
+    --section-padding-top: {{ section.settings.padding_top }}px;
+    --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --section-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --section-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+    --title-font-size: {{ section.settings.heading_size }}rem;
+    --title-font-weight: {{ section.settings.font_weight }};
+    --gird-item-height: {{ section.settings.row_height }}px;
+    --gird-item-height_mobile: {{ section.settings.row_height_mobile }}px;
+
+    {% comment %} Light Theme - Primary Colors {% endcomment %}
+    {% if section.settings.primary_light_background_color contains '#' %}
+      --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+    {% endif %}
+    {% if section.settings.primary_light_heading_color contains '#' %}
+      --primary-light-heading-color: {{ section.settings.primary_light_heading_color }};
+    {% endif %}
+
+    {% comment %} Light Theme - Secondary Colors {% endcomment %}
+    {% if section.settings.secondary_light_background_color contains '#' %}
+      --secondary-light-background-color: {{ section.settings.secondary_light_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_heading_color contains '#' %}
+      --seconday-light-heading-color: {{ section.settings.secondary_light_heading_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_text_color contains '#' %}
+      --seconday-light-text-color: {{ section.settings.secondary_light_text_color }};
+    {% endif %}
+
+    {% comment %} Dark Theme - Primary Colors {% endcomment %}
+    {% if section.settings.primary_dark_background_color contains '#' %}
+      --primary-dark-background-color: {{ section.settings.primary_dark_background_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_heading_color contains '#' %}
+      --primary-dark-heading-color: {{ section.settings.primary_dark_heading_color }};
+    {% endif %}
+
+    {% comment %} Dark Theme - Secondary Colors {% endcomment %}
+    {% if section.settings.secondary_dark_background_color contains '#' %}
+      --seconday-dark-background-color: {{ section.settings.secondary_dark_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_heading_color contains '#' %}
+      --seconday-dark-heading-color: {{ section.settings.secondary_dark_heading_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_text_color contains '#' %}
+      --seconday-dark-text-color: {{ section.settings.secondary_dark_text_color }};
+    {% endif %}
+
+    {% comment %} Button Colors - Light Theme {% endcomment %}
+    {% if section.settings.primary_light_button_background_color contains '#' %}
+      --primary-light-button-background-color: {{ section.settings.primary_light_button_background_color }};
+    {% endif %}
+    {% if section.settings.primary_light_button_text_color contains '#' %}
+      --primary-light-button-text-color: {{ section.settings.primary_light_button_text_color }};
+    {% endif %}
+    {% if section.settings.primary_light_button_border_color contains '#' %}
+      --primary-light-button-border-color: {{ section.settings.primary_light_button_border_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_button_background_color contains '#' %}
+      --seconday-light-button-background-color: {{ section.settings.secondary_light_button_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_button_text_color contains '#' %}
+      --seconday-light-button-text-color: {{ section.settings.secondary_light_button_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_button_border_color contains '#' %}
+      --seconday-light-button-border-color: {{ section.settings.secondary_light_button_border_color }};
+    {% endif %}
+
+    {% comment %} Button Colors - Dark Theme {% endcomment %}
+    {% if section.settings.primary_dark_button_background_color contains '#' %}
+      --primary-dark-button-background-color: {{ section.settings.primary_dark_button_background_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_button_text_color contains '#' %}
+      --primary-dark-button-text-color: {{ section.settings.primary_dark_button_text_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_button_border_color contains '#' %}
+      --primary-dark-button-border-color: {{ section.settings.primary_dark_button_border_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_button_background_color contains '#' %}
+      --seconday-dark-button-background-color: {{ section.settings.secondary_dark_button_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_button_text_color contains '#' %}
+      --seconday-dark-button-text-color: {{ section.settings.secondary_dark_button_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_button_border_color contains '#' %}
+      --seconday-dark-button-border-color: {{ section.settings.secondary_dark_button_border_color }};
+    {% endif %}
+  }
+
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+  {% comment %} Dark Theme Overrides {% endcomment %}
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+
+  .dark-theme .promotion-grid.promotion-{{ section.id }} {
+    --primary-light-background-color: var(--primary-dark-background-color);
+    --secondary-light-background-color: var(--seconday-dark-background-color);
+  }
+
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+  {% comment %} Section-Level Styles {% endcomment %}
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+
+  .promotion-grid {
+    {% if section.settings.section_divider %}
+      border-bottom: 1px solid #000;
+    {% endif %}
+  }
+
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+  {% comment %} Heading Styles {% endcomment %}
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+
+  .promotion-{{ section.id }} .promotion-grid__heading {
+    color: var(--primary-light-heading-color);
+  }
+
+  .dark-theme .promotion-{{ section.id }} .promotion-grid__heading {
+    --primary-light-heading-color: var(--primary-dark-heading-color);
+  }
+
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+  {% comment %} Grid Layout Styles {% endcomment %}
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+
+  .promotion-{{ section.id }} .promotion-grid__item {
+    background-color: var(--secondary-light-background-color);
+    {% if section.settings.block_ratio %}
+      aspect-ratio: 1 / 1;
+    {% endif %}
+  }
+
+  .promotion-{{ section.id }} .promotion-grid__wrap {
+    grid-template-columns: repeat({{ number_of_grid_items }}, 1fr);
+    gap: {{ grid_spacing }}px;
+  }
+
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+  {% comment %} Grid Item Content Styles {% endcomment %}
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+
+  .promotion-{{ section.id }} .promotion-grid__item--title {
+    color: var(--seconday-light-heading-color);
+  }
+
+  .dark-theme .promotion-{{ section.id }} .promotion-grid__item--title {
+    --seconday-light-heading-color: var(--seconday-dark-heading-color);
+  }
+
+  .promotion-{{ section.id }} .promotion-grid__item--subtitle {
+    color: var(--seconday-light-heading-color);
+  }
+
+  .dark-theme .promotion-{{ section.id }} .promotion-grid__item--subtitle {
+    --seconday-light-heading-color: var(--seconday-dark-heading-color);
+  }
+
+  .promotion-{{ section.id }} .promotion-grid__item--description {
+    color: var(--seconday-light-text-color);
+  }
+
+  .dark-theme .promotion-{{ section.id }} .promotion-grid__item--description {
+    --seconday-light-text-color: var(--seconday-dark-text-color);
+  }
+
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+  {% comment %} Button Styles {% endcomment %}
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+
+  .promotion-{{ section.id }} .promotion-grid__item--button.primary {
+    background-color: var(--primary-light-button-background-color);
+    color: var(--primary-light-button-text-color);
+    border: 1px solid var(--primary-light-button-border-color);
+  }
+
+  .promotion-{{ section.id }} .promotion-grid__item--button.secondary {
+    background-color: var(--seconday-light-button-background-color);
+    color: var(--seconday-light-button-text-color);
+    border: 1px solid var(--seconday-light-button-border-color);
+  }
+
+  .promotion-{{ section.id }} .promotion-grid__item--button.text-link {
+    color: var(--seconday-light-button-text-color);
+    text-decoration: underline;
+    text-underline-offset: 8px;
+  }
+
+  .dark-theme .promotion-{{ section.id }} .promotion-grid__item--button.primary {
+    --primary-light-button-background-color: var(--primary-dark-button-background-color);
+    --primary-light-button-text-color: var(--primary-dark-button-text-color);
+    --primary-light-button-border-color: var(--primary-dark-button-border-color);
+  }
+
+  .dark-theme .promotion-{{ section.id }} .promotion-grid__item--button.secondary {
+    --seconday-light-button-background-color: var(--seconday-dark-button-background-color);
+    --seconday-light-button-text-color: var(--seconday-dark-button-text-color);
+    --seconday-light-button-border-color: var(--seconday-dark-button-border-color);
+  }
+
+  .dark-theme .promotion-{{ section.id }} .promotion-grid__item--button.text-link {
+    --seconday-light-button-text-color: var(--seconday-dark-button-text-color);
+  }
+
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+  {% comment %} Row Span Utilities (Desktop Only) {% endcomment %}
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+
+  {% unless enable_mobile_slider %}
+    .promotion-grid.promotion-{{ section.id }} .promotion-grid__item.promotion-grid__row--2 {
+      min-height: calc(var(--gird-item-height) * 2);
+    }
+
+    .promotion-grid.promotion-{{ section.id }} .promotion-grid__item.promotion-grid__row--3 {
+      min-height: calc(var(--gird-item-height) * 3);
+    }
+  {% endunless %}
+
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+  {% comment %} Block-Level Styles (Per Grid Item) {% endcomment %}
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+
+  {% for block in section.blocks %}
+    .promotion-{{ block.id }} {
+      {% comment %} Block-specific color overrides {% endcomment %}
+      {% if block.settings.secondary_light_text_color contains '#' %}
+        --seconday-light-text-color: {{ block.settings.secondary_light_text_color }};
+      {% endif %}
+      {% if block.settings.secondary_dark_text_color contains '#' %}
+        --seconday-dark-text-color: {{ block.settings.secondary_dark_text_color }};
+      {% endif %}
+      {% if block.settings.badge_light_background_color contains '#' %}
+        --badge-light-background-color: {{ block.settings.badge_light_background_color }};
+      {% endif %}
+      {% if block.settings.badge_dark_background_color contains '#' %}
+        --badge-dark-background-color: {{ block.settings.badge_dark_background_color }};
+      {% endif %}
+
+      {% comment %} Grid positioning {% endcomment %}
+      align-items: {{ block.settings.content_position }};
+      grid-row: span {{ block.settings.row_number }};
+      grid-column: span {{ block.settings.columns_number }};
+    }
+
+    {% comment %} Inner content alignment {% endcomment %}
+    .promotion-{{ block.id }} .promotion-grid__item--inner {
+      align-items: {{ block.settings.content_align }};
+    }
+
+    {% comment %} Typography {% endcomment %}
+    .promotion-{{ block.id }} .promotion-grid__item--title {
+      font-size: clamp(1.125rem, 2.5vw, {{ block.settings.title_size }}rem);
+      text-align: {{ block.settings.content_align }};
+    }
+
+    .promotion-{{ block.id }} .promotion-grid__item--subtitle,
+    .promotion-{{ block.id }} .promotion-grid__item--description {
+      text-align: {{ block.settings.content_align }};
+    }
+
+    {% comment %} Button alignment for right-aligned content {% endcomment %}
+    {% if block.settings.content_align == 'right' %}
+      .promotion-{{ block.id }} .promotion-grid__item--button {
+        margin-left: auto;
+      }
+    {% endif %}
+
+    {% comment %} Disabled button state for empty URLs {% endcomment %}
+    {% if block.settings.btn_url == blank %}
+      .promotion-{{ block.id }} .promotion-grid__item--button {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+    {% endif %}
+
+    {% comment %} Icon sizing {% endcomment %}
+    .promotion-{{ block.id }} .promotion-grid__item--icon {
+      width: {{ block.settings.icon_size }}rem;
+      height: {{ block.settings.icon_size }}rem;
+    }
+
+    {% comment %} Sale badge typography {% endcomment %}
+    .promotion-{{ block.id }} .promotion-grid__badge--text.line-1 {
+      font-size: clamp(10px, 2.5vw, {{ block.settings.size_line_1 }}px);
+      color: var(--seconday-light-text-color);
+    }
+
+    .promotion-{{ block.id }} .promotion-grid__badge--text.line-2 {
+      font-size: clamp(16px, 2.5vw, {{ block.settings.size_line_2 }}px);
+      color: var(--seconday-light-text-color);
+    }
+
+    .promotion-{{ block.id }} .promotion-grid__badge--text.line-3 {
+      font-size: clamp(8px, 2.5vw, {{ block.settings.size_line_3 }}px);
+      color: var(--seconday-light-text-color);
+    }
+
+    {% comment %} Sale badge positioning {% endcomment %}
+    .promotion-{{ block.id }} .promotion-gird__sale--badge {
+      background-color: var(--badge-light-background-color);
+      border-radius: 50%;
+    }
+
+    .promotion-{{ block.id }} .promotion-gird__sale--badge.top-left {
+      top: 8px;
+      left: 8px;
+    }
+
+    .promotion-{{ block.id }} .promotion-gird__sale--badge.top-right {
+      top: 8px;
+      right: 8px;
+    }
+
+    .promotion-{{ block.id }} .promotion-gird__sale--badge.bottom-left {
+      bottom: 8px;
+      left: 8px;
+    }
+
+    .promotion-{{ block.id }} .promotion-gird__sale--badge.bottom-right {
+      bottom: 8px;
+      right: 8px;
+    }
+
+    {% comment %} Dark theme badge overrides {% endcomment %}
+    .dark-theme .promotion-{{ block.id }} .promotion-gird__sale--badge {
+      --badge-light-background-color: var(--badge-dark-background-color);
+    }
+
+    .dark-theme .promotion-{{ block.id }} .promotion-grid__badge--text.line-1,
+    .dark-theme .promotion-{{ block.id }} .promotion-grid__badge--text.line-2,
+    .dark-theme .promotion-{{ block.id }} .promotion-grid__badge--text.line-3 {
+      --seconday-light-text-color: var(--seconday-dark-text-color);
+    }
+  {% endfor %}
+
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+  {% comment %} Mobile Responsive Styles {% endcomment %}
+  {% comment %} ------------------------------------------------------------------------ {% endcomment %}
+
+  @media screen and (max-width: 767px) {
+    .promotion-{{ section.id }} .promotion-grid__wrap {
+      {% unless enable_mobile_slider %}
+        grid-template-columns: repeat({{ number_of_grid_items_mobile }}, 1fr);
+        {% if number_of_grid_items_mobile < '2' %}
+          display: flex;
+        {% endif %}
+        flex-direction: column;
+        gap: {{ grid_spacing_mobile }}px;
+      {% else %}
+        gap: 0;
+      {% endunless %}
+    }
+
+    {% unless enable_mobile_slider %}
+      .promotion-grid.promotion-{{ section.id }} .promotion-grid__item {
+        min-height: var(--gird-item-height_mobile);
+      }
+
+      .promotion-grid.promotion-{{ section.id }} .promotion-grid__item.promotion-grid__row--2 {
+        min-height: calc(var(--gird-item-height_mobile) * 2);
+      }
+
+      .promotion-grid.promotion-{{ section.id }} .promotion-grid__item.promotion-grid__row--3 {
+        min-height: calc(var(--gird-item-height_mobile) * 3);
+      }
+    {% else %}
+      .promotion-grid .promotion-grid__wrap .promotion-grid__item {
+        grid-row: span 1;
+      }
+    {% endunless %}
+  }
+</style>
+
+{% comment %} Additional CSS from snippet {% endcomment %}
+{{ 'promotion-grid.css' | asset_url | stylesheet_tag }}
+
+{% comment %} ============================================================================ {% endcomment %}
+{% comment %} MAIN CONTENT RENDERING {% endcomment %}
+{% comment %} ============================================================================ {% endcomment %}
+
+<section
+  class="promotion-grid promotion-{{ section.id }}"
+  aria-labelledby="promotion-grid-heading-{{ section.id }}"
+>
+  <div class="page-width{% if full_page_width %} full-width{% endif %}{% if show_side_paddings %} enable-padding{% endif %}">
+    <div class="promotion-grid__wrapper">
+      {% comment %} Section Heading {% endcomment %}
+      {% if section.settings.heading != blank %}
+        <div class="promotion-grid__heading--wrap flex justify-{{ section.settings.heading_position }} mb-8">
+          <{{ heading_tag }}
+            id="promotion-grid-heading-{{ section.id }}"
+            class="promotion-grid__heading leading-tight"
+          >
+            {{- section.settings.heading -}}
+          </{{ heading_tag }}>
+        </div>
+      {% else %}
+        {% comment %} Screen reader-only heading when visual heading is blank {% endcomment %}
+        <{{ heading_tag }}
+          id="promotion-grid-heading-{{ section.id }}"
+          class="sr-only"
+        >
+          Promotional Content
+        </{{ heading_tag }}>
+      {% endif %}
+
+      {% comment %} Mobile Slider Wrapper - Opening {% endcomment %}
+      {% if enable_mobile_slider %}
+        <div
+          class="splide"
+          data-promo-grid-splide
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Promotional items carousel with {{ section.blocks.size }} slides"
+        >
+          <div class="splide__track">
+      {% endif %}
+
+      {% comment %} Grid Container {% endcomment %}
+      <div class="promotion-grid__wrap grid{% if enable_mobile_slider %} splide__list{% endif %}">
+        {% comment %} Grid Items Loop {% endcomment %}
+        {% for block in section.blocks %}
+          {% if block.type == 'grid_item' %}
+            {% liquid
+              # Block Configuration
+              assign open_new_tab = block.settings.open_new_tab
+              assign button_style = block.settings.btn_style
+              assign open_new_window_tab = block.settings.open_new_window_tab
+              assign sale_badge_position = block.settings.sale_badge_position
+              assign number_of_rows = block.settings.row_number
+
+              # Video Configuration
+              assign video_id = block.settings.youtube_video_url | split: 'v=' | last | split: '&' | first
+              assign enable_youtube_video_autopay = block.settings.enable_youtube_video_autopay
+
+              # Determine if this is an external link
+              assign is_external_link = false
+              if block.settings.grid_url contains 'http://' or block.settings.grid_url contains 'https://'
+                unless block.settings.grid_url contains shop.url
+                  assign is_external_link = true
+                endunless
+              endif
+
+              assign is_external_button = false
+              if block.settings.btn_url contains 'http://' or block.settings.btn_url contains 'https://'
+                unless block.settings.btn_url contains shop.url
+                  assign is_external_button = true
+                endunless
+              endif
+            %}
+
+            {% comment %} Grid Item Container {% endcomment %}
+            <article
+              class="promotion-grid__item relative flex overflow-hidden rounded-xl promotion-grid__row--{{ number_of_rows }} promotion-{{ block.id }}{% if enable_mobile_slider %} splide__slide{% endif %}"
+              {% if enable_mobile_slider %}
+                role="group"
+                aria-label="Slide {{ forloop.index }} of {{ section.blocks.size }}"
+              {% endif %}
+            >
+              {% comment %} Content Overlay {% endcomment %}
+              <div class="promotion-grid__item--inner relative z-30 p-8 md:p-10 w-full flex flex-col gap-2.5">
+                {% comment %} Icon {% endcomment %}
+                {% if block.settings.image_icon != blank or block.settings.icon != blank %}
+                  <div class="promotion-grid__item--icon" aria-hidden="true">
+                    {% if block.settings.image_icon != blank %}
+                      {% render 'image',
+                        image: block.settings.image_icon,
+                        class: 'w-full h-full object-cover',
+                        text: shop.name,
+                        default_loading: 'lazy-loading'
+                      %}
+                    {% else %}
+                      {{ block.settings.icon }}
+                    {% endif %}
+                  </div>
+                {% endif %}
+
+                {% comment %} Subtitle {% endcomment %}
+                {% if block.settings.subtitle != blank %}
+                  <h4 class="promotion-grid__item--subtitle text-base md:text-xl font-bold leading-tight">
+                    {{ block.settings.subtitle }}
+                  </h4>
+                {% endif %}
+
+                {% comment %} Title {% endcomment %}
+                {% if block.settings.title != blank %}
+                  <h3 class="promotion-grid__item--title font-bold leading-tight">
+                    {{ block.settings.title }}
+                  </h3>
+                {% endif %}
+
+                {% comment %} Description {% endcomment %}
+                {% if block.settings.description != blank %}
+                  <div class="promotion-grid__item--description text-base md:text-xl font-normal leading-tight">
+                    {{ block.settings.description }}
+                  </div>
+                {% endif %}
+
+                {% comment %} Button {% endcomment %}
+                {% if block.settings.btn_text != blank %}
+                  <a
+                    href="{{ block.settings.btn_url }}"
+                    {% if open_new_tab %}
+                      target="_blank"
+                      {% if is_external_button %}
+                        rel="noopener noreferrer"
+                      {% endif %}
+                    {% endif %}
+                    class="promotion-grid__item--button text-base md:text-xl block px-5 py-3 w-fit leading-none {{ button_style }}{% unless button_style == 'text-link' %} rounded-full{% endunless %}"
+                    {% if block.settings.btn_url == blank %}
+                      aria-disabled="true"
+                    {% endif %}
+                  >
+                    {{- block.settings.btn_text -}}
+                  </a>
+                {% endif %}
+              </div>
+
+              {% comment %} Background Media {% endcomment %}
+              {% if block.settings.video != blank %}
+                {% comment %} Shopify-hosted Video {% endcomment %}
+                <div class="promotion-grid__video absolute top-0 left-0 w-full h-full z-20">
+                  {{
+                    block.settings.video
+                    | video_tag: autoplay: true, muted: true, loop: true, class: 'w-full h-full block object-cover'
+                  }}
+                </div>
+
+              {% elsif block.settings.youtube_video_url != blank %}
+                {% comment %} YouTube/Vimeo Embed {% endcomment %}
+                <div class="promotion-grid__video absolute top-0 left-0 w-full h-full z-20">
+                  <iframe
+                    src="https://www.youtube.com/embed/{{ video_id }}?{% if enable_youtube_video_autopay %}autoplay=1&controls=0{% endif %}&mute=1"
+                    class="w-full h-full block object-cover"
+                    frameborder="0"
+                    allow="autoplay; encrypted-media"
+                    allowfullscreen
+                    title="{{ block.settings.title | default: 'Promotional video' | escape }}"
+                  ></iframe>
+                </div>
+
+              {% else %}
+                {% comment %} Desktop Image {% endcomment %}
+                <div class="promotion-grid__image absolute top-0 left-0 w-full h-full hidden md:block">
+                  {% if block.settings.image != blank %}
+                    {% render 'image',
+                      image: block.settings.image,
+                      class: 'w-full h-full object-cover',
+                      text: shop.name,
+                      default_loading: 'lazy-loading'
+                    %}
+                  {% else %}
+                    {{ 'image' | placeholder_svg_tag }}
+                  {% endif %}
+                </div>
+
+                {% comment %} Mobile Image {% endcomment %}
+                <div class="promotion-grid__image absolute top-0 left-0 w-full h-full block md:hidden">
+                  {% if block.settings.mobile_image != blank %}
+                    {% render 'image',
+                      image: block.settings.mobile_image,
+                      class: 'w-full h-full object-cover',
+                      text: shop.name,
+                      default_loading: 'lazy-loading'
+                    %}
+                  {% else %}
+                    {{ 'image' | placeholder_svg_tag }}
+                  {% endif %}
+                </div>
+              {% endif %}
+
+              {% comment %} Full Card Link (if no button is present) {% endcomment %}
+              {% if block.settings.grid_url != blank %}
+                <a
+                  href="{{ block.settings.grid_url }}"
+                  {% if open_new_window_tab %}
+                    target="_blank"
+                    {% if is_external_link %}
+                      rel="noopener noreferrer"
+                    {% endif %}
+                  {% endif %}
+                  class="promotion-grid__url absolute top-0 left-0 w-full h-full block z-10"
+                  aria-label="{{ block.settings.title | default: 'View promotion' | escape }}"
+                ></a>
+              {% endif %}
+
+              {% comment %} Sale Badge {% endcomment %}
+              {% if block.settings.line_1 != blank
+                or block.settings.line_2 != blank
+                or block.settings.line_3 != blank
+              %}
+                <div
+                  class="promotion-gird__sale--badge {{ sale_badge_position }} absolute px-3 py-5 md:px-5 md:py-5 z-30 flex flex-col items-center"
+                  aria-label="Sale badge"
+                >
+                  {% if block.settings.line_1 != blank %}
+                    <span class="promotion-grid__badge--text line-1 font-normal uppercase leading-snug">
+                      {{- block.settings.line_1 -}}
+                    </span>
+                  {% endif %}
+                  {% if block.settings.line_2 != blank %}
+                    <span class="promotion-grid__badge--text line-2 font-normal uppercase leading-snug">
+                      {{- block.settings.line_2 -}}
+                    </span>
+                  {% endif %}
+                  {% if block.settings.line_3 != blank %}
+                    <span class="promotion-grid__badge--text line-3 font-normal leading-snug">
+                      {{- block.settings.line_3 -}}
+                    </span>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      {% comment %} Mobile Slider Wrapper - Closing {% endcomment %}
+      {% if enable_mobile_slider %}
+        </div>
+
+        {% comment %} Carousel Navigation Arrows {% endcomment %}
+        <div class="splide__arrows w-full absolute top-1/2 right-4 flex flex-col -translate-y-1/2 z-10 pointer-events-none">
+          <button
+            class="splide__arrow splide__arrow--prev relative bg-white pointer-events-auto rounded-full shadow p-2"
+            type="button"
+            aria-label="Go to previous slide"
+          >
+            <svg
+              focusable="false"
+              aria-hidden="true"
+              width="17"
+              height="14"
+              class="icon icon--nav-arrow-left icon--direction-aware"
+              viewBox="0 0 17 14"
+            >
+              <path d="M17 7H2M8 1L2 7l6 6" stroke="currentColor" stroke-width="2" fill="none"></path>
+            </svg>
+          </button>
+          <button
+            class="splide__arrow splide__arrow--next relative bg-white pointer-events-auto rounded-full shadow p-2"
+            type="button"
+            aria-label="Go to next slide"
+          >
+            <svg
+              focusable="false"
+              aria-hidden="true"
+              width="17"
+              height="14"
+              class="icon icon--nav-arrow-right icon--direction-aware"
+              viewBox="0 0 17 14"
+            >
+              <path d="M0 7h15M9 1l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none"></path>
+            </svg>
+          </button>
+        </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% comment %} ============================================================================ {% endcomment %}
+{% comment %} CAROUSEL INITIALIZATION SCRIPT {% endcomment %}
+{% comment %} ============================================================================ {% endcomment %}
+
+<script>
+  (function () {
+    'use strict';
+
+    var SELECTOR = '[data-promo-grid-splide]';
+    var mq = window.matchMedia('(max-width: 767px)');
+    var resizeTimer = null;
+
+    /**
+     * Ensure carousel is visible on desktop
+     */
+    function ensureVisible(el) {
+      if (!mq.matches) el.style.visibility = 'visible';
+    }
+
+    /**
+     * Initialize a single carousel instance
+     */
+    function initOne(el) {
+      if (!el) return;
+      ensureVisible(el);
+
+      // Destroy carousel on desktop
+      if (!mq.matches) {
+        if (el.__splide) {
+          el.__splide.destroy(true);
+          el.__splide = null;
+        }
+        return;
+      }
+
+      // Check if Splide is loaded
+      if (typeof Splide === 'undefined') {
+        console.warn('Splide carousel library is not loaded.');
+        return;
+      }
+
+      // Skip if already initialized
+      if (el.__splide) return;
+
+      el.style.visibility = '';
+
+      // Initialize Splide carousel
+      var splide = new Splide(el, {
+        type: 'slide',
+        perPage: 1,
+        perMove: 1,
+        gap: '1rem',
+        arrows: true,
+        pagination: false,
+        drag: true,
+        keyboard: 'global',
+        speed: 500,
+        ariaLabel: 'Promotional items carousel',
+      });
+
+      splide.mount();
+      el.__splide = splide;
+    }
+
+    /**
+     * Initialize all carousels in scope
+     */
+    function initAll(root) {
+      var scope = root && root.querySelectorAll ? root : document;
+      var els = scope.querySelectorAll(SELECTOR);
+      els.forEach(initOne);
+    }
+
+    /**
+     * Handle window resize with debounce
+     */
+    function onResize() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        initAll(document);
+      }, 200);
+    }
+
+    // Initialize on DOM ready
+    document.addEventListener('DOMContentLoaded', function () {
+      initAll(document);
+      window.addEventListener('resize', onResize);
+    });
+
+    // Re-initialize on Shopify theme editor events
+    document.addEventListener('shopify:section:load', function (e) {
+      initAll(e.target);
+    });
+
+    document.addEventListener('shopify:section:select', function (e) {
+      initAll(e.target);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Promotion grid",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "label": "Heading",
+      "id": "heading"
+    },
+    {
+      "type": "range",
+      "label": "Heading Size",
+      "id": "heading_size",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "unit": "rem",
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "label": "Heading position",
+      "id": "heading_position",
+      "options": [
+        {
+          "value": "start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Carousel"
+    },
+    {
+      "type": "checkbox",
+      "label": "Enable swipe on mobile",
+      "id": "enable_mobile_slider"
+    },
+    {
+      "type": "header",
+      "content": "Desktop layout"
+    },
+    {
+      "type": "range",
+      "label": "Number of columns",
+      "id": "row_numbers",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "label": "Block spacing",
+      "id": "spacing",
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "label": "Row height",
+      "id": "row_height",
+      "min": 300,
+      "max": 500,
+      "step": 10,
+      "default": 350
+    },
+    {
+      "type": "checkbox",
+      "label": "Keep block ratio on different screen width",
+      "id": "block_ratio",
+      "info": "Row height can not be used with this setting."
+    },
+    {
+      "type": "checkbox",
+      "label": "Show section divider",
+      "id": "section_divider"
+    },
+    {
+      "type": "checkbox",
+      "label": "Make section full width",
+      "id": "full_width"
+    },
+    {
+      "type": "checkbox",
+      "label": "Enable side padding",
+      "id": "enable_padding",
+      "info": "Add left and right padding when section is full-width",
+      "visible_if": "{{ section.settings.full_width == true }}"
+    },
+    {
+      "type": "range",
+      "label": "Top padding",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 26
+    },
+    {
+      "type": "range",
+      "label": "Bottom padding",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 26
+    },
+    {
+      "type": "header",
+      "content": "Mobile Layout"
+    },
+    {
+      "type": "radio",
+      "id": "number_of_grid_items_mobile",
+      "label": "Number of columns",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "range",
+      "label": "Block spacing",
+      "id": "grid_spacing_mobile",
+      "min": 0,
+      "max": 99,
+      "step": 1,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "label": "Row height",
+      "id": "row_height_mobile",
+      "min": 300,
+      "max": 500,
+      "step": 10,
+      "default": 350
+    },
+    {
+      "type": "range",
+      "label": "Top padding",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 26
+    },
+    {
+      "type": "range",
+      "label": "Bottom padding",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 26
+    },
+    {
+      "type": "header",
+      "content": "Colors (Light Theme)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading highlight",
+      "id": "primary_light_heading_highlight_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_light_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Text link",
+      "id": "primary_light_text_link_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "primary_light_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "primary_light_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "primary_light_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading highlight",
+      "id": "secondary_light_heading_highlight_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_light_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Text link",
+      "id": "secondary_light_text_link_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "secondary_light_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "secondary_light_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "secondary_light_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Colors (Dark Theme)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading highlight",
+      "id": "primary_dark_heading_highlight_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_dark_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Text link",
+      "id": "primary_dark_text_link_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "primary_dark_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "primary_dark_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "primary_dark_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading highlight",
+      "id": "secondary_dark_heading_highlight_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_dark_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Text link",
+      "id": "secondary_dark_text_link_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "secondary_dark_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "secondary_dark_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "secondary_dark_button_border_color"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "grid_item",
+      "name": "Grid item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "label": "Image",
+          "id": "image"
+        },
+        {
+          "type": "image_picker",
+          "label": "Mobile image",
+          "id": "mobile_image"
+        },
+        {
+          "type": "url",
+          "label": "Link",
+          "id": "grid_url"
+        },
+        {
+          "type": "checkbox",
+          "label": "Open this link in a new window",
+          "id": "open_new_window_tab"
+        },
+        {
+          "type": "video",
+          "label": "Video",
+          "id": "video"
+        },
+        {
+          "type": "header",
+          "content": "Or embed video from URL",
+          "info": "Shows when no Shopify-hosted video is selected."
+        },
+        {
+          "type": "video_url",
+          "label": "Video URL",
+          "id": "youtube_video_url",
+          "accept": ["youtube", "vimeo"]
+        },
+        {
+          "type": "checkbox",
+          "label": "Enable video autoplay",
+          "id": "enable_youtube_video_autopay",
+          "info": "Video will be muted when autoplay is on."
+        },
+        {
+          "type": "header",
+          "content": "Content settings"
+        },
+        {
+          "type": "image_picker",
+          "label": "Icon",
+          "id": "image_icon",
+          "info": "Use image as icon"
+        },
+        {
+          "type": "html",
+          "label": "Cutom icon",
+          "id": "icon",
+          "info": "Use custom icon (SVG code)"
+        },
+        {
+          "type": "range",
+          "id": "icon_size",
+          "label": "Icon size",
+          "min": 2,
+          "max": 7,
+          "step": 1,
+          "unit": "rem",
+          "default": 2
+        },
+        {
+          "type": "text",
+          "label": "Subtitle",
+          "id": "subtitle"
+        },
+        {
+          "type": "inline_richtext",
+          "label": "Title",
+          "id": "title"
+        },
+        {
+          "type": "range",
+          "label": "Title size",
+          "id": "title_size",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "unit": "rem",
+          "default": 1
+        },
+        {
+          "type": "richtext",
+          "label": "Description",
+          "id": "description"
+        },
+        {
+          "type": "text",
+          "label": "Button text",
+          "id": "btn_text"
+        },
+        {
+          "type": "url",
+          "label": "Button URl",
+          "id": "btn_url"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_new_tab",
+          "label": "Open this link in a new window"
+        },
+        {
+          "type": "select",
+          "label": "Button style",
+          "id": "btn_style",
+          "options": [
+            {
+              "value": "primary",
+              "label": "Primary"
+            },
+            {
+              "value": "secondary",
+              "label": "Secondary"
+            },
+            {
+              "value": "text-link",
+              "label": "Text link"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Overlay content"
+        },
+        {
+          "type": "select",
+          "label": "Overlay content position",
+          "id": "content_position",
+          "options": [
+            {
+              "value": "start",
+              "label": "Top"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "end",
+              "label": "Bottom"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "select",
+          "label": "Content alignment",
+          "id": "content_align",
+          "options": [
+            {
+              "value": "start",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "range",
+          "label": "Number of columns wide",
+          "info": "Only applies when a carousel is not used on mobile.",
+          "id": "columns_number",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "label": "Number of rows tall",
+          "info": "Only applies when a carousel is not used on mobile.",
+          "id": "row_number",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "default": 1
+        },
+        {
+          "type": "header",
+          "content": "Sale badge"
+        },
+        {
+          "type": "text",
+          "label": "Line 1",
+          "id": "line_1"
+        },
+        {
+          "type": "range",
+          "id": "size_line_1",
+          "label": "Line 1 font size",
+          "min": 10,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "type": "text",
+          "label": "Line 2",
+          "id": "line_2"
+        },
+        {
+          "type": "range",
+          "id": "size_line_2",
+          "label": "Line 2 font size",
+          "min": 16,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "default": 18
+        },
+        {
+          "type": "text",
+          "label": "Line 3",
+          "id": "line_3"
+        },
+        {
+          "type": "range",
+          "id": "size_line_3",
+          "label": "Line 3 font size",
+          "min": 8,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 10
+        },
+        {
+          "type": "select",
+          "label": "Sale badge position",
+          "id": "sale_badge_position",
+          "options": [
+            {
+              "value": "top-left",
+              "label": "Top left"
+            },
+            {
+              "value": "top-right",
+              "label": "Top right"
+            },
+            {
+              "value": "bottom-left",
+              "label": "Bottom left"
+            },
+            {
+              "value": "bottom-right",
+              "label": "Bottom right"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Badge colors (Light theme)"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "badge_light_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "secondary_light_text_color"
+        },
+        {
+          "type": "header",
+          "content": "Badge colors (Dark theme)"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "badge_dark_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "secondary_dark_text_color"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promotion grid"
+    }
+  ]
+}
+{% endschema %}

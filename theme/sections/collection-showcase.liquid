@@ -1,0 +1,934 @@
+{% comment %}
+  ============================================================================
+  COLLECTION SHOWCASE SECTION
+  ============================================================================
+
+  An interactive collection showcase with hover-activated tabs and media panels.
+  Displays up to 4 collections with custom images/videos and descriptions.
+
+  Key Features:
+  - Interactive hover/focus navigation between collections
+  - Responsive design (desktop grid, mobile stacked)
+  - Video support with automatic playback control
+  - Custom heading or fallback to collection title
+  - Light/dark mode theming support
+  - Animated panel transitions
+  - Customizable typography and spacing
+
+  Dependencies:
+  - Script: collection-showcase.js (tab switching and video control)
+  - Styles: collection-showcase.css
+
+  Related Files:
+  - src/scripts/collection-showcase.ts - TypeScript source
+  - src/styles/scss/sections/collection-showcase.scss - SCSS source
+
+  Accessibility:
+  - Semantic HTML (section, article, time elements)
+  - ARIA labels with unique section IDs
+  - Screen reader-only headings when visual heading is blank
+  - List semantics (role="list", role="listitem")
+  - Proper button elements (not nested in anchors)
+  - ARIA hidden for decorative elements
+  - Keyboard accessible navigation
+  - Dynamic ARIA state updates for panels
+
+  Layout:
+  - Desktop: 3-column grid (1 col list + 2 col content)
+  - Mobile: Stacked vertical layout with list only
+{% endcomment %}
+
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION - Media Aspect Ratio
+  ============================================================================
+{% endcomment %}
+
+{% liquid
+  assign first_block = section.blocks | first
+  assign media_aspect_ratio = 1.0
+
+  comment
+    Calculate aspect ratio from first block's media
+  endcomment
+  if first_block != blank
+    if first_block.settings.video != blank
+      assign media_aspect_ratio = first_block.settings.video.aspect_ratio
+    elsif first_block.settings.image != blank
+      assign media_aspect_ratio = first_block.settings.image.aspect_ratio
+    elsif first_block.settings.collection and first_block.settings.collection.image
+      assign media_aspect_ratio = first_block.settings.collection.image.aspect_ratio
+    endif
+  endif
+
+  comment
+    Ensure valid aspect ratio
+  endcomment
+  if media_aspect_ratio == 0 or media_aspect_ratio == blank
+    assign media_aspect_ratio = 1.0
+  endif
+
+  comment
+    Calculate padding-bottom percentage for aspect ratio technique
+  endcomment
+  assign media_padding_bottom = 100 | divided_by: media_aspect_ratio
+
+  comment
+    Clamp padding between 75% and 145% for reasonable dimensions
+  endcomment
+  if media_padding_bottom < 75
+    assign media_padding_bottom = 75
+  endif
+
+  if media_padding_bottom > 145
+    assign media_padding_bottom = 145
+  endif
+%}
+
+{% comment %}
+  ============================================================================
+  INLINE STYLES (Dynamic CSS Variables)
+  ============================================================================
+{% endcomment %}
+
+<style>
+  .collection-showcase-{{ section.id }} {
+    {% comment %} Media Aspect Ratio {% endcomment %}
+    --media-aspect-ratio: {{ media_aspect_ratio }};
+    --media-padding-bottom: {{ media_padding_bottom }}%;
+
+    {% comment %} Typography - Heading Sizes {% endcomment %}
+    {% if section.settings.min_heading_font_size != blank %}
+      --min-heading-font-size: {{ section.settings.min_heading_font_size | divided_by: 16.0 }}rem;
+    {% endif %}
+    {% if section.settings.max_heading_font_size != blank %}
+      --max-heading-font-size: {{ section.settings.max_heading_font_size | divided_by: 16.0 }}rem;
+    {% endif %}
+    {% if section.settings.min_collection_title_font_size != blank %}
+      --min-collection-title-font-size: {{ section.settings.min_collection_title_font_size | divided_by: 16.0 }}rem;
+    {% endif %}
+    {% if section.settings.max_collection_title_font_size != blank %}
+      --max-collection-title-font-size: {{ section.settings.max_collection_title_font_size | divided_by: 16.0 }}rem;
+    {% endif %}
+    {% if section.settings.min_collection_heading_font_size != blank %}
+      --min-collection-heading-font-size: {{ section.settings.min_collection_heading_font_size | divided_by: 16.0 }}rem;
+    {% endif %}
+    {% if section.settings.max_collection_heading_font_size != blank %}
+      --max-collection-heading-font-size: {{ section.settings.max_collection_heading_font_size | divided_by: 16.0 }}rem;
+    {% endif %}
+
+    {% comment %} Typography - Text Styles {% endcomment %}
+    {% if section.settings.heading_font_weight != blank %}
+      --heading-font-weight: {{ section.settings.heading_font_weight }};
+    {% endif %}
+    {% if section.settings.heading_line_height != blank %}
+      --heading-line-height: {{ section.settings.heading_line_height }};
+    {% endif %}
+    {% if section.settings.heading_text_transform != blank %}
+      --heading-text-transform: {{ section.settings.heading_text_transform }};
+    {% endif %}
+    {% if section.settings.body_font_weight != blank %}
+      --body-font-weight: {{ section.settings.body_font_weight }};
+    {% endif %}
+    {% if section.settings.body_line_height != blank %}
+      --body-line-height: {{ section.settings.body_line_height }};
+    {% endif %}
+    {% if section.settings.body_text_transform != blank %}
+      --body-text-transform: {{ section.settings.body_text_transform }};
+    {% endif %}
+
+    {% comment %} Primary Light Theme Colors {% endcomment %}
+    {% if section.settings.primary_light_background_color contains '#' %}
+      --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+    {% endif %}
+    {% if section.settings.primary_light_heading_color contains '#' %}
+      --primary-light-heading-color: {{ section.settings.primary_light_heading_color }};
+    {% endif %}
+    {% if section.settings.primary_light_heading_highlight_color contains '#' %}
+      --primary-light-heading-highlight-color: {{ section.settings.primary_light_heading_highlight_color }};
+    {% endif %}
+    {% if section.settings.primary_light_text_color contains '#' %}
+      --primary-light-text-color: {{ section.settings.primary_light_text_color }};
+    {% endif %}
+
+    {% comment %} Primary Dark Theme Colors {% endcomment %}
+    {% if section.settings.primary_dark_background_color contains '#' %}
+      --primary-dark-background-color: {{ section.settings.primary_dark_background_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_heading_color contains '#' %}
+      --primary-dark-heading-color: {{ section.settings.primary_dark_heading_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_heading_highlight_color contains '#' %}
+      --primary-dark-heading-highlight-color: {{ section.settings.primary_dark_heading_highlight_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_text_color contains '#' %}
+      --primary-dark-text-color: {{ section.settings.primary_dark_text_color }};
+    {% endif %}
+
+    {% comment %} Secondary Light Theme Colors {% endcomment %}
+    {% if section.settings.secondary_light_heading_color contains '#' %}
+      --secondary-light-heading-color: {{ section.settings.secondary_light_heading_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_text_color contains '#' %}
+      --secondary-light-text-color: {{ section.settings.secondary_light_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_button_background_color contains '#' %}
+      --secondary-light-button-background-color: {{ section.settings.secondary_light_button_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_button_text_color contains '#' %}
+      --secondary-light-button-text-color: {{ section.settings.secondary_light_button_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_button_border_color contains '#' %}
+      --secondary-light-button-border-color: {{ section.settings.secondary_light_button_border_color }};
+    {% endif %}
+
+    {% comment %} Secondary Dark Theme Colors {% endcomment %}
+    {% if section.settings.secondary_dark_heading_color contains '#' %}
+      --secondary-dark-heading-color: {{ section.settings.secondary_dark_heading_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_text_color contains '#' %}
+      --secondary-dark-text-color: {{ section.settings.secondary_dark_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_button_background_color contains '#' %}
+      --secondary-dark-button-background-color: {{ section.settings.secondary_dark_button_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_button_text_color contains '#' %}
+      --secondary-dark-button-text-color: {{ section.settings.secondary_dark_button_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_button_border_color contains '#' %}
+      --secondary-dark-button-border-color: {{ section.settings.secondary_dark_button_border_color }};
+    {% endif %}
+  }
+
+  {% comment %} Apply spacing and background {% endcomment %}
+  .collection-showcase-{{ section.id }} {
+    background-color: var(--primary-light-background-color);
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  {% comment %} Apply primary colors {% endcomment %}
+  .collection-showcase-{{ section.id }} .collection-showcase__heading {
+    font-size: clamp(var(--min-heading-font-size), 3.47vw, var(--max-heading-font-size));
+    font-family: var(--heading-font-family);
+    color: var(--primary-light-heading-color);
+    font-weight: var(--heading-font-weight);
+    line-height: var(--heading-line-height);
+    text-transform: var(--heading-text-transform);
+  }
+
+  .collection-showcase-{{ section.id }} .collection-showcase__subheading {
+    color: var(--primary-light-heading-highlight-color);
+  }
+
+  .collection-showcase-{{ section.id }} .collection-showcase__list-item {
+    color: var(--primary-light-text-color);
+  }
+
+  {% comment %} Apply secondary colors {% endcomment %}
+  .collection-showcase-{{ section.id }} .collection-showcase__content-heading {
+    color: var(--secondary-light-heading-color);
+  }
+
+  .collection-showcase-{{ section.id }} .collection-showcase__content-text {
+    color: var(--secondary-light-text-color);
+    font-size: clamp(0.875rem, 1vw, 1.25rem);
+    line-height: 1.4;
+  }
+
+  .collection-showcase-{{ section.id }} .collection-showcase__link {
+    background-color: var(--secondary-light-button-background-color);
+    color: var(--secondary-light-button-text-color);
+    border-color: var(--secondary-light-button-border-color);
+    font-size: clamp(0.875rem, 1.0625vw, 1.25rem);
+  }
+
+  {% comment %} Dark theme overrides {% endcomment %}
+  .dark-theme .collection-showcase-{{ section.id }} {
+    background-color: var(--primary-dark-background-color);
+  }
+
+  .dark-theme .collection-showcase-{{ section.id }} .collection-showcase__heading {
+    color: var(--primary-dark-heading-color);
+  }
+
+  .dark-theme .collection-showcase-{{ section.id }} .collection-showcase__subheading {
+    color: var(--primary-dark-heading-highlight-color);
+  }
+
+  .dark-theme .collection-showcase-{{ section.id }} .collection-showcase__list-item {
+    color: var(--primary-dark-text-color);
+  }
+
+  .dark-theme .collection-showcase-{{ section.id }} .collection-showcase__content-heading {
+    color: var(--secondary-dark-heading-color);
+  }
+
+  .dark-theme .collection-showcase-{{ section.id }} .collection-showcase__content-text {
+    color: var(--secondary-dark-text-color);
+  }
+
+  .dark-theme .collection-showcase-{{ section.id }} .collection-showcase__link {
+    background-color: var(--secondary-dark-button-background-color);
+    color: var(--secondary-dark-button-text-color);
+    border-color: var(--secondary-dark-button-border-color);
+  }
+
+  {% comment %} Mobile responsive padding {% endcomment %}
+  @media (max-width: 767px) {
+    .collection-showcase-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+</style>
+
+{% comment %}
+  ============================================================================
+  DEPENDENCIES
+  ============================================================================
+{% endcomment %}
+
+{{ 'collection-showcase.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+<section
+  class="collection-showcase collection-showcase-{{ section.id }} py-12"
+  data-collection-showcase-id="{{ section.id }}"
+  aria-labelledby="collection-showcase-heading-{{ section.id }}"
+>
+  <div
+    class="{% if section.settings.container == 'full' %}w-full px-4 lg:px-8 mx-auto{% else %}page-width{% endif %} collection-showcase__inner mx-auto"
+  >
+    {%- if section.blocks.size > 0 -%}
+      <div class="collection-showcase__grid grid md:gap-10 items-center lg:gap-14 md:grid-cols-3">
+        {% comment %}
+          ============================================================================
+          COLLECTION LIST (Left Column)
+          ============================================================================
+        {% endcomment %}
+        <div class="collection-showcase__list mb-6 md:mb-0 relative">
+          {% if section.settings.subheading != blank or section.settings.heading != blank %}
+            <header class="collection-showcase__header pb-6 md:pb-10 lg:pb-12">
+              {%- comment %} Subheading {% endcomment -%}
+              {%- if section.settings.subheading != blank -%}
+                <p class="collection-showcase__subheading tracking-22 text-xs uppercase mb-6 text-neutral-500">
+                  {{ section.settings.subheading }}
+                </p>
+              {%- endif -%}
+
+              {%- comment %} Visible or screen-reader-only heading {% endcomment -%}
+              {%- if section.settings.heading != blank -%}
+                <h2
+                  id="collection-showcase-heading-{{ section.id }}"
+                  class="collection-showcase__heading mb-3 font-semibold text-2xl md:text-3xl"
+                >
+                  {{ section.settings.heading }}
+                </h2>
+              {%- else -%}
+                <h2
+                  id="collection-showcase-heading-{{ section.id }}"
+                  class="sr-only"
+                >
+                  Collection Showcase
+                </h2>
+              {%- endif -%}
+            </header>
+          {% else %}
+            {%- comment %} Screen reader-only heading when no visual heading {% endcomment -%}
+            <h2
+              id="collection-showcase-heading-{{ section.id }}"
+              class="sr-only"
+            >
+              Collection Showcase
+            </h2>
+          {% endif %}
+
+          {%- comment %} Collection navigation list {% endcomment -%}
+          <ol
+            class="collection-showcase__list-items flex flex-col gap-6 md:gap-10 lg:gap-14"
+            role="list"
+          >
+            {%- for block in section.blocks -%}
+              <li
+                class="collection-showcase__list-item relative flex items-baseline gap-3 cursor-pointer{% if forloop.first %} is-active{% endif %}"
+                data-collection-showcase-trigger="{{ block.id }}"
+                {{ block.shopify_attributes }}
+                role="listitem"
+              >
+                {%- comment %} Index number {% endcomment -%}
+                <span class="collection-showcase__index text-sm" aria-hidden="true">
+                  {% if forloop.index < 10 %}0{% endif -%}
+                  {{- forloop.index }}.
+                </span>
+
+                {%- comment %} Collection link button {% endcomment -%}
+                <a
+                  href="{% if block.settings.collection %}{{ block.settings.collection.url }}{% else %}javascript:void(0);{% endif %}"
+                  class="collection-showcase__list-button uppercase relative text-left text-lg font-light cursor-pointer"
+                  {% unless block.settings.collection %}aria-disabled="true"{% endunless %}
+                >
+                  {% if block.settings.heading != blank %}
+                    {{ block.settings.heading }}
+                  {% elsif block.settings.collection %}
+                    {{ block.settings.collection.title }}
+                  {% else %}
+                    Collection title
+                  {% endif %}
+                  <span class="sr-only">- View collection details</span>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ol>
+        </div>
+
+        {% comment %}
+          ============================================================================
+          CONTENT PANELS (Right Column)
+          ============================================================================
+        {% endcomment %}
+        <div class="collection-showcase__detail relative md:col-span-2 space-y-6 grid-cols-2">
+          {%- for block in section.blocks -%}
+            <article
+              class="collection-showcase__panel m-0 hidden md:gap-10 lg:gap-14 md:grid-cols-2 items-center{% if forloop.first %} is-active{% endif %}"
+              data-collection-showcase-target="{{ block.id }}"
+              aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+            >
+              {% comment %}
+                ============================================================================
+                MEDIA (Image/Video)
+                ============================================================================
+              {% endcomment %}
+              <div class="collection-showcase__media mb-6 md:mb-0">
+                <div class="collection-showcase__media-inner relative overflow-hidden">
+                  <div class="collection-showcase__media-ratio w-full relative">
+                    {% if block.settings.video != blank %}
+                      {%- comment %} Video media {% endcomment -%}
+                      {{
+                        block.settings.video
+                        | video_tag:
+                          autoplay: false,
+                          loop: true,
+                          muted: true,
+                          controls: false,
+                          playsinline: true,
+                          class: 'w-full h-full object-cover'
+                      }}
+                    {% elsif block.settings.image %}
+                      {%- comment %} Custom image {% endcomment -%}
+                      {{
+                        block.settings.image
+                        | image_url: width: 800
+                        | image_tag:
+                          width: block.settings.image.width,
+                          height: block.settings.image.height,
+                          loading: 'lazy',
+                          class: 'w-full h-full object-cover ease-in duration-300 transform hover:scale-108'
+                      }}
+                    {% elsif block.settings.collection and block.settings.collection.image %}
+                      {%- comment %} Collection featured image {% endcomment -%}
+                      {{
+                        block.settings.collection.image
+                        | image_url: width: 800
+                        | image_tag:
+                          width: block.settings.collection.image.width,
+                          height: block.settings.collection.image.height,
+                          loading: 'lazy',
+                          class: 'w-full h-full object-cover'
+                      }}
+                    {% else %}
+                      {%- comment %} Placeholder icon {% endcomment -%}
+                      {% render 'icon-placeholder', index: forloop.index, block: block %}
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+
+              {% comment %}
+                ============================================================================
+                CONTENT (Heading, Text, CTA)
+                ============================================================================
+              {% endcomment %}
+              <div class="collection-showcase__content space-y-3">
+                {%- comment %} Subheading {% endcomment -%}
+                {% if block.settings.subheading != blank %}
+                  <p class="collection-showcase__content-heading italic font-extralight">
+                    {{ block.settings.subheading }}
+                  </p>
+                {% endif %}
+
+                {%- comment %} Description text {% endcomment -%}
+                <div class="collection-showcase__content-text leading-relaxed text-neutral-700">
+                  {% if block.settings.text != blank %}
+                    {{ block.settings.text }}
+                  {% elsif block.settings.collection and block.settings.collection.description != blank %}
+                    {{ block.settings.collection.description }}
+                  {% endif %}
+                </div>
+
+                {%- comment %} Call-to-action link {% endcomment -%}
+                {% if block.settings.collection %}
+                  <a
+                    href="{{ block.settings.collection.url }}"
+                    class="collection-showcase__link inline-flex items-center gap-2 uppercase mt-2 pt-3 pb-3 pl-8 pr-8"
+                  >
+                    {% if block.settings.link_label != blank %}
+                      {{ block.settings.link_label }}
+                    {% else %}
+                      Shop all items
+                    {% endif %}
+                    <span class="sr-only">from {{ block.settings.collection.title }}</span>
+                  </a>
+                {% endif %}
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% comment %}
+  ============================================================================
+  SCRIPT INITIALIZATION
+  ============================================================================
+{% endcomment %}
+
+<script>
+  {%- comment %} Initialize collection showcase after script loads {% endcomment -%}
+  document.addEventListener('DOMContentLoaded', function() {
+
+    if (typeof initializeCollectionShowcase === 'function') {
+      initializeCollectionShowcase('{{ section.id }}');
+    }
+  });
+</script>
+{{ 'collection-showcase.js' | asset_url | preload_tag: as: 'script' }}
+<script src="{{ 'collection-showcase.js' | asset_url }}" defer></script>
+
+{% comment %}
+  ============================================================================
+  SCHEMA
+  ============================================================================
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Collections showcase",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Container",
+      "default": "fixed",
+      "options": [
+        { "value": "fixed", "label": "Fixed width" },
+        { "value": "full", "label": "Full width" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Section header"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>hello</p>"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Customer favorites"
+    },
+    {
+      "type": "header",
+      "content": "Section Paddings"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Paddings"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "label": "Padding Top",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "label": "Padding Bottom",
+      "default": 72
+    },
+    {
+      "type": "header",
+      "content": "Mobile Paddings"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "label": "Padding Top",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "label": "Padding Bottom",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "label": "Heading font size Minimum",
+      "id": "min_heading_font_size",
+      "min": 16,
+      "max": 72,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "label": "Heading font size Maximum",
+      "id": "max_heading_font_size",
+      "min": 16,
+      "max": 72,
+      "step": 1,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "label": "Collection Titles font size Minimum",
+      "id": "min_collection_title_font_size",
+      "min": 16,
+      "max": 72,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "label": "Collection Titles font size Maximum",
+      "id": "max_collection_title_font_size",
+      "min": 16,
+      "max": 72,
+      "step": 1,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "label": "Collection Heading font size Minimum",
+      "id": "min_collection_heading_font_size",
+      "min": 16,
+      "max": 72,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "label": "Collection Heading font size Maximum",
+      "id": "max_collection_heading_font_size",
+      "min": 16,
+      "max": 72,
+      "step": 1,
+      "default": 56,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "label": "Heading font weight",
+      "id": "heading_font_weight",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 500
+    },
+    {
+      "type": "range",
+      "label": "Heading line height",
+      "id": "heading_line_height",
+      "min": 1,
+      "max": 2,
+      "step": 0.1,
+      "default": 1.3
+    },
+    {
+      "type": "select",
+      "label": "Heading text transform",
+      "id": "heading_text_transform",
+      "options": [
+        {
+          "label": "Default",
+          "value": "default"
+        },
+        {
+          "label": "Capitalize",
+          "value": "capitalize"
+        },
+        {
+          "label": "Uppercase",
+          "value": "uppercase"
+        },
+        {
+          "label": "lowercase",
+          "value": "lowercase"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "font_picker",
+      "label": "Body font family",
+      "id": "body_font_family",
+      "default": "poppins_i5"
+    },
+
+    {
+      "type": "range",
+      "label": "Body font weight",
+      "id": "body_font_weight",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 500
+    },
+    {
+      "type": "range",
+      "label": "Body line height",
+      "id": "body_line_height",
+      "min": 1,
+      "max": 2,
+      "step": 0.1,
+      "default": 1.3
+    },
+
+    {
+      "type": "header",
+      "content": "Colors (light Theme)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading highlight",
+      "id": "primary_light_heading_highlight_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_light_text_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_light_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "secondary_light_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "secondary_light_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "secondary_light_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Colors (Dark Theme)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading highlight",
+      "id": "primary_dark_heading_highlight_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_dark_text_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_dark_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "secondary_dark_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "secondary_dark_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "secondary_dark_button_border_color"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Recommended size: 533 px x 701 px"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Recommended size: 533 px x 701 px"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Active tops",
+          "info": "Leave blank to use the collection's title."
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "Subheading",
+          "default": "Your style, your happy place"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Discover the latest arrivals, solve your style dilemmas, and create the perfect outfit for any occasion—effortless fashion and lasting confidence start here.</p>"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Shop all items"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collections showcase",
+      "blocks": [
+        {
+          "type": "collection",
+          "settings": {
+            "heading": "Active tops",
+            "subheading": "Your style, your <em>happy place</em>",
+            "text": "<p>Discover the latest arrivals, solve your style dilemmas, and create the perfect outfit for any occasion—effortless fashion and lasting confidence start here.</p>"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "heading": "Working girl",
+            "subheading": "Where fashion <em>meets happiness</em>",
+            "text": "<p>Stay ahead of trends with expert-curated outfits, must-have essentials, and bold statement fashion finds designed to make you feel and look your absolute best.</p>"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "heading": "Classic",
+            "subheading": "Effortless style, <em>endless confidence</em>",
+            "text": "<p>From trendsetting pieces to wardrobe staples, we help you find looks you love while making style decisions easy, exciting, and truly stress-free every day.</p>"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "heading": "Biker shorts",
+            "subheading": "Perfectly curated <em>selection for you</em>",
+            "text": "<p>Unlock a world of fashion tailored to your unique style as you shop fresh arrivals, refine your wardrobe, and fully embrace confidence with every outfit choice.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

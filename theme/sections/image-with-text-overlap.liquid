@@ -1,0 +1,797 @@
+{% comment %}
+  ============================================================================
+  IMAGE WITH TEXT OVERLAP SECTION
+  ============================================================================
+
+  Displays an image with overlapping text content card.
+
+  Key Features:
+  - Flexible image positioning (left/right)
+  - Customizable image aspect ratios
+  - Optional video popup functionality
+  - Full color theming (light/dark modes)
+  - Responsive text content card
+  - Multiple text alignment options
+
+  Dependencies:
+  - Stylesheet: image-with-text-overlap.css (optional)
+
+  Related Files:
+  - src/styles/scss/sections/image-with-text-overlap.scss (if created)
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION & SETTINGS
+  ============================================================================
+{% endcomment %}
+
+{% liquid
+  assign page_width = section.settings.page_width
+%}
+
+{% comment %} Map image ratio to Tailwind aspect ratio classes {% endcomment %}
+{% case section.settings.image_ratio %}
+  {% when 'square' %}
+    {% assign image_class = 'ratio-square' %}
+  {% when 'portrait' %}
+    {% assign image_class = 'ratio-portrait' %}
+  {% when 'landscape' %}
+    {% assign image_class = 'ratio-landscape' %}
+  {% when 'wide' %}
+    {% assign image_class = 'ratio-wide' %}
+  {% when 'tall' %}
+    {% assign image_class = 'ratio-tall' %}
+  {% else %}
+    {% assign image_class = '' %}
+{% endcase %}
+
+{% comment %}
+  ============================================================================
+  INLINE STYLES
+  ============================================================================
+{% endcomment %}
+
+<style>
+  #id_{{ section.id }}.image-with-text-overlap {
+    /* --section-top-padding: {{ section.settings.section_top_padding }}px;
+    --section-bottom-padding: {{ section.settings.section_bottom_padding }}px;
+    --section-top-padding-mobile: {{ section.settings.section_top_padding_mobile }}px;
+    --section-bottom-padding-mobile: {{ section.settings.section_bottom_padding_mobile }}px; */
+    --border-radius: {{ section.settings.border_radius }}px;
+    --border-radius-mobile: {{ section.settings.border_radius_mobile }}px;
+  }
+  
+  #id_{{ section.id }} .image-with-text-overlap__content.semi-opaque {
+    opacity: 0.7;
+  }
+  #id_{{ section.id }} .image-with-text-overlap__content {
+    border-radius: clamp(
+      var(--border-radius-mobile),
+      calc(5vw + 1px),
+      var(--border-radius)
+    );
+  }
+  #id_{{ section.id }} .image-with-text-overlap__image-wrapper {
+    padding-bottom: 49%; /* default ratio fallback */
+    border-radius: clamp(
+      var(--border-radius-mobile),
+      calc(5vw + 1px),
+      var(--border-radius)
+    );
+  }
+
+  #id_{{ section.id }} .image-with-text-overlap__image-wrapper.ratio-square {
+    padding-bottom: 68%;
+    aspect-ratio: 1 / 1;
+  }
+  #id_{{ section.id }} .image-with-text-overlap__image-wrapper.ratio-portrait {
+    padding-bottom: 48%;
+  }
+  #id_{{ section.id }} .image-with-text-overlap__image-wrapper.ratio-landscape {
+    padding-bottom: 48%;
+  }
+  #id_{{ section.id }} .image-with-text-overlap__image-wrapper.ratio-wide {
+    padding-bottom: 40%;
+  }
+  #id_{{ section.id }} .image-with-text-overlap__image-wrapper.ratio-tall {
+    padding-bottom: unset;
+    height: 90dvh;
+  }
+  #id_{{ section.id }} .image-with-text-overlap__container.right {
+    flex-direction: row-reverse;
+  }
+  #id_{{ section.id }} .image-with-text-overlap__container.left .image-with-text-overlap__content {
+    right: 0;
+  }
+  #id_{{ section.id }} .image-with-text-overlap__container.right .image-with-text-overlap__content {
+    left: 0;
+  }
+  @media screen and (max-width: 767px) {
+    #id_{{ section.id }} .image-with-text-overlap__container.left,
+    #id_{{ section.id }} .image-with-text-overlap__container.right {
+      flex-direction:column;
+    }
+    #id_{{ section.id }} .image-with-text-overlap__image-wrapper {
+      padding-bottom: 100%; /* default ratio fallback */
+    }
+    #id_{{ section.id }} .image-with-text-overlap__image-wrapper.ratio-square {
+      padding-bottom: 88%;
+      aspect-ratio: 1 / 1;
+    }
+    #id_{{ section.id }} .image-with-text-overlap__image-wrapper.ratio-portrait {
+      padding-bottom: 88%;
+    }
+    #id_{{ section.id }} .image-with-text-overlap__image-wrapper.ratio-landscape {
+      padding-bottom: 90%;
+    }
+    #id_{{ section.id }} .image-with-text-overlap__image-wrapper.ratio-wide {
+      padding-bottom: 80%;
+    }
+    #id_{{ section.id }} .image-with-text-overlap__image-wrapper.ratio-tall {
+      padding-bottom: unset;
+      height: 90dvh;
+    }
+  }
+
+  {% comment %} Block-specific color theming {% endcomment %}
+  {% for block in section.blocks %}
+    {% if block.type == "image_block" %}
+      #id_{{ section.id }} .image-with-text-overlap__block#id_{{ block.id }} {
+        background-color: var(--primary-light-background-color);
+      --desktop-heading-font-size: {{ block.settings.desktop_heading_font_size }}px;
+      --mobile-heading-font-size: {{ block.settings.mobile_heading_font_size }}px;
+      --heading-font-weight: {{ block.settings.heading_font_weight }};
+      --heading-line-height: {{ block.settings.heading_line_height }};
+      --heading-text-transform: {{ block.settings.heading_text_transform }};
+      --column-top-gap: {{ block.settings.column_top_gap }}px;
+      --column-top-gap-mob: {{ block.settings.column_gap_top_mob }}px;
+      --column-bottom-gap: {{ block.settings.column_bottom_gap }}px;
+      --column-bottom-gap-mob: {{ block.settings.column_gap_bottom_mob }}px;
+      /* Primary Light Theme Colors */
+      {% if block.settings.primary_light_background_color contains "#" %}
+        --primary-light-background-color: {{ block.settings.primary_light_background_color }};
+      {% endif %}
+
+      /* Secondary Light Theme Colors */
+      {% if block.settings.secondary_light_background_color contains "#" %}
+        --secondary-light-background-color: {{ block.settings.secondary_light_background_color }};
+      {% endif %}
+      {% if block.settings.secondary_light_heading_color contains "#" %}
+        --secondary-light-heading-color: {{ block.settings.secondary_light_heading_color }};
+      {% endif %}
+      {% if block.settings.secondary_light_text_color contains "#" %}
+        --secondary-light-text-color: {{ block.settings.secondary_light_text_color }};
+      {% endif %}
+      {% if block.settings.secondary_light_button_background_color contains "#" %}
+        --secondary-light-button-background-color: {{ block.settings.secondary_light_button_background_color }};
+      {% endif %}
+      {% if block.settings.secondary_light_button_text_color contains "#" %}
+        --secondary-light-button-text-color: {{ block.settings.secondary_light_button_text_color }};
+      {% endif %}
+      {% if block.settings.secondary_light_button_border_color contains "#" %}
+        --secondary-light-button-border-color: {{ block.settings.secondary_light_button_border_color }};
+      {% endif %}
+
+      /* Primary Dark Theme Colors */
+      {% if block.settings.primary_dark_background_color contains "#" %}
+        --primary-dark-background-color: {{ block.settings.primary_dark_background_color }};
+      {% endif %}
+
+      /* Secondary Dark Theme Colors */
+      {% if block.settings.secondary_dark_background_color contains "#" %}
+        --secondary-dark-background-color: {{ block.settings.secondary_dark_background_color }};
+      {% endif %}
+      {% if block.settings.secondary_dark_heading_color contains "#" %}
+        --secondary-dark-heading-color: {{ block.settings.secondary_dark_heading_color }};
+      {% endif %}
+      {% if block.settings.secondary_dark_text_color contains "#" %}
+        --secondary-dark-text-color: {{ block.settings.secondary_dark_text_color }};
+      {% endif %}
+      {% if block.settings.secondary_dark_button_background_color contains "#" %}
+        --secondary-dark-button-background-color: {{ block.settings.secondary_dark_button_background_color }};
+      {% endif %}
+      {% if block.settings.secondary_dark_button_text_color contains "#" %}
+        --secondary-dark-button-text-color: {{ block.settings.secondary_dark_button_text_color }};
+      {% endif %}
+      {% if block.settings.secondary_dark_button_border_color contains "#" %}
+        --secondary-dark-button-border-color: {{ block.settings.secondary_dark_button_border_color }};
+      {% endif %}
+      /* Light Theme Application */
+        --transform-btn-text: {{ block.settings.transform_btn_text }}px;
+        --border-radius-btn: {{ block.settings.border_radius_btn }}px;
+      }
+      #id_{{ section.id }} .image-with-text-overlap__block {
+        padding-top: clamp(var(--column-top-gap-mob), calc(5vw + 1px), var(--column-top-gap));
+        padding-bottom: clamp( var(--column-bottom-gap-mob), calc(5vw + 1px), var(--column-bottom-gap));
+      }
+      #id_{{ section.id }} #id_{{ block.id }} .image-with-text-overlap__content {
+        background-color: var(--secondary-light-background-color);
+      }
+      #id_{{ section.id }} #id_{{ block.id }} .image-with-text-overlap__heading {
+        color: var(--secondary-light-heading-color);
+        font-size: clamp(
+          var(--mobile-heading-font-size),
+          calc(3vw + 1px),
+          var(--desktop-heading-font-size)
+        );
+        font-weight: var(--heading-font-weight);
+        line-height: var(--heading-line-height);
+        text-transform: var(--heading-text-transform);
+      }
+      #id_{{ section.id }} #id_{{ block.id }} .image-with-text-overlap__text {
+        color: var(--secondary-light-text-color);
+      }
+      #id_{{ section.id }} #id_{{ block.id }} .image-with-text-overlap__button {
+        color: var(--secondary-light-button-text-color);
+        text-transform: var(--transform-btn-text);
+        border-radius: var(--border-radius-btn);
+      }
+      #id_{{ section.id }} #id_{{ block.id }} .image-with-text-overlap__button.primary_btn {
+        background-color: var(--secondary-light-button-background-color);
+      }
+      #id_{{ section.id }} #id_{{ block.id }} .image-with-text-overlap__button.secondary_btn {
+        background-color: transparent;
+        border: 1px solid var(--secondary-light-button-border-color);
+      }
+      #id_{{ section.id }} #id_{{ block.id }} .image-with-text-overlap__button.tertiary_btn {
+        background: transparent;
+        text-decoration: underline;
+        font-weight: 400;
+        text-underline-offset: 3px;
+        padding: 0;
+      }
+      /* Dark Theme Overrides */
+      .dark-theme #id_{{ section.id }} #id_{{ block.id }} {
+        --primary-light-background-color: var(--primary-dark-background-color);
+      }
+      .dark-theme #id_{{ section.id }} #id_{{ block.id }} .image-with-text-overlap__content {
+        --secondary-light-background-color: var(--secondary-dark-background-color);
+      }
+      .dark-theme #id_{{ section.id }} #id_{{ block.id }} .image-with-text-overlap__heading {
+        --secondary-light-heading-color: var(--secondary-dark-heading-color);
+      }
+      .dark-theme #id_{{ section.id }} #id_{{ block.id }} .image-with-text-overlap__text {
+        --secondary-light-text-color: var(--secondary-dark-text-color);
+      }
+      .dark-theme #id_{{ section.id }} #id_{{ block.id }} .image-with-text-overlap__button.btn-primary {
+        --secondary-light-button-background-color: var(--secondary-dark-button-background-color);
+      }
+      .dark-theme #id_{{ section.id }} #id_{{ block.id }} .image-with-text-overlap__button.btn-secondary {
+        --secondary-light-button-border-color: var(--secondary-dark-button-border-color);
+      }
+      .dark-theme #id_{{ section.id }} #id_{{ block.id }} .image-with-text-overlap__button {
+        --secondary-light-button-text-color: var(--secondary-dark-button-text-color);
+      }
+    {% endif %}
+  {% endfor %}
+</style>
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+{{ "image-with-text-overlap.css" |  asset_url |  stylesheet_tag }}
+<section
+  id="id_{{ section.id }}"
+  class="image-with-text-overlap"
+  aria-label="Image with text content"
+>
+  <div class="image-with-text-overlap__wrapper">
+    <div class="image-with-text-overlap__grid flex flex-col">
+      {% for block in section.blocks %}
+        {% if block.type == 'image_block' %}
+          {% liquid
+            assign image_position = block.settings.image_position
+            assign text_alignment = block.settings.text_alignment
+            assign heading = block.settings.heading
+            assign button_type  = block.settings.button_type 
+          %}
+
+          {% comment %} Map text alignment to Tailwind class {% endcomment %}
+          {% case text_alignment %}
+            {% when 'center' %}
+              {% assign text_align_class = 'text-center' %}
+            {% when 'right' %}
+              {% assign text_align_class = 'text-right' %}
+            {% else %}
+              {% assign text_align_class = 'text-left' %}
+          {% endcase %}
+
+          <article class="image-with-text-overlap__block" id="id_{{ block.id }}">
+            <div class="{{ page_width }} relative">
+              <div class="image-with-text-overlap__container flex relative  w-full {{ image_position }} items-center gap-6">
+                {% comment %} Image Container {% endcomment %}
+                <div class="image-with-text-overlap__image-wrapper {{ image_class }} w-full h-full relative shadow-lg overflow-hidden">
+                  <div class="image-with-text-overlap__image absolute top-0 right-0 w-full h-full">
+                    {% if block.settings.image != blank %}
+                      {% render 'image',
+                        image: block.settings.image,
+                        class: 'w-full h-full object-cover block',
+                        alt: heading | default: 'Featured image'
+                      %}
+                    {% else %}
+                    {{ 'image' | placeholder_svg_tag: 'w-full h-full block' }}
+                    {% endif %}
+                    {% comment %} Video Play Button Overlay {% endcomment %}
+                    {% if block.settings.video != blank or block.settings.video_url != blank %}
+                      <button
+                        class="image-with-text-overlap__play-button absolute inset-0 flex items-center justify-center bg-black/40 hover:bg-black/50 transition cursor-pointer"
+                        data-video-url="{% if block.settings.video_url != blank %}{{ block.settings.video_url }}{% else %}{{ block.settings.video.sources[0].url }}{% endif %}"
+                        onclick="ImageWithTextOverlap.openVideoPopup(this)"
+                        aria-label="Play video{% if heading != blank %}: {{ heading }}{% endif %}"
+                      >
+                      {% render "play-btn" %}
+                      </button>
+                    {% endif %}
+                  </div>
+                </div>
+                {% assign text_opacity = block.settings.text_opacity %}
+                <div class="image-with-text-overlap__content {{ text_opacity }} md:absolute w-full lg:py-15 lg:px-12 md:py-8 md:px-8 py-6 px-6  shadow-md lg:top-1/2 lg:-translate-y-1/2 md:w-2/5 {{ text_align_class }}">
+                  {% if heading != blank %}
+                    <h2 class="image-with-text-overlap__heading sm:mb-3 mb-4">
+                      {{ heading }}
+                    </h2>
+                  {% endif %}
+
+                  {% if block.settings.text != blank %}
+                    <div class="image-with-text-overlap__text leading-tight sm:text-base text-lg sm:mb-5 mb-6">
+                      {{ block.settings.text }}
+                    </div>
+                  {% endif %}
+
+                  {% if block.settings.button_label != blank %}
+                    <a
+                      href="{{ block.settings.button_link }}"
+                      class="image-with-text-overlap__button {{ button_type }} px-4 py-2 md:px-5 md:py-2 sm:px-6 sm:py-3 tracking-wide inline-block font-normal transition text-lg"
+                      aria-label="{{ block.settings.button_label }}{% if heading != blank %} - {{ heading }}{% endif %}"
+                    >
+                      {{ block.settings.button_label }}
+                    </a>
+                  {% endif %}
+                </div>
+                  {% comment %} Video Popup Modal {% endcomment %}
+                  <div
+                    id="videoPopup_{{ block.id }}"
+                    class="image-with-text-overlap__video-popup fixed inset-0 bg-black/70 hidden items-center justify-center z-50"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Video player"
+                  >
+                    <div class="relative w-full mx-5 max-w-3xl">
+                      <button
+                        class="image-with-text-overlap__close-button absolute top-2 right-3 text-white text-3xl font-bold cursor-pointer hover:opacity-80 transition"
+                        onclick="ImageWithTextOverlap.closeVideoPopup('{{ block.id }}')"
+                        aria-label="Close video"
+                      >
+                        <span aria-hidden="true">×</span>
+                      </button>
+                      <div class="image-with-text-overlap__video-container aspect-video bg-black rounded-lg overflow-hidden">
+                        <iframe
+                          id="popupVideoFrame_{{ block.id }}"
+                          class="w-full h-full"
+                          src=""
+                          allowfullscreen
+                          title="Video player"
+                        ></iframe>
+                      </div>
+                    </div>
+                  </div>
+                {% comment %} Text Content Card {% endcomment %}
+              </div>
+            </div>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<script src="{{ 'image-with-text-overlap.js' | asset_url }}" defer></script>
+{% comment %}
+  ============================================================================
+  SCHEMA
+  ============================================================================
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Image with text overlap",
+  "settings": [
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        { "value": "square", "label": "Square (1:1)" },
+        { "value": "portrait", "label": "Portrait (3:4)" },
+        { "value": "landscape", "label": "Landscape (4:3)" },
+        { "value": "wide", "label": "Wide (16:9)" },
+        { "value": "tall", "label": "Tall (2:3)" },
+        { "value": "natural", "label": "Natural" }
+      ],
+      "default": "natural"
+    },
+    {
+      "type": "select",
+      "label": "Page Width",
+      "id": "page_width",
+      "default": "page-width",
+      "options": [
+        { "label": "Default (Page Width)", "value": "page-width" },
+        { "label": "Full Width", "value": "full-page-width" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Desktop Layout"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border Radius",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Mobile Layout"
+    },
+    {
+      "type": "range",
+      "id": "border_radius_mobile",
+      "label": "Border Radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "column_gap_mob",
+      "label": "Column gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Image Block",
+      "type": "image_block",
+      "settings": [
+        {
+          "label": "Image",
+          "type": "image_picker",
+          "id": "image"
+        },
+        {
+          "type": "header",
+          "content": "Pop-up video"
+        },
+        {
+          "type": "video",
+          "label": "Video",
+          "id": "video"
+        },
+        {
+          "type": "url",
+          "label": "External video URL",
+          "id": "video_url",
+          "info": "Supports YouTube and Vimeo."
+        },
+        {
+          "type": "header",
+          "content": "Image Position"
+        },
+        {
+          "type": "select",
+          "label": "Image Position",
+          "id": "image_position",
+          "default": "left",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "right", "label": "Right" }
+          ]
+        },
+        {
+          "type": "select",
+          "label": "Text alignment",
+          "id": "text_alignment",
+          "default": "left",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ]
+        },
+        {
+          "type": "text",
+          "label": "Heading",
+          "id": "heading",
+          "default": "Image with text"
+        },
+        {
+          "type": "range",
+          "label": "Heading desktop font size",
+          "id": "desktop_heading_font_size",
+          "min": 16,
+          "max": 80,
+          "step": 2,
+          "default": 32
+        },
+        {
+          "type": "range",
+          "label": "Heading mobile font size",
+          "id": "mobile_heading_font_size",
+          "min": 16,
+          "max": 80,
+          "step": 2,
+          "default": 22
+        },
+        {
+          "type": "range",
+          "label": "Heading font weight",
+          "id": "heading_font_weight",
+          "min": 100,
+          "max": 900,
+          "step": 100,
+          "default": 500
+        },
+        {
+          "type": "range",
+          "label": "Heading line height",
+          "id": "heading_line_height",
+          "min": 1,
+          "max": 2,
+          "step": 0.1,
+          "default": 1.3
+        },
+        {
+          "type": "select",
+          "label": "Heading text transform",
+          "id": "heading_text_transform",
+          "options": [
+              {
+                  "label": "Default",
+                  "value": "default"
+              },
+              {
+                  "label": "Capitalize",
+                  "value": "capitalize"
+              },
+              {
+                  "label": "Uppercase",
+                  "value": "uppercase"
+              },
+              {
+                  "label": "lowercase",
+                  "value": "lowercase"
+              }
+          ],
+          "default": "uppercase"
+        },
+        {
+          "type": "richtext",
+          "label": "Text",
+          "id": "text",
+          "default": "<p>Use this section to describe your product, collection, or story.</p>"
+        },
+        {
+          "type": "text",
+          "label": "Button label",
+          "id": "button_label",
+          "default": "Learn more"
+        },
+        {
+          "type": "url",
+          "label": "Button link",
+          "id": "button_link"
+        },
+        {
+          "type": "select",
+          "id": "btn_text_transform",
+          "label": "Button Text Transform",
+          "default": "unset",
+          "options": [
+            { "value": "unset", "label": "default" },
+            { "value": "uppercase", "label": "UPPERCASE" },
+            { "value": "lowercase", "label": "lowercase" },
+            { "value": "capitalize", "label": "Capitalize" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "button_type",
+          "label": "Button Style",
+          "default": "primary_btn",
+          "options": [
+            {
+              "value": "primary_btn",
+              "label": "Primary Button"
+            },
+            {
+              "value": "secondary_btn",
+              "label": "Secondary Button"
+            },
+            {
+              "value": "tertiary_btn",
+              "label": "Tertiary Button"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "border_radius_btn",
+          "label": "Border Radius",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 10
+        },
+        {
+          "type": "header",
+          "content": "Desktop Layout"
+        },
+        {
+          "type": "range",
+          "id": "column_top_gap",
+          "label": "Padding Top",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 30
+        },
+        {
+          "type": "range",
+          "id": "column_bottom_gap",
+          "label": "Padding Bottom",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 30
+        },
+        {
+          "type": "header",
+          "content": "Mobile Layout"
+        },
+        {
+          "type": "range",
+          "id": "column_gap_top_mob",
+          "label": "Padding Top",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 30
+        },
+        {
+          "type": "range",
+          "id": "column_gap_bottom_mob",
+          "label": "Padding Bottom",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 30
+        },
+        {
+          "type": "header",
+          "content": "Colors (Light Theme)"
+        },
+        {
+          "type": "header",
+          "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "primary_light_background_color"
+        },
+        {
+          "type": "header",
+          "content": "Secondary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "secondary_light_background_color"
+        },
+        {
+          "type": "select",
+          "id": "text_opacity",
+          "label": "Background Opacity",
+          "options": [
+            { "value": "opaque", "label": "Opaque (Solid)" },
+            { "value": "semi-opaque", "label": "Semi Transparent" }
+          ],
+          "default": "opaque"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "secondary_light_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "secondary_light_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "secondary_light_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "secondary_light_button_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "secondary_light_button_border_color"
+        },
+        {
+          "type": "header",
+          "content": "Colors (Dark Theme)"
+        },
+        {
+          "type": "header",
+          "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "primary_dark_background_color"
+        },
+        {
+          "type": "header",
+          "content": "Secondary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "secondary_dark_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "secondary_dark_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "secondary_dark_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "secondary_dark_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "secondary_dark_button_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "secondary_dark_button_border_color"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with text overlap"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,86 @@
+// ============================================================================
+// PRODUCT COMPARISON TABLE - SCSS
+// ============================================================================
+// Styles for the product-comparison-table section with interactive comparison
+// Uses BEM (Block–Element–Modifier) naming convention
+//
+// Block: .product-comparison-table
+// Elements: __bg, __section-bg, __text, __highlight, __line-border, __cell-bg,
+//           __btn-text, __btn-bg, __btn-hover-text, __btn-hover-bg
+// Modifiers: None
+// ============================================================================
+
+.product-comparison-table {
+  // ============================================================================
+  // Background and Color Utilities
+  // ============================================================================
+  &__bg {
+    background-color: var(--bg-color);
+  }
+
+  &__section-bg {
+    background-color: var(--section-background-color);
+  }
+
+  &__text {
+    color: var(--text-color);
+  }
+
+  &__highlight {
+    background-color: var(--highlight-color) !important;
+    transition: background-color 0.3s ease;
+  }
+
+  &__line-border {
+    background-color: var(--line-border);
+  }
+
+  &__cell-bg {
+    background-color: var(--cell-color);
+  }
+
+  // ============================================================================
+  // Button Styles
+  // ============================================================================
+  &__btn-text {
+    color: var(--btn-text-color);
+  }
+
+  &__btn-bg {
+    background-color: var(--btn-bg-color);
+  }
+
+  &__btn-hover-text {
+    &:hover {
+      color: var(--btn-hover-text-color);
+    }
+  }
+
+  &__btn-hover-bg {
+    &:hover {
+      background-color: var(--btn-hover-bg-color);
+    }
+  }
+
+  // ============================================================================
+  // Responsive Styles - Desktop
+  // ============================================================================
+  @media (min-width: 768px) {
+    .md\:product-comparison-table__cell-bg {
+      background-color: var(--cell-color);
+    }
+  }
+
+  // ============================================================================
+  // Responsive Styles - Mobile
+  // ============================================================================
+  @media (max-width: 767px) {
+    &__highlight-mobile {
+      background-color: var(--highlight-color);
+    }
+
+    &__line-border-mobile {
+      background-color: var(--line-border);
+    }
+  }
+}

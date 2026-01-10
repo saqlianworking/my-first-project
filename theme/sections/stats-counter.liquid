@@ -1,0 +1,1703 @@
+{% assign section_id = 'stats-counter-section-id-' | append: section.id %}
+
+<style>
+  .{{ section_id }} {
+    {% if section.settings.light_section_background_color != blank %}
+      --background-color: {{ section.settings.light_section_background_color }};
+    {% endif %}
+    padding-top: calc({{ section.settings.section_desktop_padding_top }} / 16 * 1rem);
+    padding-bottom: calc({{ section.settings.section_desktop_padding_bottom }} / 16 * 1rem);
+  }
+
+  {% if section.settings.dark_section_background_color != blank %}
+  .dark-theme .{{ section_id }} {
+    --background-color: {{ section.settings.dark_section_background_color }};
+  }
+  {% endif %}
+
+  .{{ section_id }} .subheading-wrapper {
+    max-width: calc({{ section.settings.subheading_width }} / 16 * 1rem);
+  }
+  .{{ section_id }} .stats-counter__header-contents.center {
+    text-align: center;
+    align-items: center;
+  }
+  .{{ section_id }} .stats-counter__header-contents.right {
+    text-align: right;
+    align-items: flex-end;
+  }
+  .{{ section_id }} .stats-counter__header-contents.left {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+   @media (max-width: 767px) {
+    .{{ section_id }} {
+      padding-top: calc({{ section.settings.section_mobile_padding_top }} / 16 * 1rem);
+      padding-bottom: calc({{ section.settings.section_mobile_padding_bottom }} / 16 * 1rem);
+    }
+    .{{ section_id }} .stats-counter__header-contents.mobile-center {
+      text-align: center;
+      align-items: center;
+    }
+    .{{ section_id }} .stats-counter__header-contents.mobile-right {
+      text-align: right;
+      align-items: flex-end;
+    }
+    .{{ section_id }} .stats-counter__header-contents.mobile-left {
+      text-align: left;
+      align-items: flex-start;
+    }
+  }
+</style>
+
+<style>
+  .{{ section_id }} {
+    --bg-overlay-opacity:{{ section.settings.overlay_opacity_bg }};
+    --background-overlay-color:{{ section.settings.overlay_color_bg }};
+  }
+
+  .{{ section_id }} .secondary {
+    /* Light Secondary */
+    {%- if section.settings.secondary_light_background_color != blank -%}
+      --background-color:{{ section.settings.secondary_light_background_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_light_text_color != blank -%}
+      --text-color: {{ section.settings.secondary_light_text_color }};
+    {%- endif -%}
+  }
+
+  .dark-theme .{{ section_id }} .secondary {
+    /* Dark Secondary */
+    {%- if section.settings.secondary_dark_background_color != blank -%}
+      --background-color: {{ section.settings.secondary_dark_background_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_dark_text_color != blank -%}
+      --text-color: {{ section.settings.secondary_dark_text_color }};
+    {%- endif -%}
+  }
+
+  {% if section.settings.show_card_shadow %}
+  .{{ section_id }} .stats-counter__item {
+      box-shadow: 0 0 1px 1px #000f1e03, 0 6px 8px #000f1e08, 0 2px 4px #000f1e03;
+    }
+  {% endif %}
+
+  {%- for block in section.blocks -%}
+  .block-id-{{ block.id }} {
+    --card-image-width:{{ block.settings.image_width }}%;
+    --gradient-counter-color:{{block.settings.color_gradient_text}};
+    --stat-description-size:{{ block.settings.stat_description_size }}px;
+  }
+  .block-id-{{ block.id }} .stats-counter__sub-heading {
+    font-size: clamp(1rem, 2.5vw, var(--subheading-size));
+  }
+  .block-id-{{ block.id }} .stats-counter__image.landscape-4-3 {
+    aspect-ratio: 4 / 3;
+  }
+  .block-id-{{ block.id }} .stats-counter__image.landscape-16-9 {
+    aspect-ratio: 16 / 9;
+  }
+  .block-id-{{ block.id }} .stats-counter__image.landscape-4-5 {
+    aspect-ratio: 4 / 5;
+  }
+  .block-id-{{ block.id }} .stats-counter__image.landscape-2-3 {
+    aspect-ratio: 2 / 3;
+  }
+  .block-id-{{ block.id }} .stats-counter__digit {
+    height: 1em;
+  }
+  {%- if block.settings.color_gradient_text != blank and block.settings.color_gradient_text != '' -%}
+    .block-id-{{ block.id }} .stats-counter__counter-text {
+      background: var(--gradient-counter-color);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      line-height:1;
+    }
+    .block-id-{{ block.id }} .stats-counter__sequence {
+      background: var(--gradient-counter-color);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      transition-property: transform;
+      transition-duration: 1000ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 0, 0);
+    }
+  {%- else -%}
+    .block-id-{{ block.id }} .stats-counter__counter-text {
+      background: unset;
+      color:var(--secondary-light-heading-color);
+      -webkit-text-fill-color: unset;
+    }
+    .block-id-{{ block.id }} .stats-counter__sequence {
+      background: unset;
+      color:var(--secondary-light-heading-color);
+      -webkit-text-fill-color: unset;
+    }
+  {%- endif -%}
+  .block-id-{{ block.id }} .stats-counter__icon {
+    --stats-counter-icon-width: {{ block.settings.stats_counter_width_icon }}rem;
+    {%- unless block.settings.stats_counter_icon == 'none' -%}
+      {%- if block.settings.stats_counter_icon_background_color contains '#' -%}
+        --stats-counter-background-color: {{ block.settings.stats_counter_icon_background_color }};
+      {%- endif -%}
+    {%- endunless -%}
+  }
+  {%- if block.settings.stats_counter_svg_color contains '#' -%}
+    .block-id-{{ block.id }} .stats-counter__icon svg {
+      --stats-counter-icon-color: {{ block.settings.stats_counter_svg_color }};
+    }
+    .block-id-{{ block.id }} .stats-counter__icon svg {
+      color : var(--stats-counter-icon-color);
+    }
+  {%- endif -%}
+  {%- endfor -%}
+</style>
+
+{{ 'stats-counter.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION & SETTINGS
+  ============================================================================
+{% endcomment %}
+
+{%- liquid
+  assign section_border = section.settings.section_border
+  assign section_heading_tag = section.settings.section_heading_tag
+  assign caption_style = section.settings.caption_style
+  assign content_alignment_vertical = section.settings.content_alignment_vertical
+  assign content_alignment = section.settings.content_alignment
+  assign stat_style = section.settings.stat_style
+  assign show_animation = section.settings.animate_numbers
+  assign stats_heading_style = section.settings.stats_heading_style
+
+  comment
+    Map section border to Tailwind classes
+  endcomment
+  case section_border
+    when 'border_off'
+      assign section_border_class = 'border-none'
+    when 'border_top'
+      assign section_border_class = 'border-t'
+    when 'border_bottom'
+      assign section_border_class = 'border-b'
+    when 'border_both'
+      assign section_border_class = 'border-y'
+  endcase
+
+  comment
+    Map section heading tag
+  endcomment
+  case section_heading_tag
+    when 'h1'
+      assign section_heading_tag = 'h1'
+    when 'h2'
+      assign section_heading_tag = 'h2'
+    when 'h3'
+      assign section_heading_tag = 'h3'
+  endcase
+
+  comment
+    Map caption style to CSS text-transform
+  endcomment
+  case caption_style
+    when 'standard'
+      assign caption_style_class = 'initial'
+    when 'subtitle'
+      assign caption_style_class = 'capitalize'
+    when 'uppercase'
+      assign caption_style_class = 'uppercase'
+  endcase
+
+  comment
+    Map content alignment vertical to Tailwind classes
+  endcomment
+  case content_alignment_vertical
+    when 'middle'
+      assign content_alignment_vertical_class = 'justify-center'
+    when 'top'
+      assign content_alignment_vertical_class = 'justify-start'
+    when 'bottom'
+      assign content_alignment_vertical_class = 'justify-end'
+  endcase
+
+  comment
+    Map content alignment to Tailwind classes
+  endcomment
+  case content_alignment
+    when 'left'
+      assign content_alignment_class = 'text-left items-start'
+    when 'center'
+      assign content_alignment_class = 'text-center items-center'
+    when 'right'
+      assign content_alignment_class = 'text-right items-end'
+  endcase
+-%}
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+<div
+  class="stats-counter relative {{ section_border_class }} {{ section_id }} primary"
+  js-stats-counter-sec
+  role="region"
+>
+  <div class="page-width">
+    {% comment %} Background image with overlay {% endcomment %}
+    <div class="stats-counter__background-image max-w-full absolute size-full top-0 left-0">
+      <div
+        class="stats-counter__background-overlay absolute top-0 left-0 size-full max-w-full"
+        aria-hidden="true"
+      ></div>
+      {%- if section.settings.background_image != blank -%}
+        {%
+          render 'image',
+          image: section.settings.background_image,
+          class: 'size-full object-cover',
+          alt: section.settings.background_image.alt | default: 'Background decoration'
+        %}
+      {%- endif -%}
+    </div>
+
+    <div class="stats-counter__wrapper relative">
+      {% if section.settings.heading or section.settings.subheading or section.settings.button_label %}
+        <div class="flex flex-col mb-4">
+          <div class="stats-counter__header-contents flex flex-col {{ section.settings.mobile_header_alignment }} {{ section.settings.desktop_header_alignment }}">
+            {% render 'heading',
+              heading_tag: section.settings.heading_tag,
+              heading_text: section.settings.heading,
+              desktop_margin_bottom: section.settings.desktop_heading_margin_bottom,
+              mobile_margin_bottom: section.settings.mobile_heading_margin_bottom,
+              desktop_font_size: section.settings.desktop_heading_font_size,
+              mobile_font_size: section.settings.mobile_heading_font_size,
+              light_color: section.settings.light_heading_color,
+              dark_color: section.settings.dark_heading_color,
+              light_highlights_color: section.settings.light_highlights_heading_color,
+              dark_highlights_color: section.settings.dark_highlights_heading_color,
+              section_id: section_id
+            %}
+
+            <div class="subheading-wrapper">
+              {% render 'heading',
+                heading_tag: section.settings.subheading_tag,
+                heading_text: section.settings.subheading,
+                desktop_margin_bottom: section.settings.desktop_subheading_margin_bottom,
+                mobile_margin_bottom: section.settings.mobile_subheading_margin_bottom,
+                desktop_font_size: section.settings.desktop_subheading_font_size,
+                mobile_font_size: section.settings.mobile_subheading_font_size,
+                light_color: section.settings.light_subheading_color,
+                dark_color: section.settings.dark_subheading_color,
+                section_id: section_id,
+                unique_class: 'subheading-1'
+              %}
+            </div>
+
+            {% render 'default-button',
+              label: section.settings.button_label,
+              link: section.settings.button_link,
+              size: section.settings.button_size,
+              style: section.settings.button_style,
+              open_in_new_tab: section.settings.open_in_new_tab,
+              class: section.id
+            %}
+          </div>
+        </div>
+      {% endif %}
+
+      {% comment %} Stats grid {% endcomment %}
+      <div class="stats-counter__grid">
+        <div class="stats-counter__grid-inner grid grid-cols-{{ section.settings.mobile_grid_column }} md:grid-cols-2 lg:grid-cols-{{ section.settings.grid_column }}">
+          {%- for block in section.blocks -%}
+            {% render 'stats-counter-card',
+              block: block,
+              stat_style: stat_style,
+              show_animation: show_animation,
+              stats_heading_style: stats_heading_style,
+              caption_style_class: caption_style_class,
+              content_alignment_vertical_class: content_alignment_vertical_class,
+              content_alignment_class: content_alignment_class
+            %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% comment %}
+  ============================================================================
+  JAVASCRIPT
+  ============================================================================
+{% endcomment %}
+
+<script>
+  (function () {
+    'use strict';
+
+    /**
+     * Initialize stats counter animation on scroll
+     */
+    function initStatsCounter() {
+      const statsCounterSec = document.querySelector('[js-stats-counter-sec]');
+
+      if (!statsCounterSec) {
+        return;
+      }
+
+      const counters = statsCounterSec.querySelectorAll('[js-number-counter]');
+
+      if (counters.length === 0) {
+        return;
+      }
+
+      // Check for IntersectionObserver support
+      if (!('IntersectionObserver' in window)) {
+        console.warn('IntersectionObserver not supported. Stats animation disabled.');
+        return;
+      }
+
+      /**
+       * Animate counter digits when they enter viewport
+       */
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const digits = entry.target.querySelectorAll('[js-stats-counter-digit]');
+
+              digits.forEach(digit => {
+                const value = parseInt(digit.dataset.counterValue, 10);
+                const seq = digit.querySelector('[js-stats-counter-sequence]');
+
+                if (seq && !isNaN(value)) {
+                  // Animate to the target digit
+                  seq.style.transform = `translate3d(0, -${value * 10}%, 0)`;
+                }
+              });
+            }
+
+            // Reset counter when it leaves viewport
+            if (!entry.isIntersecting) {
+              const seqs = entry.target.querySelectorAll('[js-stats-counter-sequence]');
+              seqs.forEach(seq => {
+                seq.style.transform = 'translate3d(0, 0, 0)';
+              });
+            }
+          });
+        },
+        {
+          threshold: 0.5,
+          rootMargin: '0px',
+        }
+      );
+      // Observe all counters
+      counters.forEach(counter => {
+        observer.observe(counter);
+      });
+
+      const animatedContainers = statsCounterSec.querySelectorAll('[js-animation-words]');
+
+      animatedContainers.forEach(container => {
+        const animationWords = container.querySelectorAll('[js-animation-word]');
+        if (!animationWords.length) return;
+
+        let currentIndex = 0;
+
+        // Set initial positions
+        animationWords.forEach((word, i) => {
+          word.style.transform = `translateY(-100%)`;
+          word.style.transition = 'transform 0.5s ease, opacity 0.5s ease';
+          word.style.opacity = i === 0 ? '1' : '0';
+          if (i === 0) word.classList.add('active');
+        });
+
+        function showNextWord() {
+          const prevIndex = currentIndex;
+          currentIndex = (currentIndex + 1) % animationWords.length;
+
+          animationWords[prevIndex].style.transform = 'translateY(100%)';
+          animationWords[prevIndex].style.opacity = '0';
+          animationWords[prevIndex].classList.remove('active');
+
+          animationWords[currentIndex].style.transform = 'translateY(0%)';
+          animationWords[currentIndex].style.opacity = '1';
+          animationWords[currentIndex].classList.add('active');
+        }
+
+        // Animate every 1.5s
+        setInterval(showNextWord, 1500);
+      });
+    }
+
+    // Initialize when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initStatsCounter);
+    } else {
+      initStatsCounter();
+    }
+  })();
+</script>
+
+{% comment %}
+  ============================================================================
+  SCHEMA
+  ============================================================================
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Stats counter",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_desktop_padding_top",
+      "label": "Desktop padding top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_desktop_padding_bottom",
+      "label": "Desktop padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_mobile_padding_top",
+      "label": "Mobile padding top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_mobile_padding_bottom",
+      "label": "Mobile padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 40
+    },
+    {
+      "type": "color",
+      "id": "light_section_background_color",
+      "label": "Background color (Light mode)"
+    },
+    {
+      "type": "color",
+      "id": "dark_section_background_color",
+      "label": "Background color (Dark mode)"
+    },
+    {
+      "type": "header",
+      "content": "Heading Settings"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Wrap your text between [] to add heading highlights. E.g: Adding [marker] will underline [highlight] text."
+    },
+    {
+      "type": "range",
+      "id": "desktop_heading_font_size",
+      "label": "Desktop heading size",
+      "min": 50,
+      "max": 250,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_font_size",
+      "label": "Mobile heading size",
+      "min": 50,
+      "max": 200,
+      "step": 5,
+      "unit": "%",
+      "default": 80
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading tag",
+      "options": [
+        {
+          "label": "H1",
+          "value": "h1"
+        },
+        {
+          "label": "H2",
+          "value": "h2"
+        },
+        {
+          "label": "H3",
+          "value": "h3"
+        },
+        {
+          "label": "H4",
+          "value": "h4"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "range",
+      "id": "desktop_heading_margin_bottom",
+      "label": "Desktop heading margin bottom",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_margin_bottom",
+      "label": "Mobile heading margin bottom",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "light_heading_color",
+      "label": "Heading Color (Light Mode)"
+    },
+    {
+      "type": "color",
+      "id": "dark_heading_color",
+      "label": "Heading Color (Dark Mode)"
+    },
+    {
+      "type": "color",
+      "id": "light_highlights_heading_color",
+      "label": "Highlights Heading Color (Light Mode)"
+    },
+    {
+      "type": "color",
+      "id": "dark_highlights_heading_color",
+      "label": "Highlights Heading Color (Dark Mode)"
+    },
+
+    {
+      "type": "header",
+      "content": "Subheading Settings"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "range",
+      "id": "subheading_width",
+      "label": "subheading width",
+      "min": 400,
+      "max": 1000,
+      "step": 20,
+      "unit": "px",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "desktop_subheading_font_size",
+      "label": "Desktop subheading font size",
+      "min": 50,
+      "max": 200,
+      "step": 2,
+      "unit": "%",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "mobile_subheading_font_size",
+      "label": "Mobile subheading font size",
+      "min": 50,
+      "max": 150,
+      "step": 1,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "select",
+      "id": "subheading_tag",
+      "label": "Subheading tag",
+      "options": [
+        {
+          "label": "H2",
+          "value": "h2"
+        },
+        {
+          "label": "H3",
+          "value": "h3"
+        },
+        {
+          "label": "H4",
+          "value": "h4"
+        },
+        {
+          "label": "P",
+          "value": "p"
+        }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "range",
+      "id": "desktop_subheading_margin_bottom",
+      "label": "Desktop Subheading Margin Bottom",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "mobile_subheading_margin_bottom",
+      "label": "Mobile Subheading Margin Bottom",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "subheading_light_color",
+      "label": "Subheading Color (Light Mode)"
+    },
+    {
+      "type": "color",
+      "id": "subheading_dark_color",
+      "label": "Subheading Color (Dark Mode)"
+    },
+    {
+      "type": "header",
+      "content": "Button settings"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "Button Size",
+      "options": [
+        {
+          "label": "2XS",
+          "value": "XXS"
+        },
+        {
+          "label": "XS",
+          "value": "XS"
+        },
+        {
+          "label": "S",
+          "value": "S"
+        },
+        {
+          "label": "M",
+          "value": "M"
+        },
+        {
+          "label": "L",
+          "value": "L"
+        },
+        {
+          "label": "XL",
+          "value": "XL"
+        },
+        {
+          "label": "2XL",
+          "value": "XXL"
+        }
+      ],
+      "default": "M"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        {
+          "label": "Primary",
+          "value": "primary"
+        },
+        {
+          "label": "Secondary",
+          "value": "secondary"
+        },
+        {
+          "label": "Text link",
+          "value": "text_link"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_in_new_tab",
+      "label": "Open this link in a new window",
+      "default": false
+    },
+
+    {
+      "type": "checkbox",
+      "label": "Animate numbers",
+      "id": "animate_numbers",
+      "default": true
+    },
+    {
+      "type": "select",
+      "label": "Caption style",
+      "id": "caption_style",
+      "options": [
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "subtitle",
+          "label": "Subtitle"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "select",
+      "label": "Stat style",
+      "id": "stat_style",
+      "options": [
+        {
+          "value": "body",
+          "label": "Body"
+        },
+        {
+          "value": "heading",
+          "label": "Heading"
+        }
+      ],
+      "default": "body"
+    },
+    {
+      "type": "select",
+      "label": "Stats heading style",
+      "id": "stats_heading_style",
+      "options": [
+        {
+          "value": "body",
+          "label": "Body"
+        },
+        {
+          "value": "heading",
+          "label": "Heading"
+        }
+      ],
+      "default": "body"
+    },
+    {
+      "type": "select",
+      "label": "Stat size",
+      "id": "stat_size",
+      "options": [
+        {
+          "value": "xs",
+          "label": "XS"
+        },
+        {
+          "value": "s",
+          "label": "S"
+        },
+        {
+          "value": "m",
+          "label": "M"
+        },
+        {
+          "value": "l",
+          "label": "L"
+        },
+        {
+          "value": "xl",
+          "label": "XL"
+        },
+        {
+          "value": "2xl",
+          "label": "2XL"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ],
+      "default": "custom"
+    },
+    {
+      "type": "header",
+      "content": "Cards layout"
+    },
+    {
+      "type": "select",
+      "label": "Text alignment",
+      "id": "content_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "label": "Content vertical alignment",
+      "id": "content_alignment_vertical",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "middle",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "label": "Gap between stats on desktop (column)",
+      "id": "desktop_gap",
+      "min": 4,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "label": "Gap between stats on desktop (row)",
+      "id": "row_desktop_gap",
+      "min": 4,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "label": "Gap between stats on mobile (column)",
+      "id": "gap_mobile",
+      "min": 4,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "label": "Gap between stats on mobile (row)",
+      "id": "row_gap_mobile",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Grid"
+    },
+    {
+      "type": "select",
+      "id": "grid_column",
+      "label": "Desktop number of columns",
+      "options": [
+        {
+          "label": "Three",
+          "value": "3"
+        },
+        {
+          "label": "Four",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_grid_column",
+      "label": "Mobile number of columns",
+      "options": [
+        {
+          "label": "One",
+          "value": "1"
+        },
+        {
+          "label": "Two",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "label": "Background image",
+      "id": "background_image",
+      "info": "2500 x 1000 pixels jpg recommended."
+    },
+    {
+      "type": "color",
+      "label": "Background Overlay color",
+      "id": "overlay_color_bg",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "label": "Overlay opacity",
+      "id": "overlay_opacity_bg",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Header layout"
+    },
+    {
+      "type": "select",
+      "label": "Desktop header alignment",
+      "id": "desktop_header_alignment",
+      "options": [
+        {
+          "label": "Left",
+          "value": "left"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Right",
+          "value": "right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "label": "Mobile header alignment",
+      "id": "mobile_header_alignment",
+      "options": [
+        {
+          "label": "Left",
+          "value": "mobile-left"
+        },
+        {
+          "label": "Center",
+          "value": "mobile-center"
+        },
+        {
+          "label": "Right",
+          "value": "mobile-right"
+        }
+      ],
+      "default": "mobile-center"
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "header",
+      "content": "View more"
+    },
+    {
+      "type": "url",
+      "label": "View more link",
+      "id": "view_more_link"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "checkbox",
+      "label": "Show card shadow",
+      "id": "show_card_shadow",
+      "default": false
+    },
+    {
+      "type": "select",
+      "label": "Line separator",
+      "id": "section_border",
+      "options": [
+        {
+          "value": "border_off",
+          "label": "Off"
+        },
+        {
+          "value": "border_top",
+          "label": "Top"
+        },
+        {
+          "value": "border_bottom",
+          "label": "Bottom"
+        },
+        {
+          "value": "border_both",
+          "label": "Both"
+        }
+      ],
+      "default": "border_off"
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "select",
+      "label": "Heading tag",
+      "id": "section_heading_tag",
+      "info": "For SEO purposes, there should only be one H1 tag on the page.",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "header",
+      "content": "Colors (Light Theme)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_light_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Link",
+      "id": "primary_light_button_text_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_light_background_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_light_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "secondary_light_button_background_color",
+      "default": "#d1e287c3"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "secondary_light_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "secondary_light_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Colors (Dark Theme)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_dark_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Link",
+      "id": "primary_dark_button_text_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_dark_background_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_dark_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "secondary_dark_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "secondary_dark_button_background_color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "secondary_dark_button_border_color",
+      "default": "#000000"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Stat counter",
+      "type": "stat_counter",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Stat"
+        },
+        {
+          "type": "text",
+          "label": "Caption",
+          "id": "stat_caption"
+        },
+        {
+          "type": "text",
+          "label": "Stat counter",
+          "id": "stat_counter"
+        },
+        {
+          "type": "inline_richtext",
+          "label": "Subheading",
+          "id": "stat_subheading",
+          "info": "To animate between words enter them in the format: 'We deliver exceptional [products|service|value]'. Ensure [ | and ] characters aren't bold or italic. Keep animated words short and similar in length."
+        },
+        {
+          "type": "header",
+          "content": "Stat appearance"
+        },
+        {
+          "type": "range",
+          "label": "Subheading size",
+          "id": "subheading_size",
+          "min": 14,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": 18
+        },
+        {
+          "type": "select",
+          "label": "Subheading style",
+          "id": "subheading_style",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "subtitle",
+              "label": "Subtitle"
+            },
+            {
+              "value": "uppercase",
+              "label": "Uppercase"
+            }
+          ],
+          "default": "standard"
+        },
+        {
+          "type": "color",
+          "label": "Stat color",
+          "id": "stat_counter_color"
+        },
+        {
+          "type": "color_background",
+          "label": "Text gradient",
+          "id": "color_gradient_text",
+          "info": "Replaces the stat color."
+        },
+        {
+          "type": "header",
+          "content": "Icon"
+        },
+        {
+          "type": "select",
+          "label": "Icon",
+          "id": "stats_counter_icon_name",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "icon-brush",
+              "label": "Clothes & Beauty / Brush"
+            },
+            {
+              "value": "icon-dryer",
+              "label": "Clothes & Beauty / Dryer"
+            },
+            {
+              "value": "icon-footsteps",
+              "label": "Clothes & Beauty / Footsteps"
+            },
+            {
+              "value": "icon-glasses",
+              "label": "Clothes & Beauty / Glasses"
+            },
+            {
+              "value": "icon-iron",
+              "label": "Clothes & Beauty / Iron"
+            },
+            {
+              "value": "icon-leather",
+              "label": "Clothes & Beauty / Leather"
+            },
+            {
+              "value": "icon-lipstick",
+              "label": "Clothes & Beauty / Lipstick"
+            },
+            {
+              "value": "icon-pants",
+              "label": "Clothes & Beauty / Pants"
+            },
+            {
+              "value": "icon-perfume",
+              "label": "Clothes & Beauty / Perfume"
+            },
+            {
+              "value": "icon-ruler",
+              "label": "Clothes & Beauty / Ruler"
+            },
+            {
+              "value": "icon-scissors",
+              "label": "Clothes & Beauty / Scissors"
+            },
+            {
+              "value": "icon-shirt",
+              "label": "Clothes & Beauty / Shirt 1"
+            },
+            {
+              "value": "icon-shoe",
+              "label": "Clothes & Beauty / Shoe"
+            },
+            {
+              "value": "icon-washing",
+              "label": "Clothes & Beauty / Washing"
+            },
+            {
+              "value": "icon-call",
+              "label": "Communication / Call"
+            },
+            {
+              "value": "icon-chat-bubble",
+              "label": "Communication / Chat Bubble"
+            },
+            {
+              "value": "icon-chat-bubbles",
+              "label": "Communication / Chat Bubbles"
+            },
+            {
+              "value": "icon-ear",
+              "label": "Communication / Ear"
+            },
+            {
+              "value": "icon-information",
+              "label": "Communication / Information"
+            },
+            {
+              "value": "icon-information-circle",
+              "label": "Communication / Information Circle"
+            },
+            {
+              "value": "icon-mail",
+              "label": "Communication / Mail"
+            },
+            {
+              "value": "icon-email-at",
+              "label": "Communication / @ Mail"
+            },
+            {
+              "value": "icon-alert",
+              "label": "Communication / Notification Alert"
+            },
+            {
+              "value": "icon-help",
+              "label": "Communication / Question Mark"
+            },
+            {
+              "value": "icon-question-mark",
+              "label": "Communication / Question Mark Circle"
+            },
+            {
+              "value": "icon-warning",
+              "label": "Communication / Warning"
+            },
+            {
+              "value": "icon-apps",
+              "label": "Digital / Apps"
+            },
+            {
+              "value": "icon-arrow-right",
+              "label": "Digital / Arrow Right"
+            },
+            {
+              "value": "icon-attach",
+              "label": "Digital / Attach"
+            },
+            {
+              "value": "icon-calendar",
+              "label": "Digital / Calendar"
+            },
+            {
+              "value": "icon-chart",
+              "label": "Digital / Chart"
+            },
+            {
+              "value": "icon-chevron-right",
+              "label": "Digital / Chevron Right"
+            },
+            {
+              "value": "icon-clipboard",
+              "label": "Digital / Clipboard"
+            },
+            {
+              "value": "icon-cloud",
+              "label": "Digital / Cloud"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "select",
+          "label": "Icon background",
+          "id": "stats_counter_icon",
+          "visible_if": "{{ block.settings.stats_counter_icon_name != 'none' }}",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "circle",
+              "label": "Circle"
+            },
+            {
+              "value": "rounded",
+              "label": "Rounded"
+            },
+            {
+              "value": "square",
+              "label": "Square"
+            }
+          ],
+          "default": "square"
+        },
+        {
+          "type": "range",
+          "label": "Icon size",
+          "id": "stats_counter_width_icon",
+          "min": 2.4,
+          "max": 10,
+          "step": 0.1,
+          "unit": "rem",
+          "default": 2.4,
+          "visible_if": "{{ block.settings.stats_counter_icon_name != 'none' }}"
+        },
+        {
+          "type": "color",
+          "label": "Icon color",
+          "id": "stats_counter_svg_color",
+          "info": "Set to transparent to use text color.",
+          "visible_if": "{{ block.settings.stats_counter_icon_name != 'none' }}"
+        },
+        {
+          "type": "color",
+          "label": "Background color",
+          "id": "stats_counter_icon_background_color",
+          "visible_if": "{{ block.settings.stats_counter_icon_name != 'none' }}"
+        },
+        {
+          "type": "header",
+          "content": "Text"
+        },
+        {
+          "type": "richtext",
+          "label": "Description",
+          "id": "stat_description"
+        },
+        {
+          "type": "range",
+          "label": "Text size",
+          "id": "stat_description_size",
+          "min": 14,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "header",
+          "content": "Image"
+        },
+        {
+          "type": "image_picker",
+          "label": "Image",
+          "id": "stat_image"
+        },
+        {
+          "type": "select",
+          "label": "Image aspect ratio",
+          "id": "image_aspect_ratio",
+          "options": [
+            {
+              "value": "original",
+              "label": "Original"
+            },
+            {
+              "value": "circle",
+              "label": "Circle"
+            },
+            {
+              "value": "square(1:1)",
+              "label": "Square(1:1)"
+            },
+            {
+              "value": "landscape(4:3)",
+              "label": "Landscape(4:3)"
+            },
+            {
+              "value": "landscape(16:9)",
+              "label": "Landscape(16:9)"
+            },
+            {
+              "value": "portrait(4:5)",
+              "label": "portrait(4:5)"
+            },
+            {
+              "value": "portrait(2:3)",
+              "label": "portrait(2:3)"
+            }
+          ],
+          "default": "original"
+        },
+        {
+          "type": "range",
+          "label": "Image width",
+          "id": "image_width",
+          "min": 4,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 100
+        },
+        {
+          "type": "select",
+          "label": "Image position",
+          "id": "image_position",
+          "options": [
+            {
+              "value": "above_text",
+              "label": "Above text"
+            },
+            {
+              "value": "below_text",
+              "label": "Below text"
+            }
+          ],
+          "default": "above_text"
+        },
+        {
+          "type": "header",
+          "content": "Link"
+        },
+        {
+          "type": "header",
+          "content": "Button settings"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "select",
+          "id": "button_size",
+          "label": "Button Size",
+          "options": [
+            {
+              "label": "2XS",
+              "value": "XXS"
+            },
+            {
+              "label": "XS",
+              "value": "XS"
+            },
+            {
+              "label": "S",
+              "value": "S"
+            },
+            {
+              "label": "M",
+              "value": "M"
+            },
+            {
+              "label": "L",
+              "value": "L"
+            },
+            {
+              "label": "XL",
+              "value": "XL"
+            },
+            {
+              "label": "2XL",
+              "value": "XXL"
+            }
+          ],
+          "default": "M"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button style",
+          "options": [
+            {
+              "label": "Primary",
+              "value": "primary"
+            },
+            {
+              "label": "Secondary",
+              "value": "secondary"
+            },
+            {
+              "label": "Text link",
+              "value": "text_link"
+            }
+          ],
+          "default": "primary"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_in_new_tab",
+          "label": "Open this link in a new window",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Stats counter"
+    }
+  ]
+}
+{% endschema %}

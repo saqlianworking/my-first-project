@@ -1,0 +1,34 @@
+.slice-animation {
+  &:before,
+  &:after {
+    content: "";
+    position: absolute;
+    transition: 0.5s ease-in-out;
+    width: 0;
+    height: 0;
+    border: 0 solid;
+    transform: rotate(360deg);
+  }
+
+  &:before {
+    bottom: 0;
+    left: 0;
+    border-color: transparent transparent transparent var(--button-animation-background-color);
+  }
+
+  &:after {
+    top: 0;
+    right: 0;
+    border-color: transparent var(--button-animation-background-color) transparent transparent;
+  }
+
+  &:hover {
+    color: var(--button-background-color);
+    transition: 0.3s ease-in-out;
+
+    &:before,
+    &:after {
+      border-width: calc(var(--button-height) / 16 * 1rem) calc(200 / 16 * 1rem) * 1.05;
+    }
+  }
+}

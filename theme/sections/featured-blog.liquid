@@ -1,0 +1,593 @@
+{% comment %}
+  ============================================================================
+  FEATURED BLOG SECTION
+  ============================================================================
+
+  A flexible blog post showcase section with multiple layout variants and
+  customizable display options.
+
+  Key Features:
+  - Multiple layout variants (4 layouts with different visual styles)
+  - Responsive grid system (2-4 columns desktop, 1-2 columns mobile)
+  - Blog integration with automatic article fetching
+  - Customizable metadata display (tags, date, author, excerpt)
+  - Featured images with hover effects
+  - Light/dark mode theming support
+  - Placeholder content for theme editor preview
+
+  Dependencies:
+  - Styles: featured-blog.css
+  - Snippet: featured-blog-card.liquid (reusable blog card component)
+
+  Related Files:
+  - src/styles/scss/sections/featured-blog.scss - SCSS source
+  - theme/snippets/featured-blog-card.liquid - Article card component
+
+  Accessibility:
+  - Semantic HTML (section, article, time elements)
+  - ARIA labels with unique section IDs
+  - Screen reader-only headings when visual heading is blank
+  - List semantics (role="list", role="listitem")
+  - Proper link context for screen readers
+  - Decorative elements hidden from assistive tech
+
+  Layout Variants:
+  - Layout 1: Standard card layout with image on top
+  - Layout 2: Overlay layout with content over image
+  - Layout 3: Alternative card layout variant
+  - Layout 4: Card layout with flexible height and padding
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  INLINE STYLES (Dynamic CSS Variables)
+  ============================================================================
+{% endcomment %}
+
+<style>
+  .featured-blog--{{ section.id }} {
+    {% comment %} Spacing Variables {% endcomment %}
+    --featured-blog-top-padding: {{ section.settings.top_padding }}px;
+    --featured-blog-bottom-padding: {{ section.settings.bottom_padding }}px;
+    --featured-blog-top-padding-mobile: {{ section.settings.top_padding_mobile }}px;
+    --featured-blog-bottom-padding-mobile: {{ section.settings.bottom_padding_mobile }}px;
+
+    {% comment %} Primary Light Theme Colors {% endcomment %}
+    {% if section.settings.primary_light_background_color contains "#" %}
+      --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+    {% endif %}
+    {% if section.settings.primary_light_heading_color contains "#" %}
+      --primary-light-heading-color: {{ section.settings.primary_light_heading_color }};
+    {% endif %}
+    {% if section.settings.primary_light_text_color contains "#" %}
+      --primary-light-text-color: {{ section.settings.primary_light_text_color }};
+    {% endif %}
+    {% if section.settings.primary_light_button_background_color contains "#" %}
+      --primary-light-button-background-color: {{ section.settings.primary_light_button_background_color }};
+    {% endif %}
+    {% if section.settings.primary_light_button_text_color contains "#" %}
+      --primary-light-button-text-color: {{ section.settings.primary_light_button_text_color }};
+    {% endif %}
+    {% if section.settings.primary_light_button_border_color contains "#" %}
+      --primary-light-button-border-color: {{ section.settings.primary_light_button_border_color }};
+    {% endif %}
+
+    {% comment %} Secondary Light Theme Colors {% endcomment %}
+    {% if section.settings.light_price_color contains "#" %}
+      --light-price-color: {{ section.settings.light_price_color }};
+    {% endif %}
+    {% if section.settings.light_sale_price_color contains "#" %}
+      --light-sale-price-color: {{ section.settings.light_sale_price_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_background_color contains "#" %}
+      --secondary-light-background-color: {{ section.settings.secondary_light_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_heading_color contains "#" %}
+      --secondary-light-heading-color: {{ section.settings.secondary_light_heading_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_text_color contains "#" %}
+      --secondary-light-text-color: {{ section.settings.secondary_light_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_button_background_color contains "#" %}
+      --secondary-light-button-background-color: {{ section.settings.secondary_light_button_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_button_text_color contains "#" %}
+      --secondary-light-button-text-color: {{ section.settings.secondary_light_button_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_button_border_color contains "#" %}
+      --secondary-light-button-border-color: {{ section.settings.secondary_light_button_border_color }};
+    {% endif %}
+
+    {% comment %} Primary Dark Theme Colors {% endcomment %}
+    {% if section.settings.primary_dark_background_color contains "#" %}
+      --primary-dark-background-color: {{ section.settings.primary_dark_background_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_heading_color contains "#" %}
+      --primary-dark-heading-color: {{ section.settings.primary_dark_heading_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_text_color contains "#" %}
+      --primary-dark-text-color: {{ section.settings.primary_dark_text_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_button_background_color contains "#" %}
+      --primary-dark-button-background-color: {{ section.settings.primary_dark_button_background_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_button_text_color contains "#" %}
+      --primary-dark-button-text-color: {{ section.settings.primary_dark_button_text_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_button_border_color contains "#" %}
+      --primary-dark-button-border-color: {{ section.settings.primary_dark_button_border_color }};
+    {% endif %}
+
+    {% comment %} Secondary Dark Theme Colors {% endcomment %}
+    {% if section.settings.dark_price_color contains "#" %}
+      --dark-price-color: {{ section.settings.dark_price_color }};
+    {% endif %}
+    {% if section.settings.dark_sale_price_color contains "#" %}
+      --dark-sale-price-color: {{ section.settings.dark_sale_price_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_background_color contains "#" %}
+      --secondary-dark-background-color: {{ section.settings.secondary_dark_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_heading_color contains "#" %}
+      --secondary-dark-heading-color: {{ section.settings.secondary_dark_heading_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_text_color contains "#" %}
+      --secondary-dark-text-color: {{ section.settings.secondary_dark_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_button_background_color contains "#" %}
+      --secondary-dark-button-background-color: {{ section.settings.secondary_dark_button_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_button_text_color contains "#" %}
+      --secondary-dark-button-text-color: {{ section.settings.secondary_dark_button_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_button_border_color contains "#" %}
+      --secondary-dark-button-border-color: {{ section.settings.secondary_dark_button_border_color }};
+    {% endif %}
+  }
+
+  {% comment %} Apply spacing to section {% endcomment %}
+  .featured-blog--{{ section.id }} {
+    padding-top: var(--featured-blog-top-padding);
+    padding-bottom: var(--featured-blog-bottom-padding);
+    background-color: var(--primary-light-background-color);
+  }
+
+  {% comment %} Dark theme color overrides {% endcomment %}
+  .dark-theme .featured-blog--{{ section.id }} {
+    --primary-light-background-color: var(--primary-dark-background-color);
+    --primary-light-heading-color: var(--primary-dark-heading-color);
+    --primary-light-text-color: var(--primary-dark-text-color);
+    --primary-light-button-background-color: var(--primary-dark-button-background-color);
+    --primary-light-button-text-color: var(--primary-dark-button-text-color);
+    --primary-light-button-border-color: var(--primary-dark-button-border-color);
+    --light-price-color: var(--dark-price-color);
+    --light-sale-price-color: var(--dark-sale-price-color);
+    --secondary-light-background-color: var(--secondary-dark-background-color);
+    --secondary-light-heading-color: var(--secondary-dark-heading-color);
+    --secondary-light-text-color: var(--secondary-dark-text-color);
+    --secondary-light-button-background-color: var(--secondary-dark-button-background-color);
+    --secondary-light-button-text-color: var(--secondary-dark-button-text-color);
+    --secondary-light-button-border-color: var(--secondary-dark-button-border-color);
+  }
+</style>
+
+{% comment %}
+  ============================================================================
+  DEPENDENCIES
+  ============================================================================
+{% endcomment %}
+
+{{ 'featured-blog.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION & SETTINGS
+  ============================================================================
+{% endcomment %}
+
+{% liquid
+  assign heading_tag = section.settings.heading_tag
+  assign blog = blogs[section.settings.blog]
+  assign articles_count = section.settings.articles_count | default: 3
+  assign columns_per_row = section.settings.columns_per_row | default: 3
+  assign mobile_columns = section.settings.mobile_columns | default: 1
+  assign content_layout = section.settings.content_layout | default: 'layout-1'
+  assign show_tags = section.settings.show_tags
+  assign show_date = section.settings.show_date
+  assign show_author = section.settings.show_author
+  assign show_excerpt = section.settings.show_excerpt
+  assign show_featured_image = section.settings.show_featured_image
+  assign overlay_quality = section.settings.overlay_quality
+
+  comment
+    Determine button style classes based on selected style
+  endcomment
+  case section.settings.btn_style
+    when 'primary'
+      assign btn_class = 'bg-black text-white px-5 py-2 rounded-lg hover:bg-gray-800 transition'
+    when 'secondary'
+      assign btn_class = 'border border-black text-black px-5 py-2 rounded-lg hover:bg-black hover:text-white transition'
+    when 'link'
+      assign btn_class = 'text-blue-600 hover:text-blue-800 transition'
+  endcase
+
+  comment
+    Determine desktop grid columns based on setting
+  endcomment
+  case columns_per_row
+    when 2
+      assign grid_class = 'md:grid-cols-2'
+    when 3
+      assign grid_class = 'md:grid-cols-3'
+    when 4
+      assign grid_class = 'md:grid-cols-4'
+    else
+      assign grid_class = 'md:grid-cols-3'
+  endcase
+
+  comment
+    Determine mobile grid columns based on setting
+  endcomment
+  case mobile_columns
+    when 1
+      assign mobile_grid_class = 'grid-cols-1'
+    when 2
+      assign mobile_grid_class = 'grid-cols-2'
+  endcase
+
+  comment
+    Determine layout variant class
+  endcomment
+  case content_layout
+    when 'layout-1'
+      assign layout_class = 'featured-blog--layout-1'
+    when 'layout-2'
+      assign layout_class = 'featured-blog--layout-2'
+    when 'layout-3'
+      assign layout_class = 'featured-blog--layout-3'
+    when 'layout-4'
+      assign layout_class = 'featured-blog--layout-4'
+  endcase
+%}
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+<section
+  class="featured-blog featured-blog--{{ section.id }} {{ layout_class }}"
+  aria-labelledby="featured-blog-heading-{{ section.id }}"
+>
+  <div class="page-width size-full">
+    <div class="featured-blog__wrapper">
+      {% comment %}
+        ============================================================================
+        SECTION HEADER (Heading, Description, Button)
+        ============================================================================
+      {% endcomment %}
+      <header class="featured-blog__header flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
+        <div class="featured-blog__text-wrap flex-1">
+          {%- comment %} Visible or screen-reader-only heading {% endcomment -%}
+          {% if section.settings.heading_text != blank %}
+            <{{ heading_tag }}
+              id="featured-blog-heading-{{ section.id }}"
+              class="featured-blog__heading mb-4 text-3xl md:text-5xl font-semibold"
+            >
+              {{ section.settings.heading_text }}
+            </{{ heading_tag }}>
+          {% else %}
+            <{{ heading_tag }}
+              id="featured-blog-heading-{{ section.id }}"
+              class="sr-only"
+            >
+              {{ section.settings.heading_text | default: 'Blog Posts' }}
+            </{{ heading_tag }}>
+          {% endif %}
+
+          {%- comment %} Section description {% endcomment -%}
+          {% if section.settings.description != blank %}
+            <div class="featured-blog__description text-base md:text-lg leading-relaxed text-gray-600">
+              {{ section.settings.description }}
+            </div>
+          {% endif %}
+        </div>
+
+        {%- comment %} Call-to-action button {% endcomment -%}
+        {% if section.settings.btn_text != blank and section.settings.btn_url != blank %}
+          <a
+            href="{{ section.settings.btn_url }}"
+            class="featured-blog__button no-underline w-fit flex gap-2 items-center {{ btn_class }}"
+          >
+            <span class="featured-blog__btn-text">{{ section.settings.btn_text }}</span>
+            <div class="featured-blog__arrow-svg w-4 h-4">
+              <svg
+                width="100%"
+                height="100%"
+                viewBox="0 0 14 14"
+                fill="none"
+                class="icon icon-small-arrow block"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5.25 3.5L8.75 7L5.25 10.5"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+            </div>
+          </a>
+        {% endif %}
+      </header>
+
+      {% comment %}
+        ============================================================================
+        BLOG ARTICLES GRID
+        ============================================================================
+      {% endcomment %}
+
+      {% if blog and blog.articles.size > 0 %}
+        {%- comment %} Render actual blog articles {% endcomment -%}
+        <div
+          class="featured-blog__grid grid {{ mobile_grid_class }} {{ grid_class }} gap-6 md:gap-8"
+          role="list"
+        >
+          {% for article in blog.articles limit: articles_count %}
+            <div role="listitem">
+              {% render 'featured-blog-card',
+                article: article,
+                content_layout: content_layout,
+                show_featured_image: show_featured_image,
+                show_tags: show_tags,
+                show_date: show_date,
+                show_author: show_author,
+                show_excerpt: show_excerpt,
+                overlay_quality: overlay_quality
+              %}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        {%- comment %} Render placeholder articles for theme editor {% endcomment -%}
+        <div
+          class="featured-blog__grid grid {{ mobile_grid_class }} {{ grid_class }} gap-6 md:gap-8"
+          role="list"
+        >
+          {% for i in (1..articles_count) %}
+            <div role="listitem">
+              {% render 'featured-blog-card',
+                article: blank,
+                content_layout: content_layout,
+                show_featured_image: show_featured_image,
+                show_tags: show_tags,
+                show_date: show_date,
+                show_author: show_author,
+                show_excerpt: show_excerpt,
+                overlay_quality: overlay_quality,
+                placeholder_index: i
+              %}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% comment %}
+  ============================================================================
+  SCHEMA
+  ============================================================================
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Featured Blog",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Heading",
+      "id": "heading_text",
+      "default": "JOURNAL"
+    },
+    {
+      "type": "select",
+      "label": "Heading Tag",
+      "id": "heading_tag",
+      "default": "h2",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" }
+      ]
+    },
+    {
+      "type": "textarea",
+      "label": "Description",
+      "id": "description",
+      "default": "Check out our journal to stay updated on the latest trends in books, home items, and stationery."
+    },
+    {
+      "type": "text",
+      "label": "Button Text",
+      "id": "btn_text",
+      "default": "View All"
+    },
+    {
+      "type": "url",
+      "label": "Button URL",
+      "id": "btn_url"
+    },
+    {
+      "type": "select",
+      "label": "Button Style",
+      "id": "btn_style",
+      "default": "primary",
+      "options": [
+        { "value": "primary", "label": "Primary" },
+        { "value": "secondary", "label": "Secondary" },
+        { "value": "link", "label": "Link" }
+      ]
+    },
+    {
+      "type": "blog",
+      "label": "Blog Select",
+      "id": "blog"
+    },
+    {
+      "type": "range",
+      "label": "Blog posts count",
+      "id": "articles_count",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "label": "Columns per row",
+      "id": "columns_per_row",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "label": "Content layout",
+      "id": "content_layout",
+      "default": "layout-1",
+      "options": [
+        { "value": "layout-1", "label": "Layout 1" },
+        { "value": "layout-2", "label": "Layout 2" },
+        { "value": "layout-3", "label": "Layout 3" },
+        { "value": "layout-4", "label": "Layout 4" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "label": "Overlay quality",
+      "id": "overlay_quality",
+      "default": true,
+      "info": "Applies to Layout 2 only"
+    },
+    {
+      "type": "checkbox",
+      "label": "Show featured image",
+      "id": "show_featured_image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "label": "Show tags",
+      "id": "show_tags",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "label": "Show date",
+      "id": "show_date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "label": "Show author",
+      "id": "show_author",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "label": "Show excerpt",
+      "id": "show_excerpt",
+      "default": true
+    },
+    {
+      "type": "select",
+      "label": "Mobile layout",
+      "id": "mobile_columns",
+      "default": "1",
+      "options": [
+        { "value": "1", "label": "1 column" },
+        { "value": "2", "label": "2 columns" }
+      ]
+    },
+    {
+      "type": "range",
+      "label": "Top padding (desktop)",
+      "id": "top_padding",
+      "default": 80,
+      "min": 0,
+      "max": 200,
+      "step": 4
+    },
+    {
+      "type": "range",
+      "label": "Bottom padding (desktop)",
+      "id": "bottom_padding",
+      "default": 80,
+      "min": 0,
+      "max": 200,
+      "step": 4
+    },
+    {
+      "type": "range",
+      "label": "Top padding (mobile)",
+      "id": "top_padding_mobile",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 4
+    },
+    {
+      "type": "range",
+      "label": "Bottom padding (mobile)",
+      "id": "bottom_padding_mobile",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 4
+    },
+    {
+      "type": "header",
+      "content": "Colors (Light Theme)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_light_text_color"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Blog Section",
+      "settings": {
+        "heading_text": "JOURNAL",
+        "description": "Check out our journal to stay updated on the latest trends in books, home items, and stationery.",
+        "btn_text": "View All",
+        "articles_count": 3,
+        "columns_per_row": 3,
+        "content_layout": "typical"
+      }
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,102 @@
+// ============================================================================
+// LARGE IMAGE WITH TEXT BOX - SCSS
+// ============================================================================
+// Styles for the large-image-with-text-box section with image and text overlay
+// Uses BEM (Block–Element–Modifier) naming convention
+//
+// Block: .large-image-with-text-box
+// Elements: __main-image, __wrapper, __main-wrapper, __texts-main--wrapper,
+//           __texts-wrapper, __sub-title, __title, __content, __button
+// Modifiers: None
+// ============================================================================
+
+.large-image-with-text-box {
+  // Background & color
+  background-color: var(--primary-light-background-color);
+  color: var(--primary-light-text-color);
+  // ============================================================================
+  // Block Base Styles
+  // ============================================================================
+  height: var(--large-image-with-text-box-section-height);
+  // ============================================================================
+  // SVG Styles
+  // ============================================================================
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .large-image-with-text-box__texts-wrapper {
+    background-color: var(--secondary-light-background-color);
+    color: var(--secondary-light-text-color);
+  }
+  .large-image-with-text-box__title {
+    color: var(--secondary-light-heading-color);
+  }
+
+  // ============================================================================
+  // Text Wrapper
+  // ============================================================================
+  &__texts-wrapper {
+    max-width: var(--large-image-with-text-box-section-texts-width);
+  }
+  .large-image-with-text-box__content {
+    font-size: clamp(14px, 1.38vw, 20px);
+  }
+  .large-image-with-text-box__button {
+    background-color: var(--primary-light-button-background-color);
+    color: var(--primary-light-button-text-color);
+    margin: 0;
+    font-size: clamp(16px, 1.2vw, 20px);
+    border: 1px solid;
+    border-color: var(--primary-light-button-border-color);
+  }
+  .large-image-with-text-box__button.secondary {
+    background-color: var(--secondary-light-button-background-color);
+    color: var(--secondary-light-button-text-color);
+    border-color: var(--secondary-light-button-border-color);
+  }
+  // ============================================================================
+  // Responsive Styles - Mobile
+  // ============================================================================
+  @media screen and (max-width: 767px) {
+    height: var(--large-image-with-text-box-section-mobile-height);
+
+    &__texts-wrapper {
+      max-width: 100%;
+    }
+    .large-image-with-text-box__content,
+    .large-image-with-text-box__title {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .large-image-with-text-box__content {
+      -webkit-line-clamp: 3;
+    }
+  }
+}
+
+// Dark Mode
+.dark-mode .large-image-with-text-box {
+  background-color: var(--primary-dark-background-color);
+  color: var(--primary-dark-text-color);
+  .large-image-with-text-box__texts-wrapper {
+    background-color: var(--secondary-dark-background-color);
+    color: var(--secondary-dark-text-color);
+  }
+  .large-image-with-text-box__button {
+    background-color: var(--primary-dark-button-background-color);
+    color: var(--primary-dark-button-text-color);
+    border-color: var(--primary-dark-button-border-color);
+  }
+  .large-image-with-text-box__button.secondary {
+    background-color: var(--secondary-dark-button-background-color);
+    color: var(--secondary-dark-button-text-color);
+    border-color: var(--secondary-dark-button-border-color);
+  }
+  .large-image-with-text-box__title {
+    color: var(--secondary-dark-heading-color);
+  }
+}

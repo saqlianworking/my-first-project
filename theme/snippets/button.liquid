@@ -1,0 +1,44 @@
+{%- liquid
+  assign btn_label = btn_label
+  assign btn_icon = btn_icon
+  assign link = link
+  assign aria_label = aria_label
+  assign attributes = attributes
+  assign style_class = class
+  assign show_arrow = show_arrow
+  assign open_in_new_tab = open_in_new_tab | default: false
+-%}
+
+<a
+  {% if link == blank %}
+    role="link"
+    aria-disabled="true"
+  {% else %}
+    href="{{ link }}"
+  {% endif %}
+  class="{{ style_class }} button   group relative overflow-hidden isolate block w-fit text-center leading-none py-3 px-4 mt-2 md:mt-3.5 rounded capitalize {% if link == blank %} opacity-60 cursor-not-allowed {% endif %}"
+  {%- if open_in_new_tab -%}
+    target="_blank"
+    rel="noopener noreferrer"
+  {%- endif -%}
+  aria-label="{{ aria_label }}"
+  {{ attributes }}
+  id="button"
+>
+  <span class="relative z-10">
+    {{ btn_label }}
+  </span>
+  {% comment %} Button hover effect {% endcomment %}
+  <span
+    class="
+      pointer-events-none absolute inset-x-0 bottom-0 h-0
+      bg-white/20
+      transition-[height,background-color] duration-300 ease-out
+      group-hover:h-full group-hover:bg-white/30
+    "
+    aria-hidden="true"
+  ></span>
+  {%- if show_arrow == true -%}
+    {{ btn_icon }}
+  {%- endif -%}
+</a>

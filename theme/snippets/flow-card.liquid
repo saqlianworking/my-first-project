@@ -1,0 +1,206 @@
+{% comment %}
+  ============================================================================
+  FLOW CARD SNIPPET
+  ============================================================================
+
+  Reusable snippet for rendering flow section cards with expandable content.
+
+  Parameters:
+  - block: Block object containing card settings
+  - block_type: Type of block ('media-block', 'collection-block', or 'product-block')
+  - content_title: Title from product/collection (optional)
+  - text_alignment_class: Alignment class for content
+  - content_alignment: Content alignment setting ('left', 'center', 'right')
+  - heading_alignment: Heading alignment class
+{% endcomment %}
+
+{%- liquid
+  comment
+    Map block settings to variables
+  endcomment
+  assign block_id = block.id
+  assign btn_style = section.settings.btn_style
+  assign btn_width = section.settings.btn_width
+  assign heading_image_style = block.settings.image_style
+  assign heading_img_ratio = block.settings.heading_image_ratio
+  assign open_new_tab = section.settings.open_new_window
+  assign card_title = block.settings.title
+  assign card_subtitle = block.settings.sub_heading
+  assign card_description = block.settings.description
+  assign card_heading_image = block.settings.heading_image
+  assign btn_label = block.settings.btn_label
+  assign btn_url = block.settings.btn_url
+
+  comment
+    Use content title as fallback if custom title not provided
+  endcomment
+  if card_title == blank and content_title != blank
+    assign card_title = content_title
+  endif
+  if card_description == blank and content_description != blank
+    assign card_description = content_description
+  endif
+
+  comment
+    Map heading image ratio to Tailwind classes
+  endcomment
+  case heading_img_ratio
+    when 'landscape'
+      assign heading_img_ratio_class = 'aspect-video'
+    when 'square'
+      assign heading_img_ratio_class = 'aspect-square'
+    when 'auto'
+      assign heading_img_ratio_class = 'aspect-auto'
+  endcase
+
+  comment
+    Map heading image style to CSS classes
+  endcomment
+  case heading_image_style
+    when 'rounded_image'
+      assign image_style_class = 'rounded-full'
+    when 'square_image'
+      assign image_style_class = 'rounded-lg'
+  endcase
+
+  comment
+    Map button style to CSS classes
+  endcomment
+  case btn_style
+    when 'btn_primary'
+      assign btn_style_class = 'rounded-full  px-8'
+    when 'btn_secondary'
+      assign btn_style_class = 'border border-1  rounded-full px-8'
+    when 'btn_text_link'
+      assign btn_style_class = 'underline px-0'
+  endcase
+
+  comment
+    Map button width to CSS classes
+  endcomment
+  case btn_width
+    when 'full_width'
+      assign btn_width_class = 'max-w-full'
+    when 'width_fit_cont'
+      assign btn_width_class = 'max-w-fit'
+    when 'fix_width'
+      assign btn_width_class = ''
+  endcase
+
+  comment
+    Determine target attribute for links
+  endcomment
+  assign target_attr = ''
+  if open_new_tab == true or open_new_tab == 'true'
+    assign target_attr = '_blank'
+  endif
+-%}
+
+<div
+  class="flow-card border-b border-b-gray-300 w-full"
+  {% comment %} id="flow-content-{{ block_id }}" {% endcomment %}
+  id="flow-content-{{ block.id }}"
+  tabindex="0"
+  role="button"
+  aria-expanded="false"
+  aria-label="{{ card_title | strip_html | escape }}"
+  js-flow-collapsible-card
+>
+<div class="flow-card__accordian-header cursor-pointer w-full pt-2.5 pb-4 xl:py-7 flex flex-col {{ text_alignment_class }}" {% if section.settings.collapsible_onclick == true %} js-flow-collapsible-card-header-onclick {% else %} js-flow-collapsible-card-header {% endif %} >
+  {% comment %} Subtitle with animated bullet {% endcomment %}
+  {%- if card_subtitle != blank -%}
+    <div class="flow-subtitle__parent flex items-center mb-4">
+      <span
+        class="flow-title-bullet transition-all duration-300 w-1 h-1 rounded-full bg-black mr-2"
+        aria-hidden="true"
+      ></span>
+      <h4 class="flow-subtitle opacity-70 text-sm md:text-base transition-all duration-300">
+        {{ card_subtitle }}
+      </h4>
+    </div>
+  {%- endif -%}
+
+  {% comment %} Title with optional image or arrow icon {% endcomment %}
+  <div class="flow-title-with-image items-center gap-4 flex relative w-full flex-wrap md:flex-nowrap md:items-center {{ heading_alignment }} {% if content_alignment == 'right' %}flex-row-reverse{% else %}md:flex-row{% endif %}">
+    {%- if card_title != blank -%}
+      <h3 class="flow-title opacity-70 transition-all duration-300 text-base lg:text-2xl xl:text-4xl">
+        {{ card_title }}
+      </h3>
+    {%- endif -%}
+
+    {%- if card_heading_image != blank -%}
+      {% comment %} Custom heading image {% endcomment %}
+      <div class="flow-heading-image w-20 xl:w-24 flex items-center justify-end overflow-hidden {{ image_style_class }} {{ heading_img_ratio_class }}">
+        <img
+          src="{{ card_heading_image | image_url: width: 800 }}"
+          class="block object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-500 ease-in-out"
+          alt="{{ card_title | default: 'Heading decoration' | escape }}"
+          width="800"
+          height="auto"
+          loading="lazy"
+        >
+      </div>
+    {%- else -%}
+      {% comment %} Default arrow icon {% endcomment %}
+      <span
+        class="flow-heading_svg absolute top-1/2 {% if content_alignment == 'right' %}left-0 -rotate-90{% else %}right-0{% endif %} -translate-y-1/2"
+        aria-hidden="true"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M20.0043 18.1905L19.9688 4.03548L5.80607 4M3.99567 20L19.5605 4.44361"
+            stroke="currentcolor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </span>
+    {%- endif -%}
+  </div>
+</div>
+
+  {% comment %} Expandable description and button {% endcomment %}
+  <div class="flow-description overflow-hidden ">
+    <div class="flow-description__inner flex flex-col {{ text_alignment_class }} mb-4 xl:mb-7">
+      {%- if card_description != blank -%}
+        <div class="flow-description-text text-sm md:text-base">
+          {{ card_description }}
+        </div>
+      {%- endif -%}
+  
+      {%- if btn_label != blank -%}
+        <a
+          href="{{ btn_url }}"
+          {% if target_attr != blank %}target="{{ target_attr }}" rel="noopener noreferrer"{% endif %}
+          class="
+            flow-btn  relative overflow-hidden isolate group
+            block w-full text-sm text-center md:text-base py-2 {{ btn_width_class }} {{ btn_style_class }}
+            {% unless btn_url != blank %}cursor-not-allowed opacity-60{% endunless %}
+          "
+          style="{% if section.settings.btn_width == 'fix_width' and section.settings.btn_fixed_width > 102 %} max-width: {{ section.settings.btn_fixed_width }}px{% endif %};"
+          aria-label="{{ btn_label | escape }}"
+          {% unless btn_url != blank %}tabindex="-1" aria-disabled="true"{% endunless %}
+         >
+          <span class="relative z-10">
+            {{- btn_label -}}
+          </span>
+  
+          {% comment %} Button hover effect {% endcomment %}
+            
+              <span
+                class="
+                  pointer-events-none absolute inset-x-0 bottom-0 
+                   h-0 duration-300 ease-out {% unless btn_style_class %} bg-white/20 transition-[height,background-color] group-hover:h-full group-hover:bg-white/30 {% endunless %}"
+                aria-hidden="true"
+              ></span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>

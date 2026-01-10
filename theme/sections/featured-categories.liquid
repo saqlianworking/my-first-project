@@ -1,0 +1,570 @@
+{% comment %}
+  ============================================================================
+  FEATURED CATEGORIES SECTION
+  ============================================================================
+
+  Displays collection/category cards with images and product counts in a
+  visually appealing list format with interactive hover effects.
+
+  Key Features:
+  - Customizable image style (square or rounded)
+  - Flexible layout direction (left-to-right or right-to-left)
+  - Optional borders between items
+  - Interactive hover effects with opacity changes
+  - Light/dark mode color support
+  - Fully responsive with mobile optimizations
+
+  Dependencies:
+  - Script: featured-categories.js
+  - Styles: featured-categories.css
+  - Snippet: image.liquid
+
+  Related Files:
+  - src/scripts/featured-categories.ts
+  - src/styles/scss/sections/featured-categories.scss
+
+  Accessibility:
+  - Semantic HTML (section, nav, article)
+  - ARIA landmarks and labels
+  - Proper heading hierarchy
+  - Descriptive alt text
+  - Keyboard navigation support
+  - Focus-visible styles
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION & SETTINGS
+  ============================================================================
+{% endcomment %}
+
+{%- liquid
+  # Heading Alignment Mapping
+  case section.settings.heading_alignment
+    when 'text_left'
+      assign heading_class = 'text-left'
+    when 'text_center'
+      assign heading_class = 'text-center'
+    when 'text_right'
+      assign heading_class = 'text-right'
+  endcase
+
+  # Image Border Radius Mapping
+  case section.settings.image_radious
+    when 'image-square'
+      assign image_radius = 'rounded-lg'
+    when 'image-rounded'
+      assign image_radius = 'rounded-full'
+  endcase
+
+  # Section Title for ARIA
+  assign section_title = section.settings.title | default: 'Featured categories'
+-%}
+
+{% comment %}
+  ============================================================================
+  INLINE STYLES - DYNAMIC CSS CUSTOM PROPERTIES
+  ============================================================================
+{% endcomment %}
+
+<style>
+  .featured-categories.{{ section.id }} {
+    /* Section Colors */
+    /* Light Mode Primary */
+    {%- if section.settings.primary_light_background_color contains "#" -%}
+      --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_text_color contains "#" -%}
+      --primary-light-text-color: {{ section.settings.primary_light_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_heading_color contains "#" -%}
+      --primary-light-heading-color: {{ section.settings.primary_light_heading_color }};
+    {%- endif -%}
+     /* Dark Mode Primary */
+    {%- if section.settings.primary_dark_background_color contains "#" -%}
+      --primary-dark-background-color: {{ section.settings.primary_dark_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_text_color contains "#" -%}
+      --primary-dark-text-color: {{ section.settings.primary_dark_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_heading_color contains "#" -%}
+      --primary-dark-heading-color: {{ section.settings.primary_dark_heading_color }};
+    {%- endif -%}
+    /* Light Mode - Secondary Colors */
+    {%- if section.settings.secondary_light_background_color contains "#" -%}
+    --secondary-light-background-color: {{ section.settings.secondary_light_background_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_light_text_color contains "#" -%}
+      --secondary-light-text-color: {{ section.settings.secondary_light_text_color }};
+    {%- endif -%}
+    /* Dark Mode - Secondary Colors */
+    {%- if section.settings.secondary_dark_background_color contains "#" -%}
+    --secondary-dark-background-color: {{ section.settings.secondary_dark_background_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_dark_text_color contains "#" -%}
+    --secondary-dark-text-color: {{ section.settings.secondary_dark_text_color }};
+    {%- endif -%}
+    {%- comment %} Section Spacing {% endcomment -%}
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+    {%- comment %} Content Width {% endcomment -%}
+    .featured-categories.{{ section.id }} .featured-categories__wrapper {
+      max-width: {{ section.settings.inner_width }}px;
+    }
+
+    {%- comment %} Typography {% endcomment -%}
+    .featured-categories.{{ section.id }} .featured-categories__title {
+      font-size: {{ section.settings.heading_size }}px;
+    }
+
+    .featured-categories.{{ section.id }} .featured-categories__collection-title {
+      font-size: {{ section.settings.title_size }}px;
+    }
+
+    {%- comment %} Image Sizing {% endcomment -%}
+    .featured-categories.{{ section.id }} .featured-categories__collection-media {
+      max-width: {{ section.settings.image_width }}px;
+    }
+    {%- comment %} Mobile Responsive Styles {% endcomment -%}
+    @media screen and (max-width: 767px) {
+      .featured-categories.{{ section.id }} {
+        padding-top: {{ section.settings.mob_padding_top }}px;
+        padding-bottom: {{ section.settings.mob_padding_bottom }}px;
+      }
+
+      .featured-categories.{{ section.id }} .featured-categories__title {
+        font-size: {{ section.settings.heading_size_mob }}px;
+      }
+
+      .featured-categories.{{ section.id }} .featured-categories__collection-title {
+        font-size: {{ section.settings.title_size_mobile }}px;
+      }
+
+      .featured-categories.{{ section.id }} .featured-categories__collection-media {
+        max-width: {{ section.settings.mob_image_width }}px;
+      }
+    }
+</style>
+
+{{ 'featured-categories.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+<section class="featured-categories {{ section.id }}" aria-labelledby="featured-categories-heading-{{ section.id }}">
+  <div class="page-width">
+    <div class="featured-categories__wrapper mx-auto">
+      {%- comment %} Section Heding {%- endcomment %}
+      {%- if section.settings.title != blank -%}
+        <{{ section.settings.heading_tag }}
+          id="featured-categories-heading-{{ section.id }}"
+          class="featured-categories__title font-medium leading-tight capitalize {{ heading_class }} md:mb-8 mb-5"
+        >
+          {{ section.settings.title }}
+        </{{ section.settings.heading_tag }}>
+      {%- else -%}
+        <h2 id="featured-categories-heading-{{ section.id }}" class="sr-only">{{ section_title }}</h2>
+      {%- endif -%}
+
+      {%- comment %} Categories List {%- endcomment %}
+      <nav class="featured-categories__main-wrapper flex flex-col gap-1" aria-label="Product categories">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            # Block Settings
+            assign collection = block.settings.select_collection
+            assign custom_title = block.settings.collection_title
+            assign custom_image = block.settings.collection_image
+
+            # Determine Display Values
+            assign display_title = custom_title | default: collection.title | default: 'Category'
+            assign product_count = collection.all_products_count | default: 0
+            assign collection_url = collection.url | default: '#'
+          -%}
+
+          {%- comment %} Category Card {%- endcomment %}
+          <article class="featured-categories__collection-item-wrapper rounded-lg overflow-hidden">
+            <a
+              href="{{ collection_url }}"
+              class="
+                featured-categories__collection-item flex justify-between gap-5 w-full md:py-5 py-4 px-4
+                {%- if section.settings.change_direction %} flex-row-reverse{% else %} flex-row{% endif -%}
+                {%- if section.settings.show_border %} border-b border-gray-200/70{% endif -%}
+              "
+              aria-label="{{ display_title }}"
+            >
+              {%- comment %} Category Text Content {%- endcomment %}
+              <div class="featured-categories__collection-texts w-full max-w-fit flex flex-col gap-2">
+                <h3 class="featured-categories__collection-title leading-tight font-medium capitalize text-inherit">
+                  {{ display_title }}
+                </h3>
+
+                {%- comment %} Product Count {%- endcomment %}
+                {%- if collection and section.settings.show_item -%}
+                  {%- if block.settings.select_collection != blank -%}
+                    <p class="featured-categories__product-unit font-normal leading-tight text-inherit m-0 tracking-normal">
+                      {{ product_count }}
+                      {{ product_count | pluralize: 'product', 'products' }}
+                    </p>
+                  {%- endif -%}
+                {%- endif -%}
+              </div>
+
+              {%- comment %} Category Image {%- endcomment %}
+              <div class="featured-categories__collection-media w-full overflow-hidden bg-gray-400 {{ image_radius }} {{ section.settings.image_height }}">
+                {%- if custom_image != blank -%}
+                  {% render 'image',
+                    image: custom_image,
+                    default_loading: 'lazy',
+                    class: 'size-full object-contain block'
+                  %}
+                {%- elsif collection.featured_image != blank -%}
+                  {% render 'image',
+                    image: collection.featured_image,
+                    default_loading: 'lazy',
+                    class: 'size-full object-contain block'
+                  %}
+                {%- else -%}
+                  {{ 'collection-1' | placeholder_svg_tag: 'size-full' | replace: '<svg', '<svg aria-hidden="true"' }}
+                {%- endif -%}
+              </div>
+            </a>
+          </article>
+        {%- endfor -%}
+      </nav>
+    </div>
+  </div>
+</section>
+
+{%- comment %}
+  ============================================================================
+  DEPENDENCIES
+  ============================================================================
+{%- endcomment %}
+
+<script src="{{ 'featured-categories.js' | asset_url }}" defer></script>
+
+{% comment %}
+  ============================================================================
+  SCHEMA
+  ============================================================================
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Featured Categories",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Heading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading Tag",
+      "options": [
+        { "label": "H1", "value": "h1" },
+        { "label": "H2", "value": "h2" },
+        { "label": "H3", "value": "h3" },
+        { "label": "H4", "value": "h4" },
+        { "label": "H5", "value": "h5" },
+        { "label": "H6", "value": "h6" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Size For Desktop",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mob",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Size For Mobile",
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Alignment",
+      "options": [
+        { "label": "Left", "value": "text_left" },
+        { "label": "Center", "value": "text_center" },
+        { "label": "Right", "value": "text_right" }
+      ],
+      "default": "text_center"
+    },
+    {
+      "type": "header",
+      "content": "Category Card Layout"
+    },
+    {
+      "type": "range",
+      "id": "inner_width",
+      "min": 400,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "label": "Content Width",
+      "default": 600
+    },
+    {
+      "type": "checkbox",
+      "id": "change_direction",
+      "label": "Reverse Layout Direction",
+      "default": false,
+      "info": "Switch image and text positions"
+    },
+    {
+      "type": "header",
+      "content": "Category Title Size"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "For Desktop",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "For Mobile",
+      "default": 18
+    },
+    {
+      "type": "checkbox",
+      "id": "show_item",
+      "label": "Show Product Count",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show Border Between Items",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Category Image"
+    },
+    {
+      "type": "select",
+      "id": "image_radious",
+      "label": "Image Style",
+      "options": [
+        { "label": "Square", "value": "image-square" },
+        { "label": "Rounded", "value": "image-rounded" }
+      ],
+      "default": "image-square"
+    },
+    {
+      "type": "select",
+      "id": "image_height",
+      "label": "Aspect Ratio",
+      "options": [
+        { "label": "Square (1:1)", "value": "aspect-square" },
+        { "label": "Landscape (16:9)", "value": "aspect-video" }
+      ],
+      "default": "aspect-video"
+    },
+    {
+      "type": "header",
+      "content": "Image Width"
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "min": 50,
+      "max": 250,
+      "step": 5,
+      "unit": "px",
+      "label": "For Desktop",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "mob_image_width",
+      "min": 20,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "For Mobile",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing - Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing - Mobile"
+    },
+    {
+      "type": "range",
+      "id": "mob_padding_top",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mob_padding_bottom",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Light Primary Colors"
+    },
+    {
+      "type": "color",
+      "id": "primary_light_background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_light_text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_light_heading_color",
+      "label": "Heading Color"
+    },
+
+    {
+      "type": "header",
+      "content": "Dark Primary Colors"
+    },
+    {
+      "type": "color",
+      "id": "primary_dark_background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_dark_text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_dark_heading_color",
+      "label": "Heading Color"
+    },
+
+    {
+      "type": "header",
+      "content": "Light Secondary Colors"
+    },
+    {
+      "type": "color",
+      "id": "secondary_light_background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_light_text_color",
+      "label": "Text Color"
+    },
+
+    {
+      "type": "header",
+      "content": "Dark Secondary Colors"
+    },
+    {
+      "type": "color",
+      "id": "secondary_dark_background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_dark_text_color",
+      "label": "Text Color"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "select_collection",
+          "label": "Select Collection"
+        },
+        {
+          "type": "text",
+          "id": "collection_title",
+          "label": "Custom Title",
+          "default": "Category",
+          "info": "Override collection title with custom text"
+        },
+        {
+          "type": "image_picker",
+          "id": "collection_image",
+          "label": "Custom Image",
+          "info": "Override collection featured image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Categories"
+    }
+  ]
+}
+{% endschema %}

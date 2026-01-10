@@ -1,0 +1,100 @@
+<style>
+  .{{ section_id }} {
+    {% if section.settings.primary_light_background_color != blank %}
+      --background-color: {{ section.settings.primary_light_background_color }};
+    {% endif %}
+    padding-top: calc({{ section.settings.section_desktop_padding_top }} / 16 * 1rem);
+    padding-bottom: calc({{ section.settings.section_desktop_padding_bottom }} / 16 * 1rem);
+  }
+
+  .{{ section_id }} .secondary {
+    {% if section.settings.secondary_light_background_color != blank %}
+      --background-color: {{ section.settings.secondary_light_background_color }};
+    {% endif %}
+  }
+
+  {% if section.settings.dark_section_background_color != blank %}
+  .dark-theme .{{ section_id }} {
+    --background-color: {{ section.settings.dark_section_background_color }};
+  }
+  {% endif %}
+
+  {% if section.settings.primary_dark_background_color != blank %}
+  .dark-theme .{{ section_id }} {
+    --background-color: {{ section.settings.primary_dark_background_color }};
+  }
+  {% endif %}
+
+  @media (max-width: 767px) {
+    .{{ section_id }} {
+      padding-top: calc({{ section.settings.section_mobile_padding_top }} / 16 * 1rem);
+      padding-bottom: calc({{ section.settings.section_mobile_padding_bottom }} / 16 * 1rem);
+    }
+  }
+
+  .advanced-grid {
+    background-color: var(--background-color);
+  }
+
+  .{{ section_id }} .grid-container {
+    grid-template-columns: repeat(auto-fit, minmax({{- section.settings.grid_items_width -}}px, 1fr));
+    grid-auto-rows: {{- section.settings.grid_items_height -}}px;
+    gap: {{- section.settings.grid_gap -}}px;
+    overflow: {{ section.settings.grid_container_overflow }};
+    border-radius: calc({{ section.settings.grid_container_border_radius }}px - {{ section.settings.grid_container_padding }}px);
+  }
+
+  .{{ section_id }} .grid-container-wrapper.secondary {
+    background-color: var(--background-color);
+    padding: {{- section.settings.grid_container_padding -}}px;
+    overflow: {{ section.settings.grid_container_overflow }};
+    border-radius: {{- section.settings.grid_container_border_radius -}}px;
+    border-width: {{- section.settings.grid_container_border_width -}}px;
+  }
+
+  {% for block in section.blocks %}
+    .dark-theme .{{ section_id }} .grid-container__item-id-{{ block.id }} {
+      --grid-item-background-color: {{ block.settings.grid_item_dark_background_color }};
+       background-color: ;
+    }
+
+    .{{ section_id }} .grid-container__item-id-{{ block.id }} {
+      --grid-item-background-color: {{ block.settings.grid_item_light_background_color }};
+      grid-row: auto / span {{ block.settings.grid_item_height }};
+      grid-column: auto / span {{ block.settings.grid_item_width }};
+      border-width: {{ block.settings.grid_item_border_width }}px;
+      padding: {{ block.settings.grid_item_padding }}px;
+      border-radius: {{ block.settings.grid_item_border_radius }}px;
+      {% if block.settings.media_background == 'no' %}
+        flex-direction: column;
+      {% endif %}
+    }
+
+    {% if block.settings.media_background == 'no' %}
+      .{{ section_id }} .grid-container__item-id-{{ block.id }} .grid-container_media {
+        {% if block.settings.media_height >= 95 %}
+          border-radius: calc({{ block.settings.grid_item_border_radius }}px - {{ block.settings.grid_item_padding }}px);
+        {% else %}
+          border-top-left-radius: calc({{ block.settings.grid_item_border_radius }}px - {{ block.settings.grid_item_padding }}px);
+          border-top-right-radius: calc({{ block.settings.grid_item_border_radius }}px - {{ block.settings.grid_item_padding }}px);
+        {% endif %}
+        height: {{ block.settings.media_height }}%;
+      }
+      .{{ section_id }} .grid-container__item-id-{{ block.id }} .grid-container__contents {
+        height: calc(100% - {{ block.settings.media_height }}%);
+      }
+    {% else %}
+      .{{ section_id }} .grid-container__item-id-{{ block.id }} .grid-container_media {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        width: 100%;
+        z-index: 1;
+      }
+      .{{ section_id }} .grid-container__item-id-{{ block.id }} .grid-container_contents-layer {
+        background-color: {{ block.settings.grid_item_light_background_color }};
+        opacity: {{ block.settings. grid_item_contents_background_opacity }};
+      }
+    {% endif %}
+  {% endfor %}
+</style>

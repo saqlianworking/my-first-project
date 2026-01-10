@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+html {
+  font-size: 100%;
+}
+
+.page-width {
+  @apply max-w-[85rem] mx-auto px-5;
+}

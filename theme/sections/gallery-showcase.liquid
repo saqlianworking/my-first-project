@@ -1,0 +1,1618 @@
+{%- if section.blocks.size > 0 -%}
+<style>
+  /* Sections */
+  #gallery-showcase-{{ section.id }} {
+    --section-top-padding: {{ section.settings.section_top_padding }}px;
+    --section-bottom-padding: {{ section.settings.section_bottom_padding }}px;
+    --section-top-padding-mobile: {{ section.settings.section_top_padding_mobile }}px;
+    --section-bottom-padding-mobile: {{ section.settings.section_bottom_padding_mobile }}px;
+
+    {% if section.settings.desktop_heading_font_size != blank %}
+      --desktop-heading-font-size: {{ section.settings.desktop_heading_font_size }}px;
+    {% endif %}
+
+    {% if section.settings.mobile_heading_font_size != blank %}
+      --mobile-heading-font-size: {{ section.settings.mobile_heading_font_size }}px;
+    {% endif %}
+    {%- if section.settings.heading_font_family != blank -%}
+      --heading-font-family: '{{ section.settings.heading_font_family }}', sans-serif;
+    {%- endif -%}
+
+    {% if section.settings.heading_font_weight != blank %}
+      --heading-font-weight: {{ section.settings.heading_font_weight }};
+    {% endif %}
+
+    {% if section.settings.heading_line_height != blank %}
+      --heading-line-height: {{ section.settings.heading_line_height }};
+    {% endif %}
+
+    {% if section.settings.heading_text_transform != blank %}
+      --heading-text-transform: {{ section.settings.heading_text_transform }};
+    {% endif %}
+
+     /* Light Primary */
+     {% if section.settings.primary_light_background_color contains '#' %}
+      --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+     {% endif %}
+     {% if section.settings.primary_light_heading_color contains '#' %}
+      --primary-light-heading-color: {{ section.settings.primary_light_heading_color }};
+     {% endif %}
+     {% if section.settings.primary_light_text_color contains '#' %}
+      --primary-light-text-color: {{ section.settings.primary_light_text_color }};
+     {% endif %}
+      --primary-light-overlay-color: {{ section.settings.primary_light_overlay_color }};
+      --primary-light-pagination-bg: {{ section.settings.primary_light_pagination_bg }};
+      --primary-light-active-pagination-bg: {{ section.settings.primary_light_active_pagination_bg }};
+     /* Dark Primary */
+
+     {% if section.settings.primary_dark_background_color contains '#' %}
+      --primary-dark-background-color: {{ section.settings.primary_dark_background_color }};
+     {% endif %}
+     {% if section.settings.primary_dark_heading_color contains '#' %}
+      --primary-dark-heading-color: {{ section.settings.primary_dark_heading_color }};
+     {% endif %}
+     {% if section.settings.primary_dark_text_color contains '#' %}
+      --primary-dark-text-color: {{ section.settings.primary_dark_text_color }};
+    {% endif %}
+    --primary-dark-overlay-color: {{ section.settings.primary_dark_overlay_color }};
+    --primary-dark-pagination-bg: {{ section.settings.primary_dark_pagination_bg }};
+    --primary-dark-active-pagination-bg: {{ section.settings.primary_dark_active_pagination_bg }};
+  }
+  /* Blocks  */
+  {%- for block in section.blocks -%}
+    {%- capture common_variables -%}
+      #gallery-showcase-item-{{ block.id }} {
+          /* Light Secondary */
+        {% if block.settings.secondary_light_background_color contains '#' %}
+            --secondary-light-background-color: {{ block.settings.secondary_light_background_color }};
+        {% endif %}
+        {% if block.settings.secondary_light_heading_color contains '#' %}
+            --secondary-light-heading-color: {{ block.settings.secondary_light_heading_color }};
+        {% endif %}
+        {% if block.settings.secondary_light_text_color contains '#' %}
+            --secondary-light-text-color: {{ block.settings.secondary_light_text_color }};
+        {% endif %}
+        {% if block.settings.secondary_light_text_link_color contains '#' %}
+          --secondary-light-text-link-color: {{ block.settings.secondary_light_text_link_color }};
+        {% endif %}
+        {% if block.settings.secondary_light_button_background_color contains '#' %}
+            --secondary-light-button-background-color: {{ block.settings.secondary_light_button_background_color }};
+        {% endif %}
+        {% if block.settings.secondary_light_button_text_color contains '#' %}
+            --secondary-light-button-text-color: {{ block.settings.secondary_light_button_text_color }};
+        {% endif %}
+        {% if block.settings.secondary_light_button_border_color contains '#' %}
+            --secondary-light-button-border-color: {{ block.settings.secondary_light_button_border_color }};
+        {% endif %}
+
+        /* Dark Secondary */
+        {% if block.settings.secondary_dark_background_color contains '#' %}
+            --secondary-dark-background-color: {{ block.settings.secondary_dark_background_color }};
+        {% endif %}
+        {% if block.settings.secondary_dark_heading_color contains '#' %}
+            --secondary-dark-heading-color: {{ block.settings.secondary_dark_heading_color }};
+        {% endif %}
+        {% if block.settings.secondary_dark_text_color contains '#' %}
+            --secondary-dark-text-color: {{ block.settings.secondary_dark_text_color }};
+        {% endif %}
+        {% if block.settings.secondary_dark_text_link_color contains '#' %}
+          --secondary-dark-text-link-color: {{ block.settings.secondary_dark_text_link_color }};
+        {% endif %}
+        {% if block.settings.secondary_dark_button_background_color contains '#' %}
+            --secondary-dark-button-background-color: {{ block.settings.secondary_dark_button_background_color }};
+        {% endif %}
+        {% if block.settings.secondary_dark_button_text_color contains '#' %}
+            --secondary-dark-button-text-color: {{ block.settings.secondary_dark_button_text_color }};
+        {% endif %}
+        {% if block.settings.secondary_dark_button_border_color contains '#' %}
+            --secondary-dark-button-border-color: {{ block.settings.secondary_dark_button_border_color }};
+        {% endif %}
+
+        {% comment %} general settings {% endcomment %}
+        {%- if block.settings.heading_font_family != blank -%}
+          --heading-font-family: '{{ block.settings.heading_font_family }}', sans-serif;
+        {%- endif -%}
+        --desktop-heading-font-size: {{ block.settings.desktop_heading_font_size }}px;
+        --mobile-heading-font-size: {{ block.settings.mobile_heading_font_size }}px;
+        --heading-font-weight: {{ block.settings.heading_font_weight }};
+        --heading-text-transform: {{ block.settings.heading_text_transform }};
+      }
+    {%- endcapture -%}
+    {%- if block.type == 'gallery_linked' -%}
+      {{ common_variables }}
+    {%- endif -%}
+    {%- if block.type == 'gallery_static' -%}
+      {{ common_variables }}
+    {%- endif -%}
+  {%- endfor -%}
+
+  /* addional*/
+  /* Dark mode */
+  .dark-mode #gallery-showcase-{{ section.id }} {
+    --primary-light-background-color: var(--primary-dark-background-color);
+  }
+  .dark-mode #gallery-showcase-{{ section.id }} .gallery-showcase__section-title {
+    --primary-light-heading-color: var(--primary-dark-heading-color);
+  }
+  .dark-mode #gallery-showcase-{{ section.id }} .gallery-showcase__section-text {
+    --primary-light-text-color: var(--primary-dark-text-color);
+  }
+  .dark-mode #gallery-showcase-{{ section.id }} .gallery-showcase-overlay svg path {
+    --primary-light-overlay-color: var(--primary-dark-overlay-color);
+  }
+  .dark-mode #gallery-showcase-{{ section.id }} .gallery-showcase__page {
+    --primary-light-pagination-bg: var(--primary-dark-pagination-bg);
+  }
+  .dark-mode #gallery-showcase-{{ section.id }} .gallery-showcase__page.is-active {
+    --primary-light-active-pagination-bg: var(--primary-dark-active-pagination-bg);
+  }
+
+  /* Light mode */
+
+  #gallery-showcase-{{ section.id }} {
+    background-color: var(--primary-light-background-color);
+    padding-top: var(--section-top-padding-mobile);
+    padding-bottom: var(--section-bottom-padding-mobile);
+  }
+  #gallery-showcase-{{ section.id }} .gallery-showcase__section-title {
+    color: var(--primary-light-heading-color);
+    font-size: var(--mobile-heading-font-size);
+    font-family: var(--heading-font-family);
+    font-weight: var(--heading-font-weight);
+    text-transform: var(--heading-text-transform);
+    text-align: {{ section.settings.text_alignment }};
+  }
+  #gallery-showcase-{{ section.id }} .gallery-showcase__section-text {
+    color: var(--primary-light-text-color);
+    text-align: {{ section.settings.text_alignment }};
+  }
+  #gallery-showcase-{{ section.id }} .gallery-showcase-overlay svg path {
+    fill: var(--primary-light-overlay-color);
+  }
+  #gallery-showcase-{{ section.id }} .splide__pagination__page {
+    background: var(--primary-light-pagination-bg);
+  }
+  #gallery-showcase-{{ section.id }} .splide__pagination__page.is-active {
+    background: var(--primary-light-active-pagination-bg);
+  }
+  /* For blocks*/
+
+  {%- for block in section.blocks -%}
+    {%- capture common_items -%}
+      /* Dark mode */
+      .dark-mode #gallery-showcase-item-{{ block.id }} {
+        --secondary-light-background-color: var(--secondary-dark-background-color);
+      }
+      .dark-mode #gallery-showcase-item-{{ block.id }} h1,
+      .dark-mode #gallery-showcase-item-{{ block.id }} h2,
+      .dark-mode #gallery-showcase-item-{{ block.id }} h3,
+      .dark-mode #gallery-showcase-item-{{ block.id }} h4,
+      .dark-mode #gallery-showcase-item-{{ block.id }} h5,
+      .dark-mode #gallery-showcase-item-{{ block.id }} h6 {
+        --secondary-light-heading-color: var(--secondary-dark-heading-color);
+      }
+      .dark-mode #gallery-showcase-item-{{ block.id }} .gallery-showcase__description,
+      .dark-mode #gallery-showcase-item-{{ block.id }} li,
+      .dark-mode #gallery-showcase-item-{{ block.id }} p {
+        --secondary-light-text-color: var(--secondary-dark-text-color);
+      }
+      .dark-mode #gallery-showcase-item-{{ block.id }} .gallery-showcase__item--inner-linktext {
+        --secondary-light-text-link-color: var(--secondary-dark-text-link-color);
+      }
+      .dark-mode #gallery-showcase-item-{{ block.id }} .gallery-showcase__button {
+        --secondary-light-button-background-color: var(--secondary-dark-button-background-color);
+        --secondary-light-button-text-color: var(--secondary-dark-button-text-color);
+        --secondary-light-button-border-color: var(--secondary-dark-button-border-color);
+      }
+      /* Light mode */
+      #gallery-showcase-item-{{ block.id }} {
+          background-color: var(--secondary-light-background-color);
+      }
+
+      #gallery-showcase-item-{{ block.id }} h1,
+      #gallery-showcase-item-{{ block.id }} h2,
+      #gallery-showcase-item-{{ block.id }} h3,
+      #gallery-showcase-item-{{ block.id }} h4,
+      #gallery-showcase-item-{{ block.id }} h5,
+      #gallery-showcase-item-{{ block.id }} h6 {
+        color: var(--secondary-light-heading-color);
+        font-family: var(--heading-font-family);
+      }
+      #gallery-showcase-item-{{ block.id }} .gallery-showcase__item--title {
+        font-size: var(--mobile-heading-font-size);
+        font-weight: var(--heading-font-weight);
+        text-transform: var(--heading-text-transform);
+      }
+      #gallery-showcase-item-{{ block.id }} .gallery-showcase__description,
+      #gallery-showcase-item-{{ block.id }} li,
+      #gallery-showcase-item-{{ block.id }} p {
+        color: var(--secondary-light-text-color);
+      }
+      #gallery-showcase-item-{{ block.id }} .gallery-showcase__item--inner-linktext {
+        color: var(--secondary-light-text-link-color);
+      }
+      #gallery-showcase-item-{{ block.id }} .gallery-showcase__button {
+        background-color: var(--secondary-light-button-background-color);
+        color: var(--secondary-light-button-text-color);
+        border-color: var(--secondary-light-button-border-color);
+      }
+      /* Other */
+      #gallery-showcase-item-{{ block.id }} .gallery-showcase__item-alpha {
+        text-align: {{ block.settings.text_alignment_mob }};
+      }
+      #gallery-showcase-item-{{ block.id }} .gallery-showcase__item-alpha .gallery-showcase__button {
+        {%- case block.settings.text_alignment_mob -%}
+          {%- when 'center' -%}
+            margin-inline: auto;
+          {%- when 'left' -%}
+            margin-right: auto;
+            margin-left: 0;
+          {%- when 'right' -%}
+            margin-left: auto;
+            margin-right: 0;
+        {%- endcase -%}
+      }
+    {%- endcapture -%}
+      {%- if block.type == "gallery_linked" -%}
+        {{ common_items }}
+      {%- endif -%}
+      {%- if block.type == "gallery_static" -%}
+        {{ common_items }}
+      {%- endif -%}
+  {%- endfor -%}
+  @media screen and (min-width:768px) {
+    #gallery-showcase-{{ section.id }} {
+      padding-top: var(--section-top-padding);
+      padding-bottom: var(--section-bottom-padding);
+    }
+    #gallery-showcase-{{ section.id }} .gallery-showcase__section-title {
+      font-size: var(--desktop-heading-font-size);
+    }
+    {% for block in section.blocks %}
+      {% capture common_desktop %}
+        #gallery-showcase-item-{{ block.id }} .gallery-showcase__item--title {
+          font-size: var(--desktop-heading-font-size);
+        }
+        #gallery-showcase-item-{{ block.id }} .gallery-showcase__item-alpha {
+          text-align: {{ block.settings.text_alignment_desktop }};
+
+        }
+        #gallery-showcase-item-{{ block.id }} {
+          align-items: {{ block.settings.content_alignment }};
+        }
+        #gallery-showcase-item-{{ block.id }} .gallery-showcase__item-alpha .gallery-showcase__button {
+          {%- case block.settings.text_alignment_desktop -%}
+            {%- when 'center' -%}
+              margin-inline: auto;
+            {%- when 'left' -%}
+              margin-right: auto;
+              margin-left: 0;
+            {%- when 'right' -%}
+              margin-left: auto;
+              margin-right: 0;
+          {%- endcase -%}
+        }
+      {% endcapture %}
+
+      {% if block.type == "gallery_linked" %}
+        {{ common_desktop }}
+      {% endif %}
+      {% if block.type == "gallery_static" %}
+        {{ common_desktop }}
+      {% endif %}
+    {% endfor %}
+  }
+</style>
+{{ 'gallery-showcase.css' | asset_url | stylesheet_tag }}
+<section class="gallery-showcase relative" id="gallery-showcase-{{ section.id }}" data-gallery-showcase-section>
+  <div class="mx-auto max-w-7xl relative z-1 md:px-2.5">
+      {% if section.settings.subheading != blank %}
+        <p class="gallery-showcase__section-text mb-2 px-2.5 uppercase tracking-wide leading-tight">
+          {{ section.settings.subheading }}
+        </p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2 class="gallery-showcase__section-title mb-4 px-2.5 md:mb-3 leading-none">
+          {{ section.settings.heading }}
+        </h2>
+      {% endif %}
+      <div class="splide visible" js-gallery-showcase-slider>
+        <div class="splide__track">
+          <div class="splide__list">
+            {% for block in section.blocks %}
+              {%- capture alpha_item -%}
+                <div class="gallery-showcase__item-alpha md:flex md:flex-col mb-5 md:mb-0 md:mr-6 w-full md:w-1/4"
+                >
+                  {%- if block.settings.title != blank -%}
+                    <h2 class="gallery-showcase__item--title leading-none mb-2 tracking-normal"
+                      data-animate
+                      data-delay="0.1"
+                      data-duration="0.5"
+                     >
+                      {{ block.settings.title }}
+                    </h2>
+                  {%- endif -%}
+                  {%- if block.settings.description != blank -%}
+                    <div class="gallery-showcase__item--description-parent"
+                      data-animate
+                      data-delay="0.1"
+                      data-duration="0.7"
+                    >
+                      <div class="gallery-showcase__item--description leading-tight tracking-normal opacity-70">
+                        {{ block.settings.description }}
+                      </div>
+                    </div>
+                  {%- endif -%}
+                  {%- if block.settings.btn_label != blank -%}
+                    {%- render 'button'
+                      btn_label: block.settings.btn_label,
+                      link: block.settings.btn_url,
+                      class: 'gallery-showcase__button',
+                      aria_label: block.settings.btn_label,
+                      attributes: 'data-animate data-delay="0.1" data-duration="0.9"'
+                    -%}
+                  {%- endif -%}
+                </div>
+              {%- endcapture -%}
+              {% if block.type == "gallery_linked" %}
+                {% if block.settings.title != blank or block.settings.description != blank or block.settings.btn_label != blank %}
+                  <div class="splide__slide gallery-showcase__item h-auto">
+                    <div class="gallery-showcase__item-inner w-full h-full py-8 px-2.5 flex flex-col md:flex-row" id="gallery-showcase-item-{{ block.id }}">
+                      {{ alpha_item }}
+                      <div class="gallery-showcase__item-beta flex-1">
+                        <div class="gallery-showcase__item-beta-wrapper flex gap-2.5 md:gap-5">
+                          {%- for i in (1..3) -%}
+                            {%- capture img_key -%}image_{{ i }}{%- endcapture -%}
+                            {%- capture inner_title_key -%}inner_title_{{ i }}{%- endcapture -%}
+                            {%- capture link_key -%}inner_link_{{ i }}{%- endcapture -%}
+                            {%- capture link_text_key -%}link_text_{{ i }}{%- endcapture -%}
+                            {%- capture text_alignment_key -%}text_alignment_{{ i }}{%- endcapture -%}
+                            {%- capture verticle_alignment_key -%}vertical_alignment_{{ i }}{%- endcapture -%}
+                            {%- capture heading_color_key -%}content_heading_clr_{{ i }}{%- endcapture -%}
+                            {%- if block.settings[inner_title_key] != blank or block.settings[link_text_key] != blank -%}
+                              <a href="{{ block.settings[link_key] }}" class="gallery-showcase__item--image-wrapper flex-1 relative group overflow-hidden h-full" style="background: #3b3e41;"
+                              >
+                                {% if block.settings[img_key] != blank %}
+                                  <div class="gallery-showcase__item--image-item h-full w-full overflow-hidden"
+                                    data-animate
+                                    data-delay="{{ forloop.index0 | times: 0.3 }}"
+                                    data-duration="1"
+                                  >
+                                    {%- render 'image',
+                                      image: block.settings[img_key],
+                                      class: 'w-full h-full object-cover block transition-transform duration-300 ease-in-out group-hover:scale-120',
+                                      default_loading: 'lazy',
+                                      alt: block.settings[inner_title_key]
+                                    -%}
+                                  </div>
+                                  {%- else -%}
+                                    <div class="gallery-showcase__item--image-item h-full w-full overflow-hidden"
+                                    data-animate
+                                    data-delay="{{ forloop.index0 | times: 0.3 }}"
+                                    data-duration="1"
+                                  >
+                                    {{ 'image' | placeholder_svg_tag: 'w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-150' }}
+                                  </div>
+                                {% endif %}
+                                {%- if block.settings[inner_title_key] != blank or block.settings[link_text_key] != blank -%}
+                                  <div class="gallery-showcase__item--inner absolute top-0 left-0 w-full h-full flex flex-col px-2 py-2 md:px-4 md:py-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                                    style="
+                                    background: rgba(28, 29, 34, 0.87);
+                                    text-align: {{ block.settings[text_alignment_key] }};
+                                    justify-content: {{ block.settings[verticle_alignment_key] }};"
+                                   >
+                                    <h3 class="gallery-showcase__item--inner-title font-bold m-0 mb-2 capitalize leading-none tracking-normal"
+                                      style="color: {{ block.settings[heading_color_key] }}"
+                                    >
+                                      {{ block.settings[inner_title_key] }}
+                                    </h3>
+                                    <span class="gallery-showcase__item--inner-linktext block uppercase leading-none tracking-normal font-bold">
+                                      {{ block.settings[link_text_key] }}
+                                    </span>
+                                  </div>
+                                {%- endif -%}
+                              </a>
+                            {%- endif -%}
+                          {%- endfor -%}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                {% endif %}
+              {% endif %}
+              {% if block.type == "gallery_static" %}
+                {% if block.settings.title != blank or block.settings.description != blank or block.settings.btn_label != blank %}
+                  <div class="splide__slide gallery-showcase__item flex flex-col md:flex-row h-auto">
+                    <div class="gallery-showcase__item-inner w-full h-full py-8 px-2.5 flex flex-col md:flex-row" id="gallery-showcase-item-{{ block.id }}">
+                      {{ alpha_item }}
+                      <div class="gallery-showcase__item-beta flex-1">
+                        {%- capture images_str -%}{%- endcapture -%}
+                        {%- for i in (1..4) -%}
+                          {%- capture img_key -%}image_{{ i }}{%- endcapture -%}
+                          {%- if block.settings[img_key] != blank -%}
+                            {%- capture images_str -%}{{ images_str }}{{ img_key }},{%- endcapture -%}
+                          {%- endif -%}
+                        {%- endfor -%}
+                        {%- assign images = images_str | split: ',' | compact -%}
+                        {%- assign image_count = images | size -%}
+                        {%- assign title_base = block.settings.title | handleize -%}
+                        <div class="gallery-showcase__item-beta-wrapper">
+                          {%- if image_count == 0 -%}
+                            <div class="block w-full h-full">
+                              <div class="gallery-showcase__item--image w-full h-full overflow-hidden">
+                                <div class="w-full h-full overflow-hidden"
+                                  data-animate
+                                  data-delay="0.3"
+                                  data-duration="1"
+                                >
+                                  {{ 'image' | placeholder_svg_tag: 'w-full h-full object-cover' }}
+                                </div>
+                              </div>
+                            </div>
+                          {%- elsif image_count == 1 -%}
+                            <div class="block w-full h-full">
+                              <div class="gallery-showcase__item--image w-full h-full overflow-hidden"
+                              >
+                                <div class="w-full h-full overflow-hidden"
+                                  data-animate
+                                  data-delay="0.3"
+                                  data-duration="1"
+                                >
+                                  {%- capture title_with_index -%}{{ title_base }}-1{%- endcapture -%}
+                                  {%- if block.settings[images[0]] -%}
+                                    {%- render 'image',
+                                      image: block.settings[images[0]],
+                                      class: 'w-full h-full object-cover block',
+                                      default_loading: 'lazy',
+                                      alt: title_with_index
+                                    -%}
+                                  {%- endif -%}
+                                </div>
+                              </div>
+                            </div>
+                          {%- elsif image_count == 2 -%}
+                            <div class="grid grid-cols-2 w-full h-full gap-2.5 md:gap-5">
+                              {%- for i in (0..1) -%}
+                                {%- capture title_with_index -%}{{ title_base }}-{{ forloop.index }}{%- endcapture -%}
+                                <div class="gallery-showcase__item--image w-full h-full overflow-hidden"
+                                >
+                                  <div class="w-full h-full overflow-hidden"
+                                      data-animate
+                                      data-delay="{{ forloop.index0 | times: 0.3 }}"
+                                      data-duration="1"
+                                    >
+                                    {%- render 'image',
+                                      image: block.settings[images[i]],
+                                      class: 'w-full h-full object-cover block',
+                                      default_loading: 'lazy',
+                                      alt: title_with_index
+                                    -%}
+                                  </div>
+                                </div>
+                              {%- endfor -%}
+                            </div>
+
+                          {%- elsif image_count == 3 -%}
+                            <div class="grid grid-cols-3 grid-rows-2 w-full h-full gap-2.5 md:gap-5">
+                              <!-- Left big -->
+                              <div class="gallery-showcase__item--image col-span-2 row-span-2 w-full h-full overflow-hidden"
+                              >
+                                <div class="w-full h-full overflow-hidden"
+                                  data-animate
+                                  data-delay="0.3"
+                                  data-duration="1"
+                                >
+                                  {%- capture title_with_index -%}{{ title_base }}-1{%- endcapture -%}
+                                  {%- render 'image',
+                                    image: block.settings[images[0]],
+                                    class: 'w-full h-full object-cover block',
+                                    default_loading: 'lazy',
+                                    alt: title_with_index
+                                  -%}
+                                </div>
+                              </div>
+
+                              <!-- Right top -->
+                              <div class="gallery-showcase__item--image col-span-1 row-span-1 w-full h-full overflow-hidden"
+                              >
+                                <div class="w-full h-full overflow-hidden"
+                                  data-animate
+                                  data-delay="0.6"
+                                  data-duration="1"
+                                >
+                                  {%- capture title_with_index -%}{{ title_base }}-2{%- endcapture -%}
+                                  {%- render 'image',
+                                    image: block.settings[images[1]],
+                                    class: 'w-full h-full object-cover block',
+                                    default_loading: 'lazy',
+                                    alt: title_with_index
+                                  -%}
+                                </div>
+                              </div>
+
+                              <!-- Right bottom -->
+                              <div class="gallery-showcase__item--image col-span-1 row-span-1 w-full h-full overflow-hidden"
+                              >
+                                <div class="w-full h-full overflow-hidden"
+                                  data-animate
+                                  data-delay="0.9"
+                                  data-duration="1"
+                                >
+                                  {%- capture title_with_index -%}{{ title_base }}-3{%- endcapture -%}
+                                  {%- render 'image',
+                                    image: block.settings[images[2]],
+                                    class: 'w-full h-full object-cover block',
+                                    default_loading: 'lazy',
+                                    alt: title_with_index
+                                  -%}
+                                </div>
+                              </div>
+                            </div>
+
+                          {%- elsif image_count >= 4 -%}
+                            <div class="grid grid-cols-3 grid-rows-3 w-full h-full gap-2.5 md:gap-5">
+                              <!-- Left big (div1) -->
+                              <div class="gallery-showcase__item--image col-span-2 row-span-3 w-full h-full overflow-hidden"
+                              >
+                                <div class="w-full h-full overflow-hidden"
+                                  data-animate
+                                  data-delay="0.3"
+                                  data-duration="1"
+                                >
+                                  {%- capture title_with_index -%}{{ title_base }}-1{%- endcapture -%}
+                                  {%- render 'image',
+                                    image: block.settings[images[0]],
+                                    class: 'w-full h-full object-cover block',
+                                    default_loading: 'lazy',
+                                    alt: title_with_index
+                                  -%}
+                                </div>
+                              </div>
+
+                              <!-- Right top (div2) -->
+                              <div class="gallery-showcase__item--image col-span-1 row-span-1 w-full h-full overflow-hidden"
+                              >
+                                <div class="w-full h-full overflow-hidden"
+                                  data-animate
+                                  data-delay="0.6"
+                                  data-duration="1"
+                                >
+                                  {%- capture title_with_index -%}{{ title_base }}-2{%- endcapture -%}
+                                  {%- render 'image',
+                                    image: block.settings[images[1]],
+                                    class: 'w-full h-full object-cover block',
+                                    default_loading: 'lazy',
+                                    alt: title_with_index
+                                  -%}
+                                </div>
+                              </div>
+
+                              <!-- Right middle (div3) -->
+
+                              <div class="gallery-showcase__item--image col-span-1 row-span-1 w-full h-full overflow-hidden"
+                              >
+                                <div class="w-full h-full overflow-hidden"
+                                  data-animate
+                                  data-delay="0.9"
+                                  data-duration="1"
+                                >
+                                  {%- capture title_with_index -%}{{ title_base }}-3{%- endcapture -%}
+                                  {%- render 'image',
+                                    image: block.settings[images[2]],
+                                    class: 'w-full h-full object-cover block',
+                                    default_loading: 'lazy',
+                                    alt: title_with_index
+                                  -%}
+                                </div>
+                              </div>
+
+                              <!-- Right bottom (div4) -->
+                              <div class="gallery-showcase__item--image col-span-1 row-span-1 w-full h-full overflow-hidden"
+                              >
+                                <div class="w-full h-full overflow-hidden"
+                                  data-animate
+                                  data-delay="1.2"
+                                  data-duration="1"
+                                >
+                                  {%- capture title_with_index -%}{{ title_base }}-4{%- endcapture -%}
+                                  {%- render 'image',
+                                    image: block.settings[images[3]],
+                                    class: 'w-full h-full object-cover block',
+                                    default_loading: 'lazy',
+                                    alt: title_with_index
+                                  -%}
+                                </div>
+                              </div>
+                            </div>
+                          {%- endif -%}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-showcase-overlay absolute bottom-0 left-0 w-full overflow-hidden h-20 md:h-30 lg:h-45 pointer-events-none">
+      <svg class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 121" preserveAspectRatio="none"> <path fill="#fff" ease="easeOutQuad" duration="1" d="M0,123L1920,123L1920,6C1596,0,869,-26,0,108L0,123z"></path></svg>
+    </div>
+</section>
+<script src="{{ 'gallery-showcase.js' | asset_url }}" defer></script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Gallery showcase",
+  "settings": [
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Section Title"
+    },
+    {
+      "type": "range",
+      "label": "Heading font weight",
+      "id": "heading_font_weight",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 500
+    },
+    {
+      "type": "select",
+      "label": "Heading text transform",
+      "id": "heading_text_transform",
+      "options": [
+        {
+          "label": "Default",
+          "value": "default"
+        },
+        {
+          "label": "Capitalize",
+          "value": "capitalize"
+        },
+        {
+          "label": "Uppercase",
+          "value": "uppercase"
+        },
+        {
+          "label": "lowercase",
+          "value": "lowercase"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "font_picker",
+      "label": "Heading font family",
+      "id": "heading_font_family",
+      "default": "poppins_i5"
+    },
+    {
+      "type": "header",
+      "content": "Desktop"
+    },
+    {
+      "type": "range",
+      "label": "Heading font size",
+      "id": "desktop_heading_font_size",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "default": 48
+    },
+    {
+      "type": "range",
+      "label": "Padding top",
+      "id": "section_top_padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "label": "Padding bottom",
+      "id": "section_bottom_padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "type": "range",
+      "label": "Heading font size",
+      "id": "mobile_heading_font_size",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "label": "Padding top",
+      "id": "section_top_padding_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "label": "Padding bottom",
+      "id": "section_bottom_padding_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Light Mode"
+    },
+    {
+      "type": "header",
+      "content": "General Colors"
+    },
+    {
+      "type": "color",
+      "label": "Section overlay color",
+      "id": "primary_light_overlay_color",
+      "default": "#fff"
+    },
+    {
+      "type": "color",
+      "label": "Pagination background color",
+      "id": "primary_light_pagination_bg",
+      "default": "#525359"
+    },
+    {
+      "type": "color",
+      "label": "Pagination active background color",
+      "id": "primary_light_active_pagination_bg",
+      "default": "#eb883d"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_light_background_color",
+      "default": "#444A50"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_light_heading_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_light_text_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Dark Mode"
+    },
+    {
+      "type": "header",
+      "content": "General Colors"
+    },
+    {
+      "type": "color",
+      "label": "Section overlay color",
+      "id": "primary_dark_overlay_color",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "label": "Pagination background color",
+      "id": "primary_dark_pagination_bg",
+      "default": "#525359"
+    },
+    {
+      "type": "color",
+      "label": "Pagination active background color",
+      "id": "primary_dark_active_pagination_bg",
+      "default": "#eb883d"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_dark_background_color",
+      "default": "#000"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_dark_heading_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_dark_text_color",
+      "default": "#FFFFFF"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Gallery linked",
+      "type": "gallery_linked",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Gallery Title",
+        },
+        {
+          "type": "range",
+          "label": "Heading font weight",
+          "id": "heading_font_weight",
+          "min": 100,
+          "max": 900,
+          "step": 100,
+          "default": 500
+        },
+        {
+          "type": "select",
+          "label": "Heading text transform",
+          "id": "heading_text_transform",
+          "options": [
+            {
+              "label": "Default",
+              "value": "default"
+            },
+            {
+              "label": "Capitalize",
+              "value": "capitalize"
+            },
+            {
+              "label": "Uppercase",
+              "value": "uppercase"
+            },
+            {
+              "label": "lowercase",
+              "value": "lowercase"
+            }
+          ],
+          "default": "uppercase"
+        },
+        {
+          "type": "font_picker",
+          "label": "Heading font family",
+          "id": "heading_font_family",
+          "default": "poppins_i5"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Sed vitae leo placerat, venenatis massa at, dictum nisl. Suspendisse efficitur eros ligula, eget dapibus ex pellentesque quis.</p>"
+        },
+        {
+          "type": "text",
+          "id": "btn_label",
+          "label": "Button Label",
+          "default": "Show more"
+        },
+        {
+          "type": "url",
+          "id": "btn_url",
+          "label": "Button URL"
+        },
+        {
+          "type": "header",
+          "content": "Linked media #1 content"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "Image #1"
+        },
+        {
+          "type": "select",
+          "id": "vertical_alignment_1",
+          "label": "Vertical alignment #1",
+          "options": [
+            {
+              "value": "start",
+              "label": "Start"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "end",
+              "label": "End"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "select",
+          "id": "text_alignment_1",
+          "label": "Text alignment #1",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "text",
+          "id": "inner_title_1",
+          "label": "Title #1",
+          "default": "Lake loft"
+        },
+        {
+          "type": "color",
+          "id": "content_heading_clr_1",
+          "label": "Heading Color #1",
+          "default": "#fff"
+        },
+        {
+          "type": "text",
+          "id": "link_text_1",
+          "label": "Link Text #1",
+          "default": "Explore now"
+        },
+        {
+          "type": "url",
+          "id": "inner_link_1",
+          "label": "Link #1"
+        },
+        {
+          "type": "header",
+          "content": "Linked media #2 content"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Image #2"
+        },
+        {
+          "type": "select",
+          "id": "vertical_alignment_2",
+          "label": "Vertical alignment #2",
+          "options": [
+            {
+              "value": "start",
+              "label": "Start"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "end",
+              "label": "End"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "select",
+          "id": "text_alignment_2",
+          "label": "Text alignment #2",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "text",
+          "id": "inner_title_2",
+          "label": "Title #2",
+          "default": "Mountain cabin"
+        },
+        {
+          "type": "color",
+          "id": "content_heading_clr_2",
+          "label": "Heading Color #2",
+          "default": "#fff"
+        },
+        {
+          "type": "text",
+          "id": "link_text_2",
+          "label": "Link Text #2",
+          "default": "Show more"
+        },
+        {
+          "type": "url",
+          "id": "inner_link_2",
+          "label": "Link #2"
+        },
+        {
+          "type": "header",
+          "content": "Linked media #3 content"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_3",
+          "label": "Image #3"
+        },
+        {
+          "type": "select",
+          "id": "vertical_alignment_3",
+          "label": "Vertical alignment #3",
+          "options": [
+            {
+              "value": "start",
+              "label": "Start"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "end",
+              "label": "End"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "select",
+          "id": "text_alignment_3",
+          "label": "Text alignment #3",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+
+        {
+          "type": "text",
+          "id": "inner_title_3",
+          "label": "Title #3",
+          "default": "City apartment"
+        },
+        {
+          "type": "color",
+          "id": "content_heading_clr_3",
+          "label": "Heading Color #3",
+          "default": "#fff"
+        },
+        {
+          "type": "text",
+          "id": "link_text_3",
+          "label": "Link Text #3",
+          "default": "Show more"
+        },
+        {
+          "type": "url",
+          "id": "inner_link_3",
+          "label": "Link #3"
+        },
+        {
+          "type": "header",
+          "content": "Desktop"
+        },
+        {
+          "type": "select",
+          "id": "content_alignment",
+          "label": "Content Vertical alignment",
+          "options": [
+            {
+              "value": "start",
+              "label": "Start"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "end",
+              "label": "End"
+            },
+          ],
+          "default": "center"
+        },
+        {
+          "type": "range",
+          "label": "Heading font size",
+          "id": "desktop_heading_font_size",
+          "min": 16,
+          "max": 80,
+          "step": 2,
+          "default": 48
+        },
+        {
+          "type": "select",
+          "id": "text_alignment_desktop",
+          "label": "Text alignment desktop",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "header",
+          "content": "Mobile"
+        },
+        {
+          "type": "range",
+          "label": "Heading font size",
+          "id": "mobile_heading_font_size",
+          "min": 16,
+          "max": 80,
+          "step": 2,
+          "default": 32
+        },
+        {
+          "type": "select",
+          "id": "text_alignment_mob",
+          "label": "Text alignment mobile",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "header",
+          "content": "Light Mode"
+        },
+        {
+          "type": "header",
+          "content": "Secondary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "secondary_light_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "secondary_light_heading_color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "secondary_light_text_color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "label": "Text link",
+          "id": "secondary_light_text_link_color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "secondary_light_button_background_color",
+          "default": "#de7a2e"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "secondary_light_button_text_color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "secondary_light_button_border_color"
+        },
+        {
+          "type": "header",
+          "content": "Dark Colors"
+        },
+        {
+          "type": "header",
+          "content": "Secondary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "secondary_dark_background_color",
+          "default": "#232323"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "secondary_dark_heading_color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "secondary_dark_text_color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "label": "Text link",
+          "id": "secondary_dark_text_link_color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "secondary_dark_button_background_color",
+          "default": "#B68F14"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "secondary_dark_button_text_color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "secondary_dark_button_border_color"
+        }
+      ]
+    },
+    {
+      "name": "Gallery static",
+      "type": "gallery_static",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Gallery Heading"
+        },
+        {
+          "type": "range",
+          "label": "Heading font weight",
+          "id": "heading_font_weight",
+          "min": 100,
+          "max": 900,
+          "step": 100,
+          "default": 500
+        },
+        {
+          "type": "select",
+          "label": "Heading text transform",
+          "id": "heading_text_transform",
+          "options": [
+            {
+              "label": "Default",
+              "value": "default"
+            },
+            {
+              "label": "Capitalize",
+              "value": "capitalize"
+            },
+            {
+              "label": "Uppercase",
+              "value": "uppercase"
+            },
+            {
+              "label": "lowercase",
+              "value": "lowercase"
+            }
+          ],
+          "default": "uppercase"
+        },
+        {
+          "type": "font_picker",
+          "label": "Heading font family",
+          "id": "heading_font_family",
+          "default": "poppins_i5"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Sed vitae leo placerat, venenatis massa at, dictum nisl. Suspendisse efficitur eros ligula, eget dapibus ex pellentesque quis.</p>"
+        },
+        {
+          "type": "text",
+          "id": "btn_label",
+          "label": "Button Label",
+          "default": "Show more"
+        },
+        {
+          "type": "url",
+          "id": "btn_url",
+          "label": "Button URL"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "Image #1"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Image #2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_3",
+          "label": "Image #3"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_4",
+          "label": "Image #4"
+        },
+        {
+          "type": "header",
+          "content": "Desktop"
+        },
+        {
+          "type": "select",
+          "id": "content_alignment",
+          "label": "Content Vertical alignment",
+          "options": [
+            {
+              "value": "start",
+              "label": "Start"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "end",
+              "label": "End"
+            },
+          ],
+          "default": "center"
+        },
+        {
+          "type": "range",
+          "label": "Heading font size",
+          "id": "desktop_heading_font_size",
+          "min": 16,
+          "max": 80,
+          "step": 2,
+          "default": 48
+        },
+        {
+          "type": "select",
+          "id": "text_alignment_desktop",
+          "label": "Text alignment desktop",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "header",
+          "content": "Mobile"
+        },
+        {
+          "type": "range",
+          "label": "Heading font size",
+          "id": "mobile_heading_font_size",
+          "min": 16,
+          "max": 80,
+          "step": 2,
+          "default": 32
+        },
+        {
+          "type": "select",
+          "id": "text_alignment_mob",
+          "label": "Text alignment mobile",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "header",
+          "content": "Light Mode"
+        },
+        {
+          "type": "header",
+          "content": "Secondary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "secondary_light_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "secondary_light_heading_color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "secondary_light_text_color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "secondary_light_button_background_color",
+          "default": "#de7a2e"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "secondary_light_button_text_color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "secondary_light_button_border_color"
+        },
+        {
+          "type": "header",
+          "content": "Dark Colors"
+        },
+        {
+          "type": "header",
+          "content": "Secondary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "secondary_dark_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "secondary_dark_heading_color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "secondary_dark_text_color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "secondary_dark_button_background_color",
+          "default": "#B68F14"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "secondary_dark_button_text_color",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "secondary_dark_button_border_color"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gallery showcase",
+      "blocks": [{ "type": "gallery_linked" }, { "type": "gallery_static" }]
+    }
+  ]
+}
+{% endschema %}

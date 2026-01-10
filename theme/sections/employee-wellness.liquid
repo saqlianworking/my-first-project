@@ -1,0 +1,1765 @@
+<style>
+  .employee-wellness-{{ section.id }} {
+    {% comment %} ========================================================================== {% endcomment %}
+    --section-top-padding: {{ section.settings.section_top_padding }}px;
+    --section-bottom-padding: {{ section.settings.section_bottom_padding }}px;
+    --section-top-padding-mobile: {{ section.settings.section_top_padding_mobile }}px;
+    --section-bottom-padding-mobile: {{ section.settings.section_bottom_padding_mobile }}px;
+
+    {% if section.settings.primary_light_background_color contains '#' %}
+      --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+    {% endif %}
+      /* --------------------------------------------------------------------------
+        Dark Mode – Primary Colors
+      -------------------------------------------------------------------------- */
+    {% if section.settings.primary_dark_background_color contains '#' %}
+      --primary-dark-background-color: {{ section.settings.primary_dark_background_color }};
+    {% endif %}
+
+  }
+  {% for block in section.blocks %}
+    .employee-wellness-{{ section.id }} .employee-wellness-{{ block.id }} {
+      {% comment %} ========================================================================== {% endcomment %}
+      --border-radius: {{ block.settings.border_radius }}px;
+      --border-radius-mob: {{ block.settings.border_radius_mob }}px;
+      --grid-gap-desktop: {{ block.settings.grid_gap_desktop  }}px;
+      --grid-gap-mobile: {{ block.settings.grid_gap_mobile  }}px;
+
+      /* Heading Typography */
+      /* ================= Heading Typography ================= */
+
+      --heading-font-family: {{ block.settings.heading_font_family | default: settings.heading_font_family }};
+      --desktop-heading-font-size: {{ block.settings.desktop_heading_font_size | default: settings.desktop_heading_font_size }}px;
+      --mobile-heading-font-size: {{ block.settings.mobile_heading_font_size | default: settings.mobile_heading_font_size }}px;
+      --heading-font-weight: {{ block.settings.heading_font_weight | default: settings.heading_font_weight }};
+      --heading-line-height: {{ block.settings.heading_line_height | default: settings.heading_line_height }};
+      --heading-text-transform: {{ block.settings.heading_text_transform | default: settings.heading_text_transform }};
+
+      /* ================= Body Typography ================= */
+
+      --body-font-family: {{ block.settings.body_font_family | default: settings.body_font_family }};
+      --desktop-body-font-size: {{ block.settings.desktop_body_font_size | default: settings.desktop_body_font_size }}px;
+      --mobile-body-font-size: {{ block.settings.mobile_body_font_size | default: settings.mobile_body_font_size }}px;
+      --body-font-weight: {{ block.settings.body_font_weight | default: settings.body_font_weight }};
+      --body-line-height: {{ block.settings.body_line_height | default: settings.body_line_height }};
+
+      {% comment %} ========================================================================== {% endcomment %}
+      {% comment %} Semantic Colors (Light Mode) {% endcomment %}
+      {% comment %} ========================================================================== {% endcomment %}
+
+      /* Light Mode - Semantic Colors */
+      {% if block.settings.light_price_color contains '#' %}
+        --light-price-color: {{ block.settings.light_price_color }};
+      {% endif %}
+
+      {% if block.settings.light_sale_price_color contains '#' %}
+        --light-sale-price-color: {{ block.settings.light_sale_price_color }};
+      {% endif %}
+
+      {% if block.settings.light_error_color contains '#' %}
+        --light-error-color: {{ block.settings.light_error_color }};
+      {% endif %}
+
+      {% if block.settings.light_success_color contains '#' %}
+        --light-success-color: {{ block.settings.light_success_color }};
+      {% endif %}
+      {% comment %} ========================================================================== {% endcomment %}
+      {% comment %} Semantic Colors (Dark Mode) {% endcomment %}
+      {% comment %} ========================================================================== {% endcomment %}
+
+      /* Dark Mode - Semantic Colors */
+      {% if block.settings.dark_price_color contains '#' %}
+        --dark-price-color: {{ block.settings.dark_price_color }};
+      {% endif %}
+
+      {% if block.settings.dark_sale_price_color contains '#' %}
+        --dark-sale-price-color: {{ block.settings.dark_sale_price_color }};
+      {% endif %}
+
+      {% if block.settings.dark_error_color contains '#' %}
+        --dark-error-color: {{ block.settings.dark_error_color }};
+      {% endif %}
+
+      {% if block.settings.dark_success_color contains '#' %}
+        --dark-success-color: {{ block.settings.dark_success_color }};
+      {% endif %}
+      {% comment %} ========================================================================== {% endcomment %}
+      {% comment %} Primary Color Scheme (Light Mode) {% endcomment %}
+      {% comment %} ========================================================================== {% endcomment %}
+
+      /* Light Mode - Primary Colors */
+      {% if block.settings.primary_light_background_color contains '#' %}
+        --primary-light-background-color: {{ block.settings.primary_light_background_color }};
+      {% endif %}
+
+      {% if block.settings.primary_light_heading_color contains '#' %}
+        --primary-light-heading-color: {{ block.settings.primary_light_heading_color }};
+      {% endif %}
+
+      {% if block.settings.primary_light_text_color contains '#' %}
+        --primary-light-text-color: {{ block.settings.primary_light_text_color }};
+      {% endif %}
+
+      {% if block.settings.primary_light_button_background_color contains '#' %}
+        --primary-light-button-background-color: {{ block.settings.primary_light_button_background_color }};
+      {% endif %}
+
+      {% if block.settings.primary_light_button_text_color contains '#' %}
+        --primary-light-button-text-color: {{ block.settings.primary_light_button_text_color }};
+      {% endif %}
+
+      {% if block.settings.primary_light_button_border_color contains '#' %}
+        --primary-light-button-border-color: {{ block.settings.primary_light_button_border_color }};
+      {% endif %}
+
+      {% if block.settings.primary_light_heading_highlight_color contains '#' %}
+        --primary-light-heading-highlight-color: {{ block.settings.primary_light_heading_highlight_color }};
+      {% endif %}
+
+      {% if block.settings.primary_light_text_link_color contains '#' %}
+        --primary-light-text-link-color: {{ block.settings.primary_light_text_link_color }};
+      {% endif %}
+
+      {% comment %} ========================================================================== {% endcomment %}
+      {% comment %} Primary Color Scheme (Dark Mode) {% endcomment %}
+      {% comment %} ========================================================================== {% endcomment %}
+
+      /* Dark Mode - Primary Colors */
+      {% if block.settings.primary_dark_background_color contains '#' %}
+        --primary-dark-background-color: {{ block.settings.primary_dark_background_color }};
+      {% endif %}
+
+      {% if block.settings.primary_dark_heading_color contains '#' %}
+        --primary-dark-heading-color: {{ block.settings.primary_dark_heading_color }};
+      {% endif %}
+
+      {% if block.settings.primary_dark_text_color contains '#' %}
+        --primary-dark-text-color: {{ block.settings.primary_dark_text_color }};
+      {% endif %}
+
+      {% if block.settings.primary_dark_button_background_color contains '#' %}
+        --primary-dark-button-background-color: {{ block.settings.primary_dark_button_background_color }};
+      {% endif %}
+
+      {% if block.settings.primary_dark_button_text_color contains '#' %}
+        --primary-dark-button-text-color: {{ block.settings.primary_dark_button_text_color }};
+      {% endif %}
+
+      {% if block.settings.primary_dark_button_border_color contains '#' %}
+        --primary-dark-button-border-color: {{ block.settings.primary_dark_button_border_color }};
+      {% endif %}
+
+      {% if block.settings.primary_dark_heading_highlight_color contains '#' %}
+        --primary-dark-heading-highlight-color: {{ block.settings.primary_dark_heading_highlight_color }};
+      {% endif %}
+
+      {% if block.settings.primary_dark_text_link_color contains '#' %}
+        --primary-dark-text-link-color: {{ block.settings.primary_dark_text_link_color }};
+      {% endif %}
+
+      {% comment %} ========================================================================== {% endcomment %}
+      {% comment %} Secondary Color Scheme (Light Mode) {% endcomment %}
+      {% comment %} ========================================================================== {% endcomment %}
+
+      /* Light Mode - Secondary Colors */
+        {% if block.settings.secondary_light_background_color contains '#' %}
+          --secondary-light-background-color: {{ block.settings.secondary_light_background_color }};
+        {% endif %}
+
+        {% if block.settings.secondary_light_heading_color contains '#' %}
+          --secondary-light-heading-color: {{ block.settings.secondary_light_heading_color }};
+        {% endif %}
+
+        {% if block.settings.secondary_light_text_color contains '#' %}
+          --secondary-light-text-color: {{ block.settings.secondary_light_text_color }};
+        {% endif %}
+
+        {% if block.settings.secondary_light_button_background_color contains '#' %}
+          --secondary-light-button-background-color: {{ block.settings.secondary_light_button_background_color }};
+        {% endif %}
+
+        {% if block.settings.secondary_light_button_text_color contains '#' %}
+          --secondary-light-button-text-color: {{ block.settings.secondary_light_button_text_color }};
+        {% endif %}
+
+        {% if block.settings.secondary_light_button_border_color contains '#' %}
+          --secondary-light-button-border-color: {{ block.settings.secondary_light_button_border_color }};
+        {% endif %}
+
+        {% if block.settings.secondary_light_heading_highlight_color contains '#' %}
+          --secondary-light-heading-highlight-color: {{ block.settings.secondary_light_heading_highlight_color }};
+        {% endif %}
+
+        {% if block.settings.secondary_light_text_link_color contains '#' %}
+          --secondary-light-text-link-color: {{ block.settings.secondary_light_text_link_color }};
+        {% endif %}
+
+      {% comment %} ========================================================================== {% endcomment %}
+      {% comment %} Secondary Color Scheme (Dark Mode) {% endcomment %}
+      {% comment %} ========================================================================== {% endcomment %}
+
+      /* Dark Mode - Secondary Colors */
+      {% if block.settings.secondary_dark_background_color contains '#' %}
+      --secondary-dark-background-color: {{ block.settings.secondary_dark_background_color }};
+      {% endif %}
+
+      {% if block.settings.secondary_dark_heading_color contains '#' %}
+        --secondary-dark-heading-color: {{ block.settings.secondary_dark_heading_color }};
+      {% endif %}
+
+      {% if block.settings.secondary_dark_text_color contains '#' %}
+        --secondary-dark-text-color: {{ block.settings.secondary_dark_text_color }};
+      {% endif %}
+
+      {% if block.settings.secondary_dark_button_background_color contains '#' %}
+        --secondary-dark-button-background-color: {{ block.settings.secondary_dark_button_background_color }};
+      {% endif %}
+
+      {% if block.settings.secondary_dark_button_text_color contains '#' %}
+        --secondary-dark-button-text-color: {{ block.settings.secondary_dark_button_text_color }};
+      {% endif %}
+
+      {% if block.settings.secondary_dark_button_border_color contains '#' %}
+        --secondary-dark-button-border-color: {{ block.settings.secondary_dark_button_border_color }};
+      {% endif %}
+
+      {% if block.settings.secondary_dark_heading_highlight_color contains '#' %}
+        --secondary-dark-heading-highlight-color: {{ block.settings.secondary_dark_heading_highlight_color }};
+      {% endif %}
+
+      {% if block.settings.secondary_dark_text_link_color contains '#' %}
+        --secondary-dark-text-link-color: {{ block.settings.secondary_dark_text_link_color }};
+      {% endif %}
+    }
+  {% endfor %}
+
+  {% for block in section.blocks %}
+    .employee-wellness-{{ block.id }} .benefits_btn,
+    .employee-wellness-{{ block.id }} .wellness-content__sub-title  {
+      color: var(--primary-light-button-text-color);
+      background-color: var(--primary-light-button-background-color);
+    }
+    .employee-wellness-{{ block.id }} .workplace-wellness-grid__item img,
+    .employee-wellness-{{ block.id }} .workplace-wellness-grid__item svg,
+    .employee-wellness-{{ block.id }} .workplace-wellness-grid__item {
+      border-radius: clamp(
+        var(--border-radius-mob),
+        calc(4vw + 1px),
+        var(--border-radius)
+      );
+    }
+    .employee-wellness-{{ block.id }} .media__heading,
+    .employee-wellness-{{ block.id }} .benefits_title,
+    .employee-wellness-{{ block.id }} .wellness-stats__value,
+    .employee-wellness-{{ block.id }} .wellness-content__title {
+      font-family: var(--heading-font-family), sans-serif;
+      font-size: clamp(
+        var(--mobile-heading-font-size),
+        calc(4vw + 1px),
+        var(--desktop-heading-font-size)
+      );
+      font-weight: var(--heading-font-weight);
+      line-height: var(--heading-line-height);
+      text-transform: var(--heading-text-transform);
+      color: var(--primary-light-heading-color);
+    }
+    .employee-wellness-{{ block.id }} .testimonial__text,
+    .employee-wellness-{{ block.id }} .benefits_text,
+    .employee-wellness-{{ block.id }} .testimonial__role,
+    .employee-wellness-{{ block.id }} .benefits_content-subtext,
+    .employee-wellness-{{ block.id }} .media__text,
+    .employee-wellness-{{ block.id }} .media__meta-text,
+    .employee-wellness-{{ block.id }} .wellness-stats__text,
+    .employee-wellness-{{ block.id }} .wellness-content__text {
+      color: var(--primary-light-text-color);
+    }
+    .employee-wellness-{{ section.id }} .wellness-content__image {
+      border-radius: clamp(
+        var(--border-radius-mob),
+        calc(4vw + 1px),
+        var(--border-radius)
+      );
+    }
+    .employee-wellness-{{ block.id }} .workplace-wellness-grid__group {
+      gap: clamp(
+        var(--grid-gap-mobile),
+        calc(2vw + 1px),
+        var(--grid-gap-desktop)
+      );
+    }
+    .employee-wellness-{{ block.id }} .testimonial__name,
+    .employee-wellness-{{ block.id }} .wellness-stats__title,
+    .employee-wellness-{{ block.id }} .benefits_content-subtitle,
+    .employee-wellness-{{ block.id }} .media__meta-title {
+      color: var(--primary-light-heading-highlight-color);
+    }
+
+  /* --------------------------------------------------------------------------
+    Three Card Slider
+  -------------------------------------------------------------------------- */
+    .employee-wellness-{{ block.id }} .three-card-slider__card,
+    .employee-wellness-{{ block.id }} .three-card-slider__card--image,
+    .employee-wellness-{{ block.id }} .wellness-stats__media,
+    .employee-wellness-{{ block.id }} .three-card-slider__content {
+      background-color: var(--primary-light-background-color);
+      border-radius: clamp(
+        var(--border-radius-mob),
+        calc(5vw + 1px),
+        var(--border-radius)
+      );
+    }
+    .employee-wellness-{{ block.id }} .three-card-slider__title {
+      color: var(--primary-light-heading-color);
+    }
+    .employee-wellness-{{ block.id }} .three-card-slider__text {
+      color: var(--primary-light-text-color);
+    }
+    .employee-wellness-{{ block.id }} .media__image-wrap {
+        border-radius: clamp(
+        var(--border-radius-mob),
+        calc(5vw + 1px),
+        var(--border-radius)
+      );
+    }
+    .employee-wellness-{{ block.id }} .wellness-stats {
+      flex-direction: row;
+    }
+    .employee-wellness-{{ block.id }} .wellness-stats.image_right {
+      flex-direction: row-reverse;
+    }
+    @media screen and (max-width:767px) {
+      .employee-wellness-{{ block.id }} .wellness-stats.image_right {
+        flex-direction: column-reverse;
+      }
+      .employee-wellness-{{ block.id }} .wellness-stats {
+        flex-direction: row;
+      }
+    }
+    /* --------------------------------------------------------------------------
+      Dark Theme
+      --------------------------------------------------------------------------
+      Overrides and enhancements for dark mode styling
+    -------------------------------------------------------------------------- */
+    .dark-theme .employee-wellness-{{ block.id }} .benefits_btn,
+    .dark-theme .employee-wellness-{{ block.id }} .wellness-content__sub-title {
+      --primary-light-button-text-color:var(--primary-dark-button-text-color);
+      --primary-light-button-background-color:var(--primary-dark-button-background-color)
+    }
+    .dark-theme .employee-wellness-{{ block.id }} .media__heading,
+    .dark-theme .employee-wellness-{{ block.id }} .benefits_title,
+    .dark-theme .employee-wellness-{{ block.id }} .wellness-stats__value,
+    .dark-theme .employee-wellness-{{ block.id }} .wellness-content__title {
+      --primary-light-heading-color: var(--primary-dark-heading-color);
+    }
+    .dark-theme .employee-wellness-{{ block.id }} .testimonial__name,
+    .dark-theme .employee-wellness-{{ block.id }} .benefits_content-subtitle,
+    .dark-theme .employee-wellness-{{ block.id }} .wellness-stats__title,
+    .dark-theme .employee-wellness-{{ block.id }} .media__meta-title {
+      --primary-light-heading-highlight-color: var(--primary-dark-heading-highlight-color);
+    }
+    .dark-theme .employee-wellness-{{ block.id }} .media__text,
+    .dark-theme .employee-wellness-{{ block.id }} .benefits_text,
+    .dark-theme .employee-wellness-{{ block.id }} .testimonial__text,
+    .dark-theme .employee-wellness-{{ block.id }} .testimonial__role,
+    .dark-theme .employee-wellness-{{ block.id }} .benefits_content-subtext,
+    .dark-theme .employee-wellness-{{ block.id }} .media__meta-text,
+    .dark-theme .employee-wellness-{{ block.id }} .wellness-stats__text,
+    .dark-theme .employee-wellness-{{ block.id }} .wellness-content__text {
+      --primary-light-text-color: var(--primary-dark-text-color);
+    }
+
+  /* --------------------------------------------------------------------------
+    Three Card Slider – Dark Theme
+  -------------------------------------------------------------------------- */
+    .dark-theme .employee-wellness-{{ block.id }} .three-card-slider__content {
+      --primary-light-background-color: var(--primary-dark-background-color);
+    }
+    .dark-theme .employee-wellness-{{ block.id }} .three-card-slider__title {
+      --primary-light-heading-color: var(--primary-dark-heading-color);
+    }
+    .dark-theme .employee-wellness-{{ block.id }} .three-card-slider__text {
+      --primary-light-text-color: var(--primary-dark-text-color);
+    }
+
+    {% endfor %}
+    .employee-wellness-{{ section.id }} {
+      padding-block:var(--section-top-padding) var(--section-bottom-padding);
+      background-color:var( --primary-light-background-color);
+    }
+    .dark-theme .employee-wellness-{{ section.id }} {
+      --primary-light-background-color:var( --primary-dark-background-color);
+    }
+    @media screen and (max-width:767px) {
+    .employee-wellness-{{ section.id }} {
+      padding-block:var(--section-top-padding-mobile) var( --section-bottom-padding-mobile);
+    }
+  }
+  /* Default hidden state */
+
+</style>
+
+{{ "employee-wellness.css" |  asset_url |  stylesheet_tag }}
+{{ "wellness-content.css" |  asset_url |  stylesheet_tag }}
+{{ "three-card-slider.css" |  asset_url |  stylesheet_tag }}
+{{ "media-content.css" |  asset_url |  stylesheet_tag }}
+{{ "workplace-wellness-grid.css" |  asset_url |  stylesheet_tag }}
+{{ "benefits-desk-job.css" |  asset_url |  stylesheet_tag }}
+{{ "wellness-stats-media.css" |  asset_url |  stylesheet_tag }}
+{{ "testimonial-media.css" |  asset_url |  stylesheet_tag }}
+
+<section class="employee-wellness employee-wellness-{{ section.id }} relative overflow-hidden">
+  <div class="page-width ">
+    <div class="employee-wellness__wrapper" >
+      <div class="splide employee-wellness__splide">
+        <div class="splide__track">
+          <div class="splide__list employee-wellness__main-grid">
+            {% for block in section.blocks %}
+              {% case block.type %}
+                {% when 'wellness_content' %}
+                  <article class="employee-wellness-{{ block.id }} splide__slide employee-wellness__main-grid--item">
+                    {% render 'wellness-content', block: block %}
+                  </article>
+                {% when 'image_group' %}
+                  <article class="employee-wellness-{{ block.id }} splide__slide employee-wellness__main-grid--item">
+                    {% render 'workplace-wellness-grid', block: block %}
+                  </article>
+                {% when 'three_card_slider' %}
+                  <article class="employee-wellness-{{ block.id }} splide__slide employee-wellness__main-grid--item flex items-center">
+                    {% render 'three-card-slider', block: block %}
+                  </article>
+                {% when 'media_content' %}
+                  <article class="employee-wellness-{{ block.id }} splide__slide employee-wellness__main-grid--item flex items-center">
+                    {% render 'media-content', block: block %}
+                  </article>
+                {% when 'testimonial_media' %}
+                  <article class="employee-wellness-{{ block.id }} splide__slide employee-wellness__main-grid--item flex items-center justify-center">
+                    {% render 'testimonial-media', block: block %}
+                  </article>
+                {% when 'wellness_stats_media' %}
+                  <article class="employee-wellness-{{ block.id }} splide__slide employee-wellness__main-grid--item flex items-center justify-center">
+                    {% render 'wellness-stats-media', block: block %}
+                  </article>
+                {% when 'benefits_desk_job' %}
+                  <article class="employee-wellness-{{ block.id }} splide__slide employee-wellness__main-grid--item flex items-center justify-center">
+                    {% render 'benefits-desk-job', block: block %}
+                  </article>
+              {% endcase %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  function resetAnimation(slideEl) {
+  if (!slideEl || slideEl.classList.contains("is-clone")) return;
+    slideEl.querySelectorAll("[data-animate]").forEach(el => {
+      el.classList.remove("is-animated", "animated");
+      el.style.transitionDelay = "0s";
+    });
+  }
+  splide.on("move", (_, oldIndex) => {
+    const oldSlide = splide.Components.Slides.getAt(oldIndex);
+    if (oldSlide) resetAnimation(oldSlide.slide);
+  });
+  splide.on("active", slide => animateSlide(slide.slide));
+  splide.on("pagination:mounted resized updated", updatePaginationNumbers);
+  splide.mount();
+</script>
+<script src="{{ "employee-wellness.js" |  asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Employee Wellness",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Desktop Layout"
+    },
+    {
+      "type": "range",
+      "label": "Top Padding (px)",
+      "id": "section_top_padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "label": "Bottom Padding (px)",
+      "id": "section_bottom_padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Mobile Layout"
+    },
+    {
+      "type": "range",
+      "label": "Mobile Top Padding (px)",
+      "id": "section_top_padding_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "label": "Mobile Bottom Padding (px)",
+      "id": "section_bottom_padding_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 30
+    },
+    {
+        "type": "header",
+        "content": "Primary Colors (light)"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_light_background_color"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors (Dark)"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_dark_background_color"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "wellness_content",
+      "name": "Wellness Content",
+      "settings": [
+        {
+          "type": "text",
+          "id": "sub_title",
+          "label": "Badge",
+          "default": "The importance of stretching"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Main Title",
+          "default": "Promoting flexibility and reducing injury risk"
+        },
+        {
+            "type": "header",
+            "content": "Heading"
+        },
+        {
+            "type": "font_picker",
+            "label": "Heading font family",
+            "id": "heading_font_family",
+            "default": "poppins_i5"
+        },
+        {
+            "type": "range",
+            "label": "Heading desktop font size",
+            "id": "desktop_heading_font_size",
+            "min": 16,
+            "max": 80,
+            "step": 2,
+            "default": 32
+        },
+        {
+            "type": "range",
+            "label": "Heading mobile font size",
+            "id": "mobile_heading_font_size",
+            "min": 16,
+            "max": 80,
+            "step": 2,
+            "default": 32
+        },
+        {
+            "type": "range",
+            "label": "Heading font weight",
+            "id": "heading_font_weight",
+            "min": 100,
+            "max": 900,
+            "step": 100,
+            "default": 500
+        },
+        {
+            "type": "range",
+            "label": "Heading line height",
+            "id": "heading_line_height",
+            "min": 1,
+            "max": 2,
+            "step": 0.1,
+            "default": 1.3
+        },
+        {
+          "type": "select",
+          "label": "Heading text transform",
+          "id": "heading_text_transform",
+          "options": [
+              {
+                  "label": "Default",
+                  "value": "default"
+              },
+              {
+                  "label": "Capitalize",
+                  "value": "capitalize"
+              },
+              {
+                  "label": "Uppercase",
+                  "value": "uppercase"
+              },
+              {
+                  "label": "lowercase",
+                  "value": "lowercase"
+              }
+          ],
+          "default": "uppercase"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Description",
+          "default": "<p>Encourage regular stretching routines to improve posture, reduce muscle tension, and enhance overall workplace well-being.</p>"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "header",
+          "content": "Desktop Layout"
+        },
+        {
+          "type": "range",
+          "id": "border_radius",
+          "label": "Border Radius",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "select",
+          "id": "image_postion",
+          "label": "Image Position (Desktop)",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "right"
+        },
+        {
+          "type": "header",
+          "content": "Mobile Layout"
+        },
+        {
+          "type": "range",
+          "id": "border_radius_mob",
+          "label": "Border Radius",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "select",
+          "id": "image_postion_mob",
+          "label": "Image Position",
+          "options": [
+            {
+              "value": "left",
+              "label": "Top"
+            },
+            {
+              "value": "right",
+              "label": "Botttom"
+            }
+          ],
+          "default": "left"
+        },
+        {
+            "type": "header",
+            "content": "Colors (Light Theme)"
+        },
+        {
+            "type": "header",
+            "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "primary_light_background_color"
+        },
+        {
+            "type": "color",
+            "label": "Heading",
+            "id": "primary_light_heading_color"
+        },
+        {
+            "type": "color",
+            "label": "Text",
+            "id": "primary_light_text_color"
+        },
+        {
+            "type": "color",
+            "label": "Button Background",
+            "id": "primary_light_button_background_color"
+        },
+        {
+            "type": "color",
+            "label": "Button Text",
+            "id": "primary_light_button_text_color"
+        },
+        {
+            "type": "header",
+            "content": "Colors (Dark Theme)"
+        },
+        {
+            "type": "header",
+            "content": "Primary Colors"
+        },
+        {
+            "type": "color",
+            "label": "Background",
+            "id": "primary_dark_background_color"
+        },
+        {
+            "type": "color",
+            "label": "Heading",
+            "id": "primary_dark_heading_color"
+        },
+        {
+            "type": "color",
+            "label": "Text",
+            "id": "primary_dark_text_color"
+        },
+        {
+            "type": "color",
+            "label": "Button Background",
+            "id": "primary_dark_button_background_color"
+        },
+        {
+            "type": "color",
+            "label": "Button Text",
+            "id": "primary_dark_button_text_color"
+        }
+      ]
+    },
+    {
+      "type": "image_group",
+      "name": "Images Group",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_desktop_1",
+          "label": "Desktop Image 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_desktop_2",
+          "label": "Desktop Image 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_desktop_3",
+          "label": "Desktop Image 3"
+        },
+        {
+          "type": "range",
+          "id": "border_radius",
+          "label": "Image Radius",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "header",
+          "content": "Desktop Layout"
+        },
+        {
+          "type": "range",
+          "id": "grid_gap_desktop",
+          "label": "Grid Gap (Desktop)",
+          "min": 0,
+          "max": 60,
+          "step": 2,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "range",
+          "id": "border_radius_mob",
+          "label": "Image Radius",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "header",
+          "content": "Mobile Layout"
+        },
+        {
+          "type": "range",
+          "id": "grid_gap_mobile",
+          "label": "Grid Gap (Mobile)",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "unit": "px",
+          "default": 16
+        }
+      ]
+    },
+    {
+      "type": "three_card_slider",
+      "name": "Three Card Slider",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Card 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "card_1_image",
+          "label": "Card 1 Image"
+        },
+        {
+          "type": "text",
+          "id": "card_1_title",
+          "label": "Card 1 Title"
+        },
+        {
+          "type": "textarea",
+          "id": "card_1_text",
+          "label": "Card 1 Text"
+        },
+
+        {
+          "type": "header",
+          "content": "Card 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "card_2_image",
+          "label": "Card 2 Image"
+        },
+        {
+          "type": "text",
+          "id": "card_2_title",
+          "label": "Card 2 Title"
+        },
+        {
+          "type": "textarea",
+          "id": "card_2_text",
+          "label": "Card 2 Text"
+        },
+
+        {
+          "type": "header",
+          "content": "Card 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "card_3_image",
+          "label": "Card 3 Image"
+        },
+        {
+          "type": "text",
+          "id": "card_3_title",
+          "label": "Card 3 Title"
+        },
+        {
+          "type": "textarea",
+          "id": "card_3_text",
+          "label": "Card 3 Text"
+        },
+        {
+          "type": "header",
+          "content": "Desktop Layout"
+        },
+        {
+          "type": "range",
+          "id": "border_radius",
+          "label": "Border Radius",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "header",
+          "content": "Mobile Layout"
+        },
+        {
+          "type": "range",
+          "id": "border_radius_mob",
+          "label": "Border Radius",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+            "type": "header",
+            "content": "Colors (Light Theme)"
+        },
+        {
+            "type": "header",
+            "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "primary_light_background_color"
+        },
+        {
+            "type": "color",
+            "label": "Heading",
+            "id": "primary_light_heading_color"
+        },
+        {
+            "type": "color",
+            "label": "Text",
+            "id": "primary_light_text_color"
+        },
+        {
+            "type": "header",
+            "content": "Colors (Dark Theme)"
+        },
+        {
+            "type": "header",
+            "content": "Primary Colors"
+        },
+        {
+            "type": "color",
+            "label": "Background",
+            "id": "primary_dark_background_color"
+        },
+        {
+            "type": "color",
+            "label": "Heading",
+            "id": "primary_dark_heading_color"
+        },
+        {
+            "type": "color",
+            "label": "Text",
+            "id": "primary_dark_text_color"
+        }
+      ]
+    },
+    {
+      "type": "media_content",
+      "name": "Media Content",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Main Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Top Icon (optional)"
+        },
+        {
+          "type": "header",
+          "content": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "heading"
+        },
+        {
+          "type": "font_picker",
+          "label": "Heading font family",
+          "id": "heading_font_family",
+          "default": "poppins_i5"
+        },
+        {
+          "type": "range",
+          "label": "Heading desktop font size",
+          "id": "desktop_heading_font_size",
+          "min": 16,
+          "max": 80,
+          "step": 2,
+          "default": 32
+        },
+        {
+          "type": "range",
+          "label": "Heading mobile font size",
+          "id": "mobile_heading_font_size",
+          "min": 16,
+          "max": 80,
+          "step": 2,
+          "default": 32
+        },
+        {
+          "type": "range",
+          "label": "Heading font weight",
+          "id": "heading_font_weight",
+          "min": 100,
+          "max": 900,
+          "step": 100,
+          "default": 500
+        },
+        {
+          "type": "range",
+          "label": "Heading line height",
+          "id": "heading_line_height",
+          "min": 1,
+          "max": 2,
+          "step": 0.1,
+          "default": 1.3
+        },
+        {
+          "type": "select",
+          "label": "Heading text transform",
+          "id": "heading_text_transform",
+          "options": [
+              {
+                  "label": "Default",
+                  "value": "default"
+              },
+              {
+                  "label": "Capitalize",
+                  "value": "capitalize"
+              },
+              {
+                  "label": "Uppercase",
+                  "value": "uppercase"
+              },
+              {
+                  "label": "lowercase",
+                  "value": "lowercase"
+              }
+          ],
+          "default": "uppercase"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Description",
+          "default": "<p>description goes here.</p>"
+        },
+        {
+          "type": "header",
+          "content": "Source / Highlight 1"
+        },
+        {
+          "type": "text",
+          "id": "source_1_title",
+          "label": "Source 1 Title",
+          "default": "Forbes"
+        },
+        {
+          "type": "text",
+          "id": "source_1_text",
+          "label": "Source 1 Text"
+        },
+        {
+          "type": "header",
+          "content": "Source / Highlight 2"
+        },
+        {
+          "type": "text",
+          "id": "source_2_title",
+          "label": "Source 2 Title",
+          "default": "Harvard Business Review"
+        },
+        {
+          "type": "text",
+          "id": "source_2_text",
+          "label": "Source 2 Text"
+        },
+        {
+          "type": "header",
+          "content": "Desktop Layout"
+        },
+        {
+          "type": "range",
+          "id": "border_radius",
+          "label": "Border Radius",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "header",
+          "content": "Mobile Layout"
+        },
+        {
+          "type": "range",
+          "id": "border_radius_mob",
+          "label": "Border Radius",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+            "type": "header",
+            "content": "Colors (Light Theme)"
+        },
+        {
+            "type": "header",
+            "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "primary_light_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading highlight",
+          "id": "primary_light_heading_highlight_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "primary_light_text_color"
+        },
+        {
+          "type": "header",
+          "content": "Colors (Dark Theme)"
+        },
+        {
+          "type": "header",
+          "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "primary_dark_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading highlight",
+          "id": "primary_dark_heading_highlight_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "primary_dark_text_color"
+        }
+      ]
+    },
+    {
+      "type": "testimonial_media",
+      "name": "Testimonial Media",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Person Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "quote_icon",
+          "label": "Quote Icon"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "John Doe"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Designation",
+          "default": "Founder & CEO"
+        },
+        {
+          "type": "image_picker",
+          "id": "brand_logo",
+          "label": "Brand Logo"
+        },
+        {
+          "type": "header",
+          "content": "Desktop Layout"
+        },
+        {
+          "type": "select",
+          "id": "image_postion",
+          "label": "Image Position",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "right"
+        },
+        {
+          "type": "header",
+          "content": "Mobile Layout"
+        },
+        {
+          "type": "select",
+          "id": "image_postion_mob",
+          "label": "Image Position",
+          "options": [
+            {
+              "value": "left",
+              "label": "Top"
+            },
+            {
+              "value": "right",
+              "label": "Botttom"
+            }
+          ],
+          "default": "left"
+        },
+        {
+            "type": "header",
+            "content": "Colors (Light Theme)"
+        },
+        {
+            "type": "header",
+            "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Heading highlight",
+          "id": "primary_light_heading_highlight_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "primary_light_text_color"
+        },
+        {
+          "type": "header",
+          "content": "Colors (Dark Theme)"
+        },
+        {
+          "type": "header",
+          "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Heading highlight",
+          "id": "primary_dark_heading_highlight_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "primary_dark_text_color"
+        }
+      ]
+    },
+    {
+      "type": "wellness_stats_media",
+      "name": "Wellness Stats Media",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_gift",
+          "label": "Gift Image"
+        },
+        {
+          "type": "header",
+          "content": "Stat 1"
+        },
+        {
+          "type": "text",
+          "id": "stat_1_value",
+          "label": "Value",
+          "default": "30 min"
+        },
+        {
+          "type": "text",
+          "id": "stat_1_title",
+          "label": "Title",
+          "default": "Daily exercise"
+        },
+        {
+          "type": "textarea",
+          "id": "stat_1_text",
+          "label": "Description"
+        },
+        {
+          "type": "header",
+          "content": "Stat 2"
+        },
+        {
+          "type": "text",
+          "id": "stat_2_value",
+          "label": "Value",
+          "default": "10k+"
+        },
+        {
+          "type": "text",
+          "id": "stat_2_title",
+          "label": "Title",
+          "default": "Steps a day"
+        },
+        {
+          "type": "textarea",
+          "id": "stat_2_text",
+          "label": "Description"
+        },
+        {
+          "type": "header",
+          "content": "Stat 3"
+        },
+        {
+          "type": "text",
+          "id": "stat_3_value",
+          "label": "Value",
+          "default": "2 liters"
+        },
+        {
+          "type": "text",
+          "id": "stat_3_title",
+          "label": "Title",
+          "default": "Stay hydrated"
+        },
+        {
+          "type": "textarea",
+          "id": "stat_3_text",
+          "label": "Description"
+        },
+        {
+          "type": "header",
+          "content": "Stat 4"
+        },
+        {
+          "type": "text",
+          "id": "stat_4_value",
+          "label": "Value",
+          "default": "5 xrc"
+        },
+        {
+          "type": "text",
+          "id": "stat_4_title",
+          "label": "Title",
+          "default": "Exercise regularly"
+        },
+        {
+          "type": "textarea",
+          "id": "stat_4_text",
+          "label": "Description"
+        },
+        {
+          "type": "header",
+          "content": "Heading"
+        },
+        {
+          "type": "font_picker",
+          "label": "Heading font family",
+          "id": "heading_font_family",
+          "default": "poppins_i5"
+        },
+        {
+          "type": "range",
+          "label": "Heading desktop font size",
+          "id": "desktop_heading_font_size",
+          "min": 16,
+          "max": 80,
+          "step": 2,
+          "default": 32
+        },
+        {
+          "type": "range",
+          "label": "Heading mobile font size",
+          "id": "mobile_heading_font_size",
+          "min": 16,
+          "max": 80,
+          "step": 2,
+          "default": 32
+        },
+        {
+          "type": "range",
+          "label": "Heading font weight",
+          "id": "heading_font_weight",
+          "min": 100,
+          "max": 900,
+          "step": 100,
+          "default": 500
+        },
+        {
+          "type": "range",
+          "label": "Heading line height",
+          "id": "heading_line_height",
+          "min": 1,
+          "max": 2,
+          "step": 0.1,
+          "default": 1.3
+        },
+        {
+          "type": "select",
+          "label": "Heading text transform",
+          "id": "heading_text_transform",
+          "options": [
+              {
+                  "label": "Default",
+                  "value": "default"
+              },
+              {
+                  "label": "Capitalize",
+                  "value": "capitalize"
+              },
+              {
+                  "label": "Uppercase",
+                  "value": "uppercase"
+              },
+              {
+                  "label": "lowercase",
+                  "value": "lowercase"
+              }
+          ],
+          "default": "uppercase"
+        },
+        {
+          "type": "header",
+          "content": "Desktop Layout"
+        },
+        {
+          "type": "select",
+          "id": "image_postion",
+          "label": "Image Position",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "right"
+        },
+        {
+          "type": "range",
+          "id": "border_radius",
+          "label": "Border Radius",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "header",
+          "content": "Mobile Layout"
+        },
+        {
+          "type": "range",
+          "id": "border_radius_mob",
+          "label": "Border Radius",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "select",
+          "id": "image_postion_mob",
+          "label": "Image Position",
+          "options": [
+            {
+              "value": "left",
+              "label": "Top"
+            },
+            {
+              "value": "right",
+              "label": "Botttom"
+            }
+          ],
+          "default": "left"
+        },
+        {
+            "type": "header",
+            "content": "Colors (Light Theme)"
+        },
+        {
+            "type": "header",
+            "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "primary_light_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading highlight",
+          "id": "primary_light_heading_highlight_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "primary_light_text_color"
+        },
+        {
+          "type": "header",
+          "content": "Colors (Dark Theme)"
+        },
+        {
+          "type": "header",
+          "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "primary_dark_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading highlight",
+          "id": "primary_dark_heading_highlight_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "primary_dark_text_color"
+        }
+      ]
+    },
+    {
+      "type": "benefits_desk_job",
+      "name": "Benefits – Desk Job",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Benefits of stretching during your desk job"
+        },
+        {
+          "type": "font_picker",
+          "label": "Heading font family",
+          "id": "heading_font_family",
+          "default": "poppins_i5"
+        },
+        {
+          "type": "range",
+          "label": "Heading desktop font size",
+          "id": "desktop_heading_font_size",
+          "min": 16,
+          "max": 80,
+          "step": 2,
+          "default": 32
+        },
+        {
+          "type": "range",
+          "label": "Heading mobile font size",
+          "id": "mobile_heading_font_size",
+          "min": 16,
+          "max": 80,
+          "step": 2,
+          "default": 32
+        },
+        {
+          "type": "range",
+          "label": "Heading font weight",
+          "id": "heading_font_weight",
+          "min": 100,
+          "max": 900,
+          "step": 100,
+          "default": 500
+        },
+        {
+          "type": "range",
+          "label": "Heading line height",
+          "id": "heading_line_height",
+          "min": 1,
+          "max": 2,
+          "step": 0.1,
+          "default": 1.3
+        },
+        {
+          "type": "select",
+          "label": "Heading text transform",
+          "id": "heading_text_transform",
+          "options": [
+              {
+                  "label": "Default",
+                  "value": "default"
+              },
+              {
+                  "label": "Capitalize",
+                  "value": "capitalize"
+              },
+              {
+                  "label": "Uppercase",
+                  "value": "uppercase"
+              },
+              {
+                  "label": "lowercase",
+                  "value": "lowercase"
+              }
+          ],
+          "default": "uppercase"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "See all benefits"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+
+        { "type": "header", "content": "Benefit 1" },
+        { "type": "text", "id": "benefit_1_title", "label": "Title" },
+        { "type": "textarea", "id": "benefit_1_text", "label": "Text" },
+
+        { "type": "header", "content": "Benefit 2" },
+        { "type": "text", "id": "benefit_2_title", "label": "Title" },
+        { "type": "textarea", "id": "benefit_2_text", "label": "Text" },
+
+        { "type": "header", "content": "Benefit 3" },
+        { "type": "text", "id": "benefit_3_title", "label": "Title" },
+        { "type": "textarea", "id": "benefit_3_text", "label": "Text" },
+
+        { "type": "header", "content": "Benefit 4" },
+        { "type": "text", "id": "benefit_4_title", "label": "Title" },
+        { "type": "textarea", "id": "benefit_4_text", "label": "Text" },
+
+        { "type": "header", "content": "Benefit 5" },
+        { "type": "text", "id": "benefit_5_title", "label": "Title" },
+        { "type": "textarea", "id": "benefit_5_text", "label": "Text" },
+
+        { "type": "header", "content": "Benefit 6" },
+        { "type": "text", "id": "benefit_6_title", "label": "Title" },
+        { "type": "textarea", "id": "benefit_6_text", "label": "Text" },
+        {
+          "type": "header",
+          "content": "Colors (Light Theme)"
+        },
+        {
+          "type": "header",
+          "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "primary_light_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading highlight",
+          "id": "primary_light_heading_highlight_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "primary_light_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "primary_light_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "primary_light_button_text_color"
+        },
+        {
+          "type": "header",
+          "content": "Colors (Dark Theme)"
+        },
+        {
+          "type": "header",
+          "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "primary_dark_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading highlight",
+          "id": "primary_dark_heading_highlight_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "primary_dark_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "primary_dark_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "primary_dark_button_text_color"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Employee Wellness",
+      "blocks": [
+        {
+          "type": "wellness_content"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

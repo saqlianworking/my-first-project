@@ -1,0 +1,184 @@
+.employee-wellness {
+
+  /* ========================================================================
+     WELLNESS STATS – SPLIDE ANIMATION
+     ======================================================================== */
+
+  /* --------------------------------------------------
+     INITIAL STATE (ALL HIDDEN)
+     -------------------------------------------------- */
+  .wellness-stats__media:has(svg) {
+    background-color: #e5e8f3;
+  }
+  .splide__slide {
+
+    .wellness-stats__media-main,
+    .wellness-stats__content,
+    .wellness-stats__item,
+    .image_gift {
+      opacity: 0;
+      transition:
+        opacity 0.9s ease,
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wellness-stats__item {
+      transform: translateY(24px);
+    }
+  }
+
+  /* =====================================================
+     DEFAULT POSITION (IMAGE LEFT)
+     ===================================================== */
+  .splide__slide {
+
+    .wellness-stats {
+
+      &__media-main {
+        transform: translateX(-100%);
+      }
+
+      &__content {
+        transform: translateX(100%);
+      }
+
+      .image_gift {
+        transform: translateX(-60px) scale(0.95);
+      }
+    }
+  }
+
+  /* =====================================================
+     IMAGE RIGHT MODIFIER
+     ===================================================== */
+  .splide__slide {
+
+    .wellness-stats.right {
+
+      .wellness-stats__media-main {
+        transform: translateX(100%);
+      }
+
+      .wellness-stats__content {
+        transform: translateX(-100%);
+      }
+
+      .image_gift {
+        transform: translateX(60px) scale(0.95);
+      }
+    }
+  }
+
+  /* =====================================================
+     ACTIVE SLIDE (FINAL STATE – ALWAYS ZERO)
+     ===================================================== */
+  .splide__slide.is-active.is-visible {
+
+    /* main image */
+    .wellness-stats__media-main {
+      opacity: 1;
+      transform: translateX(0) !important;
+      transition-delay: 0s;
+    }
+
+    /* content */
+    .wellness-stats__content {
+      opacity: 1;
+      transform: translateX(0) !important;
+      transition-delay: 0.25s;
+    }
+
+    /* gift image */
+    .image_gift {
+      opacity: 1;
+      transform: translateX(0) scale(1) !important;
+      transition-delay: 0.45s;
+    }
+
+    /* stats items */
+    .wellness-stats__item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* stagger like video */
+    .wellness-stats__item:nth-child(1) {
+      transition-delay: 0.45s;
+    }
+
+    .wellness-stats__item:nth-child(2),
+    .wellness-stats__item:nth-child(3) {
+      transition-delay: 0.85s;
+    }
+
+    .wellness-stats__item:nth-child(4) {
+      transition-delay: 1.25s;
+    }
+  }
+
+  /* ========================================================================
+     LAYOUT (NO ANIMATION LOGIC HERE)
+     ======================================================================== */
+
+  .wellness-stats {
+    max-width: 1160px;
+
+    &.right {
+      flex-direction: row-reverse;
+
+      .image_gift {
+        left: -5vw;
+        right: auto;
+      }
+    }
+
+    &.left {
+      flex-direction: row;
+    }
+  }
+
+  .wellness-stats__media-main {
+    flex: 1;
+  }
+
+  .image_gift {
+    position: absolute;
+    right: -4vw;
+    top: -2vw;
+    width: 34%;
+    height: 100%;
+  }
+
+  .wellness-stats__content {
+    max-width: 51%;
+  }
+
+  /* ========================================================================
+     RESPONSIVE
+     ======================================================================== */
+
+  @media (max-width: 990px) {
+    .wellness-stats__content {
+      max-width: 45%;
+    }
+  }
+
+  @media (max-width: 767px) {
+
+    .wellness-stats {
+
+      &.right,
+      &.left {
+        flex-direction: column;
+      }
+    }
+
+    .wellness-stats__content {
+      max-width: 100%;
+    }
+
+    .wellness-stats__media-main {
+      width: 100%;
+    }
+  }
+}

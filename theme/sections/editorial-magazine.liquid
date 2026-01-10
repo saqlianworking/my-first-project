@@ -1,0 +1,542 @@
+<style>
+  html {
+    scroll-behavior: smooth;
+  }
+  @keyframes slide-up {
+    0% {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .slide-up {
+    animation: slide-up 0.8s ease forwards;
+  }
+  .editorial-magazine__article--meta {
+    box-shadow: 0px 2px 20px 0px RGBA(0, 0, 0, 0.15);
+  }
+  .editorial-magazine__article--image {
+    aspect-ratio: 1 / 0.57;
+  }
+  .editorial-magazine-{{ section.id }} {
+    --section-top-padding: {{ section.settings.top_padding }}px;
+    --section-bottom-padding: {{ section.settings.bottom_padding }}px;
+    --section-top-padding-mobile: {{ section.settings.top_padding_mobile }}px;
+    --section-bottom-padding-mobile: {{ section.settings.bottom_padding_mobile }}px;
+     /* Light Primary */
+       {% if section.settings.primary_light_background_color contains '#' %}
+         --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+       {% endif %}
+       {% if section.settings.primary_light_heading_color contains '#' %}
+         --primary-light-heading-color: {{ section.settings.primary_light_heading_color }};
+       {% endif %}
+       {% if section.settings.primary_light_text_color contains '#' %}
+         --primary-light-text-color: {{ section.settings.primary_light_text_color }};
+       {% endif %}
+       {% if section.settings.primary_light_button_background_color contains '#' %}
+         --primary-light-button-background-color: {{ section.settings.primary_light_button_background_color }};
+       {% endif %}
+       {% if section.settings.primary_light_button_text_color contains '#' %}
+         --primary-light-button-text-color: {{ section.settings.primary_light_button_text_color }};
+       {% endif %}
+       {% if section.settings.primary_light_button_border_color contains '#' %}
+         --primary-light-button-border-color: {{ section.settings.primary_light_button_border_color }};
+       {% endif %}
+       {% if section.settings.primary_light_heading_highlight_color contains '#' %}
+         --primary-light-heading-highlight-color: {{ section.settings.primary_light_heading_highlight_color }};
+       {% endif %}
+
+       /* Dark Primary */
+       {% if section.settings.primary_dark_background_color contains '#' %}
+         --primary-dark-background-color: {{ section.settings.primary_dark_background_color }};
+       {% endif %}
+       {% if section.settings.primary_dark_heading_color contains '#' %}
+         --primary-dark-heading-color: {{ section.settings.primary_dark_heading_color }};
+       {% endif %}
+       {% if section.settings.primary_dark_text_color contains '#' %}
+         --primary-dark-text-color: {{ section.settings.primary_dark_text_color }};
+       {% endif %}
+       {% if section.settings.primary_dark_button_background_color contains '#' %}
+         --primary-dark-button-background-color: {{ section.settings.primary_dark_button_background_color }};
+       {% endif %}
+       {% if section.settings.primary_dark_button_text_color contains '#' %}
+         --primary-dark-button-text-color: {{ section.settings.primary_dark_button_text_color }};
+       {% endif %}
+       {% if section.settings.primary_dark_button_border_color contains '#' %}
+         --primary-dark-button-border-color: {{ section.settings.primary_dark_button_border_color }};
+       {% endif %}
+       {% if section.settings.primary_dark_heading_highlight_color contains '#' %}
+         --primary-dark-heading-highlight-color: {{ section.settings.primary_dark_heading_highlight_color }};
+       {% endif %}
+
+       /* Light Secondary */
+       {% if section.settings.secondary_light_background_color contains '#' %}
+         --secondary-light-background-color: {{ section.settings.secondary_light_background_color }};
+       {% endif %}
+       {% if section.settings.secondary_light_heading_color contains '#' %}
+         --secondary-light-heading-color: {{ section.settings.secondary_light_heading_color }};
+       {% endif %}
+       {% if section.settings.secondary_light_text_color contains '#' %}
+         --secondary-light-text-color: {{ section.settings.secondary_light_text_color }};
+       {% endif %}
+
+       /* Dark Secondary */
+       {% if section.settings.secondary_dark_background_color contains '#' %}
+         --secondary-dark-background-color: {{ section.settings.secondary_dark_background_color }};
+       {% endif %}
+       {% if section.settings.secondary_dark_heading_color contains '#' %}
+         --secondary-dark-heading-color: {{ section.settings.secondary_dark_heading_color }};
+       {% endif %}
+       {% if section.settings.secondary_dark_text_color contains '#' %}
+         --secondary-dark-text-color: {{ section.settings.secondary_dark_text_color }};
+       {% endif %}
+  }
+  body.dark-theme .editorial-magazine-{{ section.id }} {
+      /* Primary */
+     --primary-light-background-color: var(--primary-dark-background-color);
+     --primary-light-heading-color: var(--primary-dark-heading-color);
+     --primary-light-text-color: var(--primary-dark-text-color);
+     --primary-light-button-background-color: var(--primary-dark-button-background-color);
+     --primary-light-button-text-color: var(--primary-dark-button-text-color);
+     --primary-light-button-border-color: var(--primary-dark-button-border-color);
+     --primary-light-heading-highlight-color: var(--primary-dark-heading-highlight-color);
+
+     /* Secondary */
+     --secondary-light-background-color: var(--secondary-dark-background-color);
+     --secondary-light-heading-color: var(--secondary-dark-heading-color);
+     --secondary-light-text-color: var(--secondary-dark-text-color);
+   }
+   .editorial-magazine-{{ section.id }} {
+     padding-top: var(--section-top-padding-mobile);
+     padding-bottom: var(--section-bottom-padding-mobile);
+     background-color: var(--primary-light-background-color);
+   }
+   .editorial-magazine__heading {
+      color: var(--primary-light-heading-color);
+   }
+   .editorial-magazine__sub--text,
+   .editorial-magazine__text {
+      color: var(--primary-light-text-color);
+   }
+   .editorial-magazine__title {
+      color: var(--primary-light-heading-highlight-color);
+   }
+   .editorial-magazine__article--meta {
+      background-color: var(--secondary-light-background-color);
+   }
+   .editorial-magazine__article--name,
+   .editorial-magazine__article--title {
+      color: var(--secondary-light-heading-color);
+   }
+   .editorial-magazine__article--date {
+      color: var(--secondary-light-text-color);
+   }
+</style>
+{% if section.blocks.size > 0 %}
+  <div class="editorial-magazine editorial-magazine-{{ section.id }}">
+    {% for block in section.blocks %}
+      {% assign content_alignment = block.settings.content_alignment %}
+      {% assign show_social_icon = block.settings.show_social_icon %}
+      {% assign block_articles = block.settings.choose_blog.articles | limit: 4 %}
+      {% assign block_id = block.settings.block_id %}
+      <div class="wrapper md:flex md:h-dvh" id="{{ block_id }}">
+        <div class="editorial-magazine__alpha h-full md:w-1/2 relative">
+          {% if block.settings.bg_image != blank %}
+            <div class="editorial-magazine__backgrund-image absolute inset-0 w-full h-full h-full">
+              {% render 'image',
+                block: block,
+                image: block.settings.bg_image,
+                class: 'w-full h-full object-cover',
+                loading: 'lazy',
+                alt: block.settings.bg_image.alt
+              %}
+            </div>
+          {% endif %}
+          <div class="editorial-magazine__content relative h-full pt-5 pb-16 px-5 md:p-10 gap-5 md:gap-50 flex flex-col{% if show_social_icon %} justify-between {% else %} justify-start{% endif %}{% if content_alignment == 'left' %} items-start text-left{% elsif content_alignment == 'center'%} items-center text-center{% elsif content_alignment  == 'right'%} items-end text-right{% endif %}">
+            {% if block.settings.image != blank %}
+              <div class="editorial-magazine__image w-35">
+                {% render 'image',
+                  block: block,
+                  image: block.settings.image,
+                  class: 'w-full h-full object-cover',
+                  loading: 'lazy',
+                  alt: block.settings.image.alt
+                %}
+              </div>
+            {% endif %}
+            <div class="editorial-magazine__meta">
+              {% if block.settings.avatar_image != blank %}
+                <div class="editorial-magazine__avatar--image w-16 h-16{% if content_alignment == 'left' %} mr-auto{% elsif content_alignment == 'center'%} mx-auto{% elsif content_alignment  == 'right'%} ml-auto{% endif %}">
+                  {% render 'image',
+                    block: block,
+                    image: block.settings.avatar_image,
+                    class: 'w-full h-full object-cover',
+                    loading: 'lazy',
+                    alt: block.settings.avatar_image.alt
+                  %}
+                </div>
+              {% endif %}
+              {% if block.settings.sub_text != blank %}
+                <p class="editorial-magazine__sub--text text-base md:text-lg font-normal">
+                  {{ block.settings.sub_text }}
+                </p>
+              {% endif %}
+              {% if block.settings.heading != blank %}
+                <h3 class="editorial-magazine__heading text-6xl font-semibold leading-snug">
+                  {{ block.settings.heading }}
+                </h3>
+              {% endif %}
+              {% if block.settings.meta_info != blank %}
+                <div class="editorial-magazine__text text-base md:text-lg mt-3 font-normal">
+                  {{ block.settings.meta_info }}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="editorial-magazine__beta md:w-1/2 px-5 py-6 md:py-10 h-full relative z-">
+          {% if block.settings.title != blank %}
+            <h4 class="editorial-magazine__title absolute inset-0 w-full h-full text-center pt-10 text-9xl font-semibold hidden md:block">
+              {{ block.settings.title }}
+            </h4>
+          {% endif %}
+          <ul class="editorial-magazine__article--list relative flex flex-wrap -mx-2 md:-mx-5 gap-y-5">
+            {% for article in block_articles %}
+              <li js-article-item class="editorial-magazine__article-item w-1/2 px-2 md:px-5">
+                {% if article.image != blank %}
+                  <div class="editorial-magazine__article--image hidden md:block">
+                    {% render 'image',
+                      block: block,
+                      image: article.image,
+                      class: 'w-full h-full object-cover',
+                      loading: 'lazy',
+                      alt: article.image.alt
+                    %}
+                  </div>
+                {% endif %}
+                <div class="editorial-magazine__article--meta md:mx-5 md:-mt-5 p-5 relative">
+                  <div class="editorial-magazine__article--meta-inner">
+                    <h2 class="editorial-magazine__article--title text-lg md:text-2xl">{{ article.title }}</h2>
+                    <div class="md:flex items-center gap-2 mt-5 hidden">
+                      <div class="w-12 h-12 overflow-hidden rounded-full">
+                        {% render 'image',
+                          block: block,
+                          image: article.image,
+                          class: 'w-full h-full object-cover',
+                          loading: 'lazy',
+                          alt: article.image.alt
+                        %}
+                      </div>
+                      <div class="flex flex-col flex-1">
+                        <span class="editorial-magazine__article--name text-base font-medium">
+                          {{- article.author | strip_html | truncate: 100 -}}
+                        </span>
+                        <span class="editorial-magazine__article--date text-sm font-normal">
+                          {{ article.published_at | date: '%B %d, %Y' }}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const items = document.querySelectorAll('[js-article-item]');
+    if (!items || items.length === 0) return;
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('slide-up');
+            entry.target.classList.remove('opacity-0');
+          } else {
+            entry.target.classList.remove('slide-up');
+            entry.target.classList.add('opacity-0');
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    items.forEach(item => observer.observe(item));
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Article Magazine",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Light Colors"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading highlight",
+      "id": "primary_light_heading_highlight_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_light_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "primary_light_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "primary_light_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "primary_light_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_light_text_color"
+    },
+    {
+      "type": "header",
+      "content": "Dark Colors"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading highlight",
+      "id": "primary_dark_heading_highlight_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_dark_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "primary_dark_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "primary_dark_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "primary_dark_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_dark_text_color"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "label": "Top padding",
+      "id": "top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Bottom padding",
+      "id": "bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Top padding mobile",
+      "id": "top_padding_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Bottom padding mobile",
+      "id": "bottom_padding_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Magazine Block",
+      "settings": [
+        {
+          "type": "text",
+          "label": "Block id",
+          "id": "block_id",
+          "info": "Enter a unique ID for this block. You can use it in a button URL like #your-id to scroll directly to this block."
+        },
+        {
+          "type": "header",
+          "content": "Left Side Content"
+        },
+        {
+          "type": "image_picker",
+          "label": "Background Image",
+          "id": "bg_image"
+        },
+        {
+          "type": "image_picker",
+          "label": "Image",
+          "id": "image"
+        },
+        {
+          "type": "image_picker",
+          "label": "Avatar image",
+          "id": "avatar_image"
+        },
+        {
+          "type": "text",
+          "label": "Sub text",
+          "id": "sub_text"
+        },
+        {
+          "type": "text",
+          "label": "Heading",
+          "id": "heading"
+        },
+        {
+          "type": "richtext",
+          "label": "Meta info",
+          "id": "meta_info"
+        },
+        {
+          "type": "checkbox",
+          "label": "Show social icon",
+          "id": "show_social_icon"
+        },
+        {
+          "type": "select",
+          "label": "Content alignment",
+          "id": "content_alignment",
+          "options": [
+            {
+              "label": "Left",
+              "value": "left"
+            },
+            {
+              "label": "Center",
+              "value": "center"
+            },
+            {
+              "label": "Right",
+              "value": "right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "header",
+          "content": "Right Side Content"
+        },
+        {
+          "type": "text",
+          "label": "Title",
+          "id": "title"
+        },
+        {
+          "type": "blog",
+          "label": "Select blog",
+          "id": "choose_blog"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Article Magazine"
+    }
+  ]
+}
+{% endschema %}

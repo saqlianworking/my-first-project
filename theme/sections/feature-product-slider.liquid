@@ -1,0 +1,637 @@
+
+{{ "feature-product-slider.css" | asset_url | stylesheet_tag }}
+<style>
+  .feature-{{ section.id }} {
+    {% if section.settings.primary_light_background_color contains "#" %}
+      --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+    {% endif  %}
+    {% if section.settings.primary_light_background_color contains "#" %}
+      --primary-dark-background-color: {{ settings.primary_dark_background_color }};
+    {% endif  %}
+    --section-top-spacing:  {{ section.settings.padding_top }}px;
+    --section-bottom-spacing: {{ section.settings.padding_bottom }}px;
+    --section-top-spacing-mobile:  {{ section.settings.padding_top_mobile }}px;
+    --section-bottom-spacing-mobile: {{ section.settings.padding_bottom_mobile }}px;
+
+  }
+  .dark-theme  .feature-{{ section.id }} {
+    --primary-light-background-color: var(--primary-dark-background-color)
+  }
+
+  {% for block in section.blocks %}
+    .feature-{{ block.id }} {
+      {% if block.settings.secondary_light_background_color contains "#" %}
+        --secondary-light-background-color: {{ block.settings.secondary_light_background_color }};
+      {% endif %}
+      {% if block.settings.secondary_light_heading_color contains "#" %}
+        --secondary-light-heading-color: {{ block.settings.secondary_light_heading_color }};
+      {% endif %}
+      {% if block.settings.secondary_light_text_color contains "#" %}
+        --secondary-light-text-color: {{ block.settings.secondary_light_text_color }};
+      {% endif %}
+      {% if block.settings.secondary_dark_background_color contains "#" %}
+        --secondary-dark-background-color: {{ block.settings.secondary_dark_background_color }};
+      {% endif %}
+      {% if block.settings.secondary_dark_heading_color contains "#" %}
+        --secondary-dark-heading-color: {{ block.settings.secondary_dark_heading_color }};
+      {% endif %}
+      {% if block.settings.secondary_dark_text_color contains "#" %}
+        --secondary-dark-text-color: {{ block.settings.secondary_dark_text_color }};
+      {% endif %}
+      {% if block.settings.primary_light_button_background_color contains "#" %}
+        --primary-light-button-background-color: {{ block.settings.primary_light_button_background_color }};
+      {% endif %}
+      {% if block.settings.primary_light_button_text_color contains "#" %}
+        --primary-light-button-text-color: {{ block.settings.primary_light_button_text_color }};
+      {% endif %}
+      {% if block.settings.primary_light_button_border_color contains "#" %}
+        --primary-light-button-border-color: {{ block.settings.primary_light_button_border_color }};
+      {% endif %}
+      {% if block.settings.secondary_light_button_background_color contains "#" %}
+        --secondary-light-button-background-color: {{ block.settings.secondary_light_button_background_color }};
+      {% endif %}
+      {% if block.settings.secondary_light_button_text_color contains "#" %}
+        --secondary-light-button-text-color: {{ block.settings.secondary_light_button_text_color }};
+      {% endif %}
+      {% if block.settings.secondary_light_button_border_color contains "#" %}
+        --secondary-light-button-border-color: {{ block.settings.secondary_light_button_border_color }};
+      {% endif %}
+      {% if block.settings.primary_dark_button_background_color contains "#" %}
+        --primary-dark-button-background-color: {{ block.settings.primary_dark_button_background_color }};
+      {% endif %}
+      {% if block.settings.primary_dark_button_text_color contains "#" %}
+        --primary-dark-button-text-color: {{ block.settings.primary_dark_button_text_color }};
+      {% endif %}
+      {% if block.settings.primary_dark_button_border_color contains "#" %}
+        --primary-dark-button-border-color: {{ block.settings.primary_dark_button_border_color }};
+      {% endif %}
+      {% if block.settings.secondary_dark_button_background_color contains "#" %}
+        --secondary-dark-button-background-color: {{ block.settings.secondary_dark_button_background_color }};
+      {% endif %}
+      {% if block.settings.secondary_dark_button_text_color contains "#" %}
+        --secondary-dark-button-text-color: {{ block.settings.secondary_dark_button_text_color }};
+      {% endif %}
+      {% if block.settings.secondary_dark_button_border_color contains "#" %}
+        --secondary-dark-button-border-color: {{ block.settings.secondary_dark_button_border_color }};
+      {% endif %}
+    }
+    .dark-theme .feature-{{ block.id }} {
+      --secondary-light-background-color: var(--secondary-dark-background-color);
+      --secondary-light-heading-color: var(--secondary-dark-heading-color);
+      --secondary-light-text-color: var(--secondary-dark-text-color);
+      --secondary-light-button-background-color: var(--secondary-dark-button-background-color);
+      --secondary-light-button-text-color: var(--secondary-dark-button-text-color);
+      --secondary-light-button-border-color: var(--secondary-dark-button-border-color);
+      --primary-light-button-background-color: var(--primary-dark-button-background-color);
+      --primary-light-button-text-color: var(--primary-dark-button-text-color);
+      --primary-light-button-border-color: var(--primary-dark-button-border-color);
+    }
+    .feature-{{ block.id }} .primary-button {
+      background: var(--primary-light-button-background-color);
+      color: var(--primary-light-button-text-color);
+      border-color: var(--primary-light-button-border-color);
+    }
+    .feature-{{ block.id }} .secondary-button {
+      background: var(--secondary-light-button-background-color);
+      color: var(--secondary-light-button-text-color);
+      border-color: var(--secondary-light-button-border-color);
+    }
+    .feature-{{ block.id }} .feature-product-slider__primary--icon {
+      width: {{ block.settings.icon_size }}px;
+    }
+    .feature-{{ block.id }} .feature-product-slider__primary--inner {
+      align-items: {{ block.settings.content_position }};
+    }
+    .feature-product-slider__title,
+    .feature-product-slider__description {
+      text-align: {% if block.settings.content_position == "center" %} center{% elsif block.settings.content_position == "end" %} right{% endif %};
+    }
+    .feature-{{ block.id }} .feature-product-slider__title {
+      font-size: clamp(26px, 3.5vw, {{ block.settings.title_size }}px);
+      color: var(--secondary-light-heading-color);
+    }
+    .feature-{{ block.id }} .feature-product-slider__description p {
+      font-size: clamp(14px, 4vw, {{ block.settings.text_size }}px);
+      color: var(--secondary-light-text-color);
+    }
+    .feature-{{ block.id }}.feature-product-slider__item {
+      {% if block.settings.change_layout %}
+        flex-direction: row-reverse;
+      {% endif %}
+    }
+  {% endfor %}
+</style>
+{% if section.blocks.size >= 1 %}
+  <div class="feature-product-slider feature-{{ section.id }}">
+    <div class="page-width">
+      <div class="feature-product-slider__wrapper splide" js-feature-product-slider>
+        <div class="feature-product-slider__wrap splide__track">
+          <div class="feature-product-slider__content splide__list">
+            {% for block in section.blocks %}
+              {% liquid
+                assign feature_product = block.settings.select_product
+                if block.settings.title != blank
+                  assign content_title = block.settings.title
+                else
+                  assign content_title = feature_product.title
+                endif
+                if block.settings.description != blank
+                  assign content_description = block.settings.description
+                else
+                  assign content_description = feature_product.content
+                endif
+                if block.settings.button_url != blank
+                  assign button_url = block.settings.button_url
+                else
+                  assign button_url = feature_product.url
+                endif
+                assign show_full_image = block.settings.show_full_image
+              %}
+              {% case block.settings.button_style %}
+                {% when 'primary_button' %}
+                  {% assign button_style_class = 'primary-button' %}
+                {% when 'secondary_button' %}
+                  {% assign button_style_class = 'secondary-button' %}
+              {% endcase %}
+              {%- capture captured_icon -%}
+                <span>
+                  {% render 'svg', icon_name: 'button-arrow-icon'  %}
+                </span>
+              {%- endcapture -%}
+              {% if block.type == 'feature_slider' %}
+                <div class="feature-product-slider__item feature-{{ block.id }} flex items-center p-5 splide__slide overflow-hidden">
+                  <div class="feature-product-slider__item--primary basis-1/2  p-10">
+                    <div class="feature-product-slider__primary--inner flex flex-col gap-3 md:gap-6">
+                      {% if block.settings.icon != blank %}
+                        <div class="feature-product-slider__primary--icon">
+                          {%- render 'image',
+                            image: block.settings.icon,
+                            class: 'size-full object-contain block overflow-hidden',
+                            alt: shop.name
+                          -%}
+                        </div>
+                      {% endif %}
+                      {% if content_title != blank %}
+                        <div class="feature-product-slider__title font-bold leading-tight uppercase relative overflow-hidde">
+                          {{ content_title }}
+                          {% if button_url != balnk %}
+                            <a href="{{ button_url }}" class="absolute block top-0 left-0 w-full h-full"></a>
+                          {% endif %}
+                        </div>
+                      {% endif %}
+                      {% if content_description != blank %}
+                        <div class="feature-product-slider__description font-normal leading-tight">{{ content_description }}</div>
+                      {% endif %}
+                      {% if block.settings.button_text != blank %}
+                         {% assign button_class = 'feature-product-slider__button mt-0 ' | append: button_style_class %}
+                        {% render 'button',
+                          btn_label: block.settings.button_text,
+                          link: button_url,
+                          class: button_class,
+                          btn_icon: captured_icon,
+                        %}
+                      {% endif %}
+                    </div>
+                  </div>
+                  <div class="feature-product-slider__item--secondary basis-1/2 overflow-hidden">
+                    <div class="feature-product-slider__secondary--inner relative">
+                      {% if block.settings.image_left != blank %}
+                        <div class="feature-product-slider__image--left absolute z-20">
+                          {%- render 'image',
+                            image: block.settings.image_left,
+                            class: 'size-full object-contain block overflow-hidden',
+                            alt: product.title
+                          -%}
+                        </div>
+                      {% endif %}
+                      {% if block.settings.image_center != blank %}
+                        <div class="feature-product-slider__image--center relative z-30 mx-auto py-20 {% if show_full_image %} feature-product-slider__full--image{% endif %}">
+                          {%- render 'image',
+                            image: block.settings.image_center,
+                            class: 'size-full object-contain block overflow-hidden',
+                            alt: shop.name
+                          -%}
+                        </div>
+                      {% else %}
+                        <div class="feature-product-slider__image--center relative z-30 mx-auto py-20 {% if show_full_image %} feature-product-slider__full--image{% endif %}">
+                          {% if feature_product.featured_image != blank %}
+                            {%- render 'image',
+                              image: feature_product.featured_image,
+                              class: 'size-full object-cover block overflow-hidden',
+                              alt: feature_product.title
+                            -%}
+                          {% else %}
+                            {{ 'product-1' | placeholder_svg_tag }}
+                          {% endif %}
+                        </div>
+                      {% endif %}
+                      {% if block.settings.image_right != blank %}
+                        <div class="feature-product-slider__image--right absolute z-20">
+                          {%- render 'image',
+                            image: block.settings.image_right,
+                            class: 'size-full object-contain block overflow-hidden',
+                            alt: shop.name
+                          -%}
+                        </div>
+                      {% endif %}
+                      <div class="absolute top-0 left-0 w-full h-full z-10">
+                        {{ 'overlay-image.png'
+                          | asset_url
+                          | img_tag: shop.name, 'w-full h-full object-cover block' }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+<script>
+  function initFeaturedProductSlider() {
+    document.querySelectorAll('[js-feature-product-slider]').forEach(slider => {
+      if (slider.classList.contains('is-initialized')) return;
+
+      const splide = new Splide(slider, {
+        type: 'slide',
+        perPage: 1,
+        focus: 'left',
+        autoplay: false,
+        interval: 7000,
+        pauseOnHover: true,
+        speed: 500,
+        arrows: false,
+        pagination: false,
+        gap: '80px',
+        breakpoints: {
+          768: {
+            perPage: 1,
+          }
+        }
+      });
+
+      splide.mount();
+      slider.classList.add('is-initialized');
+    });
+  }
+  document.addEventListener('DOMContentLoaded', initFeaturedProductSlider);
+
+  document.addEventListener('shopify:section:load', initFeaturedProductSlider);
+  document.addEventListener('shopify:section:select', initFeaturedProductSlider);
+
+</script>
+
+{% schema %}
+{
+  "name": "Feature product slider",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Desktop layout"
+    },
+    {
+      "type": "range",
+      "label": "Padding top",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "label": "Padding bottom",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "header",
+      "content": "Mobile layout"
+    },
+    {
+      "type": "range",
+      "label": "Padding top",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "label": "Padding bottom",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Color (Light theme)"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_light_background_color"
+    },
+    {
+      "type": "header",
+      "content": "Color (Dark theme)"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_dark_background_color"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature_slider",
+      "name": "Feature slider",
+      "settings": [
+        {
+          "type": "product",
+          "label": "Select product",
+          "id": "select_product"
+        },
+        {
+          "type": "checkbox",
+          "label": "Change layout",
+          "id": "change_layout"
+        },
+        {
+          "type": "image_picker",
+          "label": "Icon",
+          "id": "icon"
+        },
+        {
+          "type": "range",
+          "id": "icon_size",
+          "label": "Icon size",
+          "min": 70,
+          "max": 200,
+          "step": 2,
+          "unit": "px",
+          "default": 100
+        },
+        {
+          "type": "richtext",
+          "label": "Title",
+          "id": "title",
+          "default": "<p>Lorem Ipsum</p>"
+        },
+        {
+          "type": "range",
+          "id": "title_size",
+          "label": "Title size",
+          "min": 16,
+          "max": 70,
+          "step": 1,
+          "unit": "px",
+          "default": 60
+        },
+        {
+          "type": "richtext",
+          "label": "Description",
+          "id": "description",
+          "default": "<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>"
+        },
+        {
+          "type": "range",
+          "id": "text_size",
+          "label": "Description",
+          "min": 16,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "default": 18
+        },
+        {
+          "type": "text",
+          "label": "Button text",
+          "id": "button_text",
+          "default": "shop now"
+        },
+        {
+          "type": "url",
+          "label": "Button URL",
+          "id": "button_url"
+        },
+        {
+          "type": "select",
+          "label": "Content Position",
+          "id": "content_position",
+          "options": [
+            {
+              "value": "start",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "end",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "image_picker",
+          "label": "Image left",
+          "id": "image_left"
+        },
+        {
+          "type": "image_picker",
+          "label": "Image center",
+          "id": "image_center",
+          "info": "Enable checkbox to show the image full size."
+        },
+        {
+          "type": "checkbox",
+          "label": "show full image",
+          "id": "show_full_image",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "label": "Image right",
+          "id": "image_right"
+        },
+        {
+          "type": "select",
+          "label": "Button Style",
+          "id": "button_style",
+          "options": [
+            {
+              "label": "Primary",
+              "value": "primary_button"
+            },
+            {
+              "label": "Secondary",
+              "value": "secondary_button"
+            }
+          ],
+          "default": "secondary_button"
+        },
+        {
+          "type": "header",
+          "content": "Color (Light theme)"
+        },
+        {
+          "type": "header",
+          "content": "Secondary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "secondary_light_background_color",
+          "default": "#ebebeb"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "secondary_light_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading highlight",
+          "id": "secondary_light_heading_highlight_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "secondary_light_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Text link",
+          "id": "secondary_light_text_link_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "secondary_light_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "secondary_light_button_text_color",
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "secondary_light_button_border_color",
+          "default": "#000"
+        },
+         {
+          "type": "header",
+          "content": "Primary colors"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "primary_light_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "primary_light_button_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "primary_light_button_border_color"
+        },
+        {
+          "type": "header",
+          "content": "Color (Dark theme)"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "secondary_dark_background_color",
+          "default": "#ebebeb"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "secondary_dark_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading highlight",
+          "id": "secondary_dark_heading_highlight_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "secondary_dark_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Text link",
+          "id": "secondary_dark_text_link_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "secondary_dark_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "secondary_dark_button_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "secondary_dark_button_border_color",
+          "default": "#000"
+        },
+        {
+          "type": "header",
+          "content": "Primary colors"
+        },
+       {
+          "type": "color",
+          "label": "Button Background",
+          "id": "primary_dark_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "primary_dark_button_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "primary_dark_button_border_color"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature product slider",
+      "blocks": [
+        {
+          "type": "feature_slider"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

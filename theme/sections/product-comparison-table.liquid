@@ -1,0 +1,1098 @@
+{% comment %}
+  ============================================================================
+  PRODUCT COMPARISON TABLE SECTION
+  ============================================================================
+
+  An interactive product comparison table that allows customers to compare
+  product specifications, variants, or custom metafields across multiple
+  products in a visual, easy-to-understand format.
+
+  Key Features:
+  - Compare up to 5 products side-by-side
+  - Support for product options (color, size, etc.) or custom metafields
+  - Horizontal or vertical layout for desktop
+  - Responsive mobile layout with horizontal or vertical options
+  - Interactive product selection with hover and click effects
+  - Visual checkmarks for feature availability
+  - Customizable colors and styling
+  - Optional conclusion section and CTA button
+
+  Dependencies:
+  - Styles: product-comparison-table.css
+
+  Related Files:
+  - src/styles/scss/sections/product-comparison-table.scss
+
+  Accessibility Features:
+  - Semantic HTML structure (section, table, header)
+  - ARIA labels for screen readers
+  - Proper heading hierarchy
+  - Descriptive alt text for images
+  - Keyboard-accessible interactive elements
+  - Role attributes for complex UI patterns
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION & SETTINGS
+  ============================================================================
+{% endcomment %}
+
+{%- liquid
+  # Section Settings
+  assign heading_tag = section.settings.heading_tag
+  assign hightlight_text = section.settings.marker
+  assign heading = section.settings.heading
+  assign heading_alignment = section.settings.heading_alignment
+  assign heading_size = section.settings.heading_size
+  assign sub_heading = section.settings.sub_heading
+  assign padding_top = section.settings.section_top_padding
+  assign padding_bottom = section.settings.section_bottom_padding
+  assign layout_type = section.settings.layout
+  assign mob_layout_type = section.settings.mobile_layout
+  assign criteria = section.settings.criteria_option | downcase
+-%}
+
+{% comment %}
+  ============================================================================
+  DATA PROCESSING - COLLECT COMPARISON VALUES
+  ============================================================================
+  Collect all unique values for the selected criteria across all products
+{% endcomment %}
+
+{%- liquid
+  assign all_values = ''
+  assign found_match = false
+
+  # Process product specifications from metafields
+  if criteria == 'product_specs'
+    for block in section.blocks
+      assign product = block.settings.choose_product
+      if product.metafields.custom.product_specs != blank
+        assign specs_list = product.metafields.custom.product_specs.value
+        for spec in specs_list
+          if spec.specs != blank
+            assign all_values = all_values | append: ',' | append: spec.specs
+          endif
+        endfor
+        assign found_match = true
+      endif
+    endfor
+  else
+    # Process standard product options (color, size, etc.)
+    for block in section.blocks
+      assign product = block.settings.choose_product
+      for option in product.options_with_values
+        assign option_name = option.name | downcase
+        if option_name == criteria
+          assign found_match = true
+          for value in option.values
+            assign all_values = all_values | append: ',' | append: value
+          endfor
+        endif
+      endfor
+    endfor
+  endif
+
+  # Create unique, sorted list of values
+  if found_match
+    assign unique_values = all_values | remove_first: ',' | split: ',' | uniq | compact
+  endif
+-%}
+
+{% comment %}
+  ============================================================================
+  INLINE STYLES - CSS CUSTOM PROPERTIES
+  ============================================================================
+{% endcomment %}
+
+<style>
+  {% comment %} CSS Custom Properties for theme customization {% endcomment %}
+  .product-comparison-table {
+    --bg-color: rgb(201 201 201 / 0.5);
+    --section-background-color: {{ section.settings.bg_color }};
+    --text-color: {{ section.settings.text_color }};
+    --highlight-color: {{ section.settings.hightlight_color }};
+    --line-border: {{ section.settings.line_border }};
+    --cell-color: {{ section.settings.cell_color }};
+    --btn-bg-color: {{ section.settings.btn_bg_color }};
+    --btn-text-color: {{ section.settings.btn_text_color }};
+    --btn-hover-text-color: {{ section.settings.btn_hover_text_color }};
+    --btn-hover-bg-color: {{ section.settings.btn_hover_bg_color }};
+  }
+</style>
+
+{{ 'product-comparison-table.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  ============================================================================
+  LAYOUT CONFIGURATION
+  ============================================================================
+  Calculate CSS classes based on desktop and mobile layout settings
+{% endcomment %}
+
+{%- liquid
+  # Desktop Layout Configuration
+  assign is_horizontal = false
+  if layout_type == 'horizontal'
+    assign is_horizontal = true
+  endif
+
+  if is_horizontal
+    assign desktop_outer_class = 'block'
+    assign desktop_left_col_class = 'min-w-full gap-2'
+    assign desktop_right_col_class = 'block'
+    assign desktop_head_cell_class = 'min-w-80 mb-1'
+    assign desktop_val_row_class = 'flex-1'
+    assign desktop_prod_col_class = 'gap-2'
+    assign desktop_title_cell_class = 'min-w-80'
+    assign desktop_cell_flex_class = 'flex-1'
+  else
+    assign desktop_outer_class = 'flex gap-2'
+    assign desktop_left_col_class = 'min-w-80 flex-col'
+    assign desktop_right_col_class = 'flex gap-2'
+    assign desktop_head_cell_class = ''
+    assign desktop_val_row_class = ''
+    assign desktop_prod_col_class = 'flex-col'
+    assign desktop_title_cell_class = ''
+    assign desktop_cell_flex_class = ''
+  endif
+
+  # Mobile Layout Configuration
+  assign is_mob_horizontal = false
+  if mob_layout_type == 'horizontal'
+    assign is_mob_horizontal = true
+  endif
+
+  if is_mob_horizontal
+    assign mob_outer_class = 'block'
+    assign mob_left_col_class = 'min-w-full gap-2 hidden'
+    assign mob_right_col_class = 'block'
+    assign mob_prod_col_class = 'min-w-full gap-2 hidden'
+    assign mob_title_cell_class = 'min-w-80 hidden'
+  else
+    assign mob_outer_class = 'flex gap-2'
+    assign mob_left_col_class = 'md:min-w-64 min-w-50 flex-col flex'
+    assign mob_right_col_class = 'flex gap-2 overflow-x-auto'
+    assign mob_prod_col_class = 'flex flex-col'
+    assign mob_title_cell_class = 'flex'
+  endif
+-%}
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+<section
+  class="product-comparison-table {{ padding_top }} {{ padding_bottom }} product-comparison-table__section-bg product-comparison-table__text"
+  aria-label="{{ heading | default: 'Product comparison table' }}"
+>
+  <div class="page-width">
+
+    {% comment %} Section Header {% endcomment %}
+    {%- if sub_heading != blank or heading != blank -%}
+      <header
+        class="
+          mb-10
+          {% if heading_alignment == 'left' %}text-left
+          {% elsif heading_alignment == 'center' %}text-center
+          {% elsif heading_alignment == 'right' %}text-right
+          {% endif %}
+        "
+      >
+        {%- if sub_heading != blank -%}
+          <p class="mb-1 text-base">{{ sub_heading }}</p>
+        {%- endif -%}
+
+        {%- if heading != blank -%}
+          {% comment %} Apply highlight marker to text within square brackets {% endcomment %}
+          {%- if hightlight_text == 'underline' -%}
+            {%- assign marker_class = '<span class="relative"><svg class="absolute left-0 top-auto w-full h-4 -bottom-4" xmlns="http://www.w3.org/2000/svg" width="216" height="13" viewBox="0 0 216 13" fill="none" preserveAspectRatio="none"><path d="M0.406646 9.68922C49.5975 4.73865 161.298 -2.39378 214.572 8.68106" vector-effect="non-scaling-stroke" stroke="#606b57" stroke-width="4px"></path></svg>' -%}
+          {%- else -%}
+            {%- assign marker_class = '<span class="' | append: hightlight_text | append: '">' -%}
+          {%- endif -%}
+
+          {%- assign parsed_heading = heading | replace: '[', marker_class | replace: ']', '</span>' -%}
+
+          <{{ heading_tag }} class="{{ heading_size }}">
+            {{ parsed_heading | raw }}
+          </{{ heading_tag }}>
+        {%- endif -%}
+      </header>
+    {%- endif -%}
+
+    {% comment %} Product Selection Grid {% endcomment %}
+    <div class="flex justify-center md:-mx-3 -mx-2 mb-10" role="group" aria-label="Product selection">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'product' -%}
+          {%- liquid
+            assign chooseProduct = block.settings.choose_product
+            assign block_size = section.blocks.size
+            assign pid = chooseProduct.id | default: block.id
+          -%}
+
+          <div
+            class="
+              md:max-w-[14%] md:basis-[14%] md:px-3 px-2
+              {% if block_size == 1 %}basis-full max-w-full{% endif %}
+              {% if block_size == 2 %}basis-1/2 max-w-1/2{% endif %}
+              {% if block_size == 3 %}basis-1/3 max-w-1/3{% endif %}
+              {% if block_size == 4 %}basis-1/4 max-w-1/4{% endif %}
+              {% if block_size == 5 %}basis-1/5 max-w-1/5{% endif %}
+            "
+          >
+            <div
+              {% if mob_layout_type == 'horizontal' %}js-product-tab{% else %}vertical-js-product-tab{% endif %}
+              data-product-id="{{ pid }}"
+              role="button"
+              tabindex="0"
+              aria-label="Select {{ chooseProduct.title | default: 'product' }} for comparison"
+            >
+              {% comment %} Product Image {% endcomment %}
+              <div
+                class="product-comparison-table__bg rounded-md opacity-50 transition-all ease-in-out duration-300 cursor-pointer"
+                js-product-img
+              >
+                {%- if block.settings.custom_img != blank -%}
+                  <img
+                    src="{{ block.settings.custom_img | img_url: '200x' }}"
+                    alt="{{ chooseProduct.title | default: 'Product image' }}"
+                    class="object-cover block size-full"
+                    loading="lazy"
+                  >
+                {%- elsif chooseProduct.featured_image != blank -%}
+                  <img
+                    src="{{ chooseProduct.featured_image | img_url: '200x' }}"
+                    alt="{{ chooseProduct.title }}"
+                    class="object-cover block size-full"
+                    loading="lazy"
+                  >
+                {%- else -%}
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink"
+                    viewBox="0 0 290 290"
+                    class="w-full h-full"
+                    aria-label="Product placeholder"
+                  >
+                    <image id="icon" x="100" y="90" width="90" height="110" xlink:href="data:img/png;base64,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"></image>
+                  </svg>
+                {%- endif -%}
+              </div>
+
+              {% comment %} Product Title (Mobile Horizontal Only) {% endcomment %}
+              <h3 class="{% if mob_layout_type == 'horizontal' %}block text-center md:hidden{% else %}hidden{% endif %}">
+                {%- if chooseProduct.title != blank -%}
+                  {{ chooseProduct.title }}
+                {%- else -%}
+                  Example Product Title
+                {%- endif -%}
+              </h3>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {% comment %} Desktop Comparison Table {% endcomment %}
+    <div class="desktop-compariosion-tab mb-10 hidden lg:block" role="region" aria-label="Desktop product comparison">
+      <div class="{{ desktop_outer_class }}">
+
+        {% comment %} Left Column: Criteria Values {% endcomment %}
+        <div class="flex {{ desktop_left_col_class }}">
+          <div class="font-medium min-h-13 p-1 flex-1 flex items-center justify-center {{ desktop_head_cell_class }}">
+            <span></span>
+          </div>
+
+          {%- for val in unique_values -%}
+            <div class="font-medium border-b product-comparison-table__line-border min-h-13 p-1 flex items-center justify-center mb-1 {{ desktop_val_row_class }}">
+              <span>{{ val }}</span>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        {% comment %} Right Column: Product Comparison Data {% endcomment %}
+        <div class="flex-1 {{ desktop_right_col_class }}">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign product = block.settings.choose_product
+              assign pid = product.id | default: block.id
+            -%}
+
+            {% comment %} Each Product Column {% endcomment %}
+            <div
+              class="flex-1 border-gray-200 cursor-pointer flex {{ desktop_prod_col_class }}"
+              js-comparison-col
+              data-product-id="{{ pid }}"
+              role="columnheader"
+              aria-label="{{ product.title | default: 'Product' }} comparison column"
+            >
+              {% comment %} Product Title Cell {% endcomment %}
+              <div
+                js-comparison-cell
+                class="border-b product-comparison-table__line-border min-h-13 p-1 flex flex-1 items-center justify-center mb-1 {{ desktop_title_cell_class }}"
+              >
+                {%- if product.title != blank -%}
+                  <span class="font-medium">{{ product.title }}</span>
+                {%- else -%}
+                  <span class="font-medium min-w-1/2 h-4 bg-[#c9c9c9]" aria-label="Product title placeholder"></span>
+                {%- endif -%}
+              </div>
+
+              {% comment %} Feature Availability Cells {% endcomment %}
+              {%- for val in unique_values -%}
+                {%- liquid
+                  assign has_item = false
+
+                  # Check if product has this specification
+                  if criteria == 'product_specs'
+                    assign specs = product.metafields.custom.product_specs.value
+                    if specs != blank
+                      for spec in specs
+                        if spec.specs == val
+                          assign has_item = true
+                          break
+                        endif
+                      endfor
+                    endif
+                  else
+                    # Check if product has this option value
+                    for option in product.options_with_values
+                      assign option_name = option.name | downcase
+                      if option_name == criteria and option.values contains val
+                        assign has_item = true
+                        break
+                      endif
+                    endfor
+                  endif
+                -%}
+
+                <div
+                  js-comparison-cell
+                  class="border-b product-comparison-table__cell-bg min-h-13 p-1 flex items-center justify-center mb-1 {{ desktop_cell_flex_class }}"
+                  role="cell"
+                  aria-label="{{ val }}: {% if has_item %}Available{% else %}Not available{% endif %}"
+                >
+                  {%- if has_item -%}
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path fill="currentColor" d="M20.6 5.6c.4.4.4 1.1 0 1.5L10.2 18.7a1 1 0 0 1-1.4 0L2.7 13a1 1 0 0 1 1.4-1.4l5.1 4.6L19.1 5.6a1 1 0 0 1 1.5 0z"/>
+                    </svg>
+                    <span class="sr-only">Available</span>
+                  {%- else -%}
+                    <span class="text-red-500 font-bold" aria-label="Not available"></span>
+                  {%- endif -%}
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    {% comment %} Mobile Comparison Table {% endcomment %}
+    <div class="mob-compariosion-tab mb-10 block lg:hidden break-all" role="region" aria-label="Mobile product comparison">
+      <div class="{{ mob_outer_class }}">
+
+        {% comment %} Left Column: Criteria Values {% endcomment %}
+        <div class="md:flex {{ mob_left_col_class }}">
+          <div class="font-medium min-h-13 p-1 flex-1 flex items-center justify-center md:mb-1 {% if is_mob_horizontal %}min-w-80{% else %}mb-1{% endif %}">
+            <span></span>
+          </div>
+
+          {%- for val in unique_values -%}
+            <div class="font-medium border-b product-comparison-table__line-border min-h-13 p-1 flex items-center justify-center mb-1 {% if is_mob_horizontal %}flex-1{% endif %}">
+              <span>{{ val }}</span>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        {% comment %} Right Column: Product Comparison Data {% endcomment %}
+        <div
+          class="flex-1 {{ mob_right_col_class }}"
+          {%- unless is_mob_horizontal -%}
+            data-comparison-scroll
+          {%- endunless -%}
+        >
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign product = block.settings.choose_product
+              assign pid = product.id | default: block.id
+            -%}
+
+            <div
+              class="flex-1 border-gray-200 cursor-pointer min-w-full md:min-w-[unset] md:flex {{ mob_prod_col_class }}"
+              mob-js-comparison-col
+              data-product-id="{{ pid }}"
+              role="columnheader"
+              aria-label="{{ product.title | default: 'Product' }} comparison column"
+            >
+              {% comment %} Product Title Cell {% endcomment %}
+              <div
+                js-comparison-cell
+                class="border-b product-comparison-table__line-border min-h-13 p-1 flex-1 items-center justify-center mb-1 md:flex {{ mob_title_cell_class }}"
+              >
+                {%- if product.title != blank -%}
+                  <span class="font-medium">{{ product.title }}</span>
+                {%- else -%}
+                  <span class="font-medium min-w-1/2 h-4 bg-[#c9c9c9]" aria-label="Product title placeholder"></span>
+                {%- endif -%}
+              </div>
+
+              {% comment %} Feature Availability Cells {% endcomment %}
+              {%- for val in unique_values -%}
+                {%- liquid
+                  assign has_item = false
+
+                  # Check if product has this specification
+                  if criteria == 'product_specs'
+                    assign specs = product.metafields.custom.product_specs.value
+                    if specs != blank
+                      for spec in specs
+                        if spec.specs == val
+                          assign has_item = true
+                          break
+                        endif
+                      endfor
+                    endif
+                  else
+                    # Check if product has this option value
+                    for option in product.options_with_values
+                      assign option_name = option.name | downcase
+                      if option_name == criteria and option.values contains val
+                        assign has_item = true
+                        break
+                      endif
+                    endfor
+                  endif
+                -%}
+
+                <div
+                  js-comparison-cell
+                  class="
+                    {% if has_item and is_mob_horizontal %}
+                      product-comparison-table__highlight-mobile
+                    {% else %}
+                      product-comparison-table__line-border-mobile
+                    {% endif %}
+                    border-b min-h-13 p-1 flex items-center md:justify-center mb-1
+                    {% if is_mob_horizontal %}
+                      flex-1 justify-left md:p-0 px-10
+                    {% else %}
+                      justify-center
+                    {% endif %}
+                  "
+                  role="cell"
+                  aria-label="{{ val }}: {% if has_item %}Available{% else %}Not available{% endif %}"
+                >
+                  {%- if has_item -%}
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path fill="currentColor" d="M20.6 5.6c.4.4.4 1.1 0 1.5L10.2 18.7a1 1 0 0 1-1.4 0L2.7 13a1 1 0 0 1 1.4-1.4l5.1 4.6L19.1 5.6a1 1 0 0 1 1.5 0z"/>
+                    </svg>
+                    <span class="sr-only">Available</span>
+                  {%- else -%}
+                    <span class="text-red-500 font-bold" aria-label="Not available"></span>
+                  {%- endif -%}
+
+                  {%- if is_mob_horizontal -%}
+                    <span class="md:hidden flex">{{ val }}</span>
+                  {%- endif -%}
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    {% comment %} Conclusion Section {% endcomment %}
+    {%- if section.settings.conclusion != blank -%}
+      <div class="mb-6 flex-col md:flex-row flex md:items-center gap-5">
+        <h3 class="text-2xl">Conclusion:</h3>
+        <div class="text-base">{{ section.settings.conclusion }}</div>
+      </div>
+    {%- endif -%}
+
+    {% comment %} Call-to-Action Button {% endcomment %}
+    {%- if section.settings.btn_text != blank -%}
+      <div class="flex justify-center">
+        <a
+          class="px-8 py-3 rounded-3xl text-base product-comparison-table__btn-bg product-comparison-table__btn-text product-comparison-table__btn-hover-text product-comparison-table__btn-hover-bg {% if section.settings.btn_url == blank %}pointer-events-none opacity-50{% endif %}"
+          {%- if section.settings.open_in_new_window -%}
+            target="_blank" rel="noopener"
+          {%- endif -%}
+          href="{{ section.settings.btn_url }}"
+          aria-label="{{ section.settings.btn_text }}"
+        >
+          {{ section.settings.btn_text }}
+        </a>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% comment %}
+  ============================================================================
+  JAVASCRIPT - INTERACTIVE COMPARISON FUNCTIONALITY
+  ============================================================================
+
+  Implements interactive product comparison with hover effects, click handling,
+  and scroll synchronization for mobile layouts.
+
+  Features:
+  - Product tab selection with visual feedback
+  - Column highlighting on hover and click
+  - Mobile scroll synchronization
+  - Automatic scroll to selected product on mobile
+  - Smooth transitions and animations
+{% endcomment %}
+
+<script>
+  (function() {
+    'use strict';
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // ============================================================================
+      // Configuration
+      // ============================================================================
+      const isMobile = window.innerWidth < 768;
+      const mobLayoutType = '{{ section.settings.mobile_layout }}';
+      const isMobVertical = isMobile && mobLayoutType === 'vertical';
+      const isMobHorizontal = isMobile && mobLayoutType === 'horizontal';
+
+      // ============================================================================
+      // DOM Element Selection
+      // ============================================================================
+      const productTabs = Array.from(document.querySelectorAll('[js-product-tab], [vertical-js-product-tab]'));
+      const productImgs = Array.from(document.querySelectorAll('[js-product-img]'));
+      const desktopCols = Array.from(document.querySelectorAll('[js-comparison-col]'));
+      const mobileCols = Array.from(document.querySelectorAll('[mob-js-comparison-col]'));
+      const allCols = [...desktopCols, ...mobileCols];
+      const scrollContainer = document.querySelector('[data-comparison-scroll]');
+
+      let activeId = null;
+
+      // ============================================================================
+      // Data Structure Setup
+      // ============================================================================
+
+      /**
+       * Map product IDs to their tab elements
+       */
+      const tabById = new Map();
+      productTabs.forEach(tab => {
+        const id = tab.dataset.productId;
+        if (id && !tabById.has(id)) tabById.set(id, tab);
+      });
+
+      /**
+       * Map product IDs to their desktop column elements
+       */
+      const desktopColById = new Map();
+      desktopCols.forEach(col => {
+        const id = col.dataset.productId;
+        if (id) desktopColById.set(id, col);
+      });
+
+      /**
+       * Map product IDs to their mobile column elements
+       */
+      const mobileColById = new Map();
+      mobileCols.forEach(col => {
+        const id = col.dataset.productId;
+        if (id) mobileColById.set(id, col);
+      });
+
+      /**
+       * Map column elements to their cell elements
+       */
+      const cellsByCol = new WeakMap();
+      allCols.forEach(col => {
+        cellsByCol.set(col, col.querySelectorAll('[js-comparison-cell]'));
+      });
+
+      // ============================================================================
+      // Helper Functions
+      // ============================================================================
+
+      /**
+       * Toggle highlight state for a comparison column
+       * @param {HTMLElement} col - The column element
+       * @param {boolean} isActive - Whether to activate or deactivate
+       */
+      function setColHighlight(col, isActive) {
+        if (!col) return;
+        col.classList.toggle('active-col', isActive);
+        const cells = cellsByCol.get(col) || [];
+        cells.forEach(cell => cell.classList.toggle('product-comparison-table__highlight', isActive));
+      }
+
+      /**
+       * Reset all product image opacities to default
+       */
+      function resetImgsOpacity() {
+        productImgs.forEach(img => {
+          img.style.opacity = '0.5';
+        });
+      }
+
+      /**
+       * Clear all active highlights and states
+       */
+      function clearAllHighlight() {
+        resetImgsOpacity();
+        allCols.forEach(col => setColHighlight(col, false));
+        document.querySelectorAll('.active-tab').forEach(tab => tab.classList.remove('active-tab'));
+      }
+
+      /**
+       * Activate tab and its associated image
+       * @param {string} productId - The product ID to activate
+       */
+      function activateTabAndImage(productId) {
+        const tab = tabById.get(productId);
+        if (!tab) return;
+
+        tab.classList.add('active-tab');
+        const img = tab.querySelector('[js-product-img]');
+        if (img) img.style.opacity = '1';
+      }
+
+      /**
+       * Update mobile column visibility and highlighting
+       * @param {string} productId - The product ID to show
+       */
+      function updateMobileVisibilityAndHighlight(productId) {
+        mobileCols.forEach(col => {
+          const isMatch = col.dataset.productId === productId;
+          if (isMobHorizontal) {
+            col.classList.toggle('hidden', !isMatch);
+          }
+          setColHighlight(col, isMatch);
+        });
+      }
+
+      /**
+       * Apply highlighting without scrolling
+       * @param {string} productId - The product ID to highlight
+       */
+      function applyHighlightNoScroll(productId) {
+        if (!productId || productId === activeId) return;
+        activeId = productId;
+
+        clearAllHighlight();
+        activateTabAndImage(productId);
+        setColHighlight(desktopColById.get(productId), true);
+        setColHighlight(mobileColById.get(productId), true);
+
+        if (isMobile) {
+          updateMobileVisibilityAndHighlight(productId);
+        }
+      }
+
+      /**
+       * Highlight product and scroll into view if needed
+       * @param {string} productId - The product ID to highlight
+       */
+      function highlightProduct(productId) {
+        applyHighlightNoScroll(productId);
+
+        // Scroll to product on mobile vertical layout
+        if (isMobVertical) {
+          const activeCol = mobileColById.get(productId);
+          if (activeCol && scrollContainer) {
+            scrollContainer.scrollTo({
+              left: activeCol.offsetLeft - (scrollContainer.offsetLeft || 0),
+              behavior: 'smooth',
+            });
+          }
+        }
+      }
+
+      // ============================================================================
+      // Event Listeners
+      // ============================================================================
+
+      /**
+       * Initialize with first product selected
+       */
+      const firstId = productTabs[0]?.dataset.productId;
+      if (firstId) highlightProduct(firstId);
+
+      /**
+       * Product tab interactions
+       */
+      productTabs.forEach(tab => {
+        const id = tab.dataset.productId;
+        if (!id) return;
+
+        // Hover effect (desktop only)
+        tab.addEventListener('mouseenter', () => {
+          if (!isMobile) highlightProduct(id);
+        });
+
+        // Click/tap effect
+        tab.addEventListener('click', () => highlightProduct(id));
+
+        // Keyboard accessibility
+        tab.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            highlightProduct(id);
+          }
+        });
+      });
+
+      /**
+       * Desktop column interactions
+       */
+      desktopCols.forEach(col => {
+        const id = col.dataset.productId;
+        if (!id) return;
+
+        // Hover effect (desktop only)
+        col.addEventListener('mouseenter', () => {
+          if (!isMobile) highlightProduct(id);
+        });
+
+        // Click effect
+        col.addEventListener('click', () => highlightProduct(id));
+      });
+
+      /**
+       * Mobile column interactions
+       */
+      mobileCols.forEach(col => {
+        const id = col.dataset.productId;
+        if (!id) return;
+
+        col.addEventListener('click', () => {
+          updateMobileVisibilityAndHighlight(id);
+          applyHighlightNoScroll(id);
+        });
+      });
+
+      /**
+       * Mobile scroll synchronization (vertical layout only)
+       */
+      if (isMobVertical && scrollContainer) {
+        let ticking = false;
+
+        scrollContainer.addEventListener('scroll', () => {
+          if (ticking) return;
+          ticking = true;
+
+          requestAnimationFrame(() => {
+            ticking = false;
+
+            // Find closest column to left edge
+            let closestCol = null;
+            let closestOffset = Infinity;
+            const containerRect = scrollContainer.getBoundingClientRect();
+
+            mobileCols.forEach(col => {
+              const colRect = col.getBoundingClientRect();
+              const offset = Math.abs(colRect.left - containerRect.left);
+              if (offset < closestOffset) {
+                closestOffset = offset;
+                closestCol = col;
+              }
+            });
+
+            const productId = closestCol?.dataset.productId;
+            if (!productId) return;
+
+            // Update highlights
+            updateMobileVisibilityAndHighlight(productId);
+            resetImgsOpacity();
+            document.querySelectorAll('.active-tab').forEach(tab => tab.classList.remove('active-tab'));
+            activateTabAndImage(productId);
+            desktopCols.forEach(dc => setColHighlight(dc, false));
+            setColHighlight(desktopColById.get(productId), true);
+
+            activeId = productId;
+          });
+        }, { passive: true });
+      }
+    });
+  })();
+</script>
+
+{% comment %}
+  ============================================================================
+  SCHEMA
+  ============================================================================
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Product Comparison Table",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Comparison Criteria"
+    },
+    {
+      "type": "text",
+      "id": "criteria_option",
+      "label": "Criteria Option",
+      "info": "Enter product option name (e.g., 'color', 'size') or 'product_specs' for metafields"
+    },
+    {
+      "type": "paragraph",
+      "content": "How to use criteria with metafields:"
+    },
+    {
+      "type": "paragraph",
+      "content": "1. Create a metaobject with the key \"product_specs_list\" containing one field named \"specs\" (Single line text)."
+    },
+    {
+      "type": "paragraph",
+      "content": "2. Add entries to that metaobject (e.g., \"Dry Skin\", \"UV Protection\")."
+    },
+    {
+      "type": "paragraph",
+      "content": "3. Create a product metafield with the key \"product_specs\" (Metaobject / List of values) and select the created metaobject."
+    },
+    {
+      "type": "paragraph",
+      "content": "4. Assign values to each product via the metafield in product admin."
+    },
+    {
+      "type": "paragraph",
+      "content": "5. Enter \"product_specs\" in this field."
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Table Layout (Desktop)",
+      "options": [
+        { "value": "horizontal", "label": "Horizontal" },
+        { "value": "vertical", "label": "Vertical" }
+      ],
+      "default": "horizontal"
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Table Layout (Mobile)",
+      "options": [
+        { "value": "vertical", "label": "Vertical" },
+        { "value": "horizontal", "label": "Horizontal" }
+      ],
+      "default": "vertical"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "select",
+      "id": "section_top_padding",
+      "label": "Section Top Padding",
+      "default": "pt-12",
+      "options": [
+        { "value": "pt-0", "label": "0" },
+        { "value": "pt-4", "label": "4" },
+        { "value": "pt-6", "label": "6" },
+        { "value": "pt-8", "label": "8" },
+        { "value": "pt-12", "label": "12" },
+        { "value": "pt-16", "label": "16" },
+        { "value": "pt-20", "label": "20" },
+        { "value": "pt-24", "label": "24" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "section_bottom_padding",
+      "label": "Section Bottom Padding",
+      "default": "pb-12",
+      "options": [
+        { "value": "pb-0", "label": "0" },
+        { "value": "pb-4", "label": "4" },
+        { "value": "pb-6", "label": "6" },
+        { "value": "pb-8", "label": "8" },
+        { "value": "pb-12", "label": "12" },
+        { "value": "pb-16", "label": "16" },
+        { "value": "pb-20", "label": "20" },
+        { "value": "pb-24", "label": "24" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Section Content"
+    },
+    {
+      "type": "text",
+      "id": "sub_heading",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "[Product attribute] table",
+      "info": "Wrap text in [ ] to add highlights. Example: [Product] comparison"
+    },
+    {
+      "type": "select",
+      "id": "marker",
+      "label": "Highlight Style",
+      "default": "underline",
+      "options": [
+        { "value": "underline", "label": "Underline" },
+        { "value": "italic", "label": "Italic" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading Tag",
+      "default": "h2",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading Alignment",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading Size",
+      "default": "text-base",
+      "options": [
+        { "value": "text-xs", "label": "Extra Small" },
+        { "value": "text-sm", "label": "Small" },
+        { "value": "text-base", "label": "Base" },
+        { "value": "text-lg", "label": "Large" },
+        { "value": "text-xl", "label": "Extra Large" },
+        { "value": "text-2xl", "label": "2XL" },
+        { "value": "text-3xl", "label": "3XL" },
+        { "value": "text-4xl", "label": "4XL" },
+        { "value": "text-5xl", "label": "5XL" },
+        { "value": "text-6xl", "label": "6XL" },
+        { "value": "text-7xl", "label": "7XL" },
+        { "value": "text-8xl", "label": "8XL" },
+        { "value": "text-9xl", "label": "9XL" }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "conclusion",
+      "label": "Conclusion"
+    },
+    {
+      "type": "header",
+      "content": "Call to Action"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button Text"
+    },
+    {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_in_new_window",
+      "label": "Open Link in New Window",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "color",
+      "id": "hightlight_color",
+      "label": "Highlight Color"
+    },
+    {
+      "type": "color",
+      "id": "line_border",
+      "label": "Line & Border Color"
+    },
+    {
+      "type": "color",
+      "id": "cell_color",
+      "label": "Cell Background Color"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Button Background Color"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_text_color",
+      "label": "Button Hover Text Color"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_bg_color",
+      "label": "Button Hover Background Color"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "product",
+          "id": "choose_product",
+          "label": "Choose Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_img",
+          "label": "Custom Image",
+          "info": "Optional: Override product featured image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Comparison Table"
+    }
+  ]
+}
+{% endschema %}

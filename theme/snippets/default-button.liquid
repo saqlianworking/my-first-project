@@ -1,0 +1,54 @@
+{% assign assign open_in_new_tab = open_in_new_tab | default: false %}
+
+{% if style == 'text_link' %}
+  {% if label != blank %}
+    <a
+      {% if link == blank %}
+        role="link"
+      {% else %}
+        href="{{ link }}"
+      {% endif %}
+      class="button button-link inline-flex cursor-pointer leading-tight isolate {{ class }}"
+      {%- if open_in_new_tab -%}
+        target="_blank"
+      {%- endif -%}
+    >
+      {{ label }}
+    </a>
+  {% endif %}
+{% else %}
+  {% if label != blank %}
+    <a
+      {% if link == blank %}
+        role="link"
+      {% else %}
+        href="{{ link }}"
+      {% endif %}
+      class="button w-fit cursor-pointer inline-flex leading-tight relative overflow-hidden isolate {{ style }} {{ size }} {{ class }} {{ settings.button_animation | append: '-animation' }} {{ settings.button_shape }}"
+      {%- if open_in_new_tab -%}
+        target="_blank"
+      {%- endif -%}
+    >
+      {% if right_icon != blank %}
+        {{ right_icon }}
+      {% endif %}
+
+      <div class="button_layer absolute inset-0 -z-10 pointer-events-none"></div>
+      <span class="button__label block text-center w-full">{{ label }}</span>
+
+      {% if left_icon != blank %}
+        {{ left_icon }}
+      {% endif %}
+
+      {% if settings.button_animation == 'blob' %}
+        {% render 'blob-animation' %}
+      {% endif %}
+
+      {% if settings.button_animation == 'position_aware' %}
+        <ripple-effect>
+          <span class="aware-animation"></span>
+        </ripple-effect>
+      {% endif %}
+    </a>
+  {% endif %}
+{% endif %}

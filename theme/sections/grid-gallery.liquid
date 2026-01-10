@@ -1,0 +1,878 @@
+{% comment %}
+  ============================================================================
+  GRID GALLERY SECTION
+  ============================================================================
+
+  A flexible grid gallery with customizable layout, responsive design,
+  and mobile carousel support.
+
+  Key Features:
+  - Customizable grid columns (1-5) on desktop
+  - Responsive mobile layouts (carousel or stacked grid)
+  - Wide and tall card modifiers for custom layouts
+  - Background images with overlay
+  - Customizable spacing, padding, and corner rounding
+  - Heading, description, and CTA button support
+  - Splide carousel for mobile slideshow
+
+  Dependencies:
+  - Script: grid-gallery.js
+  - Styles: grid-gallery.css
+  - Snippet: grid-gallery-card.liquid
+
+  Related Files:
+  - src/scripts/grid-gallery.ts
+  - src/styles/scss/sections/grid-gallery.scss
+
+  Accessibility:
+  - Semantic HTML structure (section, nav, article)
+  - ARIA labels with unique IDs
+  - Descriptive alt text for images
+  - Keyboard-accessible carousel
+  - Safe external links (rel="noopener noreferrer")
+  - Screen reader-only headings for context
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION & SETTINGS
+  ============================================================================
+{% endcomment %}
+
+{%- liquid
+  # Section Title for ARIA
+  assign section_title = section.settings.heading | default: 'Gallery'
+
+  # Determine if view_more link is external
+  assign view_more_is_external = false
+  if section.settings.view_more_link contains 'http://' or section.settings.view_more_link contains 'https://'
+    unless section.settings.view_more_link contains request.host
+      assign view_more_is_external = true
+    endunless
+  endif
+-%}
+
+{% comment %}
+  ============================================================================
+  INLINE STYLES - DYNAMIC CSS CUSTOM PROPERTIES
+  ============================================================================
+{% endcomment %}
+
+<style>
+  .grid-gallery--{{section.id}} {
+    /* Primary Light Theme Colors */
+    {% if section.settings.primary_light_background_color contains '#' %}
+      --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+    {% endif %}
+    {% if section.settings.primary_light_heading_color contains '#' %}
+      --primary-light-heading-color: {{ section.settings.primary_light_heading_color }};
+    {% endif %}
+    {% if section.settings.primary_light_text_color contains '#' %}
+      --primary-light-text-color: {{ section.settings.primary_light_text_color }};
+    {% endif %}
+    {% if section.settings.primary_light_text_link_color contains '#' %}
+      --primary-light-text-link-color: {{ section.settings.primary_light_text_link_color }};
+    {% endif %}
+    {% if section.settings.primary_light_button_background_color contains '#' %}
+      --primary-light-button-background-color: {{ section.settings.primary_light_button_background_color }};
+    {% endif %}
+    {% if section.settings.primary_light_button_text_color contains '#' %}
+      --primary-light-button-text-color: {{ section.settings.primary_light_button_text_color }};
+    {% endif %}
+
+    /* Secondary Light Theme Colors */
+    {% if section.settings.secondary_light_background_color contains '#' %}
+      --secondary-light-background-color: {{ section.settings.secondary_light_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_heading_color contains '#' %}
+      --secondary-light-heading-color: {{ section.settings.secondary_light_heading_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_text_color contains '#' %}
+      --secondary-light-text-color: {{ section.settings.secondary_light_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_text_link_color contains '#' %}
+      --secondary-light-text-link-color: {{ section.settings.secondary_light_text_link_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_button_background_color contains '#' %}
+      --secondary-light-button-background-color: {{ section.settings.secondary_light_button_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_button_text_color contains '#' %}
+      --secondary-light-button-text-color: {{ section.settings.secondary_light_button_text_color }};
+    {% endif %}
+
+    /* Primary Dark Theme Colors */
+    {% if section.settings.primary_dark_background_color contains '#' %}
+      --primary-dark-background-color: {{ section.settings.primary_dark_background_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_heading_color contains '#' %}
+      --primary-dark-heading-color: {{ section.settings.primary_dark_heading_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_text_color contains '#' %}
+      --primary-dark-text-color: {{ section.settings.primary_dark_text_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_text_link_color contains '#' %}
+      --primary-dark-text-link-color: {{ section.settings.primary_dark_text_link_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_button_background_color contains '#' %}
+      --primary-dark-button-background-color: {{ section.settings.primary_dark_button_background_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_button_text_color contains '#' %}
+      --primary-dark-button-text-color: {{ section.settings.primary_dark_button_text_color }};
+    {% endif %}
+
+    /* Secondary Dark Theme Colors */
+    {% if section.settings.secondary_dark_background_color contains '#' %}
+      --secondary-dark-background-color: {{ section.settings.secondary_dark_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_heading_color contains '#' %}
+      --secondary-dark-heading-color: {{ section.settings.secondary_dark_heading_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_text_color contains '#' %}
+      --secondary-dark-text-color: {{ section.settings.secondary_dark_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_text_link_color contains '#' %}
+      --secondary-dark-text-link-color: {{ section.settings.secondary_dark_text_link_color }};
+      {% endif %}
+      {% if section.settings.secondary_dark_button_background_color contains '#' %}
+        --secondary-dark-button-background-color: {{ section.settings.secondary_dark_button_background_color }};
+      {% endif %}
+    {% if section.settings.secondary_dark_button_text_color contains '#' %}
+      --secondary-dark-button-text-color: {{ section.settings.secondary_dark_button_text_color }};
+    {% endif %}
+  }
+
+  /* .grid-gallery__splide .splide__slide {
+    width: calc(100% - {{ section.settings.gap_on_mobile }}) !important;
+  } */
+</style>
+
+{{ 'grid-gallery.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+<section
+  class="grid-gallery grid-gallery--{{section.id}}"
+  aria-labelledby="grid-gallery-heading-{{ section.id }}"
+>
+  <div class="{% unless section.settings.full_width %}page-width{% else %}w-full{% endunless %} {{ section.settings.top_section_spacing }} {{ section.settings.bottom_section_spacing }}">
+    {%- comment %} Section Header {%- endcomment %}
+    {%- if section.settings.heading != blank or section.settings.description != blank -%}
+      <header class="{% if section.settings.full_width %}page-width{% else %}w-full{% endif %} md:mb-8 mb-5">
+        <div
+          class="flex flex-col {{ section.settings.heading_alignment_on_mobile }} {{ section.settings.heading_alignment_on_desktop }}"
+        >
+          {%- comment %} Section Heading {%- endcomment %}
+          {%- if section.settings.heading != blank -%}
+            <div
+              id="grid-gallery-heading-{{ section.id }}"
+              class=" grid-gallery__heading {{ section.settings.maximum_heading_width }}"
+            >
+              {{ section.settings.heading }}
+            </div>
+
+          {%- else -%}
+            <h2 id="grid-gallery-heading-{{ section.id }}" class="sr-only grid-gallery__heading">
+              {{ section_title }}
+            </h2>
+          {%- endif -%}
+
+          {%- comment %} Section Description {%- endcomment %}
+          {%- if section.settings.description != blank -%}
+            <div class=" grid-gallery__description {{ section.settings.maximum_heading_width }}">
+              {{ section.settings.description }}
+            </div>
+          {%- endif -%}
+
+          {%- comment %} View More Link {%- endcomment %}
+          {%- if section.settings.view_more != blank -%}
+            <a
+              href="{{ section.settings.view_more_link | default: '#' }}"
+              class="inline-flex items-center gap-2 cursor-pointer mt-4 grid-gallery__text-link"
+              {% if view_more_is_external %}
+                target="_blank" rel="noopener noreferrer"
+              {% endif %}
+              {% unless section.settings.view_more_link != blank %}
+                aria-disabled="true"
+              {% endunless %}
+            >
+              <span>{{ section.settings.view_more }}</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="#000"
+                focusable="false"
+                aria-hidden="true"
+                class="inline size-5 icon icon-arrow"
+                viewBox="0 0 512 512"
+              >
+                <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M268 112l144 144-144 144M392 256H100"></path>
+              </svg>
+            </a>
+          {%- endif -%}
+        </div>
+      </header>
+    {%- else -%}
+      {%- comment %} Screen reader-only heading when no visible heading {%- endcomment %}
+      <h2 id="grid-gallery-heading-{{ section.id }}" class="sr-only">{{ section_title }}</h2>
+    {%- endif -%}
+
+    {%- comment %} Desktop Grid Gallery {%- endcomment %}
+    <div
+      class="grid-gallery__gallery md:grid hidden {% if section.settings.corner_rounding_on_desktop == 'none' %}rounded-none{% elsif section.settings.corner_rounding_on_desktop == 'outer' %}rounded-2xl overflow-hidden{% endif %}"
+      style="--row-height: 350px; --number-of-columns-on-desktop: {{section.settings.number_of_column}}; --gallery-grid-gap: {{ section.settings.gap_on_desktop }}px;"
+      role="list"
+    >
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign article_classes = ''
+
+          if block.settings.wide
+            assign article_classes = article_classes | append: ' wide'
+          endif
+
+          if block.settings.tall
+            assign article_classes = article_classes | append: ' tall'
+          endif
+
+          assign card_classes = 'grid-gallery__card relative'
+
+          if section.settings.corner_rounding_on_desktop == 'standard'
+            assign card_classes = card_classes | append: ' rounded-2xl overflow-hidden'
+          endif
+        -%}
+
+        <article role="listitem" class="{{ article_classes }}">
+          {% render 'grid-gallery-card', block: block, section: section, card_classes: card_classes, is_mobile: false %}
+        </article>
+      {%- endfor -%}
+    </div>
+
+    {%- comment %} Mobile Gallery (Carousel or Grid) {%- endcomment %}
+    <div class="block md:hidden">
+      {%- if section.settings.mobile_layout == 'carousel' -%}
+        {%- comment %} Mobile Carousel (Splide) {%- endcomment %}
+        <div
+          class="splide grid-gallery__splide"
+          data-gap="{{ section.settings.gap_on_mobile }}"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="{{ section_title }} carousel with {{ section.blocks.size }} slides"
+        >
+          <div class="splide__track">
+            <ul class="splide__list">
+              {%- for block in section.blocks -%}
+                <li
+                  class="splide__slide"
+                  role="group"
+                  aria-label="Slide {{ forloop.index }} of {{ section.blocks.size }}"
+                >
+                  {%- render 'grid-gallery-card',
+                    block: block,
+                    section: section,
+                    card_classes: 'content_padding rounded-2xl relative',
+                    is_mobile: true
+                  -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        </div>
+      {%- else -%}
+        {%- comment %} Mobile Stacked Grid {%- endcomment %}
+        <div
+          class="grid grid-gallery__gallery--mobile"
+          style="--gallery-grid-gap-mobile: {{ section.settings.gap_on_mobile }}px;"
+          role="list"
+        >
+          {%- for block in section.blocks -%}
+            {%- liquid
+              # Build mobile card classes
+              assign mobile_card_classes = 'content_padding relative rounded-2xl'
+              if block.settings.wide
+                assign mobile_card_classes = mobile_card_classes | append: ' wide'
+              endif
+              if block.settings.tall
+                assign mobile_card_classes = mobile_card_classes | append: ' tall'
+              endif
+            -%}
+
+            <article id="{{ block.id }}" role="listitem">
+              {%- render 'grid-gallery-card',
+                block: block,
+                section: section,
+                card_classes: mobile_card_classes,
+                is_mobile: true
+              -%}
+            </article>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% comment %}
+  ============================================================================
+  DEPENDENCIES
+  ============================================================================
+{% endcomment %}
+
+<script src="{{ 'grid-gallery.js' | asset_url }}" defer></script>
+
+{% comment %}
+  ============================================================================
+  SCHEMA
+  ============================================================================
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Grid Gallery",
+  "settings": [
+    {
+      "type": "range",
+      "id": "number_of_column",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Number of Columns on Desktop",
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "corner_rounding_on_desktop",
+      "label": "Corner Rounding on Desktop",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "outer",
+          "label": "Outer"
+        }
+      ],
+      "default": "outer"
+    },
+    {
+      "type": "range",
+      "id": "gap_on_desktop",
+      "min": 0,
+      "max": 56,
+      "step": 1,
+      "unit": "px",
+      "label": "Gap on Desktop",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "gap_on_mobile",
+      "min": 0,
+      "max": 56,
+      "step": 1,
+      "unit": "px",
+      "label": "Gap on Mobile",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "content_padding",
+      "min": 2,
+      "max": 7,
+      "step": 0.1,
+      "unit": "rem",
+      "label": "Content Padding",
+      "default": 3.8,
+      "info": "This will scale according to screen size."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "minimum_height_on_desktop",
+      "min": 0,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "label": "Minimum Height on Desktop",
+      "default": 350
+    },
+    {
+      "type": "range",
+      "id": "minimum_height_on_mobile",
+      "min": 0,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "label": "Minimum Height on Mobile",
+      "default": 250
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Mobile Layout",
+      "options": [
+        {
+          "value": "carousel",
+          "label": "Carousel"
+        },
+        {
+          "value": "stack",
+          "label": "Stack"
+        }
+      ],
+      "default": "carousel"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Header Layout"
+    },
+    {
+      "type": "select",
+      "id": "maximum_heading_width",
+      "label": "Maximum Heading Width",
+      "options": [
+        {
+          "value": "max-w-xs",
+          "label": "XS"
+        },
+        {
+          "value": "max-w-s",
+          "label": "S"
+        },
+        {
+          "value": "max-w-m",
+          "label": "M"
+        },
+        {
+          "value": "max-w-l",
+          "label": "L"
+        },
+        {
+          "value": "max-w-xl",
+          "label": "XL"
+        }
+      ],
+      "default": "max-w-xs"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment_on_mobile",
+      "label": "Heading Alignment on Mobile",
+      "options": [
+        { "value": "items-start text-start", "label": "Left" },
+        { "value": "items-center text-center", "label": "Center" },
+        { "value": "items-end text-end", "label": "Right" }
+      ],
+      "default": "items-start text-start"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment_on_desktop",
+      "label": "Heading Alignment on Desktop",
+      "options": [
+        { "value": "md:items-start md:text-start", "label": "Left" },
+        { "value": "md:items-center md:text-center", "label": "Center" },
+        { "value": "md:items-end md:text-end", "label": "Right" }
+      ],
+      "default": "md:items-start md:text-start"
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+
+    {
+      "type": "header",
+      "content": "Description"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "header",
+      "content": "View More"
+    },
+    {
+      "type": "text",
+      "id": "view_more",
+      "label": "View More"
+    },
+    {
+      "type": "url",
+      "id": "view_more_link",
+      "label": "View More Link"
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "select",
+      "id": "top_section_spacing",
+      "label": "Top Section Spacing",
+      "options": [
+        {
+          "value": "pt-s0",
+          "label": "0"
+        },
+        {
+          "value": "pt-s05",
+          "label": "0.5"
+        },
+        {
+          "value": "pt-s1",
+          "label": "1"
+        },
+        {
+          "value": "pt-s15",
+          "label": "1.5"
+        },
+        {
+          "value": "pt-s2",
+          "label": "2"
+        }
+      ],
+      "default": "pt-s1"
+    },
+    {
+      "type": "select",
+      "id": "bottom_section_spacing",
+      "label": "Bottom Section Spacing",
+      "options": [
+        {
+          "value": "pb-s0",
+          "label": "0"
+        },
+        {
+          "value": "pb-s05",
+          "label": "0.5"
+        },
+        {
+          "value": "pb-s1",
+          "label": "1"
+        },
+        {
+          "value": "pb-s15",
+          "label": "1.5"
+        },
+        {
+          "value": "pb-s2",
+          "label": "2"
+        }
+      ],
+      "default": "pb-s1"
+    },
+    {
+      "type": "header",
+      "content": "Primary Light Theme"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_light_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Text link",
+      "id": "primary_light_text_link_color"
+    },
+    {
+      "type": "header",
+      "content": "Primary Dark Theme"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_dark_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Text link",
+      "id": "primary_dark_text_link_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Light Theme"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_light_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Text link",
+      "id": "secondary_light_text_link_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "secondary_light_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "secondary_light_button_text_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Dark Theme"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_dark_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Text link",
+      "id": "secondary_dark_text_link_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "secondary_dark_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "secondary_dark_button_text_color"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Card",
+      "type": "Card",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "wide",
+          "label": "Wide",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "tall",
+          "label": "Tall",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "content_alignment",
+          "label": "Content Alignment",
+          "options": [
+            {
+              "value": "justify-start",
+              "label": "Top"
+            },
+            {
+              "value": "justify-center",
+              "label": "Middle"
+            },
+            {
+              "value": "justify-end",
+              "label": "Bottom"
+            }
+          ],
+          "default": "justify-start"
+        },
+        {
+          "type": "select",
+          "id": "content_vertical_alignment",
+          "label": "Content Vertical Alignment",
+          "options": [
+            {
+              "value": "justify-start",
+              "label": "Start"
+            },
+            {
+              "value": "justify-center",
+              "label": "Center"
+            },
+            {
+              "value": "justify-end",
+              "label": "End"
+            }
+          ],
+          "default": "justify-start"
+        },
+        {
+          "type": "select",
+          "id": "maximum_text_width",
+          "label": "Maximum Text Width",
+          "options": [
+            {
+              "value": "max-w-xs",
+              "label": "XS"
+            },
+            {
+              "value": "max-w-s",
+              "label": "S"
+            },
+            {
+              "value": "max-w-m",
+              "label": "M"
+            },
+            {
+              "value": "max-w-l",
+              "label": "L"
+            }
+          ],
+          "default": "max-w-l"
+        },
+        {
+          "type": "header",
+          "content": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "background_image",
+          "label": "Background Image"
+        },
+        {
+          "type": "range",
+          "id": "image_overlay_opacity",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Image Overlay Opacity",
+          "default": 100
+        },
+        {
+          "type": "header",
+          "content": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "card_heading",
+          "label": "Heading",
+          "info": "Enter ++ for a line break. To animate between words enter them in the format: 'We deliver exceptional [products|service|value]'. Ensure [ | and ] characters aren't bold or italic. Keep animated words short and similar in length."
+        },
+
+        {
+          "type": "header",
+          "content": "Text"
+        },
+        {
+          "type": "richtext",
+          "id": "card_description",
+          "label": "Description"
+        },
+
+        {
+          "type": "header",
+          "content": "Button"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "Learn More",
+          "info": "Leave the label blank to hide the button."
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_arrow",
+          "label": "Show Arrow",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Link"
+        },
+        {
+          "type": "url",
+          "id": "card_link",
+          "label": "Card Link",
+          "info": "Turns the entire card into a link. Doesn't apply when a button is added or when the text contains a link."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Grid Gallery",
+      "settings": {},
+      "blocks": [
+        {
+          "type": "Card",
+          "settings": {
+            "wide": true
+          }
+        },
+        {
+          "type": "Card"
+        },
+        {
+          "type": "Card"
+        },
+        {
+          "type": "Card",
+          "settings": {
+            "wide": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

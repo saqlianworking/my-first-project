@@ -1,0 +1,773 @@
+{% comment %}
+  ============================================================================
+  COLLECTION LIST WITH IMAGE SECTION
+  ============================================================================
+
+  Displays a collection list with hover-activated preview images alongside
+  a main feature image, ideal for showcasing product categories or curated
+  collections.
+
+  Key Features:
+  - Interactive hover preview images for collections
+  - Flexible two-column layout (image + collection list)
+  - Customizable text alignment and vertical positioning
+  - Optional main feature image with toggle
+  - Responsive design with mobile-specific alignment
+  - Primary/secondary button styles
+
+  Dependencies:
+  - Styles: collection-list-with-image.css
+  - Snippet: image.liquid
+
+  Related Files:
+  - src/styles/scss/sections/collection-list-with-image.scss
+
+  Accessibility:
+  - Semantic HTML (section, nav, article)
+  - Proper heading hierarchy
+  - ARIA landmarks and labels
+  - Descriptive alt text for images
+  - Keyboard navigation support
+  - Focus-visible styles
+  - External link safety (rel="noopener noreferrer")
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION & SETTINGS
+  ============================================================================
+{% endcomment %}
+
+{%- liquid
+  # Layout Alignment Mapping
+  case section.settings.change_alignment
+    when 'aligns_top'
+      assign alignment_class = 'items-start'
+    when 'aligns_center'
+      assign alignment_class = 'items-center'
+    when 'aligns_end'
+      assign alignment_class = 'items-end'
+  endcase
+
+  # Typography Size Mapping
+  case section.settings.title_size
+    when 'title_extra_large'
+      assign title_class = 'md:text-7xl'
+    when 'title_large'
+      assign title_class = 'md:text-4xl'
+    when 'title_medium'
+      assign title_class = 'md:text-2xl'
+  endcase
+  case section.settings.mob_title_size
+    when 'mob_title_extra_large'
+      assign mob_title_class = 'text-4xl'
+    when 'mob_title_large'
+      assign mob_title_class = 'text-2xl'
+    when 'mob_title_medium'
+      assign mob_title_class = 'text-lg'
+  endcase
+
+  case section.settings.text_size
+    when 'text_extra_large'
+      assign text_class = 'md:text-2xl'
+    when 'text_large'
+      assign text_class = 'md:text-xl'
+    when 'text_medium'
+      assign text_class = 'md:text-lg'
+    when 'text_small'
+      assign text_class = 'md:text-base'
+  endcase
+  case section.settings.mob_text_size
+    when 'mob_text_extra_large'
+      assign mob_text_class = 'text-lg'
+    when 'mob_text_large'
+      assign mob_text_class = 'text-base'
+    when 'mob_text_medium'
+      assign mob_text_class = 'text-sm'
+    when 'mob_text_small'
+      assign mob_text_class = 'text-xs'
+  endcase
+
+  # Button Style Mapping
+  case section.settings.change_button
+    when 'primary_button'
+      assign button_class = 'primary-button'
+    when 'secondary_button'
+      assign button_class = 'secondary-button'
+  endcase
+  # Section Title for ARIA
+  assign section_title = section.settings.title | default: 'Collections'
+-%}
+
+{% comment %} Image Size {% endcomment %}
+{% case section.settings.image_size %}
+  {% when 'large' %}
+    {%- assign image_size = 'md:aspect-auto' -%}
+  {% when 'medium' %}
+    {%- assign image_size = 'md:aspect-square' -%}
+  {% when 'small' %}
+    {%- assign image_size = 'md:aspect-video' -%}
+{% endcase %}
+{% case section.settings.image_radious %}
+  {% when 'slightly' %}
+    {%- assign image_radious_class = 'rounded-sm' -%}
+  {% when 'rounded' %}
+    {%- assign image_radious_class = 'rounded-lg' -%}
+  {% when 'fully_rounded' %}
+    {%- assign image_radious_class = 'rounded-full' -%}
+  {% when 'rounded_none' %}
+    {%- assign image_radious_class = 'rounded-none' -%}
+{% endcase %}
+{% comment %} Collection Title Sizes {% endcomment %}
+{% case section.settings.collections_title %}
+  {% when 'large' %}
+    {%- assign collection_title_class = 'md:text-3xl' -%}
+  {% when 'medium' %}
+    {%- assign collection_title_class = 'md:text-2xl' -%}
+  {% when 'small' %}
+    {%- assign collection_title_class = 'md:text-xl' -%}
+{% endcase %}
+{% case section.settings.collections_title_mobile %}
+  {% when 'large' %}
+    {%- assign collection_title_mobile = 'text-2xl' -%}
+  {% when 'medium' %}
+    {%- assign collection_title_mobile = 'text-xl' -%}
+  {% when 'small' %}
+    {%- assign collection_title_mobile = 'text-base' -%}
+{% endcase %}
+{% comment %}
+  ============================================================================
+  INLINE STYLES - DYNAMIC CSS CUSTOM PROPERTIES
+  ============================================================================
+{% endcomment %}
+
+<style>
+  .collection-list-with-image {
+    /* Light Primary */
+    {%- if section.settings.primary_light_background_color contains "#" -%}
+      --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_text_color contains "#" -%}
+      --primary-light-text-color: {{ section.settings.primary_light_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_heading_color contains "#" -%}
+      --primary-light-heading-color: {{ section.settings.primary_light_heading_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_button_background_color contains "#" -%}
+      --primary-light-button-background-color: {{ section.settings.primary_light_button_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_button_text_color contains "#" -%}
+      --primary-light-button-text-color: {{ section.settings.primary_light_button_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_button_border_color contains "#" -%}
+       --primary-light-button-border-color: {{ section.settings.primary_light_button_border_color }};
+    {%- endif -%}
+
+    /* Dark Primary */
+    {%- if section.settings.primary_dark_background_color contains "#" -%}
+      --primary-dark-background-color: {{ section.settings.primary_dark_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_text_color contains "#" -%}
+      --primary-dark-text-color: {{ section.settings.primary_dark_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_heading_color contains "#" -%}
+      --primary-dark-heading-color: {{ section.settings.primary_dark_heading_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_button_background_color contains "#" -%}
+      --primary-dark-button-background-color: {{ section.settings.primary_dark_button_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_button_text_color contains "#" -%}
+      --primary-dark-button-text-color: {{ section.settings.primary_dark_button_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_button_border_color contains "#" -%}
+      --primary-dark-button-border-color: {{ section.settings.primary_dark_button_border_color }};
+    {%- endif -%}
+
+    /* Light Secondary */
+    {%- if section.settings.secondary_light_button_background_color contains "#" -%}
+      --secondary-light-button-background-color: {{ section.settings.secondary_light_button_background_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_light_button_background_color contains "#" -%}
+      --secondary-light-button-text-color: {{ section.settings.secondary_light_button_text_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_light_button_border_color contains "#" -%}
+    --secondary-light-button-border-color: {{ section.settings.secondary_light_button_border_color }};
+    {%- endif -%}
+    /* Dark Secondary */
+    {%- if section.settings.secondary_dark_button_background_color contains "#" -%}
+      --secondary-dark-button-background-color: {{ section.settings.secondary_dark_button_background_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_dark_button_text_color contains "#" -%}
+      --secondary-dark-button-text-color: {{ section.settings.secondary_dark_button_text_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_dark_button_border_color contains "#" -%}
+    --secondary-dark-button-border-color: {{ section.settings.secondary_dark_button_border_color }};
+    {%- endif -%}
+  }
+  .collection-list-with-image.{{ section.id }} {
+    {%- comment %} Mobile Spacing {% endcomment -%}
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+  {%- comment %} Desktop Spacing {% endcomment -%}
+  @media (min-width: 768px) {
+    .collection-list-with-image.{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    }
+  }
+</style>
+
+{{ 'collection-list-with-image.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+<section class="collection-list-with-image {{ section.id }}" aria-labelledby="collection-list-heading-{{ section.id }}">
+  <div class="page-width">
+    <div
+      class="
+        collection-list-with-image__wrapper flex flex-col gap-10 xl:gap-20 {{ section.settings.mob_text_alignment }} md:{{ alignment_class }}
+        {%- if section.settings.reverse_direction %} lg:flex-row-reverse{% else %} lg:flex-row{% endif -%}
+      "
+    >
+      {%- comment %} Collection List Content {%- endcomment %}
+      <div
+        class="
+          collection-list-with-image__texts-wrapper flex-1 w-full
+          {%- if section.settings.image_checkbox %} w-full{% endif -%}
+        "
+      >
+        {%- comment %} Section Heading {%- endcomment %}
+        {%- if section.settings.title != blank -%}
+          <h2
+            id="collection-list-heading-{{ section.id }}"
+            class="collection-list-with-image__title {{ mob_title_class }} {{ title_class }} leading-snug font-bold tracking-normal mb-6 {{ section.settings.text_alignment }}"
+          >
+            {{ section.settings.title }}
+          </h2>
+        {%- else -%}
+          <h2 id="collection-list-heading-{{ section.id }}" class="sr-only">{{ section_title }}</h2>
+        {%- endif -%}
+
+        {%- comment %} Section Description {%- endcomment %}
+        {%- if section.settings.content != blank -%}
+          <div class="collection-list-with-image__content {{ mob_text_class }} {{ text_class }} leading-snug font-normal tracking-normal mb-5 md:mb-7 {{ section.settings.mob_text_alignment }} md:{{ section.settings.text_alignment }}">
+            {{ section.settings.content }}
+          </div>
+        {%- endif -%}
+        {%- comment %} Collection List {%- endcomment %}
+        <div class="collection-list-with-image__texts-block--wrapper" aria-label="Product collections">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              # Block Settings
+              assign collections_selected = block.settings.collection_list
+              assign custom_image = block.settings.collection_image
+            -%}
+
+            {%- if collections_selected != blank -%}
+              <div class="collection-list-with-image__block-item-wrapper">
+                <a
+                  href="{{ collections_selected.url }}"
+                  class="collection-list-with-image__block-item flex group py-3 md:py-4 border-b border-gray-300 last:border-b-0 relative"
+                  aria-label="{{ collections_selected.title }}"
+                >
+                  {%- comment %} Collection Title {%- endcomment %}
+                  <h3 class="collection-list-with-image__collection-title {{ collection_title_mobile }} {{ collection_title_class }} font-semibold opacity-50 tracking-normal m-0 duration-200 ease-in-out group-hover:opacity-100">
+                    {{ collections_selected.title }}
+                  </h3>
+
+                  {%- comment %} Hover Preview Image {%- endcomment %}
+                  <div class="collection-list-with-image__collection-image w-44 h-28 md:w-60 md:h-36 rounded-lg overflow-hidden absolute top-1/2 -translate-y-1/2 right-0 p-3 opacity-0 invisible duration-500 ease-in-out group-hover:opacity-100 group-hover:visible">
+                    {%- if custom_image != blank -%}
+                      {% render 'image',
+                        image: custom_image,
+                        default_loading: 'lazy',
+                        class: 'size-full object-contain block rounded-lg overflow-hidden'
+                      %}
+                    {%- elsif collections_selected.featured_image != blank -%}
+                      {% render 'image',
+                        image: collections_selected.featured_image,
+                        default_loading: 'lazy',
+                        class: 'size-full object-contain block rounded-lg overflow-hidden'
+                      %}
+                    {%- else -%}
+                      {{
+                        'collection-1'
+                        | placeholder_svg_tag: 'size-full'
+                        | replace: '<svg', '<svg aria-hidden="true"'
+                      }}
+                    {%- endif -%}
+                  </div>
+                </a>
+              </div>
+            {%- else -%}
+              {%- comment %} Placeholder when no collection is selected {%- endcomment %}
+              <div class="collection-list-with-image__block-item-wrapper">
+                <div class="collection-list-with-image__block-item flex group py-4 border-b border-gray-300 last:border-b-0 relative">
+                  <h3 class="collection-list-with-image__collection-title {{ collection_title_mobile }} {{ collection_title_class }} text-2xl font-semibold opacity-50 tracking-normal m-0 duration-200 ease-in-out group-hover:opacity-100">
+                    Collection Title
+                  </h3>
+                  <div class="collection-list-with-image__collection-image w-44 h-28 md:w-60 md:h-36 rounded-lg overflow-hidden absolute top-1/2 -translate-y-1/2 right-0 p-3 opacity-0 invisible duration-500 ease-in-out group-hover:opacity-100 group-hover:visible">
+                    {%- if custom_image != blank -%}
+                      {% render 'image',
+                        image: custom_image,
+                        default_loading: 'lazy',
+                        class: 'size-full object-contain block rounded-lg overflow-hidden'
+                      %}
+                    {%- else -%}
+                      {{
+                        'collection-1'
+                        | placeholder_svg_tag: 'size-full'
+                        | replace: '<svg', '<svg aria-hidden="true"'
+                      }}
+                    {%- endif -%}
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+          {%- comment %} Call-to-Action Button {%- endcomment %}
+          {%- if section.settings.button_label != blank -%}
+            {% assign full_button_class = 'collection-list-with-image__button font-semibold ' | append: button_class %}
+            {%- render 'button',
+              btn_label: section.settings.button_label,
+              link: section.settings.button_url,
+              class: full_button_class
+            -%}
+          {%- endif -%}
+        </div>
+      </div>
+      {%- comment %} Main Feature Image {%- endcomment %}
+      {%- unless section.settings.image_checkbox -%}
+        <div
+          class="
+            collection-list-with-image__main-image w-full max-w-full lg:max-w-1/2 {{ image_radious_class }} overflow-hidden
+            {%- if section.settings.image != blank %} {{ image_size }} aspect-square {% endif -%}
+          "
+        >
+          {%- if section.settings.image != blank -%}
+            {% render 'image',
+              image: section.settings.image,
+              default_loading: 'lazy',
+              class: 'size-full object-cover block w-full h-full'
+            %}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'size-full' | replace: '<svg', '<svg aria-hidden="true"' }}
+          {%- endif -%}
+        </div>
+      {%- endunless -%}
+    </div>
+  </div>
+</section>
+{% comment %}
+  ============================================================================
+  SCHEMA
+  ============================================================================
+{% endcomment %}
+{% schema %}
+{
+  "name": "Collection List & Image",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Heading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Shop by Category"
+    },
+    {
+      "type": "header",
+      "content": "Heading Size"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "For Desktop",
+      "options": [
+        { "label": "Extra Large", "value": "title_extra_large" },
+        { "label": "Large", "value": "title_large" },
+        { "label": "Medium", "value": "title_medium" }
+      ],
+      "default": "title_large"
+    },
+    {
+      "type": "select",
+      "id": "mob_title_size",
+      "label": "For Mobile",
+      "options": [
+        { "label": "Extra Large", "value": "mob_title_extra_large" },
+        { "label": "Large", "value": "mob_title_large" },
+        { "label": "Medium", "value": "mob_title_medium" }
+      ],
+      "default": "mob_title_large"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Description"
+    },
+    {
+      "type": "header",
+      "content": "Description Size"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "For Desktop",
+      "options": [
+        { "label": "Extra Large", "value": "text_extra_large" },
+        { "label": "Large", "value": "text_large" },
+        { "label": "Medium", "value": "text_medium" },
+        { "label": "Small", "value": "text_small" }
+      ],
+      "default": "text_medium"
+    },
+    {
+      "type": "select",
+      "id": "mob_text_size",
+      "label": "For Mobile",
+      "options": [
+        { "label": "Extra Large", "value": "mob_text_extra_large" },
+        { "label": "Large", "value": "mob_text_large" },
+        { "label": "Medium", "value": "mob_text_medium" },
+        { "label": "Small", "value": "mob_text_small" }
+      ],
+      "default": "mob_text_medium"
+    },
+    {
+      "type": "header",
+      "content": "Call-to-Action Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "View All"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "select",
+      "id": "change_button",
+      "label": "Button Style",
+      "options": [
+        { "label": "Primary", "value": "primary_button" },
+        { "label": "Secondary", "value": "secondary_button" }
+      ],
+      "default": "primary_button"
+    },
+    {
+      "type": "header",
+      "content": "Block Title Sizes"
+    },
+    {
+      "type": "select",
+      "id": "collections_title",
+      "label": "For Desktop",
+      "default": "medium",
+      "options": [
+        { "value": "large", "label": "Large" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "small", "label": "Small" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "collections_title_mobile",
+      "label": "For Mobile",
+      "default": "medium",
+      "options": [
+        { "value": "large", "label": "Large" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "small", "label": "Small" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Feature Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "image_size",
+      "label": "Image Size",
+      "options": [
+        { "value": "large", "label": "Large" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "small", "label": "Small" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "label": "Image Radius",
+      "id": "image_radious",
+      "default": "rounded",
+      "options": [
+        {
+          "value": "slightly",
+          "label": "Slightly Rounded"
+        },
+        {
+          "value": "rounded",
+          "label": "Rounded"
+        },
+        {
+          "value": "fully_rounded",
+          "label": "Fully Rounded"
+        },
+        {
+          "value": "rounded_none",
+          "label": "No Radius"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "image_checkbox",
+      "label": "Hide Image",
+      "default": false,
+      "info": "Hide the main feature image and show only the collection list"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "reverse_direction",
+      "label": "Reverse Layout Direction",
+      "default": false,
+      "info": "Switch image and content positions"
+    },
+    {
+      "type": "select",
+      "id": "change_alignment",
+      "label": "Vertical Alignment",
+      "options": [
+        { "label": "Top", "value": "aligns_top" },
+        { "label": "Center", "value": "aligns_center" },
+        { "label": "Bottom", "value": "aligns_end" }
+      ],
+      "default": "aligns_center"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Desktop Text Alignment",
+      "options": [
+        { "label": "Left", "value": "text-left" },
+        { "label": "Center", "value": "text-center" },
+        { "label": "Right", "value": "text-right" }
+      ],
+      "default": "text-left"
+    },
+    {
+      "type": "select",
+      "id": "mob_text_alignment",
+      "label": "Mobile Text Alignment",
+      "options": [
+        { "label": "Left", "value": "text-left" },
+        { "label": "Center", "value": "text-center" },
+        { "label": "Right", "value": "text-right" }
+      ],
+      "default": "text-left"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing - Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing - Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Primary Light Colors"
+    },
+    {
+      "type": "color",
+      "id": "primary_light_background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_light_text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_light_heading_color",
+      "label": "Heading Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_light_button_background_color",
+      "label": "Button Background Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_light_button_text_color",
+      "label": "Button Text Color"
+    },
+    {
+      "type": "color",
+      "label": "Border Color",
+      "id": "primary_light_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Primary Dark Colors"
+    },
+    {
+      "type": "color",
+      "id": "primary_dark_background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_dark_text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_dark_heading_color",
+      "label": "Heading Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_dark_button_background_color",
+      "label": "Button Background Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_dark_button_text_color",
+      "label": "Button Text Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_dark_button_border_color",
+      "label": "Border Color"
+    },
+
+    {
+      "type": "header",
+      "content": "Secondary Light Button Colors"
+    },
+    {
+      "type": "color",
+      "id": "secondary_light_button_background_color",
+      "label": "Button Background Color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_light_button_text_color",
+      "label": "Button Text Color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_light_button_border_color",
+      "label": "Border Color"
+    },
+
+    {
+      "type": "header",
+      "content": "Secondary Dark Button Colors"
+    },
+    {
+      "type": "color",
+      "id": "secondary_dark_button_background_color",
+      "label": "Button Background Color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_dark_button_text_color",
+      "label": "Button Text Color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_dark_button_border_color",
+      "label": "Border Color"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection_list",
+          "label": "Select Collections"
+        },
+        {
+          "type": "image_picker",
+          "id": "collection_image",
+          "label": "Custom Hover Image",
+          "info": "Override collection featured image for hover preview"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection List & Image"
+    }
+  ]
+}
+{% endschema %}

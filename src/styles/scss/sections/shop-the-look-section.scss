@@ -1,0 +1,90 @@
+// ============================================================================
+// SHOP THE LOOK SECTION - CAROUSEL STYLES
+// ============================================================================
+// Styles for the Shop The Look section carousel navigation and layout
+// Uses Splide.js for carousel functionality with custom arrow positioning
+
+// ============================================================================
+// MAIN BLOCK
+// ============================================================================
+
+.shop-the-look {
+  // Splide carousel container
+  .splide {
+    width: 100%;
+
+    // Carousel navigation arrows
+    &__arrows {
+      button {
+        width: 40px;
+        height: 40px;
+      }
+
+      // Previous arrow
+      .splide__arrow--prev {
+        margin-left: -10px;
+      }
+
+      // Next arrow
+      .splide__arrow--next {
+        margin-right: -15px;
+      }
+    }
+  }
+}
+
+// ============================================================================
+// RESPONSIVE BREAKPOINTS
+// ============================================================================
+
+// Tablet and below (1240px)
+@media screen and (max-width: 1240px) {
+  .shop-the-look {
+    .splide {
+      &__arrows {
+        position: relative;
+        margin-top: 30px;
+
+        // Previous arrow - centered left
+        .splide__arrow--prev {
+          position: absolute;
+          left: 35%;
+          margin-left: -15px;
+        }
+
+        // Next arrow - centered right
+        .splide__arrow--next {
+          position: absolute;
+          right: 35%;
+          margin-right: -15px;
+        }
+      }
+    }
+  }
+}
+
+// Mobile (768px and below)
+@media screen and (max-width: 768px) {
+  .shop-the-look {
+    .splide {
+      &__arrows {
+        position: relative;
+        top: 30px;
+
+        // Previous arrow - mobile positioning
+        .splide__arrow--prev {
+          position: absolute;
+          left: 35%;
+          margin-left: 0;
+        }
+
+        // Next arrow - mobile positioning
+        .splide__arrow--next {
+          position: absolute;
+          right: 35%;
+          margin-right: 0;
+        }
+      }
+    }
+  }
+}

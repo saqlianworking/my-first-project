@@ -1,0 +1,175 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Header",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "contents_BdrYFY": {
+          "type": "Contents",
+          "settings": {
+            "text": "Enjoy a <a href=\"/products/gift-card\" title=\"Gift Card\"><strong>20% discount</strong></a> on <em>all our</em> products!",
+            "desktop_font_size": 16,
+            "mobile_font_size": 16,
+            "dark_text_color": "#ffffff",
+            "dark_link_color": "#c92d2d",
+            "text_color": "#ffffff",
+            "link_color": "#b63131",
+            "coupon_code": "offer2231",
+            "coupon_style_type": "tag_style",
+            "coupon_code_background_color": "#beabab",
+            "coupon_code_text_color": "#232323",
+            "dark_coupon_code_background_color": "#563b3b",
+            "dark_coupon_code_text_color": "#c7bbbb",
+            "timer_starts": "schedule_time",
+            "start_date": "2025/12/10-14/0/0",
+            "end_date": "2025/12/20-14/0/0",
+            "once_it_ends": "hide_countdown",
+            "countdown_end_message": "",
+            "countdown_style_type": "simple",
+            "countdown_background_color": "#ae6565",
+            "countdown_text_color": "#ffffff",
+            "dark_countdown_background_color": "#ffffff",
+            "dark_countdown_text_color": "#000000",
+            "countdown_and_coupon_radius": 2
+          }
+        },
+        "contents_KqjNBL": {
+          "type": "Contents",
+          "settings": {
+            "text": "Enjoy a <a href=\"/products/gift-card\" title=\"Gift Card\"><strong>30% discount</strong></a> on <em>all our</em> products!",
+            "desktop_font_size": 16,
+            "mobile_font_size": 16,
+            "dark_text_color": "#ffffff",
+            "dark_link_color": "#c92d2d",
+            "text_color": "#ffffff",
+            "link_color": "#b63131",
+            "coupon_code": "offer2231",
+            "coupon_style_type": "tag_style",
+            "coupon_code_background_color": "#beabab",
+            "coupon_code_text_color": "#232323",
+            "dark_coupon_code_background_color": "#563b3b",
+            "dark_coupon_code_text_color": "#c7bbbb",
+            "timer_starts": "schedule_time",
+            "start_date": "2025/12/10-14/0/0",
+            "end_date": "2025/12/16-14/0/0",
+            "once_it_ends": "hide_countdown",
+            "countdown_end_message": "",
+            "countdown_style_type": "diamond_style",
+            "countdown_background_color": "#ffffff",
+            "countdown_text_color": "#000000",
+            "dark_countdown_background_color": "#ffffff",
+            "dark_countdown_text_color": "#000000",
+            "countdown_and_coupon_radius": 0
+          }
+        },
+        "contents_cFabXw": {
+          "type": "Contents",
+          "settings": {
+            "text": "Enjoy a <a href=\"/products/gift-card\" title=\"Gift Card\"><strong>40% discount</strong></a> on <em>all our</em> products!",
+            "desktop_font_size": 16,
+            "mobile_font_size": 16,
+            "dark_text_color": "#ffffff",
+            "dark_link_color": "#c92d2d",
+            "text_color": "#ffffff",
+            "link_color": "#b63131",
+            "coupon_code": "offer2231",
+            "coupon_style_type": "simple",
+            "coupon_code_background_color": "#beabab",
+            "coupon_code_text_color": "#232323",
+            "dark_coupon_code_background_color": "#563b3b",
+            "dark_coupon_code_text_color": "#c7bbbb",
+            "timer_starts": "schedule_time",
+            "start_date": "2025/12/10-14/0/0",
+            "end_date": "2025/12/17-14/0/0",
+            "once_it_ends": "hide_countdown",
+            "countdown_end_message": "",
+            "countdown_style_type": "square_style",
+            "countdown_background_color": "#ffffff",
+            "countdown_text_color": "#000000",
+            "dark_countdown_background_color": "#ffffff",
+            "dark_countdown_text_color": "#000000",
+            "countdown_and_coupon_radius": 20
+          }
+        }
+      },
+      "block_order": ["contents_BdrYFY", "contents_KqjNBL", "contents_cFabXw"],
+      "settings": {
+        "enable_slider": true,
+        "desktop_autoScroll": true,
+        "desktop_gap": 5,
+        "desktop_autoslider_speed": 1,
+        "desktop_type": "loop",
+        "desktop_direction": "ttb",
+        "desktop_height": 40,
+        "desktop_pause_on_hover": true,
+        "desktop_autoplay": false,
+        "desktop_interval": 3000,
+        "desktop_arrow_enable": false,
+        "mobile_autoScroll": true,
+        "mobile_gap": 2,
+        "mobile_autoslider_speed": 1,
+        "mobile_type": "slide",
+        "mobile_direction": "ltr",
+        "mobile_height": 40,
+        "mobile_pause_on_hover": true,
+        "mobile_autoplay": true,
+        "mobile_interval": 2000,
+        "mobile_arrow_enable": true,
+        "width": "wide",
+        "desktop_padding_top": 7,
+        "desktop_padding_bottom": 7,
+        "mobile_padding_top": 5,
+        "mobile_padding_bottom": 5,
+        "dark_background_color": "#9e3636",
+        "background_color": "#3d3636"
+      }
+    },
+    "desktop-header": {
+      "type": "desktop-header",
+      "settings": {
+        "logo": "shopify://shop_images/AO-Logo_on_white_260x_caaff1d3-fedb-4dc1-afd2-ccdd7e162272.svg",
+        "logo_width": 220,
+        "logo_position": "center",
+        "menu": "main-menu",
+        "menu_horizontal_position": "center",
+        "menu_row_position": "bottom",
+        "bottom_menu_background_color": "#b68f14",
+        "bottom_menu_content_color": "#ffffff",
+        "bottom_menu_display_border": true,
+        "show_search_icon": true,
+        "show_country_selector": true,
+        "show_flag": false,
+        "show_language_selector": true,
+        "search_localization_position": "left",
+        "show_account_icon": true,
+        "header-top-padding": 16,
+        "header-bottom-padding": 16,
+        "header_background_color": "#b68f14",
+        "header_content_color": "#ffffff",
+        "header_box_shadow": true,
+        "header_font_weight": 500,
+        "header_width": "wide",
+        "border_radius_top_left": 20,
+        "border_radius_top_right": 20,
+        "border_radius_bottom_left": 20,
+        "border_radius_bottom_right": 20,
+        "space_from_top": 30
+      }
+    },
+    "mega-menu": {
+      "type": "mega-menu",
+      "settings": {}
+    }
+  },
+  "order": ["announcement-bar", "desktop-header", "mega-menu"]
+}

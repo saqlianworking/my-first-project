@@ -1,0 +1,69 @@
+{% comment %}
+============================================================================
+Wellness Stats Media
+- Left: Image
+- Right: 4 stats (number + title + text)
+- Dark theme
+============================================================================
+{% endcomment %}
+
+{% liquid
+  assign image = block.settings.image
+  assign image_gift = block.settings.image_gift
+  assign image_postion = block.settings.image_postion
+%}
+<div class="wellness-stats {{ image_postion }} flex items-center gap-8 md:gap-1 lg:gap-25">
+  <!-- Media -->
+  <div class="wellness-stats__media-main relative">
+    <div class="wellness-stats__media relative overflow-hidden z-10">
+      {% if image != blank %}
+        {% render 'image',
+          image: image,
+          class: 'w-full h-full object-cover'
+        %}
+      {% else %}
+        {{ 'image' | placeholder_svg_tag: 'w-full h-full object-cover' }}
+      {% endif %}
+    </div>
+    {% if image_gift != blank %}
+      <div class="image_gift absolute">
+        {% render 'image',
+          image: image_gift,
+          class: 'w-full h-full object-cover'
+        %}
+      </div>
+    {% endif %}
+  </div>
+  <!-- Content -->
+  <div class="wellness-stats__content grid grid-cols-2 gap-5 md:gap-7 lg:gap-16 text-slate-200 relative">
+    {% for i in (1..4) %}
+      {% assign value_key = 'stat_' | append: i | append: '_value' %}
+      {% assign title_key = 'stat_' | append: i | append: '_title' %}
+      {% assign text_key  = 'stat_' | append: i | append: '_text' %}
+
+      {% assign value = block.settings[value_key] %}
+      {% assign title = block.settings[title_key] %}
+      {% assign text  = block.settings[text_key] %}
+
+      {% if value != blank or title != blank or text != blank %}
+        <div class="wellness-stats__item relative">
+          {% if value != blank %}
+            <h3 class="wellness-stats__value font-semibold" data-value="{{ value }}">
+              {{ value }}
+            </h3>
+          {% endif %}
+          {% if title != blank %}
+            <h4 class="wellness-stats__title text-base leading-tight mt-1 font-medium">
+              {{ title }}
+            </h4>
+          {% endif %}
+          {% if text != blank %}
+            <p class="wellness-stats__text mt-2 text-sm md:text-base leading-tight">
+              {{ text }}
+            </p>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>

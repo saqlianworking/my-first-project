@@ -1,0 +1,118 @@
+{% comment %}
+  Renders a highlight card with title, content, and button
+
+  Accepts:
+  - block: {Object} Block object with settings
+  - text_alignment_class: {String} Text alignment class
+  - block_card_class: {String} Card styling class
+
+  Usage:
+  {% render 'image-highlight-card',
+    block: block,
+    text_alignment_class: 'text-left',
+    block_card_class: 'border rounded-lg'
+  %}
+{% endcomment %}
+
+{%- liquid
+  assign btn_style = section.settings.btn_style
+  assign btn_label = block.settings.btn_label
+  assign btn_url = block.settings.btn_url
+  assign btn_width = section.settings.btn_width
+  assign open_new_tab = section.settings.open_new_window
+
+comment
+    Map button style to CSS classes
+  endcomment
+  case btn_style
+    when 'btn_primary'
+      assign btn_style_class = 'rounded-full  px-8'
+    when 'btn_secondary'
+      assign btn_style_class = 'border border-1  rounded-full px-8'
+    when 'btn_text_link'
+      assign btn_style_class = 'underline px-0'
+  endcase
+
+  comment
+    Map button width to CSS classes
+  endcomment
+  case btn_width
+    when 'full_width'
+      assign btn_width_class = 'max-w-full'
+    when 'width_fit_cont'
+      assign btn_width_class = 'max-w-fit'
+    when 'fix_width'
+      assign btn_width_class = ''
+  endcase
+
+  comment
+    Determine target attribute for links
+  endcomment
+  assign target_attr = ''
+  if open_new_tab == true or open_new_tab == 'true'
+    assign target_attr = '_blank'
+  endif
+-%}
+
+{%- if block.settings.title != blank
+  or block.settings.content != blank
+  or block.settings.btn_label != blank
+-%}
+  <article
+    class="image-with-highlight__info h-full flex flex-col mb-6 last:mb-0 p-5 {{ text_alignment_class }} {{ block_card_class }}"
+    id="block-{{ block.id }}"
+  >
+    {%- if block.settings.title != blank -%}
+      <h3 class="image-with-highlight__info-title font-bold text-xl {{ text_alignment_class }}">
+        {{ block.settings.title }}
+      </h3>
+    {%- endif -%}
+
+    {%- if block.settings.content != blank -%}
+      <div class="image-with-highlight__info-text text-base mt-2.5 {{ text_alignment_class }}">
+        {{ block.settings.content }}
+      </div>
+    {%- endif -%}
+
+    {%- if btn_label != blank -%}
+      <a
+        href="{{ btn_url }}"
+        {% if target_attr != blank %}target="{{ target_attr }}" rel="noopener noreferrer"{% endif %}
+        class="
+          image-with-highlight__btn relative overflow-hidden isolate group
+          block w-full text-sm text-center md:text-base py-2 {{ btn_width_class }} {{ btn_style_class }}
+          {% unless btn_url != blank %}cursor-not-allowed opacity-60{% endunless %}
+        "
+        style="{% if section.settings.btn_width == 'fix_width' and section.settings.btn_fixed_width > 102 %} max-width: {{ section.settings.btn_fixed_width }}px{% endif %};"
+        aria-label="{{ btn_label | escape }}"
+        {% unless btn_url != blank %}tabindex="-1" aria-disabled="true"{% endunless %}
+        >
+        <span class="relative z-10">
+          {{- btn_label -}}
+        </span>
+
+        {% comment %} Button hover effect {% endcomment %}
+
+            <span
+              class="
+                pointer-events-none absolute inset-x-0 bottom-0 
+                  h-0 duration-300 ease-out {% unless btn_style_class %} bg-white/20 transition-[height,background-color] group-hover:h-full group-hover:bg-white/30 {% endunless %}"
+              aria-hidden="true"
+            ></span>
+      </a>
+      {%- endif -%}
+
+    {% comment %} {%- if block.settings.btn_label != blank -%}
+      <a
+        href="{{ block.settings.btn_url }}"
+        {% if open_new_window != blank %}target="{{ open_new_window }}" rel="noopener noreferrer"{% endif %}
+        class="image-with-highlight__btn mt-5 overflow-hidden isolate block w-full text-base font-bold py-3 {{ btn_width_class }} {{ btn_style_class }} {% unless block.settings.btn_url != blank %}cursor-not-allowed opacity-60{% endunless %}"
+        {% if block.settings.btn_url == blank %}aria-disabled="true"{% endif %}
+      >
+        {{ block.settings.btn_label }}
+      </a>
+    {%- endif -%} {% endcomment %}
+  </article>
+{%- endif -%}
+
+

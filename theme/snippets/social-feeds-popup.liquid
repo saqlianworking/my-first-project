@@ -1,0 +1,349 @@
+{% comment %}
+  ============================================================================
+  SOCIAL FEEDS POPUP MODAL
+  ============================================================================
+
+  A full-screen modal popup component for displaying social media posts
+  in detail with product information.
+
+  Key Features:
+  - Full-screen modal overlay with backdrop
+  - Carousel navigation through posts
+  - Product tagging with clickable product cards
+  - Social account information display
+  - Video playback with controls
+  - Keyboard accessible (Escape to close)
+  - Focus management for screen readers
+  usage:
+  {% render 'social-feeds-popup', section: section %}
+
+  Parameters:
+  - section: {Object} Required - Section object containing blocks with post data
+
+  Accessibility:
+  - Modal ARIA pattern (role="dialog", aria-modal="true")
+  - Unique IDs for aria-labelledby references
+  - Close button with aria-label
+  - Carousel ARIA patterns for slides
+  - Keyboard navigation support (Escape key)
+  - Focus trap management
+  - External link security
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  MODAL CONTAINER
+  ============================================================================
+{% endcomment %}
+
+{% liquid
+  # Generate unique IDs for accessibility
+  assign modal_id = 'social-feeds-modal-' | append: section.id
+  assign modal_title_id = 'social-feeds-modal-title-' | append: section.id
+  assign carousel_id = 'social-feeds-modal-carousel-' | append: section.id
+
+  # Calculate total posts for carousel announcements
+  assign total_posts = section.blocks.size
+%}
+
+<div
+  id="{{ modal_id }}"
+  class="social-feeds__popup fixed inset-0 flex justify-center items-center w-full h-full md:px-5 hidden"
+  js-insta-popup
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="{{ modal_title_id }}"
+  aria-hidden="true"
+>
+  {% comment %} Backdrop overlay {% endcomment %}
+  <div
+    class="social-feeds__popup-layout"
+    js-insta-layout
+    aria-label="Close modal"
+  ></div>
+
+  {% comment %}
+    ============================================================================
+    MODAL CONTENT CAROUSEL
+    ============================================================================
+  {% endcomment %}
+
+  <div
+    class="social-feeds__col splide relative w-full"
+    js-popup-slider
+    id="{{ carousel_id }}"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Social post details carousel with {{ total_posts }} posts"
+  >
+    <div class="splide__track">
+      <ul class="splide__list" role="list">
+        {% for block in section.blocks %}
+          <li
+            class="splide__slide"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="Post {{ forloop.index }} of {{ total_posts }}"
+          >
+            {% comment %}
+              ============================================================================
+              POST CONTENT LAYOUT
+              ============================================================================
+            {% endcomment %}
+
+            <article
+              class="social-feeds__content md:rounded-xl overflow-hidden flex flex-col md:flex-row h-full px-4 md:px-0 pb-4 md:pb-0"
+            >
+              {% comment %}
+                ============================================================================
+                MEDIA COLUMN (Left/Top)
+                ============================================================================
+              {% endcomment %}
+
+              <div class="social-feeds__alpha">
+                {% comment %} Mobile header (account info) {% endcomment %}
+                <header class="social-feeds__popup-header flex items-center gap-4 mb-6 pt-12 md:hidden">
+                  {% if block.settings.account_avatar != blank %}
+                    <div class="social-feeds__popup-image w-12 h-12 rounded-full overflow-hidden flex items-center justify-center">
+                      {%
+                        render 'image',
+                        block: block,
+                        image: block.settings.account_avatar,
+                        class: 'w-10 h-10 rounded-full object-cover',
+                        loading: 'lazy',
+                        alt: block.settings.account_username | default: 'User avatar'
+                      %}
+                    </div>
+                  {% endif %}
+                  {% if block.settings.account_username != blank %}
+                    <span
+                      id="{{ modal_title_id }}-{{ forloop.index }}"
+                      class="social-feeds__popup-title text-base font-semibold capitalize"
+                    >
+                      {{ block.settings.account_username }}
+                    </span>
+                  {% else %}
+                    <span id="{{ modal_title_id }}-{{ forloop.index }}" class="sr-only"> Social media post </span>
+                  {% endif %}
+                </header>
+
+                {% comment %} Post media (video or image) {% endcomment %}
+                <div class="social-feeds__alpha--media rounded-xl md:rounded-none overflow-hidden md:h-full w-full">
+                  {% if block.settings.social_post_video != blank %}
+                    {{
+                      block.settings.social_post_video
+                      | video_tag:
+                        autoplay: true,
+                        loop: false,
+                        controls: true,
+                        playsinline: true,
+                        image_size: '800x800',
+                        class: 'w-full h-full block object-cover',
+                        alt: block.settings.social_post_content
+                      | strip_html
+                      | truncate: 100
+                      | default: 'Social media video'
+                    }}
+                  {% elsif block.settings.social_post_image != blank %}
+                    {%
+                      render 'image',
+                      block: block,
+                      image: block.settings.social_post_image,
+                      class: 'w-full h-full object-cover',
+                      loading: 'lazy',
+                      alt: block.settings.social_post_content | strip_html | truncate: 100 | default: 'Social media post image'
+                    %}
+                  {% else %}
+                    {{ 'image' | placeholder_svg_tag: 'block object-cover w-full h-full' }}
+                  {% endif %}
+                </div>
+              </div>
+
+              {% comment %}
+                ============================================================================
+                CONTENT COLUMN (Right/Bottom)
+                ============================================================================
+              {% endcomment %}
+
+              <div class="social-feeds__beta md:pb-16 pt-4 md:pt-0 flex-1 md:flex-none overflow-hidden md:overflow-visible">
+                <div class="social-feeds__beta-inner md:flex h-full md:border-b md:pt-0 overflow-y-auto md:overflow-hidden">
+                  {% comment %}
+                    ============================================================================
+                    POST DETAILS & CALL TO ACTION
+                    ============================================================================
+                  {% endcomment %}
+
+                  <div class="social-feeds__beta-left md:pt-12 md:px-9 pb-6 md:pb-4 w-full md:border-r md:overflow-y-auto">
+                    {% comment %} Desktop header (account info) {% endcomment %}
+                    <header class="social-feeds__popup-header flex items-center gap-4 mb-6 hidden md:flex">
+                      {% if block.settings.account_avatar != blank %}
+                        <div class="social-feeds__popup-image w-12 h-12 rounded-full overflow-hidden flex items-center justify-center">
+                          {%
+                            render 'image',
+                            block: block,
+                            image: block.settings.account_avatar,
+                            class: 'w-10 h-10 rounded-full object-cover',
+                            loading: 'lazy',
+                            alt: block.settings.account_username | default: 'User avatar'
+                          %}
+                        </div>
+                      {% endif %}
+                      {% if block.settings.account_username != blank %}
+                        <span class="social-feeds__popup-title text-base font-semibold capitalize leading-tight">
+                          {{ block.settings.account_username }}
+                        </span>
+                      {% endif %}
+                    </header>
+
+                    {% comment %} Post content/caption {% endcomment %}
+                    {% if block.settings.social_post_content != blank %}
+                      <div class="social-feeds__popup-text text-base font-normal leading-tight">
+                        {{ block.settings.social_post_content }}
+                      </div>
+                    {% endif %}
+
+                    {% comment %} Social media link button {% endcomment %}
+                    {% if block.settings.social_post_label != blank %}
+                      <a
+                        href="{{ block.settings.social_post_link }}"
+                        {% if block.settings.open_in_new_window %}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="{{ block.settings.social_post_label }} (opens in new window)"
+                        {% endif %}
+                        class="social-feeds__btn-wrap items-center py-2 md:py-3 px-6 gap-2 cursor-pointer border inline-flex rounded-3xl mt-6 md:mt-8 transition-all duration-300 ease-in-out"
+                      >
+                        <div class="social-feeds__btn-icon w-5 h-5" aria-hidden="true">
+                          {% render 'svg', icon_name: block.settings.social_account %}
+                        </div>
+                        <span class="social-feeds__btn-text text-base font-normal leading-tight">
+                          {{ block.settings.social_post_label }}
+                        </span>
+                      </a>
+                    {% endif %}
+                  </div>
+
+                  {% comment %}
+                    ============================================================================
+                    TAGGED PRODUCTS LIST
+                    ============================================================================
+                  {% endcomment %}
+
+                  <div class="social-feeds__beta-right md:pt-12 md:px-9 md:pb-4 w-full md:overflow-y-auto">
+                    <div class="social-feeds__product-list-popup">
+                      {% assign product_list = block.settings.selected_products %}
+                      {% if product_list != blank %}
+                        {% for popup_product in product_list %}
+                          <article class="social-feeds__product-item flex items-center justify-between gap-3 md:gap-2 pb-5 last:pb-0 mb-5 last:mb-0 border-b last:border-b-0">
+                            {% comment %} Product image {% endcomment %}
+                            <div class="social-feeds__product-image rounded-xl overflow-hidden max-w-20 h-20 relative">
+                              {% render 'image',
+                                block: block,
+                                image: popup_product.featured_image,
+                                class: 'w-full h-full',
+                                loading: 'lazy',
+                                alt: popup_product.title
+                              %}
+                              <a
+                                href="{{ popup_product.url }}"
+                                class="layout absolute top-0 left-0 z-10 w-full h-full"
+                                aria-label="View {{ popup_product.title }}"
+                              >
+                                <span class="sr-only">View product details</span>
+                              </a>
+                            </div>
+
+                            {% comment %} Product details and quick view {% endcomment %}
+                            <div class="social-feeds__product-meta flex items-center justify-between gap-2 flex-1">
+                              <div class="flex-1">
+                                <h3 class="social-feeds__product-title block text-base font-semibold capitalize leading-tight">
+                                  {{ popup_product.title }}
+                                </h3>
+
+                                {% comment %} Price with compare at price {% endcomment %}
+                                {% if popup_product.compare_at_price > popup_product.price %}
+                                  <div class="flex flex-wrap items-center gap-2 mt-1">
+                                    <span class="social-feeds__product-price social-feeds__product-compare-price block text-base font-normal line-through opacity-60 leading-tight">
+                                      {{ popup_product.compare_at_price | money }}
+                                    </span>
+                                    <span class="social-feeds__product-price block text-base font-normal leading-tight">
+                                      {{ popup_product.price | money }}
+                                    </span>
+                                  </div>
+                                {% else %}
+                                  <span class="social-feeds__product-price block text-base font-normal leading-tight">
+                                    {{ popup_product.price | money }}
+                                  </span>
+                                {% endif %}
+                              </div>
+
+                              {% comment %} Quick view/search icon {% endcomment %}
+                              <a
+                                href="{{ popup_product.url }}"
+                                class="social-feeds__product-icon p-2 w-9 h-9 rounded-full text-white cursor-pointer opacity-80 hover:opacity-100 transition-opacity duration-300"
+                                aria-label="Quick view {{ popup_product.title }}"
+                              >
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width="100%"
+                                  height="100%"
+                                  viewBox="0 0 16 16"
+                                  fill="none"
+                                  style="fill:none;"
+                                  aria-hidden="true"
+                                  focusable="false"
+                                >
+                                  <path d="M7.67451 13.8502C11.0849 13.8502 13.8496 11.0855 13.8496 7.67508C13.8496 4.26468 11.0849 1.5 7.67451 1.5C4.2641 1.5 1.49942 4.26468 1.49942 7.67508C1.49942 11.0855 4.2641 13.8502 7.67451 13.8502Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                                  <path d="M14.5003 14.5L13.2003 13.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                                </svg>
+                                <span class="sr-only">View product</span>
+                              </a>
+                            </div>
+                          </article>
+                        {% endfor %}
+                      {% else %}
+                        {% comment %} No products tagged message {% endcomment %}
+                        <p class="social-feeds__popup-text italic">No products tagged in this post.</p>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    {% comment %}
+      ============================================================================
+      MODAL CLOSE BUTTON
+      ============================================================================
+    {% endcomment %}
+
+    <button
+      type="button"
+      class="social-feeds__close absolute top-4 md:top-2 right-4 md:right-2 cursor-pointer p-1 flex items-center justify-center rounded-full w-10 h-10 transition-transform duration-300 ease-in-out hover:rotate-180"
+      js-popup-close-btn
+      aria-label="Close modal"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+      <span class="sr-only">Close</span>
+    </button>
+  </div>
+</div>

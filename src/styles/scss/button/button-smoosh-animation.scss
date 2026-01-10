@@ -1,0 +1,29 @@
+.smoosh-animation {
+  &:before,
+  &:after {
+    content: "";
+    transition: 0.5s ease-in-out;
+    position: absolute;
+    inset: 0;
+    background-color: var(--button-animation-background-color);
+  }
+
+  &:before {
+    transform: translateY(-100%);
+  }
+  &:after {
+    transform: translateY(100%);
+  }
+
+  &:hover {
+    color: var(--button-background-color);
+    transition: 0.3s ease-in-out;
+
+    &:before {
+      transform: translateY(-45%);
+    }
+    &:after {
+      transform: translateY(45%);
+    }
+  }
+}

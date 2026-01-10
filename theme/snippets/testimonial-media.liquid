@@ -1,0 +1,81 @@
+{% comment %}
+============================================================================
+Testimonial Media Section
+- Image left (circle)
+- Content right (quote, text, meta)
+- Dark theme
+============================================================================
+{% endcomment %}
+
+{% liquid
+  assign image        = block.settings.image
+  assign quote_icon   = block.settings.quote_icon
+  assign text         = block.settings.text
+  assign name         = block.settings.name
+  assign role         = block.settings.role
+  assign brand_logo   = block.settings.brand_logo
+  assign image_postion = block.settings.image_postion
+%}
+{% if image != blank or text != blank or name != blank %}
+<div class="testimonial">
+  <div class="testimonial__container h-full">
+    <div class="testimonial__grid {{ image_postion }} flex items-center gap-2 md:gap-10 lg:gap-20 h-full">
+      <!-- Image -->
+      <div class="testimonial__media flex-shrink-0 relative">
+        <div class="testimonial__image-wrap rounded-full overflow-hidden relative" >
+          {% if image != blank %}
+            {% render 'image',
+              image: image,
+              class: 'w-full h-full object-cover'
+            %}
+          {% else %}
+            {{ 'image' | placeholder_svg_tag: 'w-full h-full object-cover opacity-40' }}
+          {% endif %}
+        </div>
+      </div>
+      <!-- Content -->
+      <div class="testimonial__content flex-1 relative">
+        {% if quote_icon != blank %}
+          <div class="testimonial__quote mb-2 md:mb-4 xl:mb-6" data-animate data-direction='{% if image_postion == "right" %} right{%  else %} left {% endif %} ' data-delay="0.1">
+            {% render 'image',
+              image: quote_icon,
+              class: 'w-8 h-8 md:w-13 md:h-13 opacity-90'
+            %}
+          </div>
+        {% endif %}
+        {% if text != blank %}
+          <div class="testimonial__text text-sm md:text-base lg:text-lg xl:text-xl leading-tight" data-animate data-direction='{% if image_postion == "right" %} right {%  else %} left {% endif %}' data-delay="0.2">
+            {{ text }}
+          </div>
+        {% endif %}
+        {% if name != blank or role != blank or brand_logo != blank %}
+          <div class="testimonial__meta mt-2 md:mt-6 xl:mt-8 flex items-center md:gap-4 gap-6" data-animate data-direction='{% if image_postion == "right" %} right {%  else %} left {% endif %}' data-delay="0.3">
+            {% if name != blank or role != blank %}
+              <div>
+                {% if name != blank %}
+                  <p class="testimonial__name md:text-md text-lg font-semibold">
+                    {{ name }}
+                  </p>
+                {% endif %}
+                {% if role != blank %}
+                  <p class="testimonial__role md:text-sm text-md opacity-70">
+                    {{ role }}
+                  </p>
+                {% endif %}
+              </div>
+            {% endif %}
+            {% if brand_logo != blank %}
+              <div class="testimonial__brand">
+                {% render 'image',
+                  image: brand_logo,
+                  class: 'h-6 opacity-60'
+                %}
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}

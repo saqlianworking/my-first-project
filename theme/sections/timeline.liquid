@@ -1,0 +1,1143 @@
+{% comment %}
+  ============================================================================
+  TIMELINE SECTION
+  ============================================================================
+
+  An interactive timeline carousel showcasing chronological content with
+  images or videos, text descriptions, and a visual progress indicator.
+
+  Key Features:
+  - Splide.js carousel with responsive breakpoints
+  - Image or video support for each timeline item
+  - Interactive progress bar with clickable date labels
+  - Auto-playing videos with pause/resume on navigation
+  - Light/dark theme support with customizable colors
+  - Flexible content positioning (top, middle, bottom)
+  - Custom typography controls for headings and body text
+
+  Dependencies:
+  - Script: Splide.js (carousel library)
+  - Styles: Inline styles with CSS custom properties
+
+  Accessibility:
+  - Semantic HTML with proper ARIA labels
+  - Keyboard accessible carousel navigation
+  - Screen reader friendly progress indicators
+  - Descriptive image alt text and video titles
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  INLINE STYLES
+  ============================================================================
+{% endcomment %}
+
+<style>
+  {% comment %}
+    ==========================================================================
+    CSS CUSTOM PROPERTIES
+    ==========================================================================
+  {% endcomment %}
+
+  .timeline-{{ section.id }} {
+    {% comment %} Typography: Heading {% endcomment %}
+    {% if section.settings.desktop_heading_font_size != blank %}
+      --desktop-heading-font-size: {{ section.settings.desktop_heading_font_size }}px;
+    {% endif %}
+    {% if section.settings.mobile_heading_font_size != blank %}
+      --mobile-heading-font-size: {{ section.settings.mobile_heading_font_size }}px;
+    {% endif %}
+    {% if section.settings.heading_font_weight != blank %}
+      --heading-font-weight: {{ section.settings.heading_font_weight }};
+    {% endif %}
+    {% if section.settings.heading_line_height != blank %}
+      --heading-line-height: {{ section.settings.heading_line_height }};
+    {% endif %}
+    {% if section.settings.heading_text_transform != blank %}
+      --heading-text-transform: {{ section.settings.heading_text_transform }};
+    {% endif %}
+
+    {% comment %} Typography: Body {% endcomment %}
+    {% if section.settings.desktop_body_font_size != blank %}
+      --desktop-body-font-size: {{ section.settings.desktop_body_font_size }}px;
+    {% endif %}
+    {% if section.settings.mobile_body_font_size != blank %}
+      --mobile-body-font-size: {{ section.settings.mobile_body_font_size }}px;
+    {% endif %}
+    {% if section.settings.body_font_weight != blank %}
+      --body-font-weight: {{ section.settings.body_font_weight }};
+    {% endif %}
+    {% if section.settings.body_line_height != blank %}
+      --body-line-height: {{ section.settings.body_line_height }};
+    {% endif %}
+    {% if section.settings.body_text_transform != blank %}
+      --body-text-transform: {{ section.settings.body_text_transform }};
+    {% endif %}
+
+    {% comment %} Primary Light Theme Colors {% endcomment %}
+    {% if section.settings.primary_light_background_color contains '#' %}
+      --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+    {% endif %}
+    {% if section.settings.primary_light_body_color contains '#' %}
+      --primary-light-body-color: {{ section.settings.primary_light_body_color }};
+    {% endif %}
+    {% if section.settings.primary_light_body_highlight_color contains '#' %}
+      --primary-light-body-highlight-color: {{ section.settings.primary_light_body_highlight_color }};
+    {% endif %}
+
+    {% comment %} Primary Dark Theme Colors {% endcomment %}
+    {% if section.settings.primary_dark_background_color contains '#' %}
+      --primary-dark-background-color: {{ section.settings.primary_dark_background_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_heading_color contains '#' %}
+      --primary-dark-heading-color: {{ section.settings.primary_dark_heading_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_heading_highlight_color contains '#' %}
+      --primary-dark-heading-highlight-color: {{ section.settings.primary_dark_heading_highlight_color }};
+    {% endif %}
+
+    {% comment %} Secondary Light Theme Colors {% endcomment %}
+    {% if section.settings.secondary_light_background_color contains '#' %}
+      --secondary-light-background-color: {{ section.settings.secondary_light_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_heading_color contains '#' %}
+      --secondary-light-heading-color: {{ section.settings.secondary_light_heading_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_text_color contains '#' %}
+      --secondary-light-text-color: {{ section.settings.secondary_light_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_button_background_color contains '#' %}
+      --secondary-light-button-background-color: {{ section.settings.secondary_light_button_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_button_text_color contains '#' %}
+      --secondary-light-button-text-color: {{ section.settings.secondary_light_button_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_button_border_color contains '#' %}
+      --secondary-light-button-border-color: {{ section.settings.secondary_light_button_border_color }};
+    {% endif %}
+
+    {% comment %} Secondary Dark Theme Colors {% endcomment %}
+    {% if section.settings.secondary_dark_background_color contains '#' %}
+      --secondary-dark-background-color: {{ section.settings.secondary_dark_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_heading_color contains '#' %}
+      --secondary-dark-heading-color: {{ section.settings.secondary_dark_heading_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_text_color contains '#' %}
+      --secondary-dark-text-color: {{ section.settings.secondary_dark_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_button_background_color contains '#' %}
+      --secondary-dark-button-background-color: {{ section.settings.secondary_dark_button_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_button_text_color contains '#' %}
+      --secondary-dark-button-text-color: {{ section.settings.secondary_dark_button_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_button_border_color contains '#' %}
+      --secondary-dark-button-border-color: {{ section.settings.secondary_dark_button_border_color }};
+    {% endif %}
+  }
+
+  {% comment %}
+    ==========================================================================
+    LIGHT THEME STYLES
+    ==========================================================================
+  {% endcomment %}
+
+  {% comment %} Section background {% endcomment %}
+  .timeline-{{ section.id }} {
+    background-color: var(--primary-light-background-color);
+  }
+
+  {% comment %} Main heading styles {% endcomment %}
+  .timeline-{{ section.id }} .timeline__heading {
+    font-size: var(--desktop-heading-font-size);
+    font-family: var(--heading-font-family);
+    color: var(--primary-light-heading-color);
+    font-weight: var(--heading-font-weight);
+    line-height: var(--heading-line-height);
+    text-transform: var(--heading-text-transform);
+  }
+
+  {% comment %} Subheading styles {% endcomment %}
+  .timeline-{{ section.id }} .timeline__subheading {
+    color: var(--primary-light-body-highlight-color);
+  }
+
+  {% comment %} Content card background {% endcomment %}
+  .timeline-{{ section.id }} .timeline__content {
+    background-color: var(--secondary-light-background-color);
+  }
+
+  {% comment %} Content heading {% endcomment %}
+  .timeline-{{ section.id }} .timeline__content-heading {
+    color: var(--secondary-light-heading-color);
+  }
+
+  {% comment %} Content text {% endcomment %}
+  .timeline-{{ section.id }} .timeline__content-text {
+    color: var(--secondary-light-text-color);
+    font-size: var(--desktop-body-font-size);
+    font-family: var(--body-font-family);
+    font-weight: var(--body-font-weight);
+    line-height: var(--body-line-height);
+    text-transform: var(--body-text-transform);
+  }
+
+  {% comment %} Progress bar base (inactive) {% endcomment %}
+  .timeline-{{ section.id }} .timeline-progress-base {
+    background-color: var(--secondary-light-text-color);
+    opacity: 0.15;
+  }
+
+  {% comment %} Progress bar active segment {% endcomment %}
+  .timeline-{{ section.id }} .timeline-progress-active {
+    background-color: var(--secondary-light-text-color);
+    position: absolute;
+    top: 50%;
+    height: 2px;
+    transform: translateY(-50%);
+    left: 0;
+    width: 0;
+    transition: left 200ms ease, width 200ms ease;
+  }
+
+  {% comment %} Progress button (date labels) {% endcomment %}
+  .timeline-{{ section.id }} .timeline-progress-button {
+    position: absolute;
+    bottom: 0;
+    left: var(--timeline-left);
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    cursor: pointer;
+    color: var(--secondary-light-text-color);
+  }
+
+  {% comment %} Progress button label (default state) {% endcomment %}
+  .timeline-{{ section.id }} .timeline-progress-button .timeline-progress-label {
+    opacity: 0.6;
+  }
+
+  {% comment %} Progress button label (active state) {% endcomment %}
+  .timeline-{{ section.id }} .timeline-progress-button[aria-current='true'] .timeline-progress-label {
+    font-weight: 600;
+    opacity: 1;
+  }
+
+  {% comment %} Progress button tick mark (default state) {% endcomment %}
+  .timeline-{{ section.id }} .timeline-progress-button .timeline-progress-tick {
+    opacity: 0.4;
+    transition: all 200ms ease;
+  }
+
+  {% comment %} Progress button tick mark (active state) {% endcomment %}
+  .timeline-{{ section.id }} .timeline-progress-button[aria-current='true'] .timeline-progress-tick {
+    opacity: 1;
+    transform: scaleY(1.4);
+  }
+
+  {% comment %} Call-to-action button {% endcomment %}
+  .timeline-{{ section.id }} .timeline__content-button {
+    background-color: var(--secondary-light-button-background-color);
+    color: var(--secondary-light-button-text-color);
+    border-color: var(--secondary-light-button-border-color);
+  }
+
+  {% comment %}
+    ==========================================================================
+    DARK THEME OVERRIDES
+    ==========================================================================
+  {% endcomment %}
+
+  .dark-theme .timeline-{{ section.id }} {
+    background-color: var(--primary-dark-background-color);
+  }
+
+  .dark-theme .timeline-{{ section.id }} .timeline__heading {
+    color: var(--primary-dark-heading-color);
+  }
+
+  .dark-theme .timeline-{{ section.id }} .timeline__subheading {
+    color: var(--primary-dark-heading-highlight-color);
+  }
+
+  .dark-theme .timeline-{{ section.id }} .timeline__content {
+    background-color: var(--secondary-dark-background-color);
+  }
+
+  .dark-theme .timeline-{{ section.id }} .timeline__content-heading {
+    color: var(--secondary-dark-heading-color);
+  }
+
+  .dark-theme .timeline-{{ section.id }} .timeline__content-text {
+    color: var(--secondary-dark-text-color);
+  }
+
+  .dark-theme .timeline-{{ section.id }} .timeline-progress-base {
+    background-color: var(--secondary-dark-text-color);
+    opacity: 0.15;
+  }
+
+  .dark-theme .timeline-{{ section.id }} .timeline-progress-active {
+    background-color: var(--secondary-dark-text-color);
+  }
+
+  .dark-theme .timeline-{{ section.id }} .timeline-progress-button {
+    color: var(--secondary-dark-text-color);
+  }
+
+  .dark-theme .timeline-{{ section.id }} .timeline__content-button {
+    background-color: var(--secondary-dark-button-background-color);
+    color: var(--secondary-dark-button-text-color);
+    border-color: var(--secondary-dark-button-border-color);
+  }
+
+  {% comment %}
+    ==========================================================================
+    CAROUSEL STYLES
+    ==========================================================================
+  {% endcomment %}
+
+  {% comment %} Content text font family override {% endcomment %}
+  .timeline .timeline__content-text {
+    font-family: var(--body-font-family);
+  }
+
+  {% comment %} Carousel navigation arrows {% endcomment %}
+  .timeline .splide__arrow {
+    position: unset;
+    width: 56px;
+    height: 56px;
+    border-radius: unset;
+    background: #fff;
+    opacity: 1;
+    transform: unset;
+  }
+
+  .timeline .splide__arrow:disabled {
+    opacity: 0.3;
+  }
+
+  .timeline .splide__arrows {
+    right: 0;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .timeline .splide__arrow--prev svg {
+    transform: rotate(0deg);
+  }
+
+  {% comment %}
+    ==========================================================================
+    IMAGE AND VIDEO STYLES
+    ==========================================================================
+  {% endcomment %}
+
+  .timeline-{{ section.id }} .timeline__image-wrapper {
+    aspect-ratio: unset;
+    height: auto;
+    align-self: stretch;
+  }
+
+  .timeline-{{ section.id }} .timeline__image-wrapper .timeline__image {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .timeline-{{ section.id }} .timeline__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  {% comment %}
+    ==========================================================================
+    RESPONSIVE STYLES
+    ==========================================================================
+  {% endcomment %}
+
+  @media screen and (max-width: 768px) {
+    {% comment %} Mobile arrow size {% endcomment %}
+    .timeline .splide__arrow {
+      width: 42px;
+      height: 42px;
+    }
+
+    {% comment %} Mobile image aspect ratio {% endcomment %}
+    #timeline-{{ section.id }} .timeline__image-wrapper {
+      aspect-ratio: 1 / 1;
+    }
+
+    {% comment %} Mobile heading font size {% endcomment %}
+    .timeline-{{ section.id }} .timeline__heading {
+      font-size: var(--mobile-heading-font-size);
+    }
+
+    {% comment %} Mobile body font size {% endcomment %}
+    .timeline-{{ section.id }} .timeline__content-text {
+      font-size: var(--mobile-body-font-size);
+    }
+  }
+</style>
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+<section
+  id="timeline-{{ section.id }}"
+  class="timeline py-6 md:py-8 lg:py-12 timeline-{{ section.id }}"
+  role="region"
+  aria-label="{% if section.settings.heading != blank %}{{ section.settings.heading }}{% else %}Timeline{% endif %}"
+>
+  <div class="timeline__inner page-width px-4 lg:px-0 mx-auto">
+    {% comment %} Subheading {% endcomment %}
+    {% if section.settings.subheading != blank %}
+      <p class="timeline__subheading text-center mb-2 uppercase tracking-wide">
+        {{ section.settings.subheading }}
+      </p>
+    {% endif %}
+
+    {% comment %} Main heading {% endcomment %}
+    {% if section.settings.heading != blank %}
+      <h2 class="timeline__heading font-semibold text-center mb-4 md:mb-6 lg:mb-10">
+        {{ section.settings.heading }}
+      </h2>
+    {% endif %}
+
+    {% comment %}
+      ==========================================================================
+      CAROUSEL SECTION
+      ==========================================================================
+    {% endcomment %}
+
+    {% if section.blocks.size > 0 %}
+      <div
+        class="timeline__wrapper splide relative"
+        id="splide-{{ section.id }}"
+        role="group"
+        aria-roledescription="carousel"
+        aria-label="Timeline carousel with {{ section.blocks.size }} items"
+      >
+        <div class="splide__track">
+          <ul class="splide__list">
+            {% for block in section.blocks %}
+              <li
+                id="{{ block.id }}"
+                class="splide__slide timeline__item block-template--{{ block.id }}"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="Slide {{ forloop.index }} of {{ section.blocks.size }}"
+                {{ block.shopify_attributes }}
+              >
+                <div class="flex flex-col md:flex-row items-stretch h-full">
+                  {% comment %}
+                    ================================================================
+                    IMAGE/VIDEO SECTION
+                    ================================================================
+                  {% endcomment %}
+
+                  <div class="aspect-square timeline__image-wrapper w-full lg:basis-1/2 lg:flex-1 flex items-center justify-center min-h-64 lg:min-h-80 bg-black/10 h-full">
+                    {% if block.settings.video != blank %}
+                      {% comment %} Video content {% endcomment %}
+                      {%- assign timeline_video = block.settings.video -%}
+                      {{
+                        timeline_video
+                        | video_tag:
+                          autoplay: false,
+                          loop: true,
+                          muted: true,
+                          controls: false,
+                          playsinline: true,
+                          preload: 'metadata',
+                          class: 'timeline__video w-full h-full object-cover',
+                          title: block.settings.heading | default: 'Timeline video'
+                      }}
+                    {% elsif block.settings.image != blank %}
+                      {% comment %} Image content with descriptive alt text {% endcomment %}
+                      <img
+                        src="{{ block.settings.image | img_url: '1000x1000' }}"
+                        alt="{{ block.settings.image.alt | default: block.settings.heading | escape }}"
+                        class="timeline__image w-full h-full object-cover"
+                        width="{{ block.settings.image.width }}"
+                        height="{{ block.settings.image.height }}"
+                        loading="lazy"
+                      >
+                    {% else %}
+                      {% comment %} Placeholder SVG for editor preview {% endcomment %}
+                      <svg
+                        class="timeline__image placeholder-background w-full h-full text-gray-300"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 525.5 525.5"
+                        aria-hidden="true"
+                      >
+                        <path d="M324.5 212.7H203c-1.6 0-2.8 1.3-2.8 2.8V308c0 1.6 1.3 2.8 2.8 2.8h121.6c1.6 0 2.8-1.3 2.8-2.8v-92.5c0-1.6-1.3-2.8-2.9-2.8zm1.1 95.3c0 .6-.5 1.1-1.1 1.1H203c-.6 0-1.1-.5-1.1-1.1v-92.5c0-.6.5-1.1 1.1-1.1h121.6c.6 0 1.1.5 1.1 1.1V308z"></path>
+                        <path d="M210.4 299.5H240v.1s.1 0 .2-.1h75.2v-76.2h-105v76.2zm1.8-7.2l20-20c1.6-1.6 3.8-2.5 6.1-2.5s4.5.9 6.1 2.5l1.5 1.5 16.8 16.8c-12.9 3.3-20.7 6.3-22.8 7.2h-27.7v-5.5zm101.5-10.1c-20.1 1.7-36.7 4.8-49.1 7.9l-16.9-16.9 26.3-26.3c1.6-1.6 3.8-2.5 6.1-2.5s4.5.9 6.1 2.5l27.5 27.5v7.8zm-68.9 15.5c9.7-3.5 33.9-10.9 68.9-13.8v13.8h-68.9zm68.9-72.7v46.8l-26.2-26.2c-1.9-1.9-4.5-3-7.3-3s-5.4 1.1-7.3 3l-26.3 26.3-.9-.9c-1.9-1.9-4.5-3-7.3-3s-5.4 1.1-7.3 3l-18.8 18.8V225h101.4z"></path>
+                        <path d="M232.8 254c4.6 0 8.3-3.7 8.3-8.3s-3.7-8.3-8.3-8.3-8.3 3.7-8.3 8.3 3.7 8.3 8.3 8.3zm0-14.9c3.6 0 6.6 2.9 6.6 6.6s-2.9 6.6-6.6 6.6-6.6-2.9-6.6-6.6 3-6.6 6.6-6.6z"></path>
+                      </svg>
+                    {% endif %}
+                  </div>
+
+                  {% comment %}
+                    ================================================================
+                    TEXT CONTENT SECTION
+                    ================================================================
+                  {% endcomment %}
+
+                  <div class="timeline__content w-full lg:basis-1/2 lg:flex-1 flex flex-col p-2 md:p-6 lg:p-10">
+                    <div class="flex flex-col h-full {% if section.settings.text_vertical_position == 'start' %}justify-start{% elsif section.settings.text_vertical_position == 'end' %}justify-end{% else %}justify-center{% endif %}">
+                      {% comment %} Content heading {% endcomment %}
+                      {% if block.settings.heading != blank %}
+                        <h3 class="timeline__content-heading text-2xl lg:text-3xl font-bold mb-2 lg:mb-4">
+                          {{ block.settings.heading }}
+                        </h3>
+                      {% endif %}
+
+                      {% comment %} Content text {% endcomment %}
+                      {% if block.settings.content != blank %}
+                        <div class="timeline__content-text text-base leading-relaxed prose max-w-none">
+                          {{ block.settings.content }}
+                        </div>
+                      {% endif %}
+
+                      {% comment %} Call-to-action button {% endcomment %}
+                      {% if block.settings.button_text != blank %}
+                        <div class="mt-6">
+                          <a
+                            href="{{ block.settings.button_link }}"
+                            class="timeline__content-button inline-flex items-center justify-center px-6 py-2.5 text-sm font-medium border border-current"
+                            {% if block.settings.button_link == blank %}
+                              role="button"
+                              aria-disabled="true"
+                            {% endif %}
+                          >
+                            {{ block.settings.button_text }}
+                          </a>
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        {% comment %}
+          ====================================================================
+          CAROUSEL NAVIGATION ARROWS
+          ====================================================================
+        {% endcomment %}
+
+        <div
+          class="splide__arrows w-14 absolute top-1/2 right-4 flex flex-col -translate-y-1/2 z-10 pointer-events-none"
+          role="group"
+          aria-label="Carousel navigation"
+        >
+          <button
+            class="splide__arrow splide__arrow--prev relative bg-white pointer-events-auto rounded-full shadow p-2 hover:bg-gray-100"
+            type="button"
+            aria-label="Previous slide"
+          >
+            <svg
+              focusable="false"
+              width="17"
+              height="14"
+              class="icon icon--nav-arrow-left icon--direction-aware"
+              viewBox="0 0 17 14"
+              aria-hidden="true"
+            >
+              <path d="M17 7H2M8 1L2 7l6 6" stroke="currentColor" stroke-width="2" fill="none"></path>
+            </svg>
+          </button>
+          <button
+            class="splide__arrow splide__arrow--next relative bg-white pointer-events-auto rounded-full shadow p-2 hover:bg-gray-100"
+            type="button"
+            aria-label="Next slide"
+          >
+            <svg
+              focusable="false"
+              width="17"
+              height="14"
+              class="icon icon--nav-arrow-right icon--direction-aware"
+              viewBox="0 0 17 14"
+              aria-hidden="true"
+            >
+              <path d="M0 7h15M9 1l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {% comment %}
+        ========================================================================
+        PROGRESS BAR
+        ========================================================================
+        Interactive timeline navigation with clickable date labels
+      {% endcomment %}
+
+      <div
+        class="timeline__progress mt-2 md:mt-6 lg:mt-10"
+        role="group"
+        aria-label="Timeline progress indicator"
+      >
+        <div class="relative h-12">
+          {% comment %} Progress bar background {% endcomment %}
+          <div class="timeline-progress-base absolute left-0 right-0 top-1/2 h-0.5 -translate-y-1/2" aria-hidden="true"></div>
+
+          {% comment %} Active progress indicator {% endcomment %}
+          <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+            <div class="timeline-progress-active"></div>
+          </div>
+
+          {% comment %} Clickable date/label buttons {% endcomment %}
+          <div class="absolute inset-0">
+            {% assign total = section.blocks.size %}
+            {% if total > 0 %}
+              {% assign step = 100 | divided_by: total %}
+            {% else %}
+              {% assign step = 0 %}
+            {% endif %}
+
+            {% for block in section.blocks %}
+              {% assign left = step | times: forloop.index0 %}
+              <button
+                type="button"
+                class="timeline-progress-button text-xs lg:text-sm"
+                data-timeline-index="{{ forloop.index0 }}"
+                aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                aria-label="Navigate to {{ block.settings.progress_label | default: forloop.index }}"
+                style="--timeline-left: {{ left }}%;"
+              >
+                <span class="timeline-progress-label">
+                  {{ block.settings.progress_label | default: forloop.index0 }}
+                </span>
+              </button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% comment %}
+  ============================================================================
+  JAVASCRIPT
+  ============================================================================
+  Handles carousel initialization, video playback, and progress bar updates
+{% endcomment %}
+
+<script>
+  (function () {
+    /**
+     * Initialize timeline section with Splide carousel
+     * Manages video playback, progress bar, and navigation
+     */
+    function initTimelineSection_{{ section.id | replace: '-', '_' }}() {
+      var sectionEl = document.getElementById('timeline-{{ section.id }}');
+      if (!sectionEl) return;
+
+      var el = sectionEl.querySelector('#splide-{{ section.id }}');
+      if (!el || typeof Splide === 'undefined') return;
+
+      // Destroy existing instance if present
+      if (el.__splideInstance) {
+        el.__splideInstance.destroy(true);
+        el.__splideInstance = null;
+      }
+
+      // Initialize Splide carousel
+      var splide = new Splide(el, {
+        perPage: 1.5,
+        gap: '2rem',
+        pagination: false,
+        arrows: true,
+        focus: 'left',
+        breakpoints: {
+          1024: { perPage: 1.1 },
+          768: { perPage: 1 }
+        }
+      });
+
+      el.__splideInstance = splide;
+
+      var buttons = sectionEl.querySelectorAll('.timeline-progress-button');
+      var activeBar = sectionEl.querySelector('.timeline-progress-active');
+      var total = buttons.length || 1;
+
+      /**
+       * Set active state for progress buttons
+       * @param {number} index - Active slide index
+       */
+      function setActive(index) {
+        buttons.forEach(function (btn, i) {
+          btn.setAttribute('aria-current', i === index ? 'true' : 'false');
+        });
+      }
+
+      /**
+       * Update progress bar active segment
+       * @param {number} index - Active slide index
+       */
+      function updateActiveLine(index) {
+        if (!activeBar) return;
+
+        if (total <= 0) {
+          activeBar.style.left = '0';
+          activeBar.style.width = '0';
+          return;
+        }
+
+        var segmentPercent = 100 / total;
+        var leftPercent = segmentPercent * index;
+
+        activeBar.style.left = leftPercent + '%';
+        activeBar.style.width = segmentPercent + '%';
+      }
+
+      /**
+       * Pause all timeline videos
+       */
+      function pauseAllVideos() {
+        sectionEl.querySelectorAll('.timeline__video').forEach(function (video) {
+          try {
+            video.pause();
+            video.currentTime = 0;
+          } catch (e) {}
+        });
+      }
+
+      /**
+       * Play video for the active slide
+       * @param {number} index - Active slide index
+       */
+      function playVideoAt(index) {
+        pauseAllVideos();
+
+        var slideObj = splide.Components && splide.Components.Slides
+          ? splide.Components.Slides.getAt(index)
+          : null;
+
+        if (!slideObj || !slideObj.slide) return;
+
+        var activeSlide = slideObj.slide;
+        var video = activeSlide.querySelector('.timeline__video');
+
+        if (video) {
+          video.muted = true;
+          video.playsInline = true;
+
+          var p = video.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(function () {});
+          }
+        }
+      }
+
+      // Attach click handlers to progress buttons
+      buttons.forEach(function (btn) {
+        if (btn.dataset.timelineInit === 'true') return;
+
+        var idx = parseInt(btn.getAttribute('data-timeline-index'), 10);
+        btn.addEventListener('click', function () {
+          splide.go(idx);
+        });
+
+        btn.dataset.timelineInit = 'true';
+      });
+
+      // Carousel event listeners
+      splide.on('mounted', function () {
+        var idx = splide.index;
+        setActive(idx);
+        updateActiveLine(idx);
+        playVideoAt(idx);
+      });
+
+      splide.on('move', function (newIndex) {
+        setActive(newIndex);
+        updateActiveLine(newIndex);
+        playVideoAt(newIndex);
+      });
+
+      pauseAllVideos();
+      splide.mount();
+    }
+
+    // Initialize on DOMContentLoaded
+    document.addEventListener('DOMContentLoaded', function () {
+      requestAnimationFrame(function () {
+        initTimelineSection_{{ section.id | replace: '-', '_' }}();
+      });
+    });
+
+    // Shopify theme editor event listeners
+    document.addEventListener('shopify:section:load', function (event) {
+      if (event.detail && event.detail.sectionId === '{{ section.id }}') {
+        initTimelineSection_{{ section.id | replace: '-', '_' }}();
+      }
+    });
+
+    document.addEventListener('shopify:section:select', function (event) {
+      if (event.detail && event.detail.sectionId === '{{ section.id }}') {
+        initTimelineSection_{{ section.id | replace: '-', '_' }}();
+      }
+    });
+
+    document.addEventListener('shopify:section:unload', function (event) {
+      if (event.detail && event.detail.sectionId === '{{ section.id }}') {
+        var sectionEl = document.getElementById('timeline-{{ section.id }}');
+        if (!sectionEl) return;
+        sectionEl.querySelectorAll('.timeline__video').forEach(function (video) {
+          try {
+            video.pause();
+            video.currentTime = 0;
+          } catch (e) {}
+        });
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Timeline",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "TIMELINE"
+    },
+    {
+      "type": "range",
+      "label": "Heading desktop font size",
+      "id": "desktop_heading_font_size",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "label": "Heading mobile font size",
+      "id": "mobile_heading_font_size",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "label": "Heading font weight",
+      "id": "heading_font_weight",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 500
+    },
+    {
+      "type": "range",
+      "label": "Heading line height",
+      "id": "heading_line_height",
+      "min": 1,
+      "max": 2,
+      "step": 0.1,
+      "default": 1.3
+    },
+    {
+      "type": "select",
+      "label": "Heading text transform",
+      "id": "heading_text_transform",
+      "options": [
+        {
+          "label": "Default",
+          "value": "default"
+        },
+        {
+          "label": "Capitalize",
+          "value": "capitalize"
+        },
+        {
+          "label": "Uppercase",
+          "value": "uppercase"
+        },
+        {
+          "label": "lowercase",
+          "value": "lowercase"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "font_picker",
+      "label": "Body font family",
+      "id": "body_font_family",
+      "default": "poppins_i5"
+    },
+    {
+      "type": "range",
+      "label": "Body desktop font size",
+      "id": "desktop_body_font_size",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "label": "Body mobile font size",
+      "id": "mobile_body_font_size",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "label": "Body font weight",
+      "id": "body_font_weight",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 500
+    },
+    {
+      "type": "range",
+      "label": "Body line height",
+      "id": "body_line_height",
+      "min": 1,
+      "max": 2,
+      "step": 0.1,
+      "default": 1.3
+    },
+    {
+      "type": "select",
+      "id": "text_vertical_position",
+      "label": "Desktop item text position",
+      "options": [
+        { "value": "start", "label": "Top" },
+        { "value": "center", "label": "Middle" },
+        { "value": "end", "label": "Bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Colors (light Theme)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading highlight",
+      "id": "primary_light_heading_highlight_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_light_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "secondary_light_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "secondary_light_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "secondary_light_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Colors (Dark Theme)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading highlight",
+      "id": "primary_dark_heading_highlight_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_dark_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "secondary_dark_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "secondary_dark_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "secondary_dark_button_border_color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#000000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "1000 x 1000px .jpg recommended"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Recommended size: 1000 x 1000 px"
+        },
+        {
+          "type": "text",
+          "id": "progress_label",
+          "label": "Progress bar label",
+          "default": "DATE"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Your heading"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Write content about your store</p>"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button text"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Timeline",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "progress_label": "2000",
+            "heading": "Sydney",
+            "content": "<p>Write content about your store</p>"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "progress_label": "2010",
+            "heading": "New York",
+            "content": "<p>Write content about your store</p>"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "progress_label": "2020",
+            "heading": "Tokyo",
+            "content": "<p>Write content about your store</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

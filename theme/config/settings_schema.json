@@ -1,0 +1,670 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "North Js Rich",
+    "theme_version": "15.4.0",
+    "theme_author": "Shopify",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "Theme mode",
+    "settings": [
+      {
+        "type": "checkbox",
+        "label": "Enable theme mode",
+        "id": "enable_theme_mode",
+        "default": true
+      },
+      {
+        "type": "select",
+        "label": "Select mode",
+        "id": "select_theme_mode",
+        "options": [
+          {
+            "label": "Allow manual switch",
+            "value": "use_device_switch"
+          },
+          {
+            "label": "Use device settings",
+            "value": "use_device_settings"
+          }
+        ],
+        "default": "use_device_switch"
+      },
+      {
+        "type": "select",
+        "label": "Default mode",
+        "id": "default_theme_mode",
+        "options": [
+          {
+            "label": "Light",
+            "value": "light"
+          },
+          {
+            "label": "Dark",
+            "value": "dark"
+          }
+        ],
+        "default": "light"
+      },
+      {
+        "type": "select",
+        "label": "Position on desktop",
+        "id": "theme_mode_position_on_desktop",
+        "options": [
+          {
+            "label": "Header",
+            "value": "header"
+          },
+          {
+            "label": "Sticky on screen",
+            "value": "sticky_on_screen"
+          }
+        ],
+        "default": "sticky_on_screen"
+      },
+      {
+        "type": "select",
+        "label": "Position on mobile",
+        "id": "theme_mode_position_on_mobile",
+        "options": [
+          {
+            "label": "Header",
+            "value": "header"
+          },
+          {
+            "label": "Mobile menu drawer",
+            "value": "mobile_menu_drawer"
+          },
+          {
+            "label": "Sticky on screen",
+            "value": "sticky_on_screen"
+          }
+        ],
+        "default": "sticky_on_screen"
+      }
+    ]
+  },
+  {
+    "name": "Colors (Light Theme)",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General Colors"
+      },
+      {
+        "type": "color",
+        "label": "Price",
+        "id": "light_price_color"
+      },
+      {
+        "type": "color",
+        "label": "Sale price",
+        "id": "light_sale_price_color"
+      },
+      {
+        "type": "color",
+        "label": "Error",
+        "id": "light_error_color"
+      },
+      {
+        "type": "color",
+        "label": "Success",
+        "id": "light_success_color"
+      },
+      {
+        "type": "header",
+        "content": "Primary Colors"
+      },
+      {
+        "type": "color",
+        "label": "Background",
+        "id": "primary_light_background_color"
+      },
+      {
+        "type": "color",
+        "label": "Heading",
+        "id": "primary_light_heading_color"
+      },
+      {
+        "type": "color",
+        "label": "Highlights Heading",
+        "id": "primary_light_highlights_heading_color"
+      },
+      {
+        "type": "color",
+        "label": "Text",
+        "id": "primary_light_text_color"
+      },
+      {
+        "type": "color",
+        "label": "Text link",
+        "id": "primary_light_text_link_color"
+      },
+      {
+        "type": "color",
+        "label": "Button Background",
+        "id": "primary_light_button_background_color"
+      },
+      {
+        "type": "color",
+        "label": "Button Text",
+        "id": "primary_light_button_text_color"
+      },
+      {
+        "type": "color",
+        "label": "Button Border",
+        "id": "primary_light_button_border_color"
+      },
+      {
+        "type": "header",
+        "content": "Secondary Colors"
+      },
+      {
+        "type": "color",
+        "label": "Background",
+        "id": "secondary_light_background_color"
+      },
+      {
+        "type": "color",
+        "label": "Heading",
+        "id": "secondary_light_heading_color"
+      },
+      {
+        "type": "color",
+        "label": "Highlights Heading",
+        "id": "secondary_light_highlights_heading_color"
+      },
+      {
+        "type": "color",
+        "label": "Text",
+        "id": "secondary_light_text_color"
+      },
+      {
+        "type": "color",
+        "label": "Text link",
+        "id": "secondary_light_text_link_color"
+      },
+      {
+        "type": "color",
+        "label": "Button Background",
+        "id": "secondary_light_button_background_color"
+      },
+      {
+        "type": "color",
+        "label": "Button Text",
+        "id": "secondary_light_button_text_color"
+      },
+      {
+        "type": "color",
+        "label": "Button Border",
+        "id": "secondary_light_button_border_color"
+      }
+    ]
+  },
+  {
+    "name": "Colors (Dark Theme)",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General Colors"
+      },
+      {
+        "type": "color",
+        "label": "Price",
+        "id": "dark_price_color"
+      },
+      {
+        "type": "color",
+        "label": "Sale price",
+        "id": "dark_sale_price_color"
+      },
+      {
+        "type": "color",
+        "label": "Error",
+        "id": "dark_error_color"
+      },
+      {
+        "type": "color",
+        "label": "Success",
+        "id": "dark_success_color"
+      },
+      {
+        "type": "header",
+        "content": "Primary Colors"
+      },
+      {
+        "type": "color",
+        "label": "Background",
+        "id": "primary_dark_background_color"
+      },
+      {
+        "type": "color",
+        "label": "Heading",
+        "id": "primary_dark_heading_color"
+      },
+      {
+        "type": "color",
+        "label": "Highlights Heading",
+        "id": "primary_dark_highlights_heading_color"
+      },
+      {
+        "type": "color",
+        "label": "Text",
+        "id": "primary_dark_text_color"
+      },
+      {
+        "type": "color",
+        "label": "Text link",
+        "id": "primary_dark_text_link_color"
+      },
+      {
+        "type": "color",
+        "label": "Button Background",
+        "id": "primary_dark_button_background_color"
+      },
+      {
+        "type": "color",
+        "label": "Button Text",
+        "id": "primary_dark_button_text_color"
+      },
+      {
+        "type": "color",
+        "label": "Button Border",
+        "id": "primary_dark_button_border_color"
+      },
+      {
+        "type": "header",
+        "content": "Secondary Colors"
+      },
+      {
+        "type": "color",
+        "label": "Background",
+        "id": "secondary_dark_background_color"
+      },
+      {
+        "type": "color",
+        "label": "Heading",
+        "id": "secondary_dark_heading_color"
+      },
+      {
+        "type": "color",
+        "label": "Highlights Heading",
+        "id": "secondary_dark_highlights_heading_color"
+      },
+      {
+        "type": "color",
+        "label": "Text",
+        "id": "secondary_dark_text_color"
+      },
+      {
+        "type": "color",
+        "label": "Text link",
+        "id": "secondary_dark_text_link_color"
+      },
+      {
+        "type": "color",
+        "label": "Button Background",
+        "id": "secondary_dark_button_background_color"
+      },
+      {
+        "type": "color",
+        "label": "Button Text",
+        "id": "secondary_dark_button_text_color"
+      },
+      {
+        "type": "color",
+        "label": "Button Border",
+        "id": "secondary_dark_button_border_color"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Body"
+      },
+      {
+        "type": "font_picker",
+        "label": "Body font family",
+        "id": "body_font_family",
+        "default": "poppins_i5"
+      },
+      {
+        "type": "range",
+        "label": "Body desktop font size",
+        "id": "desktop_body_font_size",
+        "min": 50,
+        "max": 250,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "label": "Body mobile font size",
+        "id": "mobile_body_font_size",
+        "min": 50,
+        "max": 200,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "label": "Body font weight",
+        "id": "body_font_weight",
+        "min": 100,
+        "max": 900,
+        "step": 100,
+        "default": 500
+      },
+      {
+        "type": "range",
+        "label": "Body letter spacing",
+        "id": "body_letter_spacing",
+        "min": -30,
+        "max": 40,
+        "step": 1,
+        "unit": "%",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "label": "Body line height",
+        "id": "body_line_height",
+        "min": 1,
+        "max": 1.5,
+        "step": 0.1,
+        "default": 1.3
+      },
+      {
+        "type": "header",
+        "content": "Heading"
+      },
+      {
+        "type": "font_picker",
+        "label": "Heading font family",
+        "id": "heading_font_family",
+        "default": "poppins_i5"
+      },
+      {
+        "type": "range",
+        "label": "Heading desktop font size",
+        "id": "desktop_heading_font_size",
+        "min": 50,
+        "max": 200,
+        "unit": "%",
+        "step": 5,
+        "default": 100
+      },
+      {
+        "type": "range",
+        "label": "Heading mobile font size",
+        "id": "mobile_heading_font_size",
+        "min": 50,
+        "max": 150,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "label": "Heading font weight",
+        "id": "heading_font_weight",
+        "min": 100,
+        "max": 900,
+        "step": 100,
+        "default": 800
+      },
+      {
+        "type": "range",
+        "label": "Heading letter spacing",
+        "id": "heading_letter_spacing",
+        "min": -40,
+        "max": 50,
+        "step": 1,
+        "unit": "%",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "label": "Heading line height",
+        "id": "heading_line_height",
+        "min": 1,
+        "max": 1.5,
+        "step": 0.1,
+        "default": 1.2
+      },
+      {
+        "type": "select",
+        "label": "Heading text transform",
+        "id": "heading_text_transform",
+        "options": [
+          {
+            "label": "Default",
+            "value": "unset"
+          },
+          {
+            "label": "Capitalize",
+            "value": "capitalize"
+          },
+          {
+            "label": "Uppercase",
+            "value": "uppercase"
+          },
+          {
+            "label": "lowercase",
+            "value": "lowercase"
+          }
+        ],
+        "default": "uppercase"
+      },
+      {
+        "type": "font_picker",
+        "label": "Highlights Heading font family",
+        "id": "highlights_heading_font_family",
+        "default": "poppins_i5"
+      },
+      {
+        "type": "range",
+        "label": "Highlights Heading font weight",
+        "id": "highlights_heading_font_weight",
+        "min": 100,
+        "max": 900,
+        "step": 100,
+        "default": 500
+      },
+      {
+        "type": "select",
+        "id": "highlights_heading_style",
+        "label": "Hightlights Heading Style",
+        "options": [
+          {
+            "label": "Animated Underline",
+            "value": "animated_underline"
+          },
+          {
+            "label": "Underline",
+            "value": "underline"
+          },
+          {
+            "label": "Italic",
+            "value": "italic"
+          }
+        ],
+        "default": "animated_underline"
+      }
+    ]
+  },
+  {
+    "name": "Buttons",
+    "settings": [
+      {
+        "type": "range",
+        "id": "button_letter_spacing",
+        "label": "Button letter spacing",
+        "min": -20,
+        "max": 30,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "type": "select",
+        "label": "Button text transform",
+        "id": "button_text_transform",
+        "options": [
+          {
+            "label": "Default",
+            "value": "unset"
+          },
+          {
+            "label": "Capitalize",
+            "value": "capitalize"
+          },
+          {
+            "label": "Uppercase",
+            "value": "uppercase"
+          },
+          {
+            "label": "lowercase",
+            "value": "lowercase"
+          }
+        ],
+        "default": "uppercase"
+      },
+      {
+        "type": "range",
+        "label": "Button font weight",
+        "id": "button_font_weight",
+        "min": 100,
+        "max": 900,
+        "step": 100,
+        "default": 500
+      },
+      {
+        "type": "select",
+        "id": "button_shape",
+        "label": "Button shape",
+        "options": [
+          {
+            "label": "Igloo",
+            "value": "igloo"
+          },
+          {
+            "label": "Leaf left",
+            "value": "leaf_left"
+          },
+          {
+            "label": "Leaf right",
+            "value": "leaf_right"
+          },
+          {
+            "label": "Capsule",
+            "value": "capsule"
+          },
+          {
+            "label": "Without radius",
+            "value": "without_radius"
+          },
+          {
+            "label": "With radius",
+            "value": "with_radius"
+          }
+        ],
+        "default": "igloo"
+      },
+      {
+        "type": "select",
+        "id": "button_animation",
+        "label": "Button Aanimation",
+        "options": [
+          {
+            "label": "Waves",
+            "value": "blob"
+          },
+          {
+            "label": "Swipe",
+            "value": "swipe"
+          },
+          {
+            "label": "Diagonal Swipe",
+            "value": "diagonal_swipe"
+          },
+          {
+            "label": "Double Swipe",
+            "value": "double_swipe"
+          },
+          {
+            "label": "Diagonal Close",
+            "value": "diagonal_close"
+          },
+          {
+            "label": "Zoming In",
+            "value": "zoming_in"
+          },
+          {
+            "label": "4 Corners",
+            "value": "corners_4"
+          },
+          {
+            "label": "Slice",
+            "value": "slice"
+          },
+          {
+            "label": "Position Aware",
+            "value": "position_aware"
+          },
+          {
+            "label": "Alternate",
+            "value": "alternate"
+          },
+          {
+            "label": "Smoosh",
+            "value": "smoosh"
+          },
+          {
+            "label": "Vertical Overlap",
+            "value": "vertical_overlap"
+          },
+          {
+            "label": "Horizontal Overlap",
+            "value": "horizontal_overlap"
+          },
+          {
+            "label": "Collision",
+            "value": "collision"
+          }
+        ],
+        "default": "diagonal_swipe"
+      },
+      {
+        "type": "color",
+        "id": "primary_light_button_animation_background_color",
+        "label": "Primary button animation background color (Light mode)",
+        "default": "#fff"
+      },
+      {
+        "type": "color",
+        "id": "primary_dark_button_animation_background_color",
+        "label": "Primary button animation background color (Dark mode)",
+        "default": "#000"
+      },
+      {
+        "type": "color",
+        "id": "secondary_light_button_animation_background_color",
+        "label": "Secondary button animation background color (Light mode)",
+        "default": "#000"
+      },
+      {
+        "type": "color",
+        "id": "secondary_dark_button_animation_background_color",
+        "label": "Secondary button animation background color (Dark mode)",
+        "default": "#fff"
+      }
+    ]
+  }
+]

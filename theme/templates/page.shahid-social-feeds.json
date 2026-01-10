@@ -1,0 +1,243 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "social_feeds_ARqH6V": {
+      "type": "social-feeds",
+      "blocks": {
+        "social_post_9e7JxX": {
+          "type": "social_post",
+          "settings": {
+            "social_post_image": "shopify://shop_images/collections-showcase-3.webp",
+            "enable_autoplay": false,
+            "social_post_content": "<p>Block 2</p>",
+            "social_post_label": "Follow us",
+            "social_post_link": "",
+            "open_in_new_window": false,
+            "social_account": "instagram",
+            "account_username": "Rich",
+            "account_avatar": "shopify://shop_images/collections-showcase-3.webp",
+            "selected_products": ["the-out-of-stock-snowboard", "the-multi-managed-snowboard"],
+            "show_products_on_images": false
+          }
+        },
+        "social_post_V9M9aa": {
+          "type": "social_post",
+          "settings": {
+            "social_post_image": "shopify://shop_images/Screenshot_2025-12-29_133204_971242a1-6cfa-4709-b3fa-1fb948d203f1.png",
+            "enable_autoplay": false,
+            "social_post_content": "<p>Block 3</p>",
+            "social_post_label": "Follow us",
+            "social_post_link": "",
+            "open_in_new_window": false,
+            "social_account": "instagram",
+            "account_username": "Rich",
+            "account_avatar": "shopify://shop_images/collections-showcase-2.webp",
+            "selected_products": ["gift-wrapping", "rockarmor-12v-air-fryer"],
+            "show_products_on_images": false
+          }
+        },
+        "social_post_BgqLPM": {
+          "type": "social_post",
+          "settings": {
+            "social_post_image": "shopify://shop_images/collections-showcase-2.webp",
+            "enable_autoplay": false,
+            "social_post_content": "<p>Block 3</p>",
+            "social_post_label": "Follow us",
+            "social_post_link": "",
+            "open_in_new_window": false,
+            "social_account": "instagram",
+            "account_username": "Rich",
+            "account_avatar": "shopify://shop_images/collections-showcase-2.webp",
+            "selected_products": [],
+            "show_products_on_images": false
+          }
+        },
+        "social_post_hKYPAG": {
+          "type": "social_post",
+          "settings": {
+            "enable_autoplay": false,
+            "social_post_content": "<p>Block 4</p>",
+            "social_post_label": "Follow us",
+            "social_post_link": "",
+            "open_in_new_window": false,
+            "social_account": "pinterest",
+            "account_username": "Rich",
+            "account_avatar": "shopify://shop_images/collections-showcase-1.webp",
+            "selected_products": [],
+            "show_products_on_images": false
+          }
+        },
+        "social_post_YnzhPM": {
+          "type": "social_post",
+          "settings": {
+            "social_post_image": "shopify://shop_images/collections-showcase-1.webp",
+            "enable_autoplay": false,
+            "social_post_content": "<p>Block 4</p>",
+            "social_post_label": "Follow us",
+            "social_post_link": "",
+            "open_in_new_window": false,
+            "social_account": "pinterest",
+            "account_username": "Rich",
+            "account_avatar": "shopify://shop_images/collections-showcase-1.webp",
+            "selected_products": [],
+            "show_products_on_images": false
+          }
+        },
+        "social_post_KhCYFD": {
+          "type": "social_post",
+          "settings": {
+            "social_post_image": "shopify://shop_images/Screenshot_2025-12-30_104847.png",
+            "social_post_video": "shopify://files/videos/139997-774012678_medium.mp4",
+            "enable_autoplay": false,
+            "social_post_content": "<p>Block 5</p>",
+            "social_post_label": "",
+            "social_post_link": "",
+            "open_in_new_window": false,
+            "social_account": "instagram",
+            "account_username": "Rich",
+            "selected_products": [],
+            "show_products_on_images": false
+          }
+        }
+      },
+      "block_order": [
+        "social_post_9e7JxX",
+        "social_post_V9M9aa",
+        "social_post_BgqLPM",
+        "social_post_hKYPAG",
+        "social_post_YnzhPM",
+        "social_post_KhCYFD"
+      ],
+      "name": "Social feeds",
+      "settings": {
+        "heading": "[social] feeds",
+        "marker": "underline",
+        "heading_size": 60,
+        "heading_size_mob": 20,
+        "heading_tag": "h2",
+        "heading_alignment": "center",
+        "subheading": "test",
+        "text": "<p>This is the default description text.</p>",
+        "button_label": "follow us",
+        "button_link": "",
+        "open_link_new_window": false,
+        "button_style": "primary",
+        "integrated_social_media": "pinterest",
+        "media_ratio": "standard_social_post",
+        "primary_light_background_color": "#c92d2d",
+        "primary_light_heading_color": "#ffffff",
+        "primary_light_heading_highlight_color": "#31ae5f",
+        "primary_light_text_color": "#ffffff",
+        "primary_light_button_background_color": "#232323",
+        "primary_light_button_text_color": "#ffffff",
+        "primary_light_button_border_color": "#232323",
+        "secondary_light_background_color": "#c92d2d",
+        "secondary_light_heading_color": "#ffffff",
+        "secondary_light_text_color": "#ffffff",
+        "secondary_light_button_background_color": "#232323",
+        "secondary_light_button_text_color": "#ffffff",
+        "secondary_light_button_border_color": "#232323",
+        "primary_dark_background_color": "#232323",
+        "primary_dark_heading_color": "#ffffff",
+        "primary_dark_heading_highlight_color": "#c92d2d",
+        "primary_dark_text_color": "#ffffff",
+        "primary_dark_button_background_color": "#ffffff",
+        "primary_dark_button_text_color": "#232323",
+        "primary_dark_button_border_color": "#ffffff",
+        "secondary_dark_background_color": "#c92d2d",
+        "secondary_dark_heading_color": "#ffffff",
+        "secondary_dark_text_color": "#ffffff",
+        "secondary_dark_button_background_color": "#232323",
+        "secondary_dark_button_text_color": "#ffffff",
+        "secondary_dark_button_border_color": "#ffffff",
+        "enable_carousel": false,
+        "enable_swipe": true,
+        "enable_swipe_arrow": false,
+        "slide_duration": 5,
+        "number_columns": 5,
+        "full_width": false,
+        "block_spacing": 8,
+        "top_padding": 60,
+        "bottom_padding": 60,
+        "number_columns_mobile": "columns_2",
+        "block_spacing_mobile": 8,
+        "top_padding_mobile": 40,
+        "bottom_padding_mobile": 40
+      }
+    },
+    "editorial_magazine_AERbwB": {
+      "type": "editorial-magazine",
+      "blocks": {
+        "category_JPtfie": {
+          "type": "category",
+          "settings": {
+            "block_id": "",
+            "bg_image": "shopify://shop_images/charming-fashionable-woman-stylish-clothes-glasses-with-handbag-sitting-bench-against-skyscraper.jpg",
+            "image": "shopify://shop_images/magazinelogo.webp",
+            "avatar_image": "shopify://shop_images/avatar21.webp",
+            "sub_text": "Wilson Herwitz",
+            "heading": "The main reasons why it is helpful to know yourself",
+            "meta_info": "<p>Jan 27, 2022 • 12 min read</p>",
+            "show_social_icon": false,
+            "content_alignment": "center",
+            "title": "Food",
+            "choose_blog": "news"
+          }
+        },
+        "category_RALHmp": {
+          "type": "category",
+          "settings": {
+            "block_id": "block_1",
+            "bg_image": "shopify://shop_images/goh-rhy-yan-y8CtjK0ej6A-unsplash.webp",
+            "image": "shopify://shop_images/magazinelogo.webp",
+            "avatar_image": "shopify://shop_images/avatar21.webp",
+            "sub_text": "Wilson Herwitz",
+            "heading": "The main reasons why it is helpful to know yourself",
+            "meta_info": "<p>Jan 27, 2022 • 12 min read</p>",
+            "show_social_icon": false,
+            "content_alignment": "center",
+            "title": "Story",
+            "choose_blog": "news"
+          }
+        }
+      },
+      "block_order": ["category_JPtfie", "category_RALHmp"],
+      "name": "Article Magazine",
+      "settings": {
+        "primary_light_background_color": "#fafafa",
+        "primary_light_heading_color": "#ffffff",
+        "primary_light_heading_highlight_color": "#dcdcdc",
+        "primary_light_text_color": "#ffffff",
+        "primary_light_button_background_color": "",
+        "primary_light_button_text_color": "",
+        "primary_light_button_border_color": "",
+        "secondary_light_background_color": "#ffffff",
+        "secondary_light_heading_color": "#000000",
+        "secondary_light_text_color": "#767e84",
+        "primary_dark_background_color": "#000000",
+        "primary_dark_heading_color": "#ffffff",
+        "primary_dark_heading_highlight_color": "#ffffff",
+        "primary_dark_text_color": "#ffffff",
+        "primary_dark_button_background_color": "",
+        "primary_dark_button_text_color": "",
+        "primary_dark_button_border_color": "",
+        "secondary_dark_background_color": "#ffffff",
+        "secondary_dark_heading_color": "#000000",
+        "secondary_dark_text_color": "#000000",
+        "top_padding": 0,
+        "bottom_padding": 0,
+        "top_padding_mobile": 0,
+        "bottom_padding_mobile": 0
+      }
+    }
+  },
+  "order": ["social_feeds_ARqH6V", "editorial_magazine_AERbwB"]
+}

@@ -1,0 +1,985 @@
+{% comment %}
+  ============================================================================
+  Announcement Bar Section
+  ============================================================================
+  Displays promotional content with slider support, countdown timers, and coupon codes.
+  Supports both desktop and mobile configurations with auto-scroll capabilities.
+{% endcomment %}
+
+{% comment %} ============================================================================ {% endcomment %}
+{% comment %} CSS Variables & Styling {% endcomment %}
+{% comment %} ============================================================================ {% endcomment %}
+
+<style>
+  {% comment %} Screen reader only utility class {% endcomment %}
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  {% comment %} Section-level CSS variables {% endcomment %}
+  .announcement-bar {
+    --background-color: {{ section.settings.background_color }};
+    --announement-bar-width: {{ section.settings.width }};
+    --padding-top: {{ section.settings.desktop_padding_top }}px;
+    --padding-bottom: {{ section.settings.desktop_padding_bottom }}px;
+  }
+
+  {% comment %} Dark theme overrides {% endcomment %}
+  .dark-theme .announcement-bar {
+    --background-color: {{ section.settings.dark_background_color }};
+  }
+
+  {% comment %} Mobile responsive padding {% endcomment %}
+  @media screen and (max-width: 767px) {
+    .announcement-bar {
+      --padding-top: {{ section.settings.mobile_padding_top }}px;
+      --padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+    }
+  }
+
+  {% comment %} Wide layout: full-width container {% endcomment %}
+  {% if section.settings.width == 'wide' %}
+    .announcement-bar .page-width {
+      max-width: 100%;
+      padding-inline: unset;
+    }
+  {% endif %}
+
+  {% comment %} Static (non-slider) mode styling {% endcomment %}
+  {% if section.settings.enable_slider == false %}
+    .announcement-bar .splide {
+      visibility: visible;
+    }
+    .announcement-bar .splide__slide {
+      padding-inline: 1rem;
+    }
+    .announcement-bar .splide__list {
+      justify-content: center;
+    }
+  {% endif %}
+
+  {% comment %} Block-specific styling {% endcomment %}
+  {% for block in section.blocks %}
+    {% comment %} Light mode colors {% endcomment %}
+    .block-id-{{ block.id }} {
+      --text-color: {{ block.settings.text_color }};
+      --link-color: {{ block.settings.link_color }};
+      --font-size: {{ block.settings.desktop_font_size }};
+      --coupon-code-text-color: {{ block.settings.coupon_code_text_color }};
+      --coupon-code-background-color: {{ block.settings.coupon_code_background_color }};
+      --countdown-text-color: {{ block.settings.countdown_text_color }};
+      --countdown-background-color: {{ block.settings.countdown_background_color }};
+      --countdown-and-coupon-radius: {{ block.settings.countdown_and_coupon_radius }}px;
+    }
+
+    {% comment %} Dark mode color overrides {% endcomment %}
+    .dark-theme .block-id-{{ block.id }} {
+      --link-color: {{ block.settings.dark_link_color }};
+      --text-color: {{ block.settings.dark_text_color }};
+      --coupon-code-text-color: {{ block.settings.dark_coupon_code_text_color }};
+      --coupon-code-background-color: {{ block.settings.dark_coupon_code_background_color }};
+      --countdown-text-color: {{ block.settings.dark_countdown_text_color }};
+      --countdown-background-color: {{ block.settings.dark_countdown_background_color }};
+    }
+
+    {% comment %} Component-level styles {% endcomment %}
+    .block-id-{{ block.id }} .announcement-bar__coupon-code {
+      color: var(--coupon-code-text-color);
+      background-color: var(--coupon-code-background-color);
+    }
+
+    .block-id-{{ block.id }} .announcement-bar__text {
+      font-size: var(--font-size);
+      color: var(--text-color);
+    }
+
+    .block-id-{{ block.id }} .announcement-bar__text a {
+      color: var(--link-color);
+    }
+
+    .announcement-bar .block-id-{{ block.id }} .countdown-section {
+      background-color: var(--countdown-background-color);
+      color: var(--countdown-text-color);
+    }
+
+    .announcement-bar .block-id-{{ block.id }} .countdown-section,
+    .block-id-{{ block.id }} .announcement-bar__coupon-code {
+      border-radius: var(--countdown-and-coupon-radius);
+    }
+
+    {% comment %} Mobile font size override {% endcomment %}
+    @media screen and (max-width: 767px) {
+      .block-id-{{ block.id }} .announcement-bar__text {
+        --font-size: {{ block.settings.mobile_font_size }};
+      }
+    }
+
+    {% comment %} Coupon style: Tag Style {% endcomment %}
+    {% if block.settings.coupon_style_type == 'tag_style' %}
+      .block-id-{{ block.id }} .tag_style .announcement-bar__coupon-icon:after,
+      .block-id-{{ block.id }} .tag_style .announcement-bar__coupon-icon:before {
+        content: '';
+        position: absolute;
+        left: -3px;
+        height: 6px;
+        width: 6px;
+        background-color: var(--background-color);
+        border-radius: 50%;
+      }
+      .block-id-{{ block.id }} .tag_style .announcement-bar__coupon-icon:after {
+        bottom: -3px;
+      }
+      .block-id-{{ block.id }} .tag_style .announcement-bar__coupon-icon:before {
+        top: -3px;
+      }
+    {% endif %}
+
+    {% comment %} Countdown style: Square Style {% endcomment %}
+    {% if block.settings.countdown_style_type == 'square_style' %}
+      .block-id-{{ block.id }} .square_style .announcement-bar__text > * {
+        white-space: nowrap;
+      }
+      .block-id-{{ block.id }} .square_style .countdown-section {
+        padding: 0;
+        height: 36px;
+        width: 36px;
+        display: flex;
+        align-items: center;
+      }
+      .block-id-{{ block.id }} .square_style .countdown-amount {
+        padding-right: unset;
+        font-size: 14px;
+        line-height: 1;
+      }
+      .block-id-{{ block.id }} .square_style .countdown-word {
+        font-size: 12px;
+        line-height: 1;
+      }
+      .block-id-{{ block.id }} .square_style .countdown-section > div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+      }
+    {% endif %}
+
+    {% comment %} Countdown style: Diamond Style {% endcomment %}
+    {% if block.settings.countdown_style_type == 'diamond_style' %}
+      .block-id-{{ block.id }} .diamond_style .announcement-bar__text > * {
+        white-space: nowrap;
+      }
+      .block-id-{{ block.id }} .diamond_style .countdown-section {
+        padding: 0;
+        height: 36px;
+        width: 36px;
+        display: flex;
+        align-items: center;
+        rotate: -45deg;
+      }
+      .block-id-{{ block.id }} .diamond_style .countdown-amount {
+        padding-right: unset;
+        font-size: 12px;
+        line-height: 1;
+      }
+      .block-id-{{ block.id }} .diamond_style .countdown-word {
+        font-size: 12px;
+        line-height: 1;
+      }
+      .block-id-{{ block.id }} .diamond_style .countdown-section > div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        rotate: 45deg;
+      }
+      .block-id-{{ block.id }} .diamond_style {
+        padding-inline: 7px;
+      }
+    {% endif %}
+  {% endfor %}
+</style>
+
+{{ 'announcement-bar.css' | asset_url | stylesheet_tag }}
+
+{% comment %} ============================================================================ {% endcomment %}
+{% comment %} Slider Configuration Helpers {% endcomment %}
+{% comment %} ============================================================================ {% endcomment %}
+
+{% comment %} Desktop slider configuration {% endcomment %}
+{% capture slider_desktop_options %}
+  {% if section.settings.desktop_autoScroll == true %}
+    {% comment %} Auto-scroll mode {% endcomment %}
+    data-desktop-auto-slider="true"
+    data-desktop-gap="{{ section.settings.desktop_gap }}"
+    data-desktop-autoslider-speed="{{ section.settings.desktop_autoslider_speed }}"
+  {% else %}
+    {% comment %} Standard slider mode {% endcomment %}
+    data-desktop-type="{{ section.settings.desktop_type }}"
+    data-desktop-direction="{{ section.settings.desktop_direction }}"
+    data-desktop-autoplay="{{ section.settings.desktop_autoplay }}"
+    data-desktop-arrow-enable="{{ section.settings.desktop_arrow_enable }}"
+
+    {% if section.settings.desktop_direction == 'ttb' %}
+      data-desktop-height="{{ section.settings.desktop_height }}"
+    {% endif %}
+
+    {% if section.settings.desktop_autoplay == true %}
+      data-desktop-interval="{{ section.settings.desktop_interval }}"
+    {% endif %}
+  {% endif %}
+
+  data-desktop-pause-on-hover="{{ section.settings.desktop_pause_on_hover }}"
+{% endcapture %}
+
+{% comment %} Mobile slider configuration {% endcomment %}
+{% capture slider_mobile_options %}
+  {% if section.settings.mobile_autoScroll == true %}
+    {% comment %} Auto-scroll mode {% endcomment %}
+    data-mobile-auto-slider="true"
+    data-mobile-gap="{{ section.settings.mobile_gap }}"
+    data-mobile-autoslider-speed="{{ section.settings.mobile_autoslider_speed }}"
+  {% else %}
+    {% comment %} Standard slider mode {% endcomment %}
+    data-mobile-type="{{ section.settings.mobile_type }}"
+    data-mobile-direction="{{ section.settings.mobile_direction }}"
+    data-mobile-autoplay="{{ section.settings.mobile_autoplay }}"
+    data-mobile-arrow-enable="{{ section.settings.mobile_arrow_enable }}"
+
+    {% if section.settings.mobile_direction == 'ttb' %}
+      data-mobile-height="{{ section.settings.mobile_height }}"
+    {% endif %}
+
+    {% if section.settings.mobile_autoplay == true %}
+      data-mobile-interval="{{ section.settings.mobile_interval }}"
+    {% endif %}
+  {% endif %}
+
+  data-mobile-pause-on-hover="{{ section.settings.mobile_pause_on_hover }}"
+{% endcapture %}
+
+{% comment %} ============================================================================ {% endcomment %}
+{% comment %} Block Content Rendering {% endcomment %}
+{% comment %} ============================================================================ {% endcomment %}
+
+{% capture block_contents %}
+  {% for block in section.blocks %}
+    {% if block.type == 'Contents' %}
+      <li
+        class="splide__slide flex justify-center block-id-{{ block.id }}"
+        role="group"
+        aria-label="Announcement {{ forloop.index }} of {{ section.blocks.size }}"
+      >
+        <div class="announcement-bar__block flex space-x-4 items-center">
+
+          {% comment %} Text content {% endcomment %}
+          {% if block.settings.text != blank %}
+            <div class="announcement-bar__text" role="status" aria-live="polite">
+              {{ block.settings.text }}
+            </div>
+          {% endif %}
+
+          {% comment %} Coupon code with copy functionality {% endcomment %}
+          {% if block.settings.coupon_code != blank %}
+            <coupon-code
+              class="h-7 overflow-hidden announcement-bar__coupon-code flex cursor-copy px-1 {{ block.settings.coupon_style_type }}"
+              role="button"
+              tabindex="0"
+              aria-label="Copy coupon code {{ block.settings.coupon_code }}"
+            >
+              <span class="font-bold pointer-events-none py-1 px-1 text-sm" aria-hidden="true">
+                {{ block.settings.coupon_code }}
+              </span>
+              <span
+                class="announcement-bar__coupon-icon relative pointer-events-none py-0.5 pr-1 pl-2 border-l border-dotted flex justify-center items-center"
+                aria-hidden="true"
+              >
+                {% render 'svg', icon_name: 'copy-icon' %}
+              </span>
+              <span class="sr-only">Press Enter or click to copy coupon code</span>
+            </coupon-code>
+          {% endif %}
+
+          {% comment %} Countdown timer with live updates {% endcomment %}
+          <count-down
+            {% if block.settings.timer_starts == 'schedule_time' and block.settings.start_date != blank %}
+              data-start-time="{{ block.settings.start_date }}"
+            {% endif %}
+            data-end-time="{{ block.settings.end_date }}"
+            data-once-countdown-end="{{ block.settings.once_it_ends }}"
+            {% if block.settings.once_it_ends == 'show_countdown_end_message' %}
+              data-countdown-end-message="{{ block.settings.countdown_end_message }}"
+            {% endif %}
+            class="countdown overflow-hidden {{ block.settings.countdown_style_type }}"
+            role="timer"
+            aria-live="polite"
+            aria-atomic="true"
+            aria-label="Time remaining"
+          ></count-down>
+
+        </div>
+      </li>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+
+{% comment %} ============================================================================ {% endcomment %}
+{% comment %} Main Component Markup {% endcomment %}
+{% comment %} ============================================================================ {% endcomment %}
+
+<announcement-bar
+  class="announcement-bar block relative"
+  role="region"
+  aria-label="Announcement banner"
+  {% if section.settings.enable_slider == true %}
+    {{ slider_desktop_options }}
+    {{ slider_mobile_options }}
+  {% endif %}
+>
+  <div class="announcement-bar__bg-layer absolute top-0 left-0 size-full" aria-hidden="true"></div>
+
+  <div class="page-width relative">
+    <div
+      class="splide"
+      {% if section.settings.enable_slider == true %}
+        js-slider
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Announcements carousel with {{ section.blocks.size }} slides"
+      {% else %}
+        role="list"
+        aria-label="Announcements"
+      {% endif %}
+    >
+      <div class="splide__track">
+        <ul
+          class="splide__list"
+          {% if section.settings.enable_slider == false %}
+            role="list"
+          {% endif %}
+        >
+          {{ block_contents }}
+
+          {% comment %} Duplicate content for auto-scroll seamless loop {% endcomment %}
+          {% if section.settings.desktop_autoScroll == true %}
+            {{ block_contents }}
+            {{ block_contents }}
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</announcement-bar>
+
+{% comment %} ============================================================================ {% endcomment %}
+{% comment %} External Dependencies {% endcomment %}
+{% comment %} ============================================================================ {% endcomment %}
+
+{% comment %} Splide auto-scroll extension {% endcomment %}
+{{ 'splide-extension-auto-scroll.min.js' | asset_url | preload_tag: as: 'script' }}
+<script src="{{ 'splide-extension-auto-scroll.min.js' | asset_url }}" defer></script>
+
+{% comment %} Countdown timer component {% endcomment %}
+{{ 'countdown.js' | asset_url | preload_tag: as: 'script' }}
+<script src="{{ 'countdown.js' | asset_url }}" defer></script>
+
+{% comment %} Announcement bar main script {% endcomment %}
+{{ 'announcement-bar.js' | asset_url | preload_tag: as: 'script' }}
+<script src="{{ 'announcement-bar.js' | asset_url }}" defer></script>
+
+{% comment %} Coupon Code script {% endcomment %}
+{{ 'coupon-code.js' | asset_url | preload_tag: as: 'script' }}
+<script src="{{ 'coupon-code.js' | asset_url }}" defer></script>
+
+{% comment %} ============================================================================ {% endcomment %}
+{% comment %} Schema Configuration {% endcomment %}
+{% comment %} ============================================================================ {% endcomment %}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "blocks": [
+    {
+      "type": "Contents",
+      "name": "Contents",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Text"
+        },
+        {
+          "type": "inline_richtext",
+          "label": "Text",
+          "id": "text"
+        },
+        {
+          "type": "header",
+          "content": "Text Style"
+        },
+        {
+          "type": "range",
+          "label": "Desktop Text Font Size",
+          "id": "desktop_font_size",
+          "min": 12,
+          "max": 24,
+          "step": 1,
+          "default": 16
+        },
+        {
+          "type": "range",
+          "label": "Mobile Text Font Size",
+          "id": "mobile_font_size",
+          "min": 12,
+          "max": 24,
+          "step": 1,
+          "default": 16
+        },
+        {
+          "type": "header",
+          "content": "Dark Mode Text Style"
+        },
+        {
+          "type": "color",
+          "label": "Text Color (dark)",
+          "id": "dark_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Link Color (dark)",
+          "id": "dark_link_color"
+        },
+        {
+          "type": "header",
+          "content": "Light Mode Text Style"
+        },
+        {
+          "type": "color",
+          "label": "Text Color (light)",
+          "id": "text_color"
+        },
+        {
+          "type": "color",
+          "label": "Link Color (light)",
+          "id": "link_color"
+        },
+        {
+          "type": "header",
+          "content": "Coupon Code"
+        },
+        {
+          "type": "text",
+          "label": "Coupon Code",
+          "id": "coupon_code"
+        },
+        {
+          "type": "header",
+          "content": "Coupon Style"
+        },
+        {
+          "type": "select",
+          "label": "Coupon Style Type",
+          "id": "coupon_style_type",
+          "options": [
+            {
+              "label": "Simple",
+              "value": "simple"
+            },
+            {
+              "label": "Tag Style",
+              "value": "tag_style"
+            }
+          ],
+          "default": "tag_style"
+        },
+        {
+          "type": "header",
+          "content": "Coupon Code Light Mode Style"
+        },
+        {
+          "type": "color",
+          "label": "Coupon Code Background Color (light)",
+          "id": "coupon_code_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Coupon Code Text and Icon Color (light)",
+          "id": "coupon_code_text_color"
+        },
+        {
+          "type": "header",
+          "content": "Coupon Code Dark Mode Style"
+        },
+        {
+          "type": "color",
+          "label": "Coupon Code Background Color (dark)",
+          "id": "dark_coupon_code_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Coupon Code Text and Icon Color (dark)",
+          "id": "dark_coupon_code_text_color"
+        },
+        {
+          "type": "header",
+          "content": "Countdown"
+        },
+        {
+          "type": "select",
+          "label": "Timer starts",
+          "id": "timer_starts",
+          "options": [
+            {
+              "label": "Right now",
+              "value": "right_now"
+            },
+            {
+              "label": "Schedule to start later",
+              "value": "schedule_time"
+            }
+          ],
+          "default": "right_now"
+        },
+        {
+          "type": "text",
+          "label": "Schedule Start Time",
+          "id": "start_date",
+          "info": "Format: year/month/day-hour/minutes/second Examples: 2025/9/5-14/30/0, 2026/12/25-1/0/0, 2026/1/16-24/20/60. Years: 2025, Months: 1-12, Days: 1-31, Hours: 1-24, Minutes: 1-60, Second: 1-60",
+          "default": "2025/8/6-14/0/0",
+          "visible_if": "{{ block.settings.timer_starts == 'schedule_time' }}"
+        },
+        {
+          "type": "text",
+          "label": "End date",
+          "id": "end_date",
+          "default": "2025/9/6-14/0/0",
+          "info": "Format: year/month/day-hour/minutes/second Examples: 2025/9/5-14/30/0, 2026/12/25-1/0/0, 2026/1/16-24/20/60. Years: 2025, Months: 1-12, Days: 1-31, Hours: 1-24, Minutes: 1-60, Second: 1-60"
+        },
+        {
+          "type": "select",
+          "label": "Once it ends",
+          "id": "once_it_ends",
+          "options": [
+            {
+              "label": "Hide Countdown",
+              "value": "hide_countdown"
+            },
+            {
+              "label": "Show Countdown End Message",
+              "value": "show_countdown_end_message"
+            }
+          ],
+          "default": "hide_countdown"
+        },
+        {
+          "type": "text",
+          "label": "Countdown End Message",
+          "id": "countdown_end_message",
+          "visible_if": "{{ block.settings.once_it_ends == 'show_countdown_end_message' }}"
+        },
+        {
+          "type": "header",
+          "content": "CountDown Style"
+        },
+        {
+          "type": "select",
+          "label": "CountDown Style Type",
+          "id": "countdown_style_type",
+          "options": [
+            {
+              "label": "Simple",
+              "value": "simple"
+            },
+            {
+              "label": "Square Style",
+              "value": "square_style"
+            },
+            {
+              "label": "Diamond Style",
+              "value": "diamond_style"
+            }
+          ],
+          "default": "simple"
+        },
+        {
+          "type": "header",
+          "content": "CountDown Light Mode Style"
+        },
+        {
+          "type": "color",
+          "label": "CountDown Background Color (light)",
+          "id": "countdown_background_color"
+        },
+        {
+          "type": "color",
+          "label": "CountDown Text Color (light)",
+          "id": "countdown_text_color"
+        },
+        {
+          "type": "header",
+          "content": "CountDown Dark Mode Style"
+        },
+        {
+          "type": "color",
+          "label": "CountDown Background Color (dark)",
+          "id": "dark_countdown_background_color"
+        },
+        {
+          "type": "color",
+          "label": "CountDown Text Color (dark)",
+          "id": "dark_countdown_text_color"
+        },
+        {
+          "type": "header",
+          "content": "CountDown Timer And Coupon Code Radius"
+        },
+        {
+          "type": "range",
+          "label": "CountDown and coupon radius",
+          "id": "countdown_and_coupon_radius",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 0
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "label": "Enable Slider",
+      "id": "enable_slider",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Desktop Slider Options",
+      "visible_if": "{{ section.settings.enable_slider == true }}"
+    },
+    {
+      "type": "checkbox",
+      "label": "Desktop Slider AutoScroll",
+      "id": "desktop_autoScroll",
+      "default": true,
+      "visible_if": "{{ section.settings.enable_slider == true }}"
+    },
+    {
+      "type": "range",
+      "label": "Desktop Gap Between Slide (rem)",
+      "id": "desktop_gap",
+      "min": 0.2,
+      "max": 6,
+      "step": 0.2,
+      "default": 3,
+      "visible_if": "{{ section.settings.enable_slider == true and section.settings.desktop_autoScroll == true }}"
+    },
+    {
+      "type": "range",
+      "label": "Desktop AutoSlider Speed",
+      "id": "desktop_autoslider_speed",
+      "min": -3,
+      "max": 3,
+      "step": 0.1,
+      "default": 1,
+      "visible_if": "{{ section.settings.enable_slider == true and section.settings.desktop_autoScroll == true }}"
+    },
+    {
+      "type": "select",
+      "label": "Desktop Slider Type",
+      "id": "desktop_type",
+      "options": [
+        {
+          "label": "Loop",
+          "value": "loop"
+        },
+        {
+          "label": "Slide",
+          "value": "slide"
+        },
+        {
+          "label": "Fade",
+          "value": "fade"
+        }
+      ],
+      "default": "loop",
+      "visible_if": "{{ section.settings.enable_slider == true and section.settings.desktop_autoScroll == false }}"
+    },
+    {
+      "type": "select",
+      "label": "Desktop direction of the Slider",
+      "id": "desktop_direction",
+      "options": [
+        {
+          "label": "Left To Right",
+          "value": "ltr"
+        },
+        {
+          "label": "Right To Left",
+          "value": "rtl"
+        },
+        {
+          "label": "Top To Bottom",
+          "value": "ttb"
+        }
+      ],
+      "default": "ltr",
+      "visible_if": "{{ section.settings.enable_slider == true and section.settings.desktop_autoScroll == false }}"
+    },
+    {
+      "type": "range",
+      "label": "Desktop Slider Height",
+      "id": "desktop_height",
+      "min": 20,
+      "max": 80,
+      "step": 1,
+      "default": 40,
+      "visible_if": "{{ section.settings.enable_slider == true and section.settings.desktop_autoScroll == false and section.settings.desktop_direction == 'ttb' }}"
+    },
+    {
+      "type": "checkbox",
+      "label": "Desktop Slider Pause On Hover",
+      "id": "desktop_pause_on_hover",
+      "default": true,
+      "visible_if": "{{ section.settings.enable_slider == true and section.settings.desktop_autoScroll == true }}"
+    },
+    {
+      "type": "checkbox",
+      "label": "Desktop Slider Autoplay",
+      "id": "desktop_autoplay",
+      "default": true,
+      "visible_if": "{{ section.settings.enable_slider == true and section.settings.desktop_autoScroll == false }}"
+    },
+    {
+      "type": "range",
+      "label": "Desktop Slider Interval (ms)",
+      "id": "desktop_interval",
+      "min": 1000,
+      "max": 9000,
+      "step": 1000,
+      "default": 1000,
+      "visible_if": "{{ section.settings.enable_slider == true and section.settings.desktop_autoScroll == false and section.settings.desktop_autoplay == true }}"
+    },
+    {
+      "type": "checkbox",
+      "label": "Desktop Slider Arrow Enable",
+      "id": "desktop_arrow_enable",
+      "default": true,
+      "visible_if": "{{ section.settings.enable_slider == true and section.settings.desktop_autoScroll == false }}"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Slider Options",
+      "visible_if": "{{ section.settings.enable_slider == true }}"
+    },
+    {
+      "type": "checkbox",
+      "label": "Mobile Slider AutoScroll",
+      "id": "mobile_autoScroll",
+      "default": true,
+      "visible_if": "{{ section.settings.enable_slider == true }}"
+    },
+    {
+      "type": "range",
+      "label": "Mobile Gap Between Slide (rem)",
+      "id": "mobile_gap",
+      "min": 0.2,
+      "max": 3,
+      "step": 0.2,
+      "default": 2,
+      "visible_if": "{{ section.settings.enable_slider == true and section.settings.mobile_autoScroll == true }}"
+    },
+    {
+      "type": "range",
+      "label": "Mobile AutoSlider Speed",
+      "id": "mobile_autoslider_speed",
+      "min": -3,
+      "max": 3,
+      "step": 0.1,
+      "default": 1,
+      "visible_if": "{{ section.settings.enable_slider == true and section.settings.mobile_autoScroll == true }}"
+    },
+    {
+      "type": "select",
+      "label": "Mobile Slider Type",
+      "id": "mobile_type",
+      "options": [
+        {
+          "label": "Loop",
+          "value": "loop"
+        },
+        {
+          "label": "Slide",
+          "value": "slide"
+        },
+        {
+          "label": "Fade",
+          "value": "fade"
+        }
+      ],
+      "default": "loop",
+      "visible_if": "{{ section.settings.enable_slider == true and section.settings.mobile_autoScroll == false }}"
+    },
+    {
+      "type": "select",
+      "label": "Mobile direction of the Slider",
+      "id": "mobile_direction",
+      "options": [
+        {
+          "label": "Left To Right",
+          "value": "ltr"
+        },
+        {
+          "label": "Right To Left",
+          "value": "rtl"
+        },
+        {
+          "label": "Top To Bottom",
+          "value": "ttb"
+        }
+      ],
+      "default": "ltr",
+      "visible_if": "{{ section.settings.enable_slider == true and section.settings.mobile_autoScroll == false }}"
+    },
+    {
+      "type": "range",
+      "label": "Mobile Slider Height",
+      "id": "mobile_height",
+      "min": 20,
+      "max": 80,
+      "step": 1,
+      "default": 40,
+      "visible_if": "{{ section.settings.enable_slider == true and section.settings.mobile_autoScroll == false and section.settings.mobile_direction == 'ttb' }}"
+    },
+    {
+      "type": "checkbox",
+      "label": "Mobile Slider Pause On Hover",
+      "id": "mobile_pause_on_hover",
+      "default": true,
+      "visible_if": "{{ section.settings.enable_slider == true and section.settings.mobile_autoScroll == true }}"
+    },
+    {
+      "type": "checkbox",
+      "label": "Mobile Slider Autoplay",
+      "id": "mobile_autoplay",
+      "default": true,
+      "visible_if": "{{ section.settings.enable_slider == true and section.settings.mobile_autoScroll == false }}"
+    },
+    {
+      "type": "range",
+      "label": "Mobile Slider Interval (ms)",
+      "id": "mobile_interval",
+      "min": 1000,
+      "max": 9000,
+      "step": 1000,
+      "default": 1000,
+      "visible_if": "{{ section.settings.enable_slider == true and section.settings.mobile_autoScroll == false and section.settings.mobile_autoplay == true }}"
+    },
+    {
+      "type": "checkbox",
+      "label": "Mobile Slider Arrow Enable",
+      "id": "mobile_arrow_enable",
+      "default": true,
+      "visible_if": "{{ section.settings.enable_slider == true and section.settings.mobile_autoScroll == false }}"
+    },
+    {
+      "type": "header",
+      "content": "General Style"
+    },
+    {
+      "type": "select",
+      "label": "Width",
+      "id": "width",
+      "options": [
+        {
+          "label": "Narrow",
+          "value": "narrow"
+        },
+        {
+          "label": "Wide",
+          "value": "wide"
+        }
+      ],
+      "default": "narrow"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Style"
+    },
+    {
+      "type": "range",
+      "label": "Desktop Padding Top",
+      "id": "desktop_padding_top",
+      "min": 0,
+      "max": 25,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "label": "Desktop Padding Bottom",
+      "id": "desktop_padding_bottom",
+      "min": 0,
+      "max": 25,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Mobile Style"
+    },
+    {
+      "type": "range",
+      "label": "Mobile Padding Top",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 25,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "label": "Mobile Padding Bottom",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 25,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Dark Mode Style"
+    },
+    {
+      "type": "color",
+      "label": "Background Color (dark)",
+      "id": "dark_background_color"
+    },
+    {
+      "type": "header",
+      "content": "Light Mode Style"
+    },
+    {
+      "type": "color",
+      "label": "Background Color (light)",
+      "id": "background_color"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement Bar"
+    }
+  ]
+}
+{% endschema %}

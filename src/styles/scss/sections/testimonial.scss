@@ -1,0 +1,127 @@
+// ============================================================================
+// TESTIMONIAL - SCSS
+// ============================================================================
+// Block: .testimonial
+// Elements: __hero-image, __content
+// Modifiers: --animate, .is-active
+// ============================================================================
+
+.testimonial {
+  // ==========================================================================
+  // Hover Interaction - Splide Arrows
+  // ==========================================================================
+  &:hover {
+    .splide__arrow--prev {
+      left: var(--splide-arrow-zero);
+    }
+
+    .splide__arrow--next {
+      right: var(--splide-arrow-zero);
+    }
+  }
+
+  // ==========================================================================
+  // Hero Image
+  // ==========================================================================
+  &__hero-image {
+    background-color: #e4e4e4;
+  }
+
+  // ==========================================================================
+  // Content Alignment
+  // ==========================================================================
+  &__content {
+    &.items-start {
+      &-body,
+      .testimonial__content-body {
+        text-align: left;
+      }
+    }
+
+    &.items-center {
+      &-body,
+      .testimonial__content-body {
+        text-align: center;
+      }
+    }
+
+    &.items-end {
+      &-body,
+      .testimonial__content-body {
+        text-align: right;
+      }
+    }
+  }
+
+  // ==========================================================================
+  // Slide Animations (Desktop)
+  // ==========================================================================
+  &__content {
+    opacity: 0;
+    transform: translateX(-100px) scale(0.98);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  &__hero-image {
+    opacity: 0;
+    transform: translateX(100px) scale(0.98);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .splide__slide.is-active {
+    .testimonial__content {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+
+    .testimonial__hero-image {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  // ==========================================================================
+  // Scroll Animation
+  // ==========================================================================
+  &--animate {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+
+    &.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+// =========================================================================
+// Author Image Fallback
+// =========================================================================
+.testimonial__author-image-wrapper {
+  &:has(svg) {
+    background-color: #bfbfbf;
+  }
+}
+
+// =========================================================================
+// 📱 Mobile Animation (≤ 767px)
+// =========================================================================
+@media (max-width: 767px) {
+  .testimonial {
+    &__content,
+    &__hero-image {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .splide__slide.is-active {
+      .testimonial__content,
+      .testimonial__hero-image {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+}

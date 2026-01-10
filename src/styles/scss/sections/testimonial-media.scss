@@ -1,0 +1,79 @@
+// ============================================================================
+// EMPLOYEE WELLNESS - SCSS
+// ============================================================================
+// Styles for employee wellness section with Splide slider
+// Uses BEM (Block–Element–Modifier) naming convention
+//
+// Block: .employee-wellness
+// Elements: __wrapper, __main-grid, __image, __img
+// ============================================================================
+
+.employee-wellness {
+  .testimonial__image-wrap svg {
+    background-color: #e5e8f3;
+  }
+  .testimonial__image-wrap img,
+  .testimonial__image-wrap svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .testimonial__grid.left {
+    flex-direction: row;
+  }
+  .testimonial__grid.right {
+    flex-direction: row-reverse;
+  }
+  .testimonial__image-wrap {
+    padding-bottom: 100%;
+  }
+  .testimonial__media {
+    max-width: 387px;
+    flex: 387px;
+    aspect-ratio: 1;
+  }
+  .testimonial__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #ffffff;
+    transform: scaleX(1);
+    transform-origin: right;
+    transition: transform 1.15s cubic-bezier(0.77, 0, 0.18, 1);
+    z-index: 2;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+  .splide__slide.is-active .testimonial__media::after {
+    transform: scaleX(0);
+    border-radius: unset;
+  }
+  .testimonial__grid  {
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+  @media screen and (max-width:990px) {
+    .testimonial__media {
+      max-width: 300px;
+      flex: 300px;
+    }
+  }
+  @media screen and (max-width:767px) {
+    .testimonial__grid.left {
+      flex-direction: column;
+    }
+    .testimonial__grid.right {
+      flex-direction: column-reverse;
+    }
+    .testimonial__grid {
+      flex-direction: column;
+    }
+    .testimonial__media {
+      flex: unset;
+      width: 100%;
+      aspect-ratio: unset;
+    }
+  }
+}

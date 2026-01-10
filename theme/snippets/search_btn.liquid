@@ -1,0 +1,28 @@
+{% comment %}
+  ============================================================================
+  Search Button
+  ============================================================================
+
+  Renders a search icon button for opening search functionality.
+
+  Parameters:
+  - section.settings.show_search_icon: Toggle visibility of search button
+
+  Dependencies:
+  - Snippet: svg (search-icon)
+
+  Accessibility:
+  - aria-label describes button purpose for screen readers
+  - type="button" prevents form submission
+  - Icon is decorative (aria-hidden via svg snippet)
+{% endcomment %}
+
+{% if section.settings.show_search_icon %}
+  <button
+    type="button"
+    class="inline-flex items-center justify-center size-7 cursor-pointer"
+    aria-label="Open search"
+  >
+    {% render 'svg', icon_name: 'search-icon' %}
+  </button>
+{% endif %}

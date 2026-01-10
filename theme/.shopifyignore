@@ -1,0 +1,15 @@
+# Shopify Theme Ignore File
+# Files and directories to exclude from Shopify theme upload
+
+# Documentation and logs
+*.md
+*.log
+
+# Configuration files
+shopify.theme.toml
+.shopifyignore
+
+# Editor configs (if any exist in theme folder)
+.vscode/
+.editorconfig
+*.gitkeep

@@ -1,0 +1,42 @@
+.image-with-text-overlap {
+
+  &__image-wrapper {
+    background-color: #e4e4e4;
+
+    svg {
+      max-width: 70%;
+      margin: 0 auto;
+      display: block;
+    }
+  }
+
+  &__image-wrapper,
+  &__content,
+  &__play-button {
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+      opacity 0.8s ease,
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &__image-wrapper {
+    transform: scale(1.05);
+    max-width:70%;
+  }
+
+  &__play-button {
+    transform: scale(0.85);
+  }
+  &__image-wrapper.is-visible,
+  &__content.is-visible,
+  &__play-button.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media screen and (max-width:767px) {
+     &__image-wrapper { 
+      max-width: 100%;
+     }
+  }
+}

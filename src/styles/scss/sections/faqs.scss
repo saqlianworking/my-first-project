@@ -1,0 +1,182 @@
+@keyframes wave {
+  from {
+    background-position-x: 0;
+  }
+
+  to {
+    background-position-x: 8px;
+  }
+}
+
+.faqs {
+  &__accordion--inner  {
+    background:var(--secondary-light-background-color);
+  }
+  &__accordion--border {
+    border-color: #f1f1f1;
+    background: unset;
+  }
+  &__accordion--header[aria-expanded="true"] .faqs__question {
+    font-weight: 600;
+  }
+  &__title  {
+    font-size: clamp(2rem, 5vw, var(--heading-size));
+    color:var(--primary-light-heading-color);
+  }
+  &__question {
+    transition: all 0.3s linear;
+    color:var(--secondary-light-text-color);
+  }
+
+  &__icon,
+  &__accordion--panel,
+  &__additional-info--text {
+    color:var(--secondary-light-text-color);
+  }
+  &__btn {
+    color:var(--primary-light-button-text-color);
+    background-color:var(--primary-light-button-background-color);
+  }
+  // Text highlight modifiers
+  &__text {
+    &--underline {
+      position: relative;
+
+      &:after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 8px);
+        animation: wave 1s linear infinite;
+      }
+    }
+
+    &--marker {
+      position: relative;
+      background-image:
+        linear-gradient(to left, rgba(0, 58, 90, 1) 0, #0bf 50%),
+        linear-gradient(to right, rgba(0, 58, 90, 1) 0, #0bf 6%);
+      background-repeat: no-repeat;
+      background-size: 200% 100%;
+      background-position: left 70%;
+      color: currentColor;
+    }
+
+    &--text-color {
+      color: #0bf;
+    }
+
+    &--shadow {
+      position: relative;
+      text-shadow:
+        -5px 5px 0 #0f398b,
+        -4.5px 4.5px 0 #0f398b,
+        -4px 4px 0 #0f398b,
+        -3.5px 3.5px 0 #0f398b,
+        -3px 3px 0 #0f398b
+    }
+
+    &--none {
+      text-decoration: none;
+    }
+
+    &--italic {
+      font-style: italic;
+    }
+
+    &--uppercase {
+      text-transform: uppercase;
+    }
+
+    &--both {
+      text-transform: uppercase;
+      font-style: italic;
+    }
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  // Panel element with open modifier
+  &__panel {
+    max-height: 0;
+    transition: all 0.3s linear;
+    color:var(--secondary-light-text-color);
+    overflow: hidden;
+    &--open {
+      max-height: auto;
+      visibility: visible;
+      opacity: 1;
+      margin-bottom: 10px;
+    }
+  }
+
+  // Icon element with active modifier
+  &__icon {
+    transform: rotate(90deg);
+    transition: all 0.3s linear;
+
+    &--active {
+      transform: rotate(-90deg);
+    }
+  }
+
+  // Additional info image with height modifiers
+  &__additional-info--image {
+    &--height-four {
+      height: 400px;
+    }
+
+    &--height-four-plus {
+      height: 450px;
+    }
+
+    &--height-five-plus {
+      height: 550px;
+    }
+
+    @media screen and (max-width: 767px) {
+      &--mobile-height-four {
+        height: 250px;
+      }
+
+      &--mobile-height-four-plus {
+        height: 300px;
+      }
+
+      &--mobile-height-five-plus {
+        height: 400px;
+      }
+
+      &--mobile-aspect-auto {
+        height: auto;
+      }
+    }
+  }
+
+  // Sub wrapper with direction modifiers
+  &__sub-wrapper {
+    &--row-reverse {
+      flex-direction: row-reverse;
+    }
+
+    &--row {
+      flex-direction: row;
+    }
+
+    @media screen and (max-width: 767px) {
+      &--column {
+        flex-direction: column;
+      }
+
+      &--column-reverse {
+        flex-direction: column-reverse;
+      }
+    }
+  }
+}

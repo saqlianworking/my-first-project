@@ -1,0 +1,147 @@
+{% comment %}
+  Renders a product card for the Shop The Look section
+
+  Accepts:
+  - product: {Object} Product object (optional, if blank shows placeholder)
+  - section: {Object} Section object with settings
+  - block: {Object} Block object with shopify_attributes (optional)
+  - slide_index: {Number} Current slide index for ARIA labels
+  - total_slides: {Number} Total number of slides for ARIA labels
+
+  Usage:
+  {% render 'shop-the-look-product-card',
+    product: block.settings.product,
+    section: section,
+    block: block,
+    slide_index: forloop.index,
+    total_slides: section.blocks.size
+  %}
+{% endcomment %}
+
+{%- liquid
+  # Determine if this is a placeholder card
+  assign is_placeholder = false
+  if product == blank or product.featured_image == blank
+    assign is_placeholder = true
+  endif
+
+  # Calculate desktop size classes
+  assign desktop_size_class = 'md:max-w-75'
+  case section.settings.desktop_size
+    when 'small'
+      assign desktop_size_class = 'md:max-w-50'
+    when 'medium'
+      assign desktop_size_class = 'md:max-w-75'
+    when 'large'
+      assign desktop_size_class = 'md:max-w-85'
+  endcase
+
+  # Calculate image ratio classes
+  assign image_ratio_class = 'aspect-auto'
+  case section.settings.image_ratio
+    when 'square'
+      assign image_ratio_class = 'aspect-square'
+    when 'landscape'
+      assign image_ratio_class = 'aspect-[4/3]'
+    when 'portrait'
+      assign image_ratio_class = 'aspect-[3/4]'
+    when 'wide'
+      assign image_ratio_class = 'aspect-[16/9]'
+    when 'standard'
+      assign image_ratio_class = 'aspect-[4/5]'
+  endcase
+-%}
+
+<li
+  class="splide__slide cursor-grab flex flex-row md:flex-col justify-center items-center"
+  role="group"
+  aria-roledescription="slide"
+  aria-label="Slide {{ slide_index }} of {{ total_slides }}"
+  {% if block %}{{ block.shopify_attributes }}{% endif %}
+>
+  <article class="flex flex-row md:flex-col justify-center items-center {{ desktop_size_class }}">
+    {%- comment %} Product Image {% endcomment -%}
+    <div class="relative overflow-hidden group w-full rounded-xl {{ image_ratio_class }}">
+      {%- if is_placeholder -%}
+        {%- render 'default_product_image' -%}
+      {%- else -%}
+        <img
+          src="{{ product.featured_image | image_url: width: 600 }}"
+          alt="{{ product.title | escape }}"
+          class="w-full h-full object-cover object-center"
+          loading="lazy"
+          width="600"
+          height="auto"
+        >
+
+        {%- comment %} Pre-order badge (desktop) {% endcomment -%}
+        <div class="absolute top-0 md:block hidden" aria-hidden="true">
+          <div class="p-2 bg-yellow-900 text-white text-sm rounded-md px-2 py-1 relative left-2 top-2">
+            Pre Order
+          </div>
+        </div>
+
+        {%- comment %} Quick view overlay (desktop hover) {% endcomment -%}
+        {%- if section.settings.show_quick_view_button -%}
+          <div
+            class="absolute inset-0 flex-col items-center justify-center transition-all duration-300 ease-in-out md:flex opacity-0 md:opacity-0 md:group-hover:opacity-100"
+          >
+            {%- comment %} Search icon {% endcomment -%}
+            <div class="absolute top-2 right-2">
+              <button
+                type="button"
+                aria-label="Quick view {{ product.title }}"
+                class="text-white bg-yellow-700 rounded-full hover:bg-black p-2 block duration-300"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M11.4545 19.6364C15.9732 19.6364 19.6363 15.9732 19.6363 11.4545C19.6363 6.93585 15.9732 3.27273 11.4545 3.27273C6.93583 3.27273 3.27271 6.93585 3.27271 11.4545C3.27271 15.9732 6.93583 19.6364 11.4545 19.6364Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M17 18L21 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+
+            {%- comment %} Add to cart button {% endcomment -%}
+            <div class="absolute bottom-3 left-3 right-3">
+              <button
+                type="button"
+                aria-label="Add {{ product.title }} to cart"
+                class="text-base relative px-4 py-2 w-full rounded-full bg-yellow-700 overflow-hidden text-white cursor-pointer before:absolute before:left-0 before:-bottom-full before:-z-10 before:h-48 before:w-120 before:origin-bottom before:translate-y-full before:bg-gray-900 before:transition-all before:duration-300 hover:before:translate-y-0"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+
+    {%- comment %} Product Information {% endcomment -%}
+    <div class="mt-3 md:pl-0 pl-8 w-full {{ section.settings.content_alignment }}">
+      {%- if is_placeholder -%}
+        <h3 class="font-medium text-base my-3">Default Product</h3>
+        <p class="my-3">Rs: 19.99</p>
+      {%- else -%}
+        {%- if section.settings.show_vendor -%}
+          <p class="text-center mb-3">{{ product.vendor }}</p>
+        {%- endif -%}
+
+        <h3 class="font-bold text-base my-3">{{ product.title }}</h3>
+        <p class="text-base my-3">{{ product.price | money_with_currency }}</p>
+
+        {%- comment %} Mobile action buttons {% endcomment -%}
+        <button
+          type="button"
+          aria-label="Choose options for {{ product.title }}"
+          class="py-2 px-4 text-base rounded-full text-white bg-yellow-700 md:hidden block mt-5 w-full"
+        >
+          Choose Options
+        </button>
+
+        {%- comment %} Pre-order badge (mobile) {% endcomment -%}
+        <div class="p-2 bg-yellow-900 text-white text-sm rounded-full px-2 py-1 relative left-2 top-2 md:hidden inline-block" aria-hidden="true">
+          Pre Order
+        </div>
+      {%- endif -%}
+    </div>
+  </article>
+</li>

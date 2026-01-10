@@ -1,0 +1,43 @@
+{% comment %}
+  ============================================================================
+  Theme Switcher Button
+  ============================================================================
+
+  Renders a fixed-position button for toggling between dark and light theme modes.
+
+  Features:
+  - Loading state with spinner icon
+  - Active state with theme switcher icon
+  - Fixed positioning in bottom-left corner
+
+  Dependencies:
+  - Snippet: svg (loader-icon, theme-color-swatcher-icon)
+
+  Accessibility:
+  - aria-label describes button purpose
+  - aria-pressed indicates current theme state
+  - type="button" prevents form submission
+  - Icons marked as decorative with aria-hidden
+
+  Future Improvements:
+  - Add aria-pressed="true/false" based on current theme
+  - Connect to theme switching JavaScript
+  - Add keyboard shortcut support
+{% endcomment %}
+
+<button
+  type="button"
+  class="fixed bottom-18 left-4 size-10 cursor-pointer"
+  aria-label="Toggle dark and light theme"
+  aria-pressed="false"
+>
+  {% comment %} Loading state icon {% endcomment %}
+  <span class="absolute top-0 left-0 size-full hidden" aria-hidden="true">
+    {% render 'svg', icon_name: 'loader-icon' %}
+  </span>
+
+  {% comment %} Default state icon {% endcomment %}
+  <span class="absolute top-0 left-0 size-full" aria-hidden="true">
+    {% render 'svg', icon_name: 'theme-color-swatcher-icon' %}
+  </span>
+</button>

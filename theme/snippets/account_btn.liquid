@@ -1,0 +1,29 @@
+{% comment %}
+  ============================================================================
+  Account Button
+  ============================================================================
+
+  Renders a user account icon link when customer accounts are enabled.
+
+  Parameters:
+  - shop.customer_accounts_enabled: Shopify setting for customer accounts
+  - section.settings.show_account_icon: Toggle visibility of account icon
+
+  Dependencies:
+  - Snippet: svg (account-icon)
+
+  Accessibility:
+  - aria-label provides clear link purpose for screen readers
+  - Icon is decorative (aria-hidden via svg snippet)
+{% endcomment %}
+
+{% if shop.customer_accounts_enabled and section.settings.show_account_icon %}
+  <a
+    href="{{- routes.account_url -}}"
+    class="inline-flex items-center justify-center size-7 cursor-pointer"
+    aria-label="Account login"
+  >
+    {% render 'svg', icon_name: 'account-icon' %}
+  </a>
+{% endif %}
+   

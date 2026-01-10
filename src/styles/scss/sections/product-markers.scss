@@ -1,0 +1,205 @@
+.product-markers {
+  .anim-char {
+    opacity: 0;
+    display: inline-block;
+    transform: translateY(12px);
+    transition: opacity 0.4s ease, transform 0.25s ease;
+  }
+  .anim-char.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .product-markers__heading strong {
+    position: relative;
+    display: inline-block;
+    z-index: 2;
+    font-weight: 700;
+  }
+  .product-markers__heading .word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .icon-marked {
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    transform: translateX(-50%);
+    width: 110%;
+    z-index: -2;
+    pointer-events: none;
+  }
+  .icon-marked path {
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    transition: stroke-dashoffset 0.9s ease;
+  }
+  .product-markers__heading.marker-visible .icon-marked path {
+    stroke-dashoffset: 0;
+    stroke: rgb(246, 152, 183);
+  }
+  &--row {
+    .product-markers__header {
+      width: 35%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-markers__content {
+      width: 65%;
+    }
+  }
+  &--column {
+    .product-markers__header {
+      padding: 0;
+      margin-bottom: 40px;
+      display: flex;
+      flex-direction: column;
+    }
+  }
+  .product-markers__product-info:has(.product-markers__item-number.active) {
+    z-index: 2;
+  }
+  &__heading {
+    color: var(--primary-light-heading-color);
+  }
+
+  &__sub_heading,
+  &__description {
+    color: var(--primary-light-text-color);
+  }
+
+  &__button {
+    margin-top: auto;
+    &.primary-button {
+      background: var(--primary-light-button-background-color);
+      color: var(--primary-light-button-text-color);
+      border-color: var(--primary-light-button-border-color);
+    }
+
+    &.secondary-button {
+      background: var(--secondary-light-button-background-color);
+      color: var(--secondary-light-button-text-color);
+      border-color: var(--secondary-light-button-border-color);
+    }
+  }
+
+  &__product-vendor {
+    color: var(--secondary-light-text-color);
+  }
+
+  &__product-title {
+    color: var(--secondary-light-heading-color);
+  }
+
+  &__product-price {
+    .sale-price {
+      color: var(--light-sale-price-color);
+    }
+
+    .price-compare {
+      color: var(--light-price-color);
+    }
+  }
+
+  &__image {
+    &.image-cover img {
+      object-fit: cover;
+    }
+
+    &.image-contain img {
+      object-fit: contain;
+    }
+
+    .placeholder-svg {
+      fill: #171717b3;
+      height: 100%;
+      width: 100%;
+      display: block;
+      background-color: #e7e7e7;
+    }
+
+    .product-markers__item-number svg {
+      background-color: #e7e7e763;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  }
+
+  &__product-img {
+    &.image-cover img {
+      object-fit: cover;
+    }
+
+    &.image-contain img {
+      object-fit: contain;
+    }
+
+    &:hover img {
+      transform: scale(1.05);
+    }
+  }
+
+  &__item-inner {
+    background: var(--secondary-light-background-color);
+    transition: all 0.2s ease-in-out;
+    opacity: 0;
+    visibility: hidden;
+    min-width: 296px;
+
+    &.active {
+      @media screen and (max-width: 1024px) {
+        display: flex;
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  }
+
+  &__item-number {
+    &:hover,
+    &.active {
+      transform: scale(1.2);
+    }
+
+    &.active ~ .product-markers__item-inner,
+    &:hover ~ .product-markers__item-inner {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+}
+
+.dark-theme {
+  .product-markers__image {
+    .product-markers__item-number svg {
+      background-color: currentColor;
+    }
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .product-markers {
+    &--row {
+      .product-markers__header {
+        width: 100%;
+        padding: 0 0 20px;
+      }
+
+      .product-markers__content {
+        width: 100%;
+      }
+    }
+
+    &--column {
+      .product-markers__header {
+        margin-bottom: 24px;
+      }
+    }
+
+    &__item-inner {
+      max-width: 100%;
+      display: none;
+    }
+  }
+}

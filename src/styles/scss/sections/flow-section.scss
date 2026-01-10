@@ -1,0 +1,29 @@
+.flow-section {
+  .flow-description {
+    transition: all ease-in-out 0.5s;
+    width: 100%;
+    height: 0;
+  }
+  .flow-card {
+    interpolate-size: allow-keywords;
+  }
+  .flow-card.active .flow-description {
+    height: auto;
+  }
+  .flow-card .flow-title-bullet {
+    visibility: hidden;
+    opacity: 0;
+  }
+  .flow-card.active .flow-title-bullet {
+    visibility: visible;
+    opacity: 1;
+  }
+  .flow-card.active .flow-subtitle {
+    opacity: 100%;
+  }
+  .flow-card.active .flow-heading-image img {
+    filter: grayscale(0%);
+  }
+
+}
+

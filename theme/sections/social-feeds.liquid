@@ -1,0 +1,1381 @@
+{% comment %}
+  ============================================================================
+  SOCIAL FEEDS SECTION
+  ============================================================================
+
+  A responsive social media feed gallery that displays posts from various
+  social platforms with product tagging capabilities.
+
+  Key Features:
+  - Desktop: Customizable grid (1-6 columns) or carousel mode
+  - Mobile: Grid layout or swipeable carousel
+  - Product tagging: Tag up to 4 products per post
+  - Social account integration: Instagram, Pinterest, Facebook, X, TikTok
+  - Video support: Autoplay or manual playback
+  - Modal popup: Full-screen post viewing with product details
+  - Customizable aspect ratios: Square, story, portrait, natural, original
+  - Fully accessible with ARIA labels and semantic HTML
+
+  Dependencies:
+  - Styles: social-feeds.css
+  - Library: Splide (loaded globally via splide.min.js)
+  - Snippet: social-feeds-popup.liquid
+
+  Related Files:
+  - src/styles/scss/sections/social-feeds.scss - SCSS source
+  - theme/snippets/social-feeds-popup.liquid - Modal popup component
+
+  Accessibility:
+  - Semantic HTML (section, article)
+  - ARIA labels with unique IDs for section and carousel
+  - Carousel ARIA patterns (role="region", slide position info)
+  - Screen reader-only heading when visual heading is blank
+  - External link security (rel="noopener noreferrer")
+  - Image lazy loading with descriptive alt text
+  - Keyboard accessible interactive elements
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  INLINE STYLES
+  ============================================================================
+{% endcomment %}
+
+<style>
+   .social-feeds-{{ section.id }} {
+       --section-top-padding: {{ section.settings.top_padding }}px;
+       --section-bottom-padding: {{ section.settings.bottom_padding }}px;
+       --section-top-padding-mobile: {{ section.settings.top_padding_mobile }}px;
+       --section-bottom-padding-mobile: {{ section.settings.bottom_padding_mobile }}px;
+       --block-show-column: {{ section.settings.number_columns }};
+       {% if section.settings.number_columns_mobile == 'columns_1' %}
+         --block-show-column-mobile: 1;
+       {% elsif section.settings.number_columns_mobile == 'columns_2' %}
+         --block-show-column-mobile: 2;
+       {% endif %}
+       --block-spacing: {{ section.settings.block_spacing }}px;
+       --block-spacing-mobile: {{ section.settings.block_spacing_mobile }}px;
+
+       /* Light Primary */
+       {% if section.settings.primary_light_background_color contains '#' %}
+         --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+       {% endif %}
+       {% if section.settings.primary_light_heading_color contains '#' %}
+         --primary-light-heading-color: {{ section.settings.primary_light_heading_color }};
+       {% endif %}
+       {% if section.settings.primary_light_text_color contains '#' %}
+         --primary-light-text-color: {{ section.settings.primary_light_text_color }};
+       {% endif %}
+       {% if section.settings.primary_light_button_background_color contains '#' %}
+         --primary-light-button-background-color: {{ section.settings.primary_light_button_background_color }};
+       {% endif %}
+       {% if section.settings.primary_light_button_text_color contains '#' %}
+         --primary-light-button-text-color: {{ section.settings.primary_light_button_text_color }};
+       {% endif %}
+       {% if section.settings.primary_light_button_border_color contains '#' %}
+         --primary-light-button-border-color: {{ section.settings.primary_light_button_border_color }};
+       {% endif %}
+       {% if section.settings.primary_light_heading_highlight_color contains '#' %}
+         --primary-light-heading-highlight-color: {{ section.settings.primary_light_heading_highlight_color }};
+       {% endif %}
+
+       /* Dark Primary */
+       {% if section.settings.primary_dark_background_color contains '#' %}
+         --primary-dark-background-color: {{ section.settings.primary_dark_background_color }};
+       {% endif %}
+       {% if section.settings.primary_dark_heading_color contains '#' %}
+         --primary-dark-heading-color: {{ section.settings.primary_dark_heading_color }};
+       {% endif %}
+       {% if section.settings.primary_dark_text_color contains '#' %}
+         --primary-dark-text-color: {{ section.settings.primary_dark_text_color }};
+       {% endif %}
+       {% if section.settings.primary_dark_button_background_color contains '#' %}
+         --primary-dark-button-background-color: {{ section.settings.primary_dark_button_background_color }};
+       {% endif %}
+       {% if section.settings.primary_dark_button_text_color contains '#' %}
+         --primary-dark-button-text-color: {{ section.settings.primary_dark_button_text_color }};
+       {% endif %}
+       {% if section.settings.primary_dark_button_border_color contains '#' %}
+         --primary-dark-button-border-color: {{ section.settings.primary_dark_button_border_color }};
+       {% endif %}
+       {% if section.settings.primary_dark_heading_highlight_color contains '#' %}
+         --primary-dark-heading-highlight-color: {{ section.settings.primary_dark_heading_highlight_color }};
+       {% endif %}
+
+       /* Light Secondary */
+       {% if section.settings.secondary_light_background_color contains '#' %}
+         --secondary-light-background-color: {{ section.settings.secondary_light_background_color }};
+       {% endif %}
+       {% if section.settings.secondary_light_heading_color contains '#' %}
+         --secondary-light-heading-color: {{ section.settings.secondary_light_heading_color }};
+       {% endif %}
+       {% if section.settings.secondary_light_text_color contains '#' %}
+         --secondary-light-text-color: {{ section.settings.secondary_light_text_color }};
+         --secondary-light-text-bg-color: {{ section.settings.secondary_light_text_color | color_modify: 'alpha', 0.6 }};
+       {% endif %}
+       {% if section.settings.secondary_light_button_background_color contains '#' %}
+         --secondary-light-button-background-color: {{ section.settings.secondary_light_button_background_color }};
+       {% endif %}
+       {% if section.settings.secondary_light_button_text_color contains '#' %}
+         --secondary-light-button-text-color: {{ section.settings.secondary_light_button_text_color }};
+       {% endif %}
+       {% if section.settings.secondary_light_button_border_color contains '#' %}
+         --secondary-light-button-border-color: {{ section.settings.secondary_light_button_border_color }};
+       {% endif %}
+
+       /* Dark Secondary */
+       {% if section.settings.secondary_dark_background_color contains '#' %}
+         --secondary-dark-background-color: {{ section.settings.secondary_dark_background_color }};
+       {% endif %}
+       {% if section.settings.secondary_dark_heading_color contains '#' %}
+         --secondary-dark-heading-color: {{ section.settings.secondary_dark_heading_color }};
+       {% endif %}
+       {% if section.settings.secondary_dark_text_color contains '#' %}
+         --secondary-dark-text-color: {{ section.settings.secondary_dark_text_color }};
+         --secondary-dark-text-bg-color: {{ section.settings.secondary_dark_text_color | color_modify: 'alpha', 0.6 }};
+       {% endif %}
+       {% if section.settings.secondary_dark_button_background_color contains '#' %}
+         --secondary-dark-button-background-color: {{ section.settings.secondary_dark_button_background_color }};
+       {% endif %}
+       {% if section.settings.secondary_dark_button_text_color contains '#' %}
+         --secondary-dark-button-text-color: {{ section.settings.secondary_dark_button_text_color }};
+       {% endif %}
+       {% if section.settings.secondary_dark_button_border_color contains '#' %}
+         --secondary-dark-button-border-color: {{ section.settings.secondary_dark_button_border_color }};
+       {% endif %}
+
+   }
+   body.dark-theme .social-feeds-{{ section.id }} {
+     /* Primary */
+     --primary-light-background-color: var(--primary-dark-background-color);
+     --primary-light-heading-color: var(--primary-dark-heading-color);
+     --primary-light-text-color: var(--primary-dark-text-color);
+     --primary-light-button-background-color: var(--primary-dark-button-background-color);
+     --primary-light-button-text-color: var(--primary-dark-button-text-color);
+     --primary-light-button-border-color: var(--primary-dark-button-border-color);
+     --primary-light-heading-highlight-color: var(--primary-dark-heading-highlight-color);
+
+     /* Secondary */
+     --secondary-light-background-color: var(--secondary-dark-background-color);
+     --secondary-light-heading-color: var(--secondary-dark-heading-color);
+     --secondary-light-text-bg-color: var(--secondary-dark-text-bg-color);
+     --secondary-light-text-color: var(--secondary-dark-text-color);
+     --secondary-light-button-background-color: var(--secondary-dark-button-background-color);
+     --secondary-light-button-text-color: var(--secondary-dark-button-text-color);
+     --secondary-light-button-border-color: var(--secondary-dark-button-border-color);
+   }
+   .social-feeds-{{ section.id }} {
+     padding-top: var(--section-top-padding-mobile);
+     padding-bottom: var(--section-bottom-padding-mobile);
+     background-color: var(--primary-light-background-color);
+   }
+
+     @media screen and (min-width: 768px) {
+       .social-feeds-{{ section.id }} {
+           padding-top: var(--section-top-padding);
+           padding-bottom: var(--section-bottom-padding);
+       }
+       .social-feeds__grid {
+         grid-template-columns: repeat(var(--block-show-column), 1fr);
+         gap: var(--block-spacing);
+       }
+       .social-feeds__popup .splide__arrow--prev svg,
+       .social-feeds__popup .splide__arrow--next svg{
+         fill: var(--secondary-light-button-background-color);
+       }
+   }
+  .social-feeds__heading {
+     font-size: clamp(
+       {{ section.settings.heading_size_mob | divided_by: 16 }}rem,
+       calc(1vw + 1rem),
+       {{ section.settings.heading_size | divided_by: 16 }}rem
+     );
+   }
+</style>
+
+{{ 'social-feeds.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION & SETTINGS
+  ============================================================================
+{% endcomment %}
+
+{% liquid
+  assign heading_tag = section.settings.heading_tag
+  assign heading_align = section.settings.heading_alignment
+  assign marker = section.settings.marker
+  assign button_style = section.settings.button_style
+  assign open_new_tab = section.settings.open_link_new_window
+  assign enable_desktop_carousel = section.settings.enable_carousel
+  assign enable_swiper_mobile = section.settings.enable_swipe
+  assign section_full_width = section.settings.full_width
+  assign enable_swipe_arrow = section.settings.enable_swipe_arrow
+  assign slide_duration = section.settings.slide_duration
+
+  # Calculate layout mode based on carousel settings
+  assign layout_mode = 'default'
+  assign layout_mode_mob = true
+  if enable_desktop_carousel and enable_swiper_mobile
+    assign layout_mode = 'both'
+    assign layout_mode_mob = false
+  elsif enable_desktop_carousel
+    assign layout_mode = 'desktop_only'
+  elsif enable_swiper_mobile
+    assign layout_mode = 'mobile_only'
+  endif
+
+  # Generate unique section ID for accessibility labels
+  assign section_heading_id = 'social-feeds-heading-' | append: section.id
+  assign carousel_id = 'social-feeds-carousel-' | append: section.id
+
+  # Calculate total number of posts for accessibility announcements
+  assign total_posts = section.blocks.size
+%}
+{% comment %} Calculate media aspect ratio class {% endcomment %}
+{% assign ratio_class = '' %}
+{% case section.settings.media_ratio %}
+  {% when 'standard_social_post' %}
+    {% assign ratio_class = 'aspect-[1/1]' %}
+  {% when 'social_story' %}
+    {% assign ratio_class = 'aspect-[9/16]' %}
+  {% when 'portrait_image' %}
+    {% assign ratio_class = 'aspect-[2/3]' %}
+  {% when 'natural_socila_post' %}
+    {% assign ratio_class = 'aspect-[3/4]' %}
+  {% when 'original_post_ratio' %}
+    {% assign ratio_class = 'aspect-auto' %}
+{% endcase %}
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+<section
+  class="social-feeds social-feeds-{{ section.id }}"
+  js-insta-popup-section
+  id="social-feeds-{{ section.id }}"
+  aria-labelledby="{{ section_heading_id }}"
+>
+  {% unless section_full_width %}
+    <div class="page-width">
+  {% endunless %}
+
+  <div class="social-feeds__wrapper overflow-hidden">
+    {% comment %}
+      ============================================================================
+      SECTION HEADER
+      ============================================================================
+    {% endcomment %}
+
+    <header
+      class="
+        social-feeds__header flex mb-8
+        {% if heading_align == 'left' %} flex flex-col md:flex-row md:justify-between items-center{% elsif heading_align == 'center'%}justify-center items-center flex-col text-center{% elsif heading_align == 'right'%} flex flex-col md:flex-row md:justify-between items-center {% endif %}
+      "
+    >
+      <div class="social-feeds__header-content max-w-lg{% if heading_align == 'right' %} md:order-1 text-right w-full{% elsif heading_align == 'left'%} w-full{% endif %}">
+        {% comment %} Subheading {% endcomment %}
+        {% if section.settings.subheading != blank %}
+          <p class="social-feeds__subheading text-base font-normal leading-tight">
+            {{ section.settings.subheading }}
+          </p>
+        {% endif %}
+
+        {% comment %} Main heading with optional highlight text {% endcomment %}
+        {% if section.settings.heading != blank %}
+          {% assign h = section.settings.heading %}
+
+          {% if h contains '[' and h contains ']' %}
+            {% comment %} Heading has highlighted text in brackets {% endcomment %}
+            {% assign before = h | split: '[' | first %}
+            {% assign inner = h | split: '[' | last | split: ']' | first %}
+            {% assign after = h | split: ']' | last %}
+
+            <{{ heading_tag }}
+              id="{{ section_heading_id }}"
+              class="social-feeds__heading font-semibold mt-2"
+            >
+              {{ before -}}
+              <span
+                class="social-feeds__left-text relative mb-2.5 inline-flex"
+                style="color: var(--primary-light-heading-highlight-color);"
+              >
+                {{- inner -}}
+                {% if marker == 'underline' %}
+                  <svg
+                    class="social-underline absolute !h-auto left-0 -bottom-2 w-full h-5 pointer-events-none"
+                    viewBox="0 0 300 40"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M5 20 C 80 0, 220 0, 295 20" />
+                  </svg>
+                {% endif %}
+              </span>
+              <span style="color:var(--primary-light-heading-color);">{{- after }}</span>
+            </{{ heading_tag }}>
+          {% else %}
+            {% comment %} Regular heading without highlights {% endcomment %}
+            <{{ heading_tag }}
+              id="{{ section_heading_id }}"
+              class="social-feeds__heading font-semibold mt-2"
+              style="color:var(--primary-light-heading-color);"
+            >
+              {{- h -}}
+            </{{ heading_tag }}>
+          {% endif %}
+        {% else %}
+          {% comment %} Screen reader-only heading when visual heading is blank {% endcomment %}
+          <{{ heading_tag }} id="{{ section_heading_id }}" class="sr-only"> Social Feed Gallery </{{ heading_tag }}>
+        {% endif %}
+
+        {% comment %} Description text {% endcomment %}
+        {% if section.settings.text != blank %}
+          <div class="social-feeds__text mt-2 text-base font-normal leading-tight">
+            {{ section.settings.text }}
+          </div>
+        {% endif %}
+      </div>
+
+      {% comment %} Header button/CTA {% endcomment %}
+      {% if section.settings.button_label != blank %}
+        <a
+          href="{{ section.settings.button_link }}"
+          {% if open_new_tab %}
+            target="_blank"
+            rel="noopener noreferrer"
+          {% endif %}
+          class="social-feeds__header-btn{% if heading_align == 'right' %} ml-auto md:ml-0{% elsif heading_align == 'left'%} mr-auto md:mr-0{% endif %} {{button_style }}{% if button_style == 'primary' %} rounded-full border py-2 md:py-3 px-6 {% else %} border-b-1{% endif %} flex items-center gap-2 mt-5 transition-all duration-300 ease-in-out"
+          {% if open_new_tab %}
+            aria-label="{{ section.settings.button_label }} (opens in new window)"
+          {% endif %}
+        >
+          {% if section.settings.button_label != blank %}
+            <span class="btn-label text-base font-normal leading-tight">{{ section.settings.button_label }}</span>
+          {% endif %}
+          {% if section.settings.integrated_social_media != blank %}
+            <span class="btn-icon max-w-5" aria-hidden="true">
+              {% render 'svg', icon_name: section.settings.integrated_social_media %}
+            </span>
+          {% endif %}
+        </a>
+      {% endif %}
+    </header>
+
+    {% comment %}
+      ============================================================================
+      CAROUSEL MODE (Desktop and/or Mobile)
+      ============================================================================
+    {% endcomment %}
+
+    {% if enable_desktop_carousel or enable_swiper_mobile -%}
+      <div
+        class="
+                                                                                                                                                                                                                                                                                                                                                                                            social-feeds__slider{%if enable_swipe_arrow == false %} hidden-arrow-mobile{% endif %} splide{% if layout_mode == 'desktop_only' %} md:block hidden{% elsif layout_mode == 'mobile_only' %} md:hidden block{% endif %}
+        "
+        js-insta-slider
+        id="splide-{{ section.id }}"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Social media posts carousel with {{ total_posts }} posts"
+      >
+        <div class="splide__track">
+          <ul class="splide__list" role="list">
+            {% for block in section.blocks %}
+              <li
+                class="splide__slide social-feeds__item relative rounded-xl cursor-pointer overflow-hidden {{ ratio_class }}"
+                data-slide-index="{{ forloop.index0 }}"
+                js-popup-btn
+                role="group"
+                aria-roledescription="slide"
+                aria-label="Post {{ forloop.index }} of {{ total_posts }}"
+              >
+                {% comment %} Post media (video or image) {% endcomment %}
+                {% if block.settings.social_post_video != blank and block.settings.enable_autoplay %}
+                  {{
+                    block.settings.social_post_video
+                    | video_tag:
+                      autoplay: true,
+                      loop: true,
+                      muted: true,
+                      playsinline: true,
+                      image_size: '500x500',
+                      class: 'w-full h-full block object-cover',
+                      alt: block.settings.social_post_content
+                    | strip_html
+                    | truncate: 100
+                  }}
+                {% elsif block.settings.social_post_image != blank %}
+                  {%
+                    render 'image',
+                    block: block,
+                    image: block.settings.social_post_image,
+                    class: 'w-full h-full object-cover',
+                    loading: 'lazy',
+                    alt: block.settings.social_post_content | strip_html | truncate: 100 | default: 'Social media post'
+                  %}
+                {% else %}
+                  {{ 'image' | placeholder_svg_tag: 'block object-cover w-full h-full' }}
+                {% endif %}
+
+                {% comment %} Social platform and video play icons {% endcomment %}
+                <div class="social-feeds__social-icon-wrap absolute top-2 right-2 w-full max-w-8 sm:max-w-10">
+                  {% if block.settings.social_account != blank %}
+                    <div
+                      class="social-feeds__social-icon p-1 sm:p-2 bg-white rounded-full h-8 sm:h-10"
+                      aria-hidden="true"
+                    >
+                      {% render 'svg', icon_name: block.settings.social_account %}
+                    </div>
+                  {% endif %}
+                  {% if block.settings.enable_autoplay == false and block.settings.social_post_video != blank %}
+                    <div
+                      class="social-feeds__social-icon mt-2 p-1 sm:p-2 bg-white rounded-full h-8 sm:h-10"
+                      aria-hidden="true"
+                    >
+                      {% render 'svg', icon_name: 'play-icon' %}
+                    </div>
+                  {% endif %}
+                </div>
+
+                {% comment %} Tagged products preview {% endcomment %}
+                {% if block.settings.show_products_on_images %}
+                  {% assign product_lists = block.settings.selected_products %}
+                  {% assign total_products = product_lists.size %}
+                  {% if product_lists != blank %}
+                    <div
+                      class="social-feeds__product-list absolute left-0 bottom-0 w-full flex items-center gap-2 p-2"
+                      aria-label="{{ total_products }} tagged products"
+                    >
+                      {% for product_list in product_lists limit: 2 %}
+                        <div class="social-feeds__image max-w-8 sm:max-w-10 rounded-lg overflow-hidden">
+                          {% render 'image',
+                            block: block,
+                            image: product_list.featured_image,
+                            class: 'w-full h-full object-cover',
+                            loading: 'lazy',
+                            alt: product_list.title
+                          %}
+                        </div>
+                      {% endfor %}
+                      {% if total_products > 2 %}
+                        <div
+                          class="social-feeds__more flex items-center justify-center max-w-10 h-10 text-white text-base font-medium"
+                          aria-label="{{ total_products | minus: 2 }} more products"
+                        >
+                          +{{ total_products | minus: 2 }}
+                        </div>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      {% comment %} Carousel progress indicator {% endcomment %}
+      <div class="timeline__progress mt-5 {{ layout_mode }}" role="progressbar" aria-label="Carousel progress">
+        <div class="relative h-0.5 bg-gray-700/15">
+          <div class="timeline-progress-base absolute left-0 right-0 top-1/2 h-0.5 -translate-y-1/2"></div>
+          <div class="absolute inset-0 pointer-events-none">
+            <div
+              class="timeline-progress-active absolute left-0 top-1/2 h-0.5 bg-white transition-all duration-200 ease-linear"
+            ></div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {% comment %}
+      ============================================================================
+      GRID MODE (Static Grid Layout)
+      ============================================================================
+    {% endcomment %}
+
+    {% if layout_mode_mob %}
+      <div
+        class="
+                                                                                                                                                                                                                                                                                                                                                                                            social-feeds__grid{% if layout_mode == 'desktop_only' %} md:hidden grid{% elsif layout_mode == 'mobile_only' %} md:grid hidden{% elsif layout_mode_mob == true %} grid{% endif %}
+        "
+        role="list"
+        aria-label="Social media posts grid with {{ total_posts }} posts"
+      >
+        {% for block in section.blocks %}
+          <article
+            class="social-feeds__item relative rounded-xl cursor-pointer overflow-hidden {{ ratio_class }}"
+            js-popup-btn
+            data-slide-index="{{ forloop.index0 }}"
+            role="listitem"
+          >
+            {% comment %} Post media (video or image) {% endcomment %}
+            {% if block.settings.social_post_video != blank and block.settings.enable_autoplay %}
+              {{
+                block.settings.social_post_video
+                | video_tag:
+                  autoplay: true,
+                  loop: true,
+                  muted: true,
+                  playsinline: true,
+                  image_size: '500x500',
+                  class: 'w-full h-full block object-cover',
+                  alt: block.settings.social_post_content
+                | strip_html
+                | truncate: 100
+              }}
+              {% comment %} {% render 'video', video: block.settings.social_post_video %} {% endcomment %}
+            {% elsif block.settings.social_post_image != blank %}
+              {%
+                render 'image',
+                block: block,
+                image: block.settings.social_post_image,
+                class: 'w-full h-full object-cover',
+                loading: 'lazy',
+                alt: block.settings.social_post_content | strip_html | truncate: 100 | default: 'Social media post'
+              %}
+            {% else %}
+              {{ 'image' | placeholder_svg_tag: 'block object-cover w-full h-full' }}
+            {% endif %}
+
+            {% comment %} Social platform and video play icons {% endcomment %}
+            <div class="social-feeds__social-icon-wrap absolute top-2 right-2 w-full max-w-8 sm:max-w-10">
+              {% if block.settings.social_account != blank %}
+                <div class="social-feeds__social-icon p-1 sm:p-2 bg-white rounded-full h-8 sm:h-10" aria-hidden="true">
+                  {% render 'svg', icon_name: block.settings.social_account %}
+                </div>
+              {% endif %}
+              {% if block.settings.enable_autoplay == false and block.settings.social_post_video != blank %}
+                <div
+                  class="social-feeds__social-icon mt-2 p-1 sm:p-2 bg-white rounded-full h-8 sm:h-10"
+                  aria-hidden="true"
+                >
+                  {% render 'svg', icon_name: 'play-icon' %}
+                </div>
+              {% endif %}
+            </div>
+
+            {% comment %} Tagged products preview {% endcomment %}
+            {% if block.settings.show_products_on_images %}
+              {% assign product_lists = block.settings.selected_products %}
+              {% assign total_products = product_lists.size %}
+              {% if product_lists != blank %}
+                <div
+                  class="social-feeds__product-list absolute left-0 bottom-0 w-full flex items-center gap-2 p-2"
+                  aria-label="{{ total_products }} tagged products"
+                >
+                  {% for product_list in product_lists limit: 2 %}
+                    <div class="social-feeds__image max-w-8 sm:max-w-10 rounded-lg overflow-hidden">
+                      {% render 'image',
+                        block: block,
+                        image: product_list.featured_image,
+                        class: 'w-full h-full object-cover',
+                        loading: 'lazy',
+                        alt: product_list.title
+                      %}
+                    </div>
+                  {% endfor %}
+                  {% if total_products > 2 %}
+                    <div
+                      class="social-feeds__more flex items-center justify-center max-w-10 h-10 text-white text-base font-medium"
+                      aria-label="{{ total_products | minus: 2 }} more products"
+                    >
+                      +{{ total_products | minus: 2 }}
+                    </div>
+                  {% endif %}
+                </div>
+              {% endif %}
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  {% unless section_full_width %}
+    </div>
+  {% endunless %}
+
+  {% comment %} Render modal popup component {% endcomment %}
+  {% render 'social-feeds-popup', section: section %}
+</section>
+
+{% comment %}
+  ============================================================================
+  POPUP INTERACTION SCRIPT
+  ============================================================================
+{% endcomment %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // loop through all sections
+    document.querySelectorAll('[js-insta-popup-section]').forEach(section => {
+      const popup = section.querySelector('[js-insta-popup]');
+      const overlay = popup.querySelector('[js-insta-layout]');
+      const closeBtn = popup.querySelector('[js-popup-close-btn]');
+
+      const popupSlider = new Splide(section.querySelector('[js-popup-slider]'), {
+        type: 'fade',
+        perPage: 1,
+        gap: 10,
+        autoplay: false,
+        pauseOnHover: false,
+        pauseOnFocus: false,
+        arrows: true,
+        pagination: false,
+      }).mount();
+
+      section.querySelectorAll('[js-popup-btn]').forEach(item => {
+        item.addEventListener('click', () => {
+          const index = Number(item.dataset.slideIndex);
+
+          popup.classList.remove('hidden');
+          popup.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+
+          popupSlider.go(index);
+
+          // Focus close button for accessibility
+          setTimeout(() => {
+            closeBtn.focus();
+          }, 100);
+        });
+      });
+
+      function closePopup() {
+        popup.classList.add('hidden');
+        popup.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      closeBtn.addEventListener('click', closePopup);
+      overlay.addEventListener('click', closePopup);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !popup.classList.contains('hidden')) {
+          closePopup();
+        }
+      });
+    });
+  });
+</script>
+{% comment %}
+  ============================================================================
+  CAROUSEL INITIALIZATION SCRIPT
+  ============================================================================
+{% endcomment %}
+
+<script>
+  (function () {
+    function initTimelineSection_{{ section.id | replace: '-', '_' }}() {
+      var sectionEl = document.getElementById('social-feeds-{{ section.id }}');
+      if (!sectionEl) return;
+
+      var el = sectionEl.querySelector('#splide-{{ section.id }}');
+      if (!el || typeof Splide === 'undefined') return;
+
+      // Destroy old instance if exists
+      if (el.__splideInstance) {
+        el.__splideInstance.destroy(true);
+        el.__splideInstance = null;
+      }
+
+      // Desktop perPage
+      var perPageDesktop = {{ section.settings.number_columns }};
+
+      // Mobile perPage from select
+      var perPageMobile = 1;
+      var mobileSetting = '{{ section.settings.number_columns_mobile }}';
+      if (mobileSetting === 'columns_1') perPageMobile = 1;
+      else if (mobileSetting === 'columns_2') perPageMobile = 2;
+
+      var gap = {{ section.settings.block_spacing }};
+      var duration = {{ slide_duration | times: 1000 }};
+
+      var splide = new Splide(el, {
+        type: 'slide',
+        perPage: perPageDesktop,
+        gap: gap,
+        autoplay: true,
+        interval: duration,
+        pauseOnHover: false,
+        pauseOnFocus: false,
+        arrows: true,
+        pagination: false,
+        breakpoints: {
+          768: { perPage: perPageMobile },
+          1024: { perPage: perPageDesktop },
+        },
+      });
+
+      el.__splideInstance = splide;
+
+      // Timeline progress bar
+      var activeBar = sectionEl.querySelector('.timeline-progress-active');
+      var slides = el.querySelectorAll('.splide__slide');
+      var totalSlides = slides.length || 1;
+
+      // Determine current perPage based on window width
+      function getCurrentPerPage() {
+        return window.innerWidth < 768 ? perPageMobile : perPageDesktop;
+      }
+
+      // Update progress bar
+      function updateProgress(index) {
+        if (!activeBar) return;
+
+        var perPage = getCurrentPerPage();
+        var widthPercent = (perPage / totalSlides) * 100;
+        var leftPercent = (index * 100) / totalSlides;
+
+        if (leftPercent + widthPercent > 100) {
+          leftPercent = 100 - widthPercent;
+        }
+
+        activeBar.style.left = leftPercent + '%';
+        activeBar.style.width = widthPercent + '%';
+      }
+
+      // Splide events
+      splide.on('mounted', function () {
+        updateProgress(splide.index);
+      });
+
+      splide.on('move', function (newIndex) {
+        updateProgress(newIndex);
+      });
+
+      // Update progress on window resize
+      window.addEventListener('resize', function () {
+        updateProgress(splide.index);
+      });
+
+      splide.mount();
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function () {
+      requestAnimationFrame(function () {
+        initTimelineSection_{{ section.id | replace: '-', '_' }}();
+      });
+    });
+
+    // Shopify Customizer live preview
+    document.addEventListener('shopify:section:load', function (event) {
+      if (event.detail && event.detail.sectionId === '{{ section.id }}') {
+        initTimelineSection_{{ section.id | replace: '-', '_' }}();
+      }
+    });
+
+    document.addEventListener('shopify:section:select', function (event) {
+      if (event.detail && event.detail.sectionId === '{{ section.id }}') {
+        initTimelineSection_{{ section.id | replace: '-', '_' }}();
+      }
+    });
+  })();
+</script>
+
+{% comment %}
+  ============================================================================
+  SCHEMA
+  ============================================================================
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Social feeds",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Heading",
+      "id": "heading"
+    },
+    {
+      "type": "select",
+      "label": "Marker",
+      "id": "marker",
+      "options": [
+        {
+          "value": "font_highlight",
+          "label": "Font highlight"
+        },
+        {
+          "value": "underline",
+          "label": "Underline"
+        }
+      ],
+      "default": "font_highlight"
+    },
+    {
+      "type": "range",
+      "label": "Heading size",
+      "id": "heading_size",
+      "min": 20,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "label": "Heading size mobile",
+      "id": "heading_size_mob",
+      "min": 16,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "select",
+      "label": "Heading tag",
+      "id": "heading_tag",
+      "options": [
+        {
+          "label": "H1",
+          "value": "h1"
+        },
+        {
+          "label": "H2",
+          "value": "h2"
+        },
+        {
+          "label": "H3",
+          "value": "h3"
+        },
+        {
+          "label": "H4",
+          "value": "h4"
+        },
+        {
+          "label": "H5",
+          "value": "h5"
+        },
+        {
+          "label": "H6",
+          "value": "h6"
+        },
+        {
+          "label": "p",
+          "value": "p"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "label": "Heading alignment",
+      "id": "heading_alignment",
+      "options": [
+        {
+          "label": "Left",
+          "value": "left"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Right",
+          "value": "right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "text",
+      "label": "Subheading",
+      "id": "subheading"
+    },
+    {
+      "type": "richtext",
+      "label": "Text",
+      "id": "text"
+    },
+    {
+      "type": "text",
+      "label": "Button label",
+      "id": "button_label"
+    },
+    {
+      "type": "url",
+      "label": "Button link",
+      "id": "button_link"
+    },
+    {
+      "type": "checkbox",
+      "label": "Open this link in a new window",
+      "id": "open_link_new_window",
+      "default": false
+    },
+    {
+      "type": "select",
+      "label": "Button style",
+      "id": "button_style",
+      "options": [
+        {
+          "label": "Primary",
+          "value": "primary"
+        },
+        {
+          "label": "Text link",
+          "value": "text_link"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "select",
+      "label": "Integrated social media",
+      "id": "integrated_social_media",
+      "options": [
+        {
+          "label": "None",
+          "value": "none"
+        },
+        {
+          "label": "Instagram",
+          "value": "instagram"
+        },
+        {
+          "label": "Pinterest",
+          "value": "pinterest"
+        },
+        {
+          "label": "Facebook",
+          "value": "facebook"
+        },
+        {
+          "label": "X",
+          "value": "twitter"
+        },
+        {
+          "label": "Tiktok",
+          "value": "tiktok"
+        }
+      ],
+      "default": "instagram"
+    },
+    {
+      "type": "select",
+      "label": "Media ratio",
+      "id": "media_ratio",
+      "options": [
+        {
+          "label": "Standard social post (Square 1:1)",
+          "value": "standard_social_post"
+        },
+        {
+          "label": "Social story (Wide 9:16)",
+          "value": "social_story"
+        },
+        {
+          "label": "Portrait image (Portrait 2:3)",
+          "value": "portrait_image"
+        },
+        {
+          "label": "Natural social post image (Standard 3:4)",
+          "value": "natural_social_post"
+        },
+        {
+          "label": "Original post ratio",
+          "value": "original_post_ratio"
+        }
+      ],
+      "default": "standard_social_post"
+    },
+    {
+      "type": "header",
+      "content": "Light Colors"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading highlight",
+      "id": "primary_light_heading_highlight_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_light_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "primary_light_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "primary_light_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "primary_light_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_light_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "secondary_light_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "secondary_light_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "secondary_light_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Dark Colors"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading highlight",
+      "id": "primary_dark_heading_highlight_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_dark_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "primary_dark_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "primary_dark_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "primary_dark_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_dark_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "secondary_dark_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "secondary_dark_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "secondary_dark_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Carosuel"
+    },
+    {
+      "type": "checkbox",
+      "label": "Enable carousel on desktop",
+      "id": "enable_carousel",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "label": "Enable swipe on mobile",
+      "id": "enable_swipe",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "label": "Enable next/previous arrow on mobile",
+      "id": "enable_swipe_arrow",
+      "default": false
+    },
+    {
+      "type": "range",
+      "label": "Change slides every",
+      "id": "slide_duration",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Desktop layout"
+    },
+    {
+      "type": "range",
+      "label": "Number of columns",
+      "id": "number_columns",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "label": "Make section full width",
+      "id": "full_width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "label": "Block spacing",
+      "id": "block_spacing",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "label": "Top padding",
+      "id": "top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Bottom padding",
+      "id": "bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile layout"
+    },
+    {
+      "type": "select",
+      "label": "Number of columns",
+      "id": "number_columns_mobile",
+      "options": [
+        {
+          "label": "1 Columns",
+          "value": "columns_1"
+        },
+        {
+          "label": "2 Columns",
+          "value": "columns_2"
+        }
+      ],
+      "default": "columns_1"
+    },
+    {
+      "type": "range",
+      "label": "Block spacing",
+      "id": "block_spacing_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "label": "Top padding",
+      "id": "top_padding_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Bottom padding",
+      "id": "bottom_padding_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "social_post",
+      "name": "Social post",
+      "settings": [
+        {
+          "type": "image_picker",
+          "label": "Social post image",
+          "id": "social_post_image"
+        },
+        {
+          "type": "video",
+          "label": "Social post video",
+          "id": "social_post_video"
+        },
+        {
+          "type": "checkbox",
+          "label": "Enable video autoplay",
+          "id": "enable_autoplay",
+          "default": false,
+          "info": "Enable to autoplay video when scrolling to section"
+        },
+        {
+          "type": "richtext",
+          "label": "Social post content",
+          "id": "social_post_content",
+          "default": "<p>Show your customers' feedback</p>"
+        },
+        {
+          "type": "text",
+          "label": "Social post label",
+          "id": "social_post_label"
+        },
+        {
+          "type": "url",
+          "label": "Social post link",
+          "id": "social_post_link"
+        },
+        {
+          "type": "checkbox",
+          "label": "Open this link in a new window",
+          "id": "open_in_new_window",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Social account"
+        },
+        {
+          "type": "select",
+          "label": "Integrated social media",
+          "id": "social_account",
+          "options": [
+            { "value": "adapt_section_settings", "label": "Adapt to section settings" },
+            { "value": "none", "label": "None" },
+            { "value": "instagram", "label": "Instagram" },
+            { "value": "pinterest", "label": "Pinterest" },
+            { "value": "facebook", "label": "Facebook" },
+            { "value": "twitter", "label": "Twitter (X)" },
+            { "value": "tiktok", "label": "TikTok" }
+          ],
+          "default": "instagram"
+        },
+        {
+          "type": "text",
+          "label": "Account username",
+          "id": "account_username",
+          "default": "Rich"
+        },
+        {
+          "type": "image_picker",
+          "label": "Account avatar",
+          "id": "account_avatar"
+        },
+        {
+          "type": "header",
+          "content": "Products"
+        },
+        {
+          "type": "product_list",
+          "label": "Select products",
+          "id": "selected_products",
+          "limit": 4
+        },
+        {
+          "type": "checkbox",
+          "label": "Show products on images",
+          "id": "show_products_on_images",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social feeds",
+      "blocks": [
+        { "type": "social_post", "settings": { "social_post_content": "<p>Block 1</p>" } },
+        { "type": "social_post", "settings": { "social_post_content": "<p>Block 2</p>" } },
+        { "type": "social_post", "settings": { "social_post_content": "<p>Block 3</p>" } },
+        { "type": "social_post", "settings": { "social_post_content": "<p>Block 4</p>" } },
+        { "type": "social_post", "settings": { "social_post_content": "<p>Block 5</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,668 @@
+{% comment %}
+  ============================================================================
+  LARGE IMAGE WITH TEXT BOX SECTION
+  ============================================================================
+
+  A hero section featuring a full-width background image with a positioned
+  text overlay box. Supports customizable text positioning, styling, and
+  optional parallax animation effects.
+
+  Key Features:
+  - Full-width background image with customizable height
+  - Positioned text overlay (top-left, top-right, bottom-left, bottom-right, center)
+  - Optional parallax scroll animation for text box
+  - Optional frame border around text box
+  - Customizable colors and text alignment
+  - Responsive with mobile-specific height settings
+  - Accessible with semantic HTML and ARIA labels
+
+  Dependencies:
+  - Styles: large-image-with-text-box.css
+  - Snippet: image.liquid (for optimized image rendering)
+
+  Related Files:
+  - src/styles/scss/sections/large-image-with-text-box.scss
+
+  Accessibility Features:
+  - Semantic HTML structure (section, header, nav)
+  - ARIA labels for screen readers
+  - Proper heading hierarchy
+  - Descriptive alt text for images
+  - Keyboard-accessible buttons/links
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  INLINE STYLES - CSS CUSTOM PROPERTIES
+  ============================================================================
+{% endcomment %}
+
+<style>
+  .large-image-with-text-box {
+    --large-image-with-text-box-section-height: {{ section.settings.section_height }}px;
+        /* Light Mode Primary */
+    {%- if section.settings.primary_light_background_color contains "#" -%}
+      --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_text_color contains "#" -%}
+      --primary-light-text-color: {{ section.settings.primary_light_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_button_background_color contains "#" -%}
+      --primary-light-button-background-color: {{ section.settings.primary_light_button_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_button_text_color contains "#" -%}
+      --primary-light-button-text-color: {{ section.settings.primary_light_button_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_button_border_color contains "#" -%}
+       --primary-light-button-border-color: {{ section.settings.primary_light_button_border_color }};
+    {%- endif -%}
+     /* Dark Mode Primary */
+    {%- if section.settings.primary_dark_background_color contains "#" -%}
+      --primary-dark-background-color: {{ section.settings.primary_dark_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_text_color contains "#" -%}
+      --primary-dark-text-color: {{ section.settings.primary_dark_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_button_background_color contains "#" -%}
+      --primary-dark-button-background-color: {{ section.settings.primary_dark_button_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_button_text_color contains "#" -%}
+      --primary-dark-button-text-color: {{ section.settings.primary_dark_button_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_button_border_color contains "#" -%}
+      --primary-dark-button-border-color: {{ section.settings.primary_dark_button_border_color }};
+    {%- endif -%}
+    /* Light Mode - Secondary Colors */
+    {%- if section.settings.secondary_light_background_color contains "#" -%}
+    --secondary-light-background-color: {{ section.settings.secondary_light_background_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_light_text_color contains "#" -%}
+      --secondary-light-text-color: {{ section.settings.secondary_light_text_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_light_heading_color contains "#" -%}
+      --secondary-light-heading-color: {{ section.settings.secondary_light_heading_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_light_button_background_color contains "#" -%}
+      --secondary-light-button-background-color: {{ section.settings.secondary_light_button_background_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_light_button_text_color contains "#" -%}
+      --secondary-light-button-text-color: {{ section.settings.secondary_light_button_text_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_light_button_border_color contains "#" -%}
+    --secondary-light-button-border-color: {{ section.settings.secondary_light_button_border_color }};
+    {%- endif -%}
+    /* Dark Mode - Secondary Colors */
+    {%- if section.settings.secondary_dark_background_color contains "#" -%}
+    --secondary-dark-background-color: {{ section.settings.secondary_dark_background_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_dark_text_color contains "#" -%}
+    --secondary-dark-text-color: {{ section.settings.secondary_dark_text_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_dark_heading_color contains "#" -%}
+      --secondary-dark-heading-color: {{ section.settings.secondary_dark_heading_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_dark_button_background_color contains "#" -%}
+      --secondary-dark-button-background-color: {{ section.settings.secondary_dark_button_background_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_dark_button_text_color contains "#" -%}
+      --secondary-dark-button-text-color: {{ section.settings.secondary_dark_button_text_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_dark_button_border_color contains "#" -%}
+    --secondary-dark-button-border-color: {{ section.settings.secondary_dark_button_border_color }};
+    {%- endif -%}
+  }
+  .large-image-with-text-box__texts-wrapper {
+    --large-image-with-text-box-section-texts-width: {{ section.settings.texts_width }}px;
+  }
+  @media screen and (max-width:767px) {
+    .large-image-with-text-box {
+    --large-image-with-text-box-section-mobile-height: {{ section.settings.section_mob_height }}px;
+    }
+  }
+</style>
+
+{{ 'large-image-with-text-box.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION & SETTINGS
+  ============================================================================
+{% endcomment %}
+
+{%- liquid
+  # Text Position Configuration
+  assign text_position = section.settings.text_position
+  assign text_alignments = section.settings.text_alignments
+  assign add_frame = section.settings.frame_box
+  assign enable_parallex = section.settings.enable_parallex
+
+  # Determine layout classes based on text position
+  case text_position
+    when 'top-left'
+      assign position_classes = 'md:justify-start md:items-start md:pt-12 items-end'
+    when 'top-right'
+      assign position_classes = 'md:justify-end md:items-start md:pt-12 items-end'
+    when 'bottom-left'
+      assign position_classes = 'md:justify-start md:items-end md:pb-12 items-end'
+    when 'bottom-right'
+      assign position_classes = 'md:justify-end md:items-end md:pb-12 items-end'
+    when 'center'
+      assign position_classes = 'md:justify-center md:items-center items-end'
+  endcase
+
+  # Determine alignment classes based on text alignment setting
+  case text_alignments
+    when 'left'
+      assign alignment_classes = 'text-left'
+    when 'center'
+      assign alignment_classes = 'text-center'
+    when 'right'
+      assign alignment_classes = 'text-right'
+  endcase
+
+  # Build ARIA label for section
+  if section.settings.main_title != blank
+    assign section_label = section.settings.main_title
+  elsif section.settings.sub_title != blank
+    assign section_label = section.settings.sub_title
+  else
+    assign section_label = 'Large image with text box'
+  endif
+-%}
+{% comment %} Texts Sizes {% endcomment %}
+{% case section.settings.sub_title_size %}
+  {% when 'large' %}
+    {%- assign sub_title_desktop = 'md:text-2xl' -%}
+  {% when 'medium' %}
+    {%- assign sub_title_desktop = 'md:text-xl' -%}
+  {% when 'small' %}
+    {%- assign sub_title_desktop = 'md:text-base' -%}
+{% endcase %}
+{% case section.settings.sub_title_size_mobile %}
+  {% when 'large' %}
+    {%- assign sub_title_mobile = 'text-lg' -%}
+  {% when 'medium' %}
+    {%- assign sub_title_mobile = 'text-base' -%}
+  {% when 'small' %}
+    {%- assign sub_title_mobile = 'text-sm' -%}
+{% endcase %}
+{% case section.settings.title_size %}
+  {% when 'large' %}
+    {%- assign title_desktop = 'md:text-5xl' -%}
+  {% when 'medium' %}
+    {%- assign title_desktop = 'md:text-4xl' -%}
+  {% when 'small' %}
+    {%- assign title_desktop = 'md:text-2xl' -%}
+{% endcase %}
+{% case section.settings.title_size_mobile %}
+  {% when 'large' %}
+    {%- assign title_mobile = 'text-2xl' -%}
+  {% when 'medium' %}
+    {%- assign title_mobile = 'text-xl' -%}
+  {% when 'small' %}
+    {%- assign title_mobile = 'text-base' -%}
+{% endcase %}
+{% comment %} Choose Button {% endcomment %}
+{%- case section.settings.choose_button -%}
+  {%- when 'primary_button' -%}
+    {%- assign button_class = 'primary' -%}
+  {%- when 'secondary_button' -%}
+    {%- assign button_class = 'secondary' -%}
+{%- endcase -%}
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+<section
+  class="large-image-with-text-box relative md:pb-0 pb-20 bg-black md:bg-transparent"
+  aria-label="{{ section_label }}"
+>
+  {% comment %} Background Image {% endcomment %}
+  {%- if section.settings.image != blank -%}
+    <div class="large-image-with-text-box__main-image h-full" aria-hidden="true">
+      {% render 'image', image: section.settings.image, default_loading: 'lazy', class: 'w-full h-full object-cover' %}
+    </div>
+  {%- else -%}
+    <div class="large-image-with-text-box__main-image h-full w-full block" aria-hidden="true">
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'size-full object-cover' }}
+    </div>
+  {%- endif -%}
+
+  {% comment %} Text Overlay Container {% endcomment %}
+  <div class="large-image-with-text-box__wrapper w-full max-w-full absolute md:top-0 left-0 bottom-0 h-full">
+    <div class="page-width w-full h-full">
+      <div class="large-image-with-text-box__main-wrapper flex w-full h-full {{ position_classes }} {{ alignment_classes }}">
+        {% comment %} Text Content Box with Optional Parallax {% endcomment %}
+        <div class="large-image-with-text-box__texts-main--wrapper {% if enable_parallex %}enable-parallex-transition will-change-transform{% endif %} {% if add_frame %}p-2{% endif %}">
+          <div class="large-image-with-text-box__texts-wrapper w-full text-2xl p-5 md:p-8 {% if add_frame %}outline-2 outline-black{% endif %}">
+            {% comment %} Subtitle {% endcomment %}
+            {%- if section.settings.sub_title != blank -%}
+              <span class="large-image-with-text-box__sub-title {{ sub_title_desktop }} {{ sub_title_mobile }} block font-normal tracking-wides uppercase leading-6 mb-3">
+                {{ section.settings.sub_title }}
+              </span>
+            {%- endif -%}
+
+            {% comment %} Main Title {% endcomment %}
+            {%- if section.settings.main_title != blank -%}
+              <h2 class="large-image-with-text-box__title {{ title_desktop }} {{ title_mobile }} leading-none font-semibold uppercase tracking-normal mb-4">
+                {{ section.settings.main_title }}
+              </h2>
+            {%- endif -%}
+
+            {% comment %} Content {% endcomment %}
+            {%- if section.settings.content != blank -%}
+              <div class="large-image-with-text-box__content leading-7 font-light tracking-normal md:mb-8 mb-5">
+                {{ section.settings.content }}
+              </div>
+            {%- endif -%}
+
+            {% comment %} Call-to-Action Button {% endcomment %}
+            {%- assign full_button_class = 'large-image-with-text-box__button ' | append: button_class -%}
+            {%- if section.settings.btn_label != blank -%}
+              {%- render 'button',
+                btn_label: section.settings.btn_label,
+                link: section.settings.btn_url,
+                class: full_button_class
+              -%}
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% comment %}
+  ============================================================================
+  JAVASCRIPT - PARALLAX SCROLL ANIMATION
+  ============================================================================
+
+  Implements a parallax scroll effect for the text box that animates into view
+  when the user scrolls. The text box starts offset and smoothly transitions
+  to its final position when it enters the viewport.
+
+  Features:
+  - Triggers animation when element is 90% in viewport
+  - Uses smooth cubic-bezier easing
+  - Only animates once per page load
+  - GPU-accelerated transform for performance
+{% endcomment %}
+
+<script>
+  (function () {
+    'use strict';
+
+    /**
+     * Initialize parallax scroll animation for text box
+     */
+    const parallaxElement = document.querySelector('.enable-parallex-transition');
+
+    if (!parallaxElement) return;
+
+    let hasAnimated = false;
+
+    /**
+     * Check if element is in viewport and trigger animation
+     */
+    function handleScroll() {
+      if (hasAnimated) return;
+
+      const elementRect = parallaxElement.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const triggerPoint = viewportHeight * 0.9;
+
+      // Trigger animation when element is 90% in viewport
+      if (elementRect.top < triggerPoint) {
+        hasAnimated = true;
+
+        // Apply smooth transition
+        parallaxElement.style.transition = 'transform 1.5s cubic-bezier(0.19, 1, 0.22, 1)';
+        parallaxElement.style.transform = 'translateY(0)';
+      }
+    }
+
+    // Initialize starting position
+    parallaxElement.style.transform = 'translateY(80px)';
+    parallaxElement.style.willChange = 'transform';
+
+    // Listen for scroll events
+    window.addEventListener('scroll', handleScroll);
+
+    // Check initial position on load
+    handleScroll();
+  })();
+</script>
+
+{% comment %}
+  ============================================================================
+  SCHEMA
+  ============================================================================
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Large Image With Text Box",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Heights"
+    },
+    {
+      "type": "range",
+      "label": "For Desktop",
+      "id": "section_height",
+      "min": 500,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "default": 700
+    },
+    {
+      "type": "range",
+      "label": "For Mobile",
+      "id": "section_mob_height",
+      "min": 300,
+      "max": 600,
+      "step": 5,
+      "unit": "px",
+      "default": 300
+    },
+    {
+      "type": "header",
+      "content": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "label": "Select Image",
+      "id": "image"
+    },
+    {
+      "type": "header",
+      "content": "Text Layout & Positioning"
+    },
+    {
+      "type": "range",
+      "label": "Set Width",
+      "id": "texts_width",
+      "min": 200,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "default": 380
+    },
+    {
+      "type": "select",
+      "label": "Position",
+      "id": "text_position",
+      "default": "top-left",
+      "options": [
+        { "label": "Top Left", "value": "top-left" },
+        { "label": "Top Right", "value": "top-right" },
+        { "label": "Bottom Left", "value": "bottom-left" },
+        { "label": "Bottom Right", "value": "bottom-right" },
+        { "label": "Center", "value": "center" }
+      ]
+    },
+    {
+      "type": "select",
+      "label": "Alignment",
+      "id": "text_alignments",
+      "default": "left",
+      "options": [
+        { "label": "Left", "value": "left" },
+        { "label": "Center", "value": "center" },
+        { "label": "Right", "value": "right" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Animation & Effects"
+    },
+    {
+      "type": "checkbox",
+      "label": "Animate Text on Scroll",
+      "id": "enable_parallex",
+      "info": "Text box slides up when scrolled into view"
+    },
+    {
+      "type": "checkbox",
+      "id": "frame_box",
+      "label": "Add Frame Border",
+      "info": "Adds outline border around text box"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "header",
+      "content": "Sub Title"
+    },
+    {
+      "type": "text",
+      "label": "Subtitle",
+      "id": "sub_title",
+      "default": "Impressive"
+    },
+    {
+      "type": "header",
+      "content": "Sub Title Sizes"
+    },
+    {
+      "type": "select",
+      "label": "For Desktop",
+      "id": "sub_title_size",
+      "options": [
+        { "value": "large", "label": "Large" },
+        { "value": "medium", "label": "Meduim" },
+        { "value": "small", "label": "Small" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "label": "For Mobile",
+      "id": "sub_title_size_mobile",
+      "options": [
+        { "value": "large", "label": "Large" },
+        { "value": "medium", "label": "Meduim" },
+        { "value": "small", "label": "Small" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "text",
+      "label": "Title",
+      "id": "main_title",
+      "default": "Large image with text box"
+    },
+    {
+      "type": "header",
+      "content": "Title Sizes"
+    },
+    {
+      "type": "select",
+      "label": "For Desktop",
+      "id": "title_size",
+      "options": [
+        { "value": "large", "label": "Large" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "small", "label": "Small" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "label": "For Mobile",
+      "id": "title_size_mobile",
+      "options": [
+        { "value": "large", "label": "Large" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "small", "label": "Small" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "richtext",
+      "label": "Content",
+      "id": "content",
+      "default": "<p>Pair large text with a full-width image to draw attention to an important detail of your brand or product line</p>"
+    },
+    {
+      "type": "select",
+      "id": "choose_button",
+      "label": "Choose Button",
+      "options": [
+        { "label": "Primary", "value": "primary_button" },
+        { "label": "Secondary", "value": "secondary_button" }
+      ],
+      "default": "primary_button"
+    },
+    {
+      "type": "text",
+      "label": "Button Label",
+      "id": "btn_label"
+    },
+    {
+      "type": "url",
+      "label": "Button URL",
+      "id": "btn_url"
+    },
+    {
+      "type": "header",
+      "content": "Primary - Light Mode"
+    },
+    {
+      "type": "color",
+      "id": "primary_light_background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_light_text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_light_button_background_color",
+      "label": "Button Background Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_light_button_text_color",
+      "label": "Button Text Color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border Color",
+      "id": "primary_light_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Primary - Dark Mode"
+    },
+    {
+      "type": "color",
+      "id": "primary_dark_background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_dark_text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_dark_button_background_color",
+      "label": "Button Background Color"
+    },
+    {
+      "type": "color",
+      "id": "primary_dark_button_text_color",
+      "label": "Button Text Color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border Color",
+      "id": "primary_dark_button_border_color"
+    },
+
+    {
+      "type": "header",
+      "content": "Secondary - Light Mode"
+    },
+    {
+      "type": "color",
+      "id": "secondary_light_background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_light_text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_light_heading_color",
+      "label": "Heading Color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_light_button_background_color",
+      "label": "Button Background Color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_light_button_text_color",
+      "label": "Button Text Color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border Color",
+      "id": "secondary_light_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary - Dark Mode"
+    },
+    {
+      "type": "color",
+      "id": "secondary_dark_background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_dark_text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_dark_heading_color",
+      "label": "Heading Color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_dark_button_background_color",
+      "label": "Button Background Color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_dark_button_text_color",
+      "label": "Button Text Color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border Color",
+      "id": "secondary_dark_button_border_color"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Large Image With Text Box"
+    }
+  ]
+}
+{% endschema %}

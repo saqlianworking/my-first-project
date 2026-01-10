@@ -1,0 +1,150 @@
+// ============================================================================
+// Collection Callout Section
+// ============================================================================
+
+.collection-callout {
+  
+  .collection-callout__image-one {
+    background-color: #e7e7e7;
+  }
+
+  // Main Featured Collection Image
+  &__image-one {
+    max-width: 280px;
+  }
+
+  // Animated Product Images - Desktop
+  &__image {
+    // First Image - Top Left
+    &:first-child {
+      max-width: 180px;
+      top: -40px;
+      opacity: 0;
+    }
+
+    // Second Image - Bottom Left
+    &:nth-child(2) {
+      max-width: 200px;
+      bottom: -44px;
+      opacity: 0;
+    }
+
+    // Third Image - Top Right
+    &:nth-child(3) {
+      max-width: 100px;
+      top: 50px;
+      opacity: 0;
+    }
+
+    // Fourth Image - Bottom Right
+    &:nth-child(4) {
+      max-width: 160px;
+      bottom: -20px;
+      opacity: 0;
+    }
+
+  }
+  .observer_animate .collection-callout__image:first-child {
+    --target-left: 30px;
+    animation: moveImageLeft 1.5s ease-out forwards;
+    opacity: 1;
+  }
+  .observer_animate .collection-callout__image:nth-child(2) {
+    --target-left: 50px;
+    animation: moveImageLeft 1.5s ease-out forwards;
+    opacity: 1;
+  }
+  .observer_animate .collection-callout__image:nth-child(3) {
+    --target-right: 60px;
+    animation: moveImageRight 1.5s ease-out forwards;
+    opacity: 1;
+  }
+  .observer_animate .collection-callout__image:nth-child(4) {
+    --target-right: 14px;
+    animation: moveImageRight 1.5s ease-out forwards;
+    opacity: 1;
+  }
+}
+
+// ============================================================================
+// Animations
+// ============================================================================
+
+// Slide in from center to left
+@keyframes moveImageLeft {
+  from {
+    left: 140px;
+  }
+  to {
+    left: var(--target-left);
+  }
+}
+
+// Slide in from center to right
+@keyframes moveImageRight {
+  from {
+    right: 140px;
+  }
+  to {
+    right: var(--target-right);
+  }
+}
+
+// ============================================================================
+// Responsive - Mobile
+// ============================================================================
+@media screen and (max-width: 1023px){
+  .collection-callout {
+    &__image {
+
+      // Second Image - Bottom Left
+      &:nth-child(2) {
+        bottom: -30px;
+      }
+
+      // Fourth Image - Bottom Right
+      &:nth-child(4) {
+        bottom: 10px;
+      }
+
+    }
+  }
+}
+@media screen and (max-width: 767px) {
+  .collection-callout {
+    // Main Featured Image - Mobile
+    &__image-one {
+      max-width: 140px;
+    }
+    &__image {
+      // First Image - Top Left
+      &:first-child {
+        max-width: 90px;
+        top: -5px;
+        --target-left: 20px;
+      }
+
+      // Second Image - Bottom Left
+      &:nth-child(2) {
+        max-width: 100px;
+        bottom: -18px;
+        --target-left: 32px;
+      }
+
+      // Third Image - Top Right
+      &:nth-child(3) {
+        max-width: 50px;
+        top: 40px;
+        --target-right: 46px;
+      }
+
+      // Fourth Image - Bottom Right
+      &:nth-child(4) {
+        max-width: 80px;
+        bottom: 0;
+        --target-right: 20px;
+      }
+    }
+  }
+}
+

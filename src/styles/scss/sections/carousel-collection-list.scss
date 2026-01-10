@@ -1,0 +1,157 @@
+// ============================================================================
+// CAROUSEL COLLECTION LIST SECTION
+// ============================================================================
+
+.carousel-collection-list {
+  // ============================================================================
+  // Base Styles
+  // ============================================================================
+
+  background-color: var(--primary-light-background-color);
+  color: var(--primary-light-text-color);
+
+  // ============================================================================
+  // Section Elements
+  // ============================================================================
+  .carousel-collection-list__section-content {
+    font-size: clamp(14px, 1.2vw, 18px);
+  }
+  .carousel-collection-list__button {
+    border: 1px solid;
+    border-color: var(--primary-light-button-border-color);
+    font-size: clamp(14px, 1.2vw, 18px);
+    margin: 0;
+  }
+  .carousel-collection-list__button.secondary {
+    background-color: var(--secondary-light-button-background-color);
+    color: var(--secondary-light-button-text-color);
+    border-color: var(--secondary-light-button-border-color);
+  }
+  &__button {
+    background-color: var(--primary-light-button-background-color);
+    color: var(--primary-light-button-text-color);
+  }
+
+  &__title {
+    color: var(--secondary-light-text-color);
+  }
+
+  &__media {
+    background-color: #dbdada;
+  }
+
+  &__wrapper {
+    // Hide arrows when show-arrow class is not present
+    &:not(.show-arrow) {
+      .splide__arrow {
+        display: none;
+      }
+    }
+
+    // Hide pagination bullets when show-bullet class is not present
+    &:not(.show-bullet) {
+      .splide__pagination__page {
+        display: none;
+      }
+    }
+  }
+
+  // ============================================================================
+  // Splide Carousel Components
+  // ============================================================================
+
+  .splide__arrow {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+    margin-top: -40px;
+    opacity: 1;
+
+    // Arrow icon styles
+    svg {
+      width: 16px;
+      height: 16px;
+      color: #000;
+    }
+  }
+  .splide__arrow:disabled {
+    opacity: 0.6;
+  }
+
+  .splide__pagination {
+    position: unset;
+    margin: 32px 0 0;
+    display: flex !important;
+    justify-content: center;
+
+    // Pagination dot styles
+    &__page {
+      background: var(--primary-light-text-color);
+      opacity: 0.6;
+
+      // Active pagination dot
+      &.is-active {
+        background: var(--primary-light-text-color);
+        opacity: 1;
+      }
+    }
+  }
+}
+
+// ============================================================================
+// Dark Mode Overrides
+// ============================================================================
+
+.dark-mode {
+  .carousel-collection-list {
+    background-color: var(--primary-dark-background-color);
+    color: var(--primary-dark-text-color);
+
+    .carousel-collection-list__button.secondary {
+      background-color: var(--secondary-dark-button-background-color);
+      color: var(--secondary-dark-button-text-color);
+      border-color: var(--secondary-dark-button-border-color);
+    }
+    &__button {
+      background-color: var(--primary-dark-button-background-color);
+      color: var(--primary-dark-button-text-color);
+      border-color: var(--primary-dark-button-border-color);
+    }
+
+    &__title {
+      color: var(--secondary-dark-text-color);
+    }
+
+    // Dark mode pagination dots
+    .splide__pagination__page {
+      background: var(--primary-dark-text-color);
+      opacity: 0.6;
+
+      &.is-active {
+        background: var(--primary-dark-text-color);
+        opacity: 1;
+      }
+    }
+  }
+}
+
+// ============================================================================
+// Responsive Adjustments
+// ============================================================================
+
+@media screen and (max-width: 768px) {
+  .carousel-collection-list {
+    // Hide arrows on mobile
+    .splide__arrow {
+      display: none;
+    }
+
+    // Reduce pagination margin on mobile
+    .splide__pagination {
+      margin: 24px 0 0;
+    }
+  }
+}

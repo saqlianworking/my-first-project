@@ -1,0 +1,407 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "promotion_grid_eUGyVK": {
+      "type": "promotion-grid-advanced",
+      "blocks": {
+        "advanced_rLcwf8": {
+          "type": "advanced",
+          "settings": {
+            "sub_heading": "essentials",
+            "heading": "b&w Capsule",
+            "content": "<p>Get the perfect look for your fall classic wardrobe.</p>",
+            "button_label_1": "shop this",
+            "button_url_1": "#",
+            "button_label_2": "shop all",
+            "button_url_2": "#",
+            "button_style": "secondary_button",
+            "content_width": 390,
+            "text_position": "bottom-left",
+            "text_alignment": "left",
+            "video": "shopify://files/videos/139997-774012678_medium.mp4",
+            "width": "100%",
+            "image_height": 600,
+            "image_height_mobile": 400,
+            "overlay": 25,
+            "primary_light_button_background_color": "#b68f14",
+            "primary_light_button_text_color": "#ffffff",
+            "primary_light_button_border_color": "rgba(0,0,0,0)",
+            "secondary_light_background_color": "rgba(0,0,0,0)",
+            "secondary_light_heading_color": "#ffffff",
+            "secondary_light_text_color": "#ffffff",
+            "secondary_light_button_background_color": "#b68f14",
+            "secondary_light_button_text_color": "#ffffff",
+            "secondary_light_button_border_color": "rgba(0,0,0,0)",
+            "primary_dark_button_background_color": "#ffffff",
+            "primary_dark_button_text_color": "",
+            "primary_dark_button_border_color": "",
+            "secondary_dark_background_color": "rgba(0,0,0,0)",
+            "secondary_dark_heading_color": "#ffffff",
+            "secondary_dark_text_color": "#ffffff",
+            "secondary_dark_button_background_color": "#ffffff",
+            "secondary_dark_button_text_color": "#000000",
+            "secondary_dark_button_border_color": ""
+          }
+        },
+        "sale_collection_6XQdT6": {
+          "type": "sale_collection",
+          "settings": {
+            "collection": "automated-collection",
+            "top_text": "Up to",
+            "middle_text": "50% off",
+            "bottom_text": "Select products",
+            "width": "50%",
+            "primary_light_background_color": "#cfcfcf",
+            "secondary_light_background_color": "rgba(0,0,0,0)",
+            "secondary_light_heading_color": "#000000",
+            "secondary_light_text_color": "#000000",
+            "primary_dark_background_color": "#ae6565",
+            "secondary_dark_background_color": "#000000",
+            "secondary_dark_heading_color": "#ffffff",
+            "secondary_dark_text_color": "#ffffff"
+          }
+        },
+        "sale_collection_chtrdy": {
+          "type": "sale_collection",
+          "settings": {
+            "collection": "hydrogen",
+            "top_text": "Up to",
+            "middle_text": "50% off",
+            "bottom_text": "Select products",
+            "width": "50%",
+            "primary_light_background_color": "#cfcfcf",
+            "secondary_light_background_color": "rgba(0,0,0,0)",
+            "secondary_light_heading_color": "#000000",
+            "secondary_light_text_color": "#000000",
+            "primary_dark_background_color": "#563b3b",
+            "secondary_dark_background_color": "#000000",
+            "secondary_dark_heading_color": "#ffffff",
+            "secondary_dark_text_color": "#ffffff"
+          }
+        },
+        "product_VrmB49": {
+          "type": "product",
+          "settings": {
+            "product": "the-videographer-snowboard",
+            "sub_heading": "Limited time",
+            "heading": "Announce your product",
+            "content": "<p>Include the smaller details of your promotion in text below the title.</p>",
+            "button_label": "Learn more",
+            "button_url": "#",
+            "button_style": "primary_button",
+            "label": "New",
+            "text_alignment": "left",
+            "width": "100%",
+            "image_left": false,
+            "show_price": true,
+            "primary_light_background_color": "#b68f14",
+            "primary_light_heading_color": "#000000",
+            "primary_light_text_color": "#000000",
+            "primary_light_button_background_color": "#000000",
+            "primary_light_button_text_color": "#ffffff",
+            "primary_light_button_border_color": "#000000",
+            "light_sale_price_color": "#000000",
+            "secondary_light_background_color": "#c92d2d",
+            "secondary_light_text_color": "#ffffff",
+            "secondary_light_button_background_color": "",
+            "secondary_light_button_text_color": "",
+            "secondary_light_button_border_color": "",
+            "primary_dark_background_color": "#000000",
+            "primary_dark_heading_color": "#ffffff",
+            "primary_dark_text_color": "#ffffff",
+            "primary_dark_button_background_color": "#ffffff",
+            "primary_dark_button_text_color": "#000000",
+            "primary_dark_button_border_color": "#000000",
+            "dark_sale_price_color": "#000000",
+            "secondary_dark_background_color": "#ffffff",
+            "secondary_dark_text_color": "#000000",
+            "secondary_dark_button_background_color": "",
+            "secondary_dark_button_text_color": "",
+            "secondary_dark_button_border_color": ""
+          }
+        },
+        "banner_fdeiaN": {
+          "type": "banner",
+          "settings": {
+            "heading": "Banner promotion",
+            "content": "<p>Add the details of your promotion in smaller text</p>",
+            "button_label": "shop now",
+            "button_url": "#",
+            "button_style": "primary_button",
+            "image": "shopify://shop_images/collections-showcase-3.webp",
+            "width": "100%",
+            "text_alignment": "left",
+            "primary_light_background_color": "#cfcfcf",
+            "primary_light_heading_color": "#000000",
+            "primary_light_text_color": "#000000",
+            "primary_light_button_background_color": "#563b3b",
+            "primary_light_button_text_color": "#ffffff",
+            "primary_light_button_border_color": "#000000",
+            "secondary_light_button_background_color": "",
+            "secondary_light_button_text_color": "",
+            "secondary_light_button_border_color": "",
+            "primary_dark_background_color": "#ffffff",
+            "primary_dark_heading_color": "#ffffff",
+            "primary_dark_text_color": "#ffffff",
+            "primary_dark_button_background_color": "#ffffff",
+            "primary_dark_button_text_color": "#000000",
+            "primary_dark_button_border_color": "#b68f14",
+            "secondary_dark_button_background_color": "",
+            "secondary_dark_button_text_color": "",
+            "secondary_dark_button_border_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "advanced_rLcwf8",
+        "sale_collection_6XQdT6",
+        "sale_collection_chtrdy",
+        "product_VrmB49",
+        "banner_fdeiaN"
+      ],
+      "name": "Promotion grid",
+      "settings": {
+        "top_padding": 0,
+        "bottom_padding": 64,
+        "top_padding_mobile": 0,
+        "bottom_padding_mobile": 36,
+        "column_gap": 40,
+        "row_gap": 24,
+        "light_background_color": "#ffffff",
+        "dark_background_color": "#000000"
+      }
+    },
+    "collection_list_9tBQeR": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_list_4exTw7": {
+          "type": "collection_list",
+          "settings": {
+            "collection": "hydrogen",
+            "image": "shopify://shop_images/Main.jpg",
+            "title": "",
+            "description": "",
+            "content_alignment": "left"
+          }
+        },
+        "collection_list_RpKEGn": {
+          "type": "collection_list",
+          "settings": {
+            "collection": "hydrogen",
+            "image": "shopify://shop_images/Main_b13ad453-477c-4ed1-9b43-81f3345adfd6.jpg",
+            "title": "Hydrogen Pro",
+            "description": "<p>A performance-driven board built for speed and precision. Lightweight construction with enhanced grip for advanced riders.</p>",
+            "content_alignment": "left"
+          }
+        },
+        "collection_list_ReUrzz": {
+          "type": "collection_list",
+          "settings": {
+            "collection": "hydrogen",
+            "image": "shopify://shop_images/Main_9129b69a-0c7b-4f66-b6cf-c4222f18028a.jpg",
+            "title": "Hydrogen Studio",
+            "description": "<p>Where creativity meets performance. Bold graphics with reliable build quality, perfect for everyday riding and freestyle sessions.</p>",
+            "content_alignment": "left"
+          }
+        },
+        "collection_list_WgiVqb": {
+          "type": "collection_list",
+          "settings": {
+            "collection": "hydrogen",
+            "image": "shopify://shop_images/Main_d624f226-0a89-4fe1-b333-0d1548b43c06.jpg",
+            "title": "",
+            "description": "",
+            "content_alignment": "left"
+          }
+        },
+        "collection_list_fhQbwL": {
+          "type": "collection_list",
+          "settings": {
+            "collection": "hydrogen",
+            "image": "shopify://shop_images/Main_c8ff0b5d-c712-429a-be00-b29bd55cbc9d.jpg",
+            "title": "",
+            "description": "",
+            "content_alignment": "left"
+          }
+        },
+        "collection_list_WP83fR": {
+          "type": "collection_list",
+          "settings": {
+            "collection": "hydrogen",
+            "image": "shopify://shop_images/snowboard_sky.png",
+            "title": "",
+            "description": "",
+            "content_alignment": "left"
+          }
+        }
+      },
+      "block_order": [
+        "collection_list_4exTw7",
+        "collection_list_RpKEGn",
+        "collection_list_ReUrzz",
+        "collection_list_WgiVqb",
+        "collection_list_fhQbwL",
+        "collection_list_WP83fR"
+      ],
+      "name": "Collection List",
+      "settings": {
+        "card_style": "overlap",
+        "show_image": "first_product",
+        "image_aspect_ratio": "portrait",
+        "columns_on_desktop": 3,
+        "slider_desktop": true,
+        "overlay_color": "#000000",
+        "overlay": 40,
+        "columns_on_mobile": "1_column",
+        "slider_mobile": true,
+        "sub_heading": "FEATURED COLLECTIONS",
+        "heading": "Discover Performance Meets Style",
+        "heading_size": "medium",
+        "text_alignment": "left",
+        "heading_tag": "h2",
+        "description": "<p>Explore our latest collection of high-quality boards designed for durability, control, and visual impact. Whether you’re carving through fresh powder or cruising all season long, these designs are built to perform and stand out.</p>",
+        "enable_button": true,
+        "button_label": "View all",
+        "button_url": "#",
+        "show_arrow": true,
+        "button_style": "primary_button",
+        "top_padding": 40,
+        "bottom_padding": 40,
+        "top_padding_mobile": 20,
+        "bottom_padding_mobile": 56,
+        "primary_light_background_color": "#ffffff",
+        "primary_light_heading_color": "",
+        "primary_light_text_color": "",
+        "secondary_light_background_color": "#dcdcdc",
+        "secondary_light_heading_color": "",
+        "secondary_light_text_color": "",
+        "primary_light_button_background_color": "#000000",
+        "primary_light_button_text_color": "#ffffff",
+        "primary_light_button_border_color": "#000000",
+        "secondary_light_button_background_color": "",
+        "secondary_light_button_text_color": "",
+        "secondary_light_button_border_color": "",
+        "primary_dark_background_color": "#000000",
+        "primary_dark_heading_color": "#ffffff",
+        "primary_dark_text_color": "#ffffff",
+        "secondary_dark_background_color": "#ffffff",
+        "secondary_dark_heading_color": "#000000",
+        "secondary_dark_text_color": "#000000",
+        "primary_dark_button_background_color": "#ffffff",
+        "primary_dark_button_text_color": "#000000",
+        "primary_dark_button_border_color": "#ffffff",
+        "secondary_dark_button_background_color": "#b68f14",
+        "secondary_dark_button_text_color": "#ffffff",
+        "secondary_dark_button_border_color": "#000000"
+      }
+    },
+    "product_markers_tnx6yN": {
+      "type": "product-markers",
+      "blocks": {
+        "product_markers_trK9QC": {
+          "type": "product_markers",
+          "settings": {
+            "select_product": "gift-card",
+            "position_horizontal_desktop": 45,
+            "position_vertical_desktop": 43,
+            "change_direction_desktop": "right"
+          }
+        },
+        "product_markers_tAcmmN": {
+          "type": "product_markers",
+          "settings": {
+            "select_product": "the-out-of-stock-snowboard",
+            "position_horizontal_desktop": 12,
+            "position_vertical_desktop": 66,
+            "change_direction_desktop": "top"
+          }
+        },
+        "product_markers_iDjkFx": {
+          "type": "product_markers",
+          "settings": {
+            "select_product": "the-videographer-snowboard",
+            "position_horizontal_desktop": 38,
+            "position_vertical_desktop": 30,
+            "change_direction_desktop": "left"
+          }
+        }
+      },
+      "block_order": [
+        "product_markers_trK9QC",
+        "product_markers_tAcmmN",
+        "product_markers_iDjkFx"
+      ],
+      "name": "Product Markers",
+      "settings": {
+        "section_layout": "row",
+        "enable_notebook": true,
+        "heading": "<strong>Latest  </strong>Must-Haves",
+        "heading_animation": true,
+        "heading_tag": "h2",
+        "heading_size": "medium",
+        "secondary_heading": "",
+        "secondary_heading_size": "medium",
+        "description": "<p>From inspiring books to stylish stationery and unique gifts, our collection sparks creativity, order, and wonder.</p>",
+        "image": "shopify://shop_images/gallery-image-1.jpg",
+        "image_aspect_ratio": "square",
+        "image_fit": "cover",
+        "product_image_aspect_ratio": "square",
+        "product_image_fit": "cover",
+        "show_image": true,
+        "show_vender": false,
+        "show_add_to_cart_button": true,
+        "button": "secondary_button",
+        "show_button": true,
+        "button_label": "Shop Now",
+        "button_url": "#",
+        "show_arrow": true,
+        "button_style": "primary_button",
+        "top_padding": 0,
+        "bottom_padding": 0,
+        "top_padding_mobile": 24,
+        "bottom_padding_mobile": 24,
+        "primary_light_background_color": "#fcf1de",
+        "primary_light_heading_color": "#617b75",
+        "primary_light_text_color": "#617b75",
+        "primary_light_button_background_color": "#617b75",
+        "primary_light_button_text_color": "#ffffff",
+        "primary_light_button_border_color": "rgba(0,0,0,0)",
+        "light_price_color": "#617b75",
+        "light_sale_price_color": "#617b75",
+        "secondary_light_background_color": "#ffffff",
+        "secondary_light_heading_color": "#617b75",
+        "secondary_light_text_color": "#617b75",
+        "secondary_light_button_background_color": "#617b75",
+        "secondary_light_button_text_color": "#ffffff",
+        "secondary_light_button_border_color": "",
+        "primary_dark_background_color": "#000000",
+        "primary_dark_heading_color": "#ffffff",
+        "primary_dark_text_color": "#ffffff",
+        "primary_dark_button_background_color": "#ffffff",
+        "primary_dark_button_text_color": "#000000",
+        "primary_dark_button_border_color": "",
+        "dark_price_color": "#ffffff",
+        "dark_sale_price_color": "#ffffff",
+        "secondary_dark_background_color": "#000000",
+        "secondary_dark_heading_color": "#ffffff",
+        "secondary_dark_text_color": "#ffffff",
+        "secondary_dark_button_background_color": "#ffffff",
+        "secondary_dark_button_text_color": "#000000",
+        "secondary_dark_button_border_color": "#000000"
+      }
+    }
+  },
+  "order": [
+    "promotion_grid_eUGyVK",
+    "collection_list_9tBQeR",
+    "product_markers_tnx6yN"
+  ]
+}

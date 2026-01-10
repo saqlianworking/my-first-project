@@ -1,0 +1,72 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "feature_product_slider_TGdtgH": {
+      "type": "feature-product-slider",
+      "blocks": {
+        "feature_slider_tHicdL": {
+          "type": "feature_slider",
+          "settings": {
+            "select_product": "",
+            "change_layout": false,
+            "icon_size": 100,
+            "title": "<p>Lorem Ipsum</p>",
+            "title_size": 60,
+            "description": "<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>",
+            "text_size": 18,
+            "button_text": "shop now",
+            "button_url": "",
+            "content_position": "center",
+            "show_full_image": true,
+            "button_style": "secondary_button",
+            "secondary_light_background_color": "#ebebeb",
+            "secondary_light_heading_color": "",
+            "secondary_light_heading_highlight_color": "",
+            "secondary_light_text_color": "",
+            "secondary_light_text_link_color": "",
+            "secondary_light_button_background_color": "",
+            "secondary_light_button_text_color": "",
+            "secondary_light_button_border_color": "#000",
+            "primary_light_button_background_color": "",
+            "primary_light_button_text_color": "",
+            "primary_light_button_border_color": "",
+            "secondary_dark_background_color": "#ebebeb",
+            "secondary_dark_heading_color": "",
+            "secondary_dark_heading_highlight_color": "",
+            "secondary_dark_text_color": "",
+            "secondary_dark_text_link_color": "",
+            "secondary_dark_button_background_color": "",
+            "secondary_dark_button_text_color": "",
+            "secondary_dark_button_border_color": "#000",
+            "primary_dark_button_background_color": "",
+            "primary_dark_button_text_color": "",
+            "primary_dark_button_border_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_slider_tHicdL"
+      ],
+      "name": "Feature product slider",
+      "settings": {
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "padding_top_mobile": 24,
+        "padding_bottom_mobile": 24,
+        "primary_light_background_color": "",
+        "primary_dark_background_color": ""
+      }
+    }
+  },
+  "order": [
+    "feature_product_slider_TGdtgH"
+  ]
+}

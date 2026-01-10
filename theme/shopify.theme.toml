@@ -1,0 +1,7 @@
+# Shopify Theme Configuration
+# This file is used by Shopify CLI to configure theme development
+
+# Root directory of the theme (current directory since this file is in the theme folder)
+root = "."
+
+# Ignore patterns are defined in .shopifyignore file

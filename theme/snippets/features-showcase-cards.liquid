@@ -1,0 +1,316 @@
+{% comment %}
+  ============================================================================
+  FEATURES SHOWCASE CARDS SNIPPET
+  ============================================================================
+
+  Reusable card rendering for features showcase section.
+  Handles both desktop and mobile layouts with carousel or grid display.
+
+  Parameters:
+  - blocks: Array of block objects to render
+  - layout: 'carousel' or 'grid'
+  - grid_class: Tailwind grid class for mobile
+  - is_mobile: Boolean indicating mobile layout
+  - show_icon_bottom: Boolean for icon position
+  - section_id: Section ID for unique identification
+
+  Usage:
+  {% render 'features-showcase-cards',
+    blocks: section.blocks,
+    layout: 'carousel',
+    grid_class: 'grid-cols-1',
+    is_mobile: false,
+    show_icon_bottom: false,
+    section_id: section.id
+  %}
+{% endcomment %}
+
+{%- liquid
+  assign card_heading_size = section.settings.card_heading_size
+  assign card_heading_size_mobile = section.settings.card_heading_size_mobile
+  assign card_heading_tag = section.settings.card_heading_tag
+
+  # Determine layout classes and data attributes
+  assign slider_class = 'features-showcase__slider-desktop'
+  assign slider_attr = 'js-plide-slider-desktop'
+
+  if is_mobile
+    assign slider_class = 'features-showcase__slider-mobile'
+    assign slider_attr = 'js-plide-slider-mobile'
+  endif
+
+  # Determine if using carousel or grid
+  assign is_carousel = false
+  if layout == 'carousel'
+    assign is_carousel = true
+  endif
+-%}
+
+{% comment %} Carousel wrapper (if carousel layout) {% endcomment %}
+{%- if is_carousel -%}
+  <div
+    class="splide {{ slider_class }}"
+    {{ slider_attr }}
+    {% unless is_mobile %}
+      style="--card-grid-column-desktop: {{ section.settings.grid_column }};"
+    {% endunless %}
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Features showcase with {{ blocks.size }} items"
+  >
+    <div class="splide__track w-full">
+{%- endif -%}
+
+{% comment %} Card container {% endcomment %}
+<div class="{{ slider_class }}{% if is_carousel %} splide__list{% else %} grid gap-4{% endif %} {{ grid_class }}">
+  {%- for block in blocks -%}
+    {% comment %} Map block settings to CSS classes {% endcomment %}
+    {%- liquid
+      assign content_alignment_vertical = block.settings.content_alignment_vertical
+      assign content_alignment = block.settings.content_alignment
+      assign button_style = block.settings.button_style
+      assign button_text_transform = block.settings.button_text_transform
+      assign custom_icon_image = block.settings.icon_image
+      assign custom_icon_svg = block.settings.icon_svg
+      assign stats_counter_icon = block.settings.stats_counter_icon
+      assign button_size = block.settings.button_size
+
+      # Map vertical alignment
+      case content_alignment_vertical
+        when 'middle'
+          assign content_alignment_vertical_class = 'justify-center'
+        when 'top'
+          assign content_alignment_vertical_class = 'justify-start'
+        when 'bottom'
+          assign content_alignment_vertical_class = 'justify-end'
+      endcase
+
+      # Map horizontal alignment
+      case content_alignment
+        when 'left'
+          assign content_alignment_class = 'text-left items-start'
+        when 'center'
+          assign content_alignment_class = 'text-center items-center'
+        when 'right'
+          assign content_alignment_class = 'text-right items-end'
+      endcase
+
+      # Map button style
+      case button_style
+        when 'primary'
+          assign button_style_class = 'primary'
+        when 'secondary'
+          assign button_style_class = 'secondary'
+        when 'link'
+          assign button_style_class = 'link'
+      endcase
+
+      comment
+        Map view more link style to CSS text-transform
+      endcomment
+      case button_text_transform
+        when 'standard'
+          assign button_text_transform_class = 'initial'
+        when 'capitalize'
+          assign button_text_transform_class = 'capitalize'
+        when 'uppercase'
+          assign button_text_transform_class = 'uppercase'
+      endcase
+
+      # Map card heading size desktop
+      case card_heading_size
+        when 'xs'
+          assign card_heading_class = 'md:text-lg'
+        when 's'
+          assign card_heading_class = 'md:text-xl'
+        when 'm'
+          assign card_heading_class = 'md:text-2xl'
+        when 'l'
+          assign card_heading_class = 'md:text-3xl'
+        when 'xl'
+          assign card_heading_class = 'md:text-4xl'
+        when '2xl'
+          assign card_heading_class = 'md:text-5xl'
+        when 'custom'
+          assign card_heading_class = 'custom'
+      endcase
+
+      # Map card heading size mobile
+      case card_heading_size_mobile
+        when 'xs'
+          assign card_heading_class_mobile = 'text-xs'
+        when 's'
+          assign card_heading_class_mobile = 'text-sm'
+        when 'm'
+          assign card_heading_class_mobile = 'text-base'
+        when 'l'
+          assign card_heading_class_mobile = 'text-lg'
+        when 'xl'
+          assign card_heading_class_mobile = 'text-xl'
+        when '2xl'
+          assign card_heading_class_mobile = 'text-2xl'
+        when 'custom'
+          assign card_heading_class_mobile = 'custom'
+      endcase
+
+      comment
+        Map stats counter icon background style to CSS classes
+      endcomment
+      case stats_counter_icon
+        when 'none'
+          assign stats_counter_icon_class = 'bg-transparent'
+        when 'circle'
+          assign stats_counter_icon_class = 'rounded-full'
+        when 'rounded'
+          assign stats_counter_icon_class = 'rounded-md'
+        when 'square'
+          assign stats_counter_icon_class = 'rounded-none'
+      endcase
+
+      comment
+        Map button size to Tailwind classes
+      endcomment
+    case button_size
+      when '2xs'
+        assign button_size_class = 'text-sm'
+        assign button_size_max_w = 'w-3.5'
+        assign button_size_max_h = 'h-3.5'
+      when 'xs'
+        assign button_size_class = 'text-base'
+        assign button_size_max_w = 'w-4'
+        assign button_size_max_h = 'h-4'
+      when 's'
+        assign button_size_class = 'text-lg'
+        assign button_size_max_w = 'w-4.5'
+        assign button_size_max_h = 'h-4.5'
+      when 'm'
+        assign button_size_class = 'text-xl'
+        assign button_size_max_w = 'w-5'
+        assign button_size_max_h = 'h-5'
+      when 'l'
+        assign button_size_class = 'text-2xl'
+        assign button_size_max_w = 'w-6'
+        assign button_size_max_h = 'h-6'
+      when 'xl'
+        assign button_size_class = 'text-3xl'
+        assign button_size_max_w = 'w-7.5'
+        assign button_size_max_h = 'h-7.5'
+      when '2xl'
+        assign button_size_class = 'text-4xl'
+        assign button_size_max_w = 'w-9'
+        assign button_size_max_h = 'h-9'
+      endcase
+    %}
+    {% comment %} Card wrapper (div, button, or link based on settings) {% endcomment %}
+    {%- if block.settings.button_text != blank -%}
+      <div
+        class="block-id-{{ block.id }} {% if is_carousel %} splide__slide{% endif %} overflow-hidden rounded-lg relative"
+        role="group"
+        aria-label="Feature {{ forloop.index }} of {{ blocks.size }}"
+      >
+    {%- elsif block.settings.card_url != blank -%}
+      <a
+        href="{{ block.settings.card_url }}"
+        class="block-id-{{ block.id }} {% if is_carousel %} splide__slide{% endif %} overflow-hidden rounded-lg relative"
+        role="group"
+        aria-label="Feature {{ forloop.index }} of {{ blocks.size }}: {{ block.settings.card_title | strip_html }}"
+      >
+    {%- else -%}
+      <div
+        class="block-id-{{ block.id }} {% if is_carousel %} splide__slide{% endif %} overflow-hidden rounded-lg relative"
+        role="group"
+        aria-label="Feature {{ forloop.index }} of {{ blocks.size }}"
+      >
+    {%- endif -%}
+
+      <div class="features-showcase__card relative h-full">
+        {% comment %} Card image with overlay {% endcomment %}
+        <div class="features-showcase__card--wrapper max-w-full h-full relative">
+          <div class="features-showcase__card--overlay absolute top-0 left-0 w-full h-full max-w-full" aria-hidden="true"></div>
+          {%- if block.settings.image -%}
+            {% render 'image',
+              image: block.settings.image,
+              class: 'size-full object-cover block',
+              alt: block.settings.image.alt,
+              loading: 'lazy',
+            %}
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'size-full object-cover' }}
+          {%- endif -%}
+        </div>
+
+        {% comment %} Card content overlay {% endcomment %}
+        <div class="features-showcase__card-inner absolute w-full h-full top-0 left-0">
+          <div class="features-showcase__card--content py-4 h-full flex-col flex {{ content_alignment_vertical_class }} {{ content_alignment_class }}">
+            <div class="flex flex-col {{ content_alignment_vertical_class }} {{ content_alignment_class }} {% if show_icon_bottom %} flex-col-reverse gap-2 md:gap-3{% endif %}">
+              {% comment %} Icon placeholder (can be customized) {% endcomment %}
+                {%- if custom_icon_image or custom_icon_svg != blank -%}
+                  <div class="features-showcase__icon p-2 {{ stats_counter_icon_class }} flex items-center justify-center overflow-hidden">
+                    {%- if custom_icon_image -%}
+                      {%- render 'image',
+                        image: custom_icon_image,
+                        class: 'object-cover size-full block',
+                        loading: 'lazy',
+                        alt: custom_icon_image.alt
+                      -%}
+                    {%- elsif custom_icon_svg -%}
+                        {{ custom_icon_svg }}
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+
+              <div class="card__content-inner flex flex-col {{ content_alignment_vertical_class }} {{ content_alignment_class }}">
+                {% comment %} Card title and description {% endcomment %}
+                <div class="card__content--text">
+                  {%- if block.settings.card_title != blank -%}
+                    <{{ card_heading_tag }} class="features-showcase__card--title mb-2 md:mb-3 {% if section.settings.card_heading_size == 'custom' %}card__title--desktop{% else %}{{card_heading_class}}{% endif %} {% if section.settings.card_heading_size_mobile == 'custom' %} card__title--mobile{% else %}{{card_heading_class_mobile}}{% endif %}">
+                      {{- block.settings.card_title -}}
+                    </{{ card_heading_tag }}>
+                  {%- endif -%}
+
+                  {%- if block.settings.description != blank -%}
+                    <div class="features-showcase__card--description">
+                      {{ block.settings.description }}
+                    </div>
+                  {%- endif -%}
+                </div>
+
+                {% comment %} Card button (if present) {% endcomment %}
+                {%- if block.settings.button_text != blank -%}
+                  <a
+                    href="{{ block.settings.button_url }}"
+                    class="features-showcase__card--btn {{ button_text_transform_class }} mt-2 md:mt-3 flex max-w-fit items-center gap-1 md:gap-2 {{ button_style_class }} overflow-hidden rounded-lg p-4"
+                    aria-label="{{ block.settings.button_text }}"
+                  >
+                    <span class="block {{ button_size_class }}">
+                      {{ block.settings.button_text }}
+                    </span>
+                    {%- if block.settings.show_arrow -%}
+                      <div class="{{ button_size_max_w }} {{button_size_max_h}}" aria-hidden="true">
+                        {%- render 'svg', icon_name: 'button-icon' -%}
+                      </div>
+                    {%- endif -%}
+                  </a>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    {% comment %} Close card wrapper {% endcomment %}
+    {%- if block.settings.button_text != blank -%}
+      </div>
+    {%- elsif block.settings.card_url != blank -%}
+      </a>
+    {%- else -%}
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+</div>
+
+{% comment %} Close carousel wrapper (if carousel layout) {% endcomment %}
+{%- if is_carousel -%}
+    </div>
+  </div>
+{%- endif -%}

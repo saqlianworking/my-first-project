@@ -1,0 +1,81 @@
+{% comment %}
+  ============================================================================
+  STATS COUNTER ANIMATED SNIPPET
+  ============================================================================
+
+  Renders an animated rolling counter that animates when scrolled into view.
+
+  Parameters:
+  - stat_value: The counter value to display
+  - stat_style: Style type ('body' or 'heading')
+  - stat_size_class: Tailwind class for stat size or 'custom'
+{% endcomment %}
+
+{%- liquid
+  assign stat_value_clean = stat_value | strip
+
+  comment
+    Determine stat size classes
+  endcomment
+  if stat_size_class == 'custom'
+    assign size_custom_classes = 'stats-counter__counter-text--custom-size'
+  else
+    assign size_classes = stat_size_class
+  endif
+
+  comment
+    Determine stat size classes on mobile
+  endcomment
+  if stat_size_mobile_class == 'custom'
+    assign size_mobile_classes = 'stats-counter__counter-text--custom-size--mobile'
+  else
+    assign size_mobile_classes = stat_size_mobile_class
+  endif
+
+  comment
+    Determine font weight based on style
+  endcomment
+  if stat_style == 'body'
+    assign font_weight = 'font-normal'
+  else
+    assign font_weight = 'font-extrabold'
+  endif
+-%}
+
+<div
+  class="flex stats-counter__counter-text {{ font_weight }} {{ size_mobile_classes }} {{ size_custom_classes }} md:{{ size_classes }}"
+  data-stat-animate="true"
+  data-stat-animating="true"
+  js-number-counter
+  role="status"
+  aria-live="polite"
+  aria-label="Statistic: {{ stat_value_clean }}"
+>
+  {%- assign all_chars = stat_value_clean | split: '' -%}
+  {%- for char in all_chars -%}
+    {%- if char >= '0' and char <= '9' -%}
+      {% comment %} Animated digit {% endcomment %}
+      <div
+        class="stats-counter__digit relative overflow-hidden"
+        data-counter-value="{{ char }}"
+        js-stats-counter-digit
+        aria-hidden="true"
+      >
+        <div
+          class="stats-counter__sequence flex flex-col"
+          js-stats-counter-sequence
+        >
+          {%- for i in (0..9) -%}
+            <span class="block">{{ i }}</span>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- else -%}
+      {% comment %} Non-digit character (symbols, letters, etc.) {% endcomment %}
+      <span aria-hidden="true">{{ char }}</span>
+    {%- endif -%}
+  {%- endfor -%}
+
+  {% comment %} Screen reader only text with full value {% endcomment %}
+  <span class="sr-only">{{ stat_value_clean }}</span>
+</div>

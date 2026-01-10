@@ -1,0 +1,32 @@
+
+
+
+  {% liquid
+    assign high_res_url = image | image_url: width: 3840
+    assign fetch_priority = fetch_priority
+    assign loading = default_loading | default: 'lazy'
+    assign focal_point_style = '--focal-point: ' | append: image.presentation.focal_point | append: ';'
+  %}
+  {% liquid
+    assign widths = widths | default: '240, 352, 832, 1200, 1600, 1920, 2560, 3840'
+  %}
+  {% if alt != blank %}
+    {% assign image_alt = alt %}
+  {% elsif image.alt != blank %}
+    {% assign image_alt = image.alt %}
+  {% else %}
+    {% assign image_alt = shop.name %}
+  {% endif %}
+  {{
+    image
+    | image_url: width: 3840
+    | image_tag:
+      widths: widths,
+      alt: image_alt,
+      sizes: "100vw",
+      loading: loading,
+      class: class,
+      data_max_resolution: high_res_url,
+      fetchpriority: fetch_priority,
+      style: focal_point_style
+  }}

@@ -1,0 +1,929 @@
+{% comment %}
+  ============================================================================
+  COLLECTION CALLOUT SECTION
+  ============================================================================
+
+  Showcases a featured collection with animated product images and call-to-action
+  buttons, creating an engaging visual experience with floating product imagery.
+
+  Key Features:
+  - Animated floating product images with left/right slide-in effects
+  - Central featured collection image
+  - Dual call-to-action buttons (primary and secondary)
+  - Flexible layout direction (text left or right)
+  - Customizable vertical and horizontal alignment
+  - Full-width or contained layout options
+  - Light mode color customization
+
+  Dependencies:
+  - Styles: collection-callout.css
+  - Animations: moveImageLeft, moveImageRight (defined in SCSS)
+
+  Related Files:
+  - src/styles/scss/sections/collection-callout.scss
+
+  Accessibility:
+  - Semantic HTML structure
+  - ARIA landmarks and labels
+  - Descriptive alt text for images
+  - Proper heading hierarchy
+  - Keyboard-accessible buttons
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION & SETTINGS
+  ============================================================================
+{% endcomment %}
+
+{%- liquid
+  # Collection Assignment
+  assign collection = section.settings.choose_collection
+  assign btn_style = section.settings.btn_style
+  assign btn_radius = section.settings.border_radius_value
+  assign open_new_tab = section.settings.open_new_window
+
+  # Layout Direction Mapping
+  case section.settings.layout
+    when 'text_on_left'
+      assign layout_class = 'flex-row-reverse'
+    when 'text_on_right'
+      assign layout_class = ''
+  endcase
+
+  # Content Alignment Mapping
+  case section.settings.item_position
+    when 'left'
+      assign position_class = 'justify-start text-left'
+    when 'center'
+      assign position_class = 'justify-center text-center'
+    when 'right'
+      assign position_class = 'justify-end text-right'
+  endcase
+
+  comment
+    Map button style to CSS classes
+  endcomment
+  case btn_style
+    when 'btn_primary'
+      assign btn_style_class = 'px-8'
+    when 'btn_secondary'
+      assign btn_style_class = 'border border-1 px-8'
+    when 'btn_text_link'
+      assign btn_style_class = 'underline px-0'
+  endcase
+
+  case btn_radius
+    when 'normal_rounded'
+      assign btn_radius_class = 'rounded-md'
+    when 'medium_rounded'
+      assign btn_radius_class = 'rounded-xl'
+    when 'full_rounded'
+      assign btn_radius_class = 'rounded-full'
+    when 'rounded_none'
+      assign btn_radius_class = ''
+  endcase
+
+  assign target_attr = ''
+  if open_new_tab == true or open_new_tab == 'true'
+    assign target_attr = '_blank'
+  endif
+
+  # Section Title for ARIA
+  assign section_title = collection.title  | default: section.settings.heading
+  assign section_description = collection.description  | default: section.settings.text
+  assign section_main_image = collection.featured_image  | default: section.settings.main_image 
+
+  -%}
+
+{% comment %}
+  ============================================================================
+  INLINE STYLES - DYNAMIC CSS CUSTOM PROPERTIES
+  ============================================================================
+{% endcomment %}
+
+<style>
+  #collection-callout-{{ section.id }} {
+    {%- if section.settings.heading_font_family != blank -%}
+      --heading-font-family: {{ section.settings.heading_font_family }};
+    {%- endif -%}
+    {%- if section.settings.desktop_heading_font_size != blank -%}
+      --desktop-heading-font-size: {{ section.settings.desktop_heading_font_size }};
+    {%- endif -%}
+    {%- if section.settings.mobile_heading_font_size != blank -%}
+      --mobile-heading-font-size: {{ section.settings.mobile_heading_font_size }};
+    {%- endif -%}
+    {%- if section.settings.heading_font_weight != blank -%}
+      --heading-font-weight: {{ section.settings.heading_font_weight }};
+    {%- endif -%}
+    {%- if section.settings.heading_line_height != blank -%}
+      --heading-line-height: {{ section.settings.heading_line_height }};
+    {%- endif -%}
+    {%- if section.settings.heading_text_transform != blank -%}
+      --heading-text-transform: {{ section.settings.heading_text_transform }};
+    {%- endif -%}
+
+
+    /* Body Typography */
+    {%- if section.settings.body_font_family != blank -%}
+      --body-font-family: {{ section.settings.body_font_family }};
+    {%- endif -%}
+    {%- if section.settings.desktop_body_font_size != blank -%}
+      --desktop-body-font-size: {{ section.settings.desktop_body_font_size }};
+    {%- endif -%}
+    {%- if section.settings.mobile_body_font_size != blank -%}
+      --mobile-body-font-size: {{ section.settings.mobile_body_font_size }};
+    {%- endif -%}
+    {%- if section.settings.body_font_weight != blank -%}
+      --body-font-weight: {{ section.settings.body_font_weight }};
+    {%- endif -%}
+    {%- if section.settings.body_line_height != blank -%}
+      --body-line-height: {{ section.settings.body_line_height }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_background_color contains '#' -%}
+      --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_text_color contains '#' -%}
+      --primary-light-text-color: {{ section.settings.primary_light_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_button_background_color contains '#' -%}
+      --primary-light-button-background-color: {{ section.settings.primary_light_button_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_button_text_color contains '#' -%}
+      --primary-light-button-text-color: {{ section.settings.primary_light_button_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_button_border_color contains '#' -%}
+      --primary-light-button-border-color: {{ section.settings.primary_light_button_border_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_heading_highlight_color contains '#' -%}
+      --primary-light-heading-highlight-color: {{ section.settings.primary_light_heading_highlight_color }};
+    {%- endif -%}
+    
+    /* Dark Mode - Primary Colors */
+    {%- if section.settings.primary_dark_background_color contains '#' -%}
+      --primary-dark-background-color: {{ section.settings.primary_dark_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_text_color contains '#' -%}
+      --primary-dark-text-color: {{ section.settings.primary_dark_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_button_background_color contains '#' -%}
+      --primary-dark-button-background-color: {{ section.settings.primary_dark_button_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_button_text_color contains '#' -%}
+      --primary-dark-button-text-color: {{ section.settings.primary_dark_button_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_button_border_color contains '#' -%}
+      --primary-dark-button-border-color: {{ section.settings.primary_dark_button_border_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_heading_highlight_color contains '#' -%}
+      --primary-dark-heading-highlight-color: {{ section.settings.primary_dark_heading_highlight_color }};
+    {%- endif -%}
+    
+    /* Light Mode - Secondary Colors */
+    {%- if section.settings.secondary_light_button_background_color contains '#' -%}
+      --secondary-light-button-background-color: {{ section.settings.secondary_light_button_background_color }};{%- endif -%}
+    {%- if section.settings.secondary_light_button_text_color contains '#' -%}
+      --secondary-light-button-text-color: {{ section.settings.secondary_light_button_text_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_light_button_border_color contains '#' -%}
+      --secondary-light-button-border-color: {{ section.settings.secondary_light_button_border_color }};
+    {%- endif -%}
+    
+    /* Dark Mode - Secondary Colors */
+    {%- if section.settings.secondary_dark_button_background_color contains '#' -%}
+      --secondary-dark-button-background-color: {{ section.settings.secondary_dark_button_background_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_dark_button_text_color contains '#' -%}
+      --secondary-dark-button-text-color: {{ section.settings.secondary_dark_button_text_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_dark_button_border_color contains '#' -%}
+      --secondary-dark-button-border-color: {{ section.settings.secondary_dark_button_border_color }};
+    {%- endif -%}
+    --padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
+    --padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    --padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+
+  }
+  #collection-callout-{{ section.id }} .collection-callout {
+    background-color: var(--primary-light-background-color);
+    padding-top: var(--padding-top-desktop);
+    padding-bottom: var(--padding-bottom-desktop);
+  }
+
+  #collection-callout-{{ section.id }} .collection-callout__wrapper {
+    align-items: {{ section.settings.item_alignment }};
+  }
+
+  {%- comment %} Typography Colors {% endcomment -%}
+  #collection-callout-{{ section.id }} .collection-callout__subheading,
+  #collection-callout-{{ section.id }} .collection-callout__heading {
+    font-family: var(--heading-font-family);
+    font-weight: var(--heading-font-weight);
+    line-height: var(--heading-line-height);
+  }
+
+  #collection-callout-{{ section.id }} .collection-callout__subheading {
+    color: var(--primary-light-text-color);
+    font-size: clamp(var(--mobile-body-font-size), 2w + 1px, var(--desktop-body-font-size));
+  }
+  #collection-callout-{{ section.id }} .collection-callout__heading {
+    color: var(--primary-light-heading-highlight-color);
+    font-size: clamp(var(--mobile-heading-font-size), 4vw + 1px, var(--desktop-heading-font-size));
+    text-transform: var(--heading-text-transform);
+  }
+  #collection-callout-{{ section.id }} .collection-callout__text {
+      color: var(--primary-light-text-color);
+      font-size: clamp(var(--mobile-body-font-size), 2w + 1px, var(--desktop-body-font-size));
+      font-family: var(--body-font-family);
+      font-weight: var(--body-font-weight);
+      line-height: var(--body-line-height);
+  }
+
+  {%- comment %} Button Styles {% endcomment -%}
+  #collection-callout-{{ section.id }} .collection-callout__btn {
+    font-family: var(--body-font-family);
+    line-height: var(--body-line-height);      
+    font-size: clamp(var(--mobile-body-font-size), 2w + 1px, var(--desktop-body-font-size));
+    font-family: var(--body-font-family);
+    font-weight: var(--body-font-weight);
+    line-height: var(--body-line-height);
+    border-radius: {{ section.settings.border_radius_value}}%;
+  }
+  #collection-callout-{{ section.id }} .collection-callout__btn-primery {
+    background-color: var(--primary-light-button-background-color);
+    color: var(--primary-light-button-text-color);
+    border-color: var(--primary-light-button-border-color);
+  }
+  #collection-callout-{{ section.id }} .collection-callout__btn-secondary {
+    background-color: var(--secondary-light-button-background-color);
+    color: var(--secondary-light-button-text-color);
+    border-color: var(--secondary-light-button-border-color);
+  }
+  
+  .dark-theme #collection-callout-{{ section.id }} .collection-callout {
+    --primary-light-background-color: var(--primary-dark-background-color);
+  }
+  .dark-theme #collection-callout-{{ section.id }} .collection-callout__subheading {
+    --primary-light-text-color: var(--primary-dark-text-color);
+  }
+  .dark-theme #collection-callout-{{ section.id }} .collection-callout__heading {
+    --primary-light-heading-highlight-color: var(--primary-dark-heading-highlight-color);
+  }
+  .dark-theme #collection-callout-{{ section.id }} .collection-callout__text {
+    --primary-light-text-color: var(--primary-dark-text-color);
+  }
+  .dark-theme #collection-callout-{{ section.id }} .collection-callout__btn-primery {
+    --primary-light-button-border-color: var(--primary-dark-button-border-color);
+    --primary-light-button-text-color: var(--primary-dark-button-text-color);
+    --primary-light-button-background-color: var(--primary-dark-button-background-color);
+  }
+  .dark-theme #collection-callout-{{ section.id }} .collection-callout__btn-secondary {
+    --secondary-light-button-border-color: var(--secondary-dark-button-border-color);
+    --secondary-light-button-text-color: var(--secondary-dark-button-text-color);
+    --secondary-light-button-background-color: var(--secondary-dark-button-background-color);
+  }
+
+  @media screen and (max-width:767px) {
+      #collection-callout-{{ section.id }} .collection-callout {
+        padding-top: var(--padding-top-mobile);
+        padding-bottom: var(--padding-bottom-mobile);
+    }
+  }
+  
+</style>
+
+{{ 'collection-callout.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+<section id="collection-callout-{{ section.id }}" aria-labelledby="collection-callout-heading-{{ section.id }}">
+  <div class="collection-callout py-10 lg:py-20">
+    <div class="{% unless section.settings.disable_page_width %}page-width{% endunless %}">
+      <div class="collection-callout__wrapper {{ layout_class }} flex justify-center flex-wrap lg:flex-nowrap max-w-5xl w-full mx-auto gap-6 lg:gap-14">
+
+        {%- comment %} Collection Images Section {% endcomment -%}
+        <div class="collection-callout__alpha max-w-xs md:max-w-xl w-full flex relative aspect-video"
+             role="img"
+             aria-label="{{ collection.title }} collection showcase with product images">
+
+          {%- comment %} Featured Collection Image {% endcomment -%}
+          {%- if section_main_image != blank -%}
+            <div class="collection-callout__image-one aspect-square w-full rounded-xl overflow-hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 shadow-md z-10">
+                {{
+                  section_main_image
+                  | image_url: width: 1000
+                  | image_tag:
+                    alt: collection.title,
+                    class: 'block w-full h-full object-cover'
+                }}
+            </div>
+          {%- else -%}
+            <div class="collection-callout__image-one aspect-square w-full rounded-xl overflow-hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 shadow-md z-10">
+              {{ 'collection-1' | placeholder_svg_tag: 'block w-full h-full object-cover' | replace: '<svg', '<svg aria-label="Collection placeholder image"' }}
+            </div>
+          {%- endif -%}
+
+          {%- comment %} Animated Floating Product Images {% endcomment -%}
+          <div class="collection-callout__images w-full relative z-0" aria-hidden="true">
+            {%- if product.images != blank -%}
+                {%- assign image_count = 0 -%}
+                {%- for product in collection.products -%}
+                  {%- for images in product.images -%}
+                    {%- if image_count < 4 -%}
+                      <div class="collection-callout__image aspect-square w-full rounded-xl overflow-hidden absolute">
+                          {%- render 'image', 
+                            image:images,
+                            loading:'lazy', 
+                            class:'block w-full h-full object-cover'
+                          -%}
+                      </div>
+                      {%- assign image_count = image_count | plus: 1 -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endfor -%}
+              {%- else -%}
+
+            {%- for block in section.blocks -%}
+              {%- assign image_index = forloop.index -%}
+              {%- assign media_images = block.settings.media_images -%}
+
+              <div class="collection-callout__image aspect-square w-full rounded-xl overflow-hidden absolute shadow-md">
+                {%- if media_images != blank -%}
+                  {%- render 'image',
+                    image: media_images,
+                    loading: 'lazy',
+                    class: 'block w-full h-full object-cover'
+                  -%}
+                {%- else -%}
+                  {{ 'product-' | append: image_index | placeholder_svg_tag: 'block w-full h-full object-cover' }}
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- comment %} Content Section {% endcomment -%}
+        {%- if section.settings.sub_heading != blank
+          or section.settings.heading != blank
+          or section.settings.text != blank
+          or section.settings.button_primary != blank
+          or section.settings.button_secondary != blank
+          -%}
+          <div class="collection-callout__beta px-5 lg:px-1 pt-8 lg:pt-0">
+
+            {%- comment %} Subheading {% endcomment -%}
+            {%- if section.settings.sub_heading != blank -%}
+              <p class="collection-callout__subheading {{ position_class }} mb-1">
+                {{ section.settings.sub_heading }}
+              </p>
+            {%- endif -%}
+
+            {%- comment %} Main Heading {% endcomment -%}
+            {%- if section_title != blank -%}
+              <h2 id="collection-callout-heading-{{ section.id }}" class="collection-callout__heading {{ position_class }} mb-5">{{ section_title }}</h2>
+            {%- endif -%}
+
+            {%- comment %} Description Text {% endcomment -%}
+            {%- if section_description != blank -%}
+              <p class="collection-callout__text {{ position_class }}">
+                {{ section_description }}
+              </p>
+            {%- endif -%}
+            
+            {%- comment %} Call-to-Action Buttons {% endcomment -%}
+            {%- if section.settings.button_primary != blank or section.settings.button_secondary != blank -%}
+              <div class="collection-callout__buttons {{ position_class }} w-full md:flex md:items-center mt-5">
+                {%- if section.settings.button_primary != blank -%}
+                  <a
+                    href="{{ section.settings.button_primary_url | default: collection.url }}"
+                    {% if target_attr != blank %}target="{{ target_attr }}" rel="noopener noreferrer"{% endif %}
+                    class="
+                    collection-callout__btn collection-callout__btn-primery {{ btn_radius_class }} {{ btn_style_class }} text-center block max-w-full w-full px-5 py-3 mb-3 md:max-w-fit md:mr-5 md:last:mr-0 md:mb-0
+                      {% unless section.settings.button_primary_url != blank %}cursor-not-allowed opacity-60{% endunless %}
+                    "
+                    aria-label="{{ section.settings.button_secondary | escape }}"
+                    {% unless section.settings.button_primary_url != blank %}tabindex="-1" aria-disabled="true"{% endunless %}
+                    >
+                    <span class="relative z-10">
+                      {{ section.settings.button_primary }}
+                    </span>
+            
+                    {% comment %} Button hover effect {% endcomment %}
+                      
+                        <span
+                          class="
+                            pointer-events-none absolute inset-x-0 bottom-0 
+                            h-0 duration-300 ease-out {% unless btn_style_class == "btn_text_link" %} bg-white/20 transition-[height,background-color] group-hover:h-full group-hover:bg-white/30 {% endunless %}"
+                          aria-hidden="true"
+                        ></span>
+                  </a>
+                {%- endif -%}
+
+                {%- if section.settings.button_secondary != blank -%}
+                  <a
+                    href="{{ section.settings.button_secondary_url | default: collection.url }}"
+                    {% if target_attr != blank %}target="{{ target_attr }}" rel="noopener noreferrer"{% endif %}
+                    class="
+                    collection-callout__btn collection-callout__btn-secondary {{ btn_radius_class }} {{ btn_style_class }} text-center block max-w-full w-full px-5 py-3 mr-5 last:mr-0 md:max-w-fit
+                      {% unless section.settings.button_secondary_url != blank %}cursor-not-allowed opacity-60{% endunless %}
+                    "
+                    aria-label="{{ section.settings.button_secondary | escape }}"
+                    {% unless section.settings.button_secondary_url != blank %}tabindex="-1" aria-disabled="true"{% endunless %}
+                    >
+                    <span class="relative z-10">
+                      {{ section.settings.button_secondary }}
+                    </span>
+            
+                    {% comment %} Button hover effect {% endcomment %}
+                      
+                        <span
+                          class="
+                            pointer-events-none absolute inset-x-0 bottom-0 
+                            h-0 duration-300 ease-out {% unless btn_style_class == "btn_text_link" %} bg-white/20 transition-[height,background-color] group-hover:h-full group-hover:bg-white/30 {% endunless %}"
+                          aria-hidden="true"
+                        ></span>
+                  </a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="{{ 'collection-callout.js' | asset_url }}" defer></script>
+
+{% comment %}
+  ============================================================================
+  SCHEMA
+  ============================================================================
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Collection Callout",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "disable_page_width",
+      "label": "Full Width Layout",
+      "default": true,
+      "info": "Enable to remove page width constraints"
+    },
+    {
+      "type": "collection",
+      "id": "choose_collection",
+      "label": "Select Collection",
+      "info": "Products from this collection will be shown as animated floating images"
+    },
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "Main image"
+    },
+    {
+      "type": "header",
+      "content": "Custom Content"
+    },
+    {
+      "type": "text",
+      "id": "sub_heading",
+      "label": "Subheading",
+      "default": "Featured Collection"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop Our Collection"
+    },
+    {
+        "type": "font_picker",
+        "label": "Heading font family",
+        "id": "heading_font_family",
+        "default": "poppins_i5"
+    },
+    {
+        "type": "range",
+        "label": "Heading desktop font size",
+        "id": "desktop_heading_font_size",
+        "min": 16,
+        "max": 80,
+        "step": 2,
+        "default": 32
+    },
+    {
+        "type": "range",
+        "label": "Heading mobile font size",
+        "id": "mobile_heading_font_size",
+        "min": 16,
+        "max": 80,
+        "step": 2,
+        "default": 32
+    },
+    {
+        "type": "range",
+        "label": "Heading font weight",
+        "id": "heading_font_weight",
+        "min": 100,
+        "max": 900,
+        "step": 100,
+        "default": 500
+    },
+    {
+        "type": "range",
+        "label": "Heading line height",
+        "id": "heading_line_height",
+        "min": 1,
+        "max": 2,
+        "step": 0.1,
+        "default": 1.3
+    },
+    {
+        "type": "select",
+        "label": "Heading text transform",
+        "id": "heading_text_transform",
+        "options": [
+            {
+                "label": "Default",
+                "value": "default"
+            },
+            {
+                "label": "Capitalize",
+                "value": "capitalize"
+            },
+            {
+                "label": "Uppercase",
+                "value": "uppercase"
+            },
+            {
+                "label": "lowercase",
+                "value": "lowercase"
+            }
+        ],
+        "default": "uppercase"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description",
+      "default":"<p>Demo Lorem Text Check out our comfy crewnecks, lightweight khakis, breathable tanktops and more.</p>"
+    },
+    {
+        "type": "header",
+        "content": "Body"
+    },
+    {
+        "type": "font_picker",
+        "label": "Body font family",
+        "id": "body_font_family",
+        "default": "poppins_i5"
+    },
+    {
+        "type": "range",
+        "label": "Body desktop font size",
+        "id": "desktop_body_font_size",
+        "min": 16,
+        "max": 80,
+        "step": 2,
+        "default": 32
+    },
+    {
+        "type": "range",
+        "label": "Body mobile font size",
+        "id": "mobile_body_font_size",
+        "min": 12,
+        "max": 80,
+        "step": 2,
+        "default": 32
+    },
+    {
+        "type": "range",
+        "label": "Body font weight",
+        "id": "body_font_weight",
+        "min": 100,
+        "max": 900,
+        "step": 100,
+        "default": 500
+    },
+    {
+        "type": "range",
+        "label": "Body line height",
+        "id": "body_line_height",
+        "min": 1,
+        "max": 2,
+        "step": 0.1,
+        "default": 1.3
+    },
+    {
+      "type": "header",
+      "content": "Button settings"
+    },
+    {
+      "type": "text",
+      "id": "button_primary",
+      "label": "Primary Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_primary_url",
+      "label": "Primary Button URL",
+      "info": "Defaults to collection URL if not specified"
+    },
+    {
+      "type": "text",
+      "id": "button_secondary",
+      "label": "Secondary Button Text"
+    },
+    {
+      "type": "url",
+      "id": "button_secondary_url",
+      "label": "Secondary Button URL",
+      "info": "Defaults to collection URL if not specified"
+    },
+    {
+      "type": "select",
+      "label": "Button stlye",
+      "id": "btn_style",
+      "options": [
+        {
+          "value": "btn_primary",
+          "label": "Primary"
+        },
+        {
+          "value": "btn_secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "btn_text_link",
+          "label": "Text link"
+        }
+      ],
+      "default": "btn_primary"
+    },
+    {
+      "type": "checkbox",
+      "id": "btn_border_radius",
+      "label": "Buttom border radius",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "border_radius_value",
+      "label": "Set radius",
+      "options": [
+        {
+          "value": "rounded_none",
+          "label": "Default"
+        },
+        {
+          "value": "full_rounded",
+          "label": "Full rounded"
+        },
+        {
+          "value": "medium_rounded",
+          "label": "Medium rounded"
+        },
+        {
+          "value": "normal_rounded",
+          "label": "Normal rounded"
+        }
+      ],
+      "default": "full_rounded",
+      "visible_if": "{{ section.settings.btn_border_radius == true }}"
+    },
+    {
+      "type": "checkbox",
+      "label": "Open this link in a new window",
+      "id": "open_new_window",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout Direction",
+      "options": [
+        { "value": "text_on_right", "label": "Text on Right" },
+        { "value": "text_on_left", "label": "Text on Left" }
+      ],
+      "default": "text_on_right"
+    },
+    {
+      "type": "select",
+      "id": "item_position",
+      "label": "Text Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "item_alignment",
+      "label": "Vertical Alignment",
+      "options": [
+        { "value": "start", "label": "Top" },
+        { "value": "center", "label": "Center" },
+        { "value": "end", "label": "Bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Layout desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Layout mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 0
+    },
+    {
+        "type": "header",
+        "content": "Primary Colors"
+    },
+    {
+        "type": "color",
+        "label": "Background",
+        "id": "primary_light_background_color"
+    },
+    {
+        "type": "color",
+        "label": "Heading highlight",
+        "id": "primary_light_heading_highlight_color"
+    },
+    {
+        "type": "color",
+        "label": "Text",
+        "id": "primary_light_text_color"
+    },
+    {
+        "type": "color",
+        "label": "Button Background",
+        "id": "primary_light_button_background_color"
+    },
+    {
+        "type": "color",
+        "label": "Button Text",
+        "id": "primary_light_button_text_color"
+    },
+    {
+        "type": "color",
+        "label": "Button Border",
+        "id": "primary_light_button_border_color"
+    },
+    {
+        "type": "header",
+        "content": "Secondary Colors"
+    },
+    {
+        "type": "color",
+        "label": "Button Background",
+        "id": "secondary_light_button_background_color"
+    },
+    {
+        "type": "color",
+        "label": "Button Text",
+        "id": "secondary_light_button_text_color"
+    },
+    {
+        "type": "color",
+        "label": "Button Border",
+        "id": "secondary_light_button_border_color"
+    },
+    {
+        "type": "header",
+        "content": "Dark theme Primary color"
+    },
+    {
+        "type": "color",
+        "label": "Background",
+        "id": "primary_dark_background_color"
+    },
+    {
+        "type": "color",
+        "label": "Heading highlight",
+        "id": "primary_dark_heading_highlight_color"
+    },
+    {
+        "type": "color",
+        "label": "Text",
+        "id": "primary_dark_text_color"
+    },
+    {
+        "type": "color",
+        "label": "Button Background",
+        "id": "primary_dark_button_background_color"
+    },
+    {
+        "type": "color",
+        "label": "Button Text",
+        "id": "primary_dark_button_text_color"
+    },
+    {
+        "type": "color",
+        "label": "Button Border",
+        "id": "primary_dark_button_border_color"
+    },
+    {
+        "type": "header",
+        "content": "Dark theme Secondary Colors"
+    },
+    {
+        "type": "color",
+        "label": "Secondary Button Background",
+        "id": "secondary_dark_button_background_color"
+    },
+    {
+        "type": "color",
+        "label": "Secondary Button Text",
+        "id": "secondary_dark_button_text_color"
+    },
+    {
+        "type": "color",
+        "label": "Secondary Button Border",
+        "id": "secondary_dark_button_border_color"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Media",
+      "type": "block",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "media_images",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Callout",
+      "blocks": [
+        { "type": "block" },
+        { "type": "block" },
+        { "type": "block" },
+        { "type": "block" }
+      ]
+    }
+  ]
+}
+{% endschema %}

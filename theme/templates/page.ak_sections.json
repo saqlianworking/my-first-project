@@ -1,0 +1,401 @@
+{
+  "sections": {
+    "image_with_highlight_yenRPD": {
+      "type": "image-with-highlight",
+      "blocks": {
+        "sticker_block_KzT9Dg": {
+          "type": "sticker-block",
+          "settings": {
+            "sticker_width": 150,
+            "half_width_on_mobile": true,
+            "sticker_title": "this is sticker",
+            "sticker_font_size": "medium",
+            "sticker_shape": "heptagon",
+            "sticker_horizontal_position": 86,
+            "sticker_vertical_position": 0,
+            "sticker_rotate": 0,
+            "sticker_shown_desktop": true,
+            "sticker_shown_mobile": true,
+            "sticker_rotation": "no_rotation",
+            "sticker_parallax_effect": false,
+            "primary_light_background_color": "#ae6565",
+            "primary_light_text_color": "#ffffff",
+            "primary_dark_background_color": "#c7bbbb",
+            "primary_dark_text_color": "#000000"
+          }
+        },
+        "background_shape_block_ifhYf7": {
+          "type": "background-shape-block",
+          "settings": {
+            "background_shape": "fit_to_text",
+            "background_shape_width": 250,
+            "background_shape_opacity": 57,
+            "background_shape_blur": 130,
+            "background_shape_horizontal_alignment": 0,
+            "background_shape_vertical_alignment": 0,
+            "background_shape_rotate": 0,
+            "parallax_effect": false,
+            "background_shape_moving": true,
+            "primary_light_background_color": "#07845c",
+            "primary_dark_background_color": "#c92d2d"
+          }
+        },
+        "highlight_block_maGcQw": {
+          "type": "highlight-block",
+          "settings": {
+            "title": "100% Natural Ingredients 1",
+            "content": "<p>Harness the Healing Properties of Plants in Our Eco-Friendly Store.</p>",
+            "btn_label": "Button text",
+            "btn_url": ""
+          }
+        },
+        "highlight_block_PbGVcG": {
+          "type": "highlight-block",
+          "settings": {
+            "title": "100% Natural Ingredients 2",
+            "content": "<p>Unlock the Power of Nature with Purely Natural Skincare Products</p>",
+            "btn_label": "Button text",
+            "btn_url": "#"
+          }
+        },
+        "highlight_block_g8QVHW": {
+          "type": "highlight-block",
+          "settings": {
+            "title": "100% Natural Ingredients 3",
+            "content": "<p>Nourish Your Body with Clean Eating Options Made from Pure Ingredients.</p>",
+            "btn_label": "Button text",
+            "btn_url": "#"
+          }
+        },
+        "highlight_block_CqcaX7": {
+          "type": "highlight-block",
+          "settings": {
+            "title": "100% Natural Ingredients 4",
+            "content": "<p>Transform Your Routine with Luxurious Skincare Formulated with 100% All-Natural Ingredients</p>",
+            "btn_label": "Button text",
+            "btn_url": "#"
+          }
+        }
+      },
+      "block_order": [
+        "sticker_block_KzT9Dg",
+        "background_shape_block_ifhYf7",
+        "highlight_block_maGcQw",
+        "highlight_block_PbGVcG",
+        "highlight_block_g8QVHW",
+        "highlight_block_CqcaX7"
+      ],
+      "name": "Image with highlight",
+      "settings": {
+        "disable_page_width": false,
+        "title": "<em><strong>section</strong></em> title",
+        "heading_font_family": "poppins_i5",
+        "desktop_heading_font_size": 42,
+        "mobile_heading_font_size": 24,
+        "heading_font_weight": 500,
+        "heading_line_height": 1,
+        "text_transform": "capitalize",
+        "title_alignment": "center",
+        "content_alignment": "center",
+        "card_style": "card_with_border",
+        "card_border_color": "#ae6565",
+        "card_border_radius": 16,
+        "enable_slide_show": true,
+        "btn_width": "width_fit_cont",
+        "btn_fixed_width": 100,
+        "btn_style": "btn_primary",
+        "button_margin_top": 12,
+        "open_new_window": true,
+        "image": "shopify://shop_images/recovery-4x4-001_800x_1aeed38d-a86f-4762-b29e-3fad22603e4e.webp",
+        "image_width": 600,
+        "image_radius": 16,
+        "image_crop": "no_crop",
+        "image_shape": "default",
+        "image_rotate": 0,
+        "padding_top_desktop": 72,
+        "padding_bottom_desktop": 72,
+        "desktop_layout": "on_center",
+        "padding_top_mobile": 50,
+        "padding_bottom_mobile": 50,
+        "mobile_layout": "on_top",
+        "primary_light_background_color": "",
+        "primary_light_heading_color": "#c92d2d",
+        "secondary_light_heading_color": "#b68f14",
+        "primary_light_heading_highlight_color": "#b68f14",
+        "primary_light_text_color": "#9e3636",
+        "primary_light_button_background_color": "#ae6565",
+        "primary_light_button_text_color": "#ffffff",
+        "primary_light_button_border_color": "#000000",
+        "secondary_light_background_color": "rgba(0,0,0,0)",
+        "primary_dark_background_color": "",
+        "primary_dark_heading_color": "",
+        "secondary_dark_heading_color": "",
+        "primary_dark_heading_highlight_color": "",
+        "primary_dark_text_color": "",
+        "primary_dark_button_background_color": "",
+        "primary_dark_button_text_color": "",
+        "primary_dark_button_border_color": "",
+        "secondary_dark_background_color": ""
+      }
+    },
+    "collection_callout_c7P87q": {
+      "type": "collection-callout",
+      "name": "Collection callout",
+      "settings": {
+        "disable_page_width": true,
+        "choose_collection": "unsere-smartwatches",
+        "sub_heading": "Brand new",
+        "heading": "Summer wear",
+        "text": "Check out our comfy crewnecks, lightweight khakis, breathable tanktops and more.",
+        "button_primery": "Shop Tops",
+        "button_primery_url": "#",
+        "button_secondary": "Shop All Womens",
+        "button_secondary_url": "#",
+        "layout": "text_on_right",
+        "item_position": "left",
+        "item_elignment": "center",
+        "primary_light_background_color": "",
+        "primary_light_heading_highlight_color": "",
+        "primary_light_text_color": "",
+        "primary_light_button_background_color": "#232323",
+        "primary_light_button_text_color": "#ffffff"
+      }
+    },
+    "reveal_image_on_scroll_THC8ak": {
+      "type": "reveal-image-on-scroll",
+      "blocks": {
+        "block_VPAKy3": {
+          "type": "block",
+          "settings": {
+            "media_image": "shopify://shop_images/image74.webp",
+            "heighlight_heading": "Jeans and Trousers",
+            "link_text": "VIEW COLLECTION",
+            "link_url": "#"
+          }
+        },
+        "block_PXcikc": {
+          "type": "block",
+          "settings": {
+            "media_image": "shopify://shop_images/image71.webp",
+            "heighlight_heading": "Handbags",
+            "link_text": "VIEW COLLECTION",
+            "link_url": ""
+          }
+        },
+        "block_C6qhfp": {
+          "type": "block",
+          "settings": {
+            "media_image": "shopify://shop_images/image74.webp",
+            "heighlight_heading": "Jeans and Trousers",
+            "link_text": "VIEW COLLECTION",
+            "link_url": "#"
+          }
+        },
+        "block_LpfPbP": {
+          "type": "block",
+          "settings": {
+            "media_image": "shopify://shop_images/image53.webp",
+            "heighlight_heading": "Winter Wear",
+            "link_text": "VIEW COLLECTION",
+            "link_url": ""
+          }
+        },
+        "block_6rMEbM": {
+          "type": "block",
+          "settings": {
+            "media_image": "shopify://shop_images/image55.webp",
+            "heighlight_heading": "Casual Wear",
+            "link_text": "VIEW COLLECTION",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_VPAKy3",
+        "block_PXcikc",
+        "block_C6qhfp",
+        "block_LpfPbP",
+        "block_6rMEbM"
+      ],
+      "name": "Reveal image on scroll",
+      "settings": {
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "section_visibility": "always",
+        "reveal_style": "reveal-stretch",
+        "desktop_height": 50,
+        "mobile_height": 100,
+        "overlay_color": "#232323",
+        "heading": "This is heading",
+        "heading_size": "extra_large",
+        "heading_transform": "capitalized",
+        "heading_tag": "div",
+        "description": "<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequatur eveniet perferendis quisquam ducimus obcaecati quam doloribus rerum alias voluptatibus aut labore cumque voluptate nobis debitis aliquam recusandae cum, culpa maiores provident fuga ut a. Inventore, ex! Quo laborum nihil delectus reiciendis culpa provident voluptatum voluptas tempora veritatis in, commodi voluptates.</p>",
+        "description_size": "extra_large",
+        "content_alignment": "center",
+        "primary_light_background_color": "rgba(0,0,0,0)",
+        "primary_light_heading_color": "rgba(0,0,0,0)",
+        "primary_light_text_color": "rgba(0,0,0,0)",
+        "primary_light_heading_highlight_color": "#ffffff",
+        "primary_light_text_link_color": "#ffffff",
+        "primary_dark_background_color": "",
+        "primary_dark_heading_color": "",
+        "primary_dark_text_color": "",
+        "primary_dark_heading_highlight_color": "",
+        "primary_dark_text_link_color": ""
+      }
+    },
+    "flow_section2_FBFdk3": {
+      "type": "flow-section",
+      "blocks": {
+        "media_block_PepUNM": {
+          "type": "media-block",
+          "settings": {
+            "media_image": "shopify://shop_images/pexels-mikebirdy-225841.jpg",
+            "video_url": "",
+            "video_alt": "",
+            "enable_auto_play": true,
+            "pause_hover": true,
+            "sub_heading": "Subhading",
+            "title": "Media heading",
+            "heading_image": "shopify://shop_images/pexels-mikebirdy-225841.jpg",
+            "image_style": "rounded_image",
+            "heading_image_ratio": "1",
+            "description": "<p>this is description text for demo purpose</p>",
+            "btn_width": "width_fit_cont",
+            "btn_label": "Button text",
+            "btn_url": "https://cssgrid-generator.netlify.app/",
+            "open_new_window": true,
+            "btn_style": "btn_primary",
+            "btn_margin_top": 8
+          }
+        },
+        "media_block_Lth79q": {
+          "type": "media-block",
+          "settings": {
+            "media_image": "shopify://shop_images/image55.webp",
+            "video_url": "",
+            "video_alt": "",
+            "enable_auto_play": true,
+            "pause_hover": true,
+            "sub_heading": "Subhading",
+            "title": "Media heading",
+            "image_style": "square_image",
+            "heading_image_ratio": "1",
+            "description": "<p>this is description text for demo purpose</p>",
+            "btn_width": "width_fit_cont",
+            "btn_label": "Button text",
+            "btn_url": "",
+            "open_new_window": false,
+            "btn_style": "btn_primary",
+            "btn_margin_top": 8
+          }
+        },
+        "media_block_Nf4JKr": {
+          "type": "media-block",
+          "settings": {
+            "media_image": "shopify://shop_images/image53.webp",
+            "video_url": "",
+            "video_alt": "",
+            "enable_auto_play": true,
+            "pause_hover": true,
+            "sub_heading": "Subhading",
+            "title": "Media heading",
+            "image_style": "square_image",
+            "heading_image_ratio": "1",
+            "description": "<p>this is description text for demo purpose</p>",
+            "btn_width": "width_fit_cont",
+            "btn_label": "Button text",
+            "btn_url": "",
+            "open_new_window": false,
+            "btn_style": "btn_primary",
+            "btn_margin_top": 8
+          }
+        },
+        "product_block_HDgWkB": {
+          "type": "product-block",
+          "settings": {
+            "choose_product": "zenwatch-lily",
+            "sub_heading": "",
+            "title": "",
+            "heading_image": "shopify://shop_images/health_img6.webp",
+            "image_style": "square_image",
+            "heading_image_ratio": "landscape",
+            "description": "",
+            "btn_width": "width_fit_cont",
+            "btn_label": "View more",
+            "btn_url": "#",
+            "open_new_window": false,
+            "btn_style": "btn_primary",
+            "btn_margin_top": 10
+          }
+        },
+        "collection_block_KnxGAC": {
+          "type": "collection-block",
+          "settings": {
+            "choose_collection": ["bestseller"],
+            "sub_heading": "",
+            "title": "",
+            "image_style": "square_image",
+            "heading_image_ratio": "1",
+            "description": "",
+            "btn_width": "width_fit_cont",
+            "btn_label": "View more",
+            "btn_url": "",
+            "open_new_window": false,
+            "btn_style": "btn_primary",
+            "btn_margin_top": 10
+          }
+        }
+      },
+      "block_order": [
+        "media_block_PepUNM",
+        "media_block_Lth79q",
+        "media_block_Nf4JKr",
+        "product_block_HDgWkB",
+        "collection_block_KnxGAC"
+      ],
+      "name": "Flow",
+      "settings": {
+        "border_radius_top": 0,
+        "border_radius_bottom": 0,
+        "bg_color": "#ffff",
+        "section_heading": "<em><strong>flow</strong></em> heading",
+        "heading_size": 40,
+        "haeding_tag": "h2",
+        "heading_align": "center",
+        "text_transfrom": "capitalize",
+        "margin_bottom": 32,
+        "image_width": 64,
+        "image_radius_top": 12,
+        "image_radius_bottom": 12,
+        "card_radius_top": 12,
+        "card_radius_bottom": 12,
+        "title_font_size": 28,
+        "text_font_size": 16,
+        "contant_position": "center",
+        "contant_alignment": "left",
+        "heading_color": "#232323",
+        "sub_heading_color": "#232323",
+        "contant_color": "#232323",
+        "card_bg_color": "#F3F6EF",
+        "page_width": false,
+        "image_position": "image_first",
+        "image_height": 57,
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "mobile_page_width": false,
+        "mobile_image_position": "image_first",
+        "image_height_mobile": 120,
+        "mobile_padding_top": 50,
+        "mobile_padding_bottom": 50
+      }
+    },
+  },
+  "order": [
+    "image_with_highlight_yenRPD",
+    "collection_callout_c7P87q",
+    "reveal_image_on_scroll_THC8ak",
+    "flow_section2_FBFdk3"
+  ]
+}

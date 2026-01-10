@@ -1,0 +1,26 @@
+{% comment %}
+  ============================================================================
+  Cart Button
+  ============================================================================
+
+  Renders a shopping cart icon link to the cart page.
+
+  Dependencies:
+  - Snippet: svg (cart-icon)
+
+  Accessibility:
+  - aria-label describes link purpose for screen readers
+  - Icon is decorative (aria-hidden via svg snippet)
+
+  Future Improvements:
+  - Add live cart item count for screen readers
+  - Add aria-live region for cart updates
+{% endcomment %}
+
+<a
+  href="{{ routes.cart_url }}"
+  class="inline-flex items-center justify-center size-7 cursor-pointer"
+  aria-label="View shopping cart"
+>
+  {% render 'svg', icon_name: 'cart-icon' %}
+</a>

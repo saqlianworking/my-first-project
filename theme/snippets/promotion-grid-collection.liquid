@@ -1,0 +1,148 @@
+{% comment %}
+  ============================================================================
+  PROMOTION GRID COLLECTION BLOCK
+  ============================================================================
+
+  Renders a sale collection block featuring promotional text alongside
+  product images from a selected collection. Ideal for highlighting sales
+  and special offers with visual product references.
+
+  Parameters:
+  - block: Section block object containing settings and configuration
+
+  Key Features:
+  - Collection product display (up to 2 products)
+  - Three-tier text layout (top, middle, bottom)
+  - Special formatting for percentage and "off" text
+  - Responsive width options (50% or 100%)
+  - Automatic product image linking
+
+  Accessibility:
+  - Semantic HTML structure
+  - Descriptive product image alt text
+  - Keyboard accessible product links
+  - Screen reader friendly content hierarchy
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION
+  ============================================================================
+{% endcomment %}
+
+{% liquid
+  assign width = block.settings.width
+  assign overlay = block.settings.overlay
+  assign collection = collections[block.settings.collection]
+%}
+
+{% comment %}
+  ============================================================================
+  WIDTH CONFIGURATION
+  ============================================================================
+  Map width percentage to CSS classes
+{% endcomment %}
+
+{% case width %}
+  {% when '50%' %}
+    {% assign width = 'promotion-grid-advanced--half-width flex-1' %}
+  {% when '100%' %}
+    {% assign width = 'promotion-grid-advanced--full-width' %}
+{% endcase %}
+
+{% comment %}
+  ============================================================================
+  MAIN BLOCK RENDERING
+  ============================================================================
+  Only render if at least one content field is populated
+{% endcomment %}
+
+{% if block.settings.top_text != blank
+  or block.settings.middle_text != blank
+  or block.settings.bottom_text != blank
+  or block.settings.collection != blank
+%}
+  <div
+    class="promotion-grid-advanced__block collection-block {{ width }} block-id-{{ block.id }}"
+    role="listitem"
+  >
+    <div class="promotion-grid-advanced__flex-wrap sale_collection flex items-center  h-full gap-2 md:gap-3 block-id-{{ block.id }}">
+      <div class="promotion-grid-advanced__inner relative w-full px-2 py-4 flex items-center gap-2 md:px-3 md:gap-3">
+        {% comment %}
+          ======================================================================
+          PROMOTIONAL TEXT CONTENT
+          ======================================================================
+        {% endcomment %}
+
+        {% if block.settings.top_text != blank
+          or block.settings.middle_text != blank
+          or block.settings.bottom_text != blank
+        %}
+          <div class="promotion-grid-advanced__text-wrap gap-2 flex flex-col p-3 md:p-9">
+            {% comment %} Top text (e.g., "SUMMER SALE") {% endcomment %}
+            {% if block.settings.top_text != blank %}
+              <p class="promotion-grid-advanced__sub-title block text-center font-normal uppercase text-sm md:text-base">
+                {{ block.settings.top_text }}
+              </p>
+            {% endif %}
+
+            {% comment %}
+              Middle text with special formatting for percentages and "off"
+              Converts "50% off" to formatted HTML with superscript and small tags
+            {% endcomment %}
+            {% if block.settings.middle_text != blank %}
+              <h2 class="promotion-grid-advanced__heading uppercase tracking-normal">
+                {{ block.settings.middle_text | replace: '%', '<sup>%</sup>' | replace: 'off', '<small>off</small>' }}
+              </h2>
+            {% endif %}
+
+            {% comment %} Bottom text (e.g., "SELECTED ITEMS") {% endcomment %}
+            {% if block.settings.bottom_text != blank %}
+              <p class="promotion-grid-advanced__content text-center font-light uppercase tracking-normal text-sm md:text-base">
+                {{ block.settings.bottom_text }}
+              </p>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% comment %}
+          ======================================================================
+          COLLECTION PRODUCT IMAGES
+          ======================================================================
+          Display up to 2 product images from the selected collection
+        {% endcomment %}
+
+        <div class="promotion-grid-advanced__main-image flex flex-1 h-full gap-2 md:gap-3">
+          {% if block.settings.collection != blank %}
+            {% comment %} Render actual collection products {% endcomment %}
+            {% assign collection = collections[block.settings.collection] %}
+            {% for product in collection.products limit: 2 %}
+              <div class="promotion-grid-advanced__product-img text-center flex-1 h-full">
+                <a
+                  href="{{ product.url }}"
+                  class="block h-full"
+                  aria-label="View {{ product.title }}"
+                >
+                  {% if product.featured_image %}
+                    {% render 'image',
+                      image: product.featured_image,
+                      class: 'size-full object-cover block',
+                      alt: product.title
+                    %}
+                  {% endif %}
+                </a>
+              </div>
+            {% endfor %}
+          {% else %}
+            {% comment %} Render placeholder images for editor preview {% endcomment %}
+            {% for i in (1..2) %}
+              <div class="promotion-grid-advanced__product-img text-center flex-1 h-full">
+                {{ 'product-1' | placeholder_svg_tag: 'size-full object-cover block' }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}

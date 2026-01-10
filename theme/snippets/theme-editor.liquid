@@ -1,0 +1,29 @@
+{% comment %}
+  ============================================================================
+  Theme Editor Scripts
+  ============================================================================
+
+  Loads JavaScript required for Shopify Theme Editor functionality.
+  Only loaded when request.design_mode is true (in theme customizer).
+
+  Purpose:
+  - Enables real-time preview updates in theme customizer
+  - Handles section/block add, remove, reorder events
+  - Syncs theme settings changes to live preview
+
+  Dependencies:
+  - Script: theme-editor.js (theme editor integration)
+
+  Usage:
+  Automatically included in theme.liquid when in design mode:
+  {% if request.design_mode %}
+    {% render 'theme-editor' %}
+  {% endif %}
+{% endcomment %}
+
+{% comment %} Theme editor integration script {% endcomment %}
+<script
+  src="{{ 'theme-editor.js' | asset_url }}"
+  type="module"
+  defer="defer"
+></script>

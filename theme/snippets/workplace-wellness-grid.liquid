@@ -1,0 +1,45 @@
+{% comment %}
+  ============================================================================
+  Workplace Wellness Image Grid
+  ============================================================================
+
+  Renders a 3-item image grid for the workplace wellness section.
+  Designed to work inside a Splide slider or as a static grid layout.
+
+  Parameters (from block.settings):
+  - image_desktop_1: Image for grid item 1
+  - image_desktop_2: Image for grid item 2
+  - image_desktop_3: Image for grid item 3
+
+  Features:
+  - Loops through 3 predefined image slots
+  - Conditional rendering with fallback placeholder
+  - Uses reusable Shopify native image snippet
+  - Maintains aspect ratio and prevents overflow
+  - Clean BEM-based class structure
+
+  Dependencies:
+  - image snippet (Shopify native responsive image renderer)
+
+  Layout:
+  - Grid with 3 image items
+  - Each item is wrapped with overflow hidden for clean cropping
+
+{% endcomment %}
+<div class="workplace-wellness-grid grid h-full">
+  <div class="workplace-wellness-grid__wrapper grid items-center">
+    <div class="workplace-wellness-grid__group grid">
+      {% for i in (1..3) %}
+        {% assign desktop_key = 'image_desktop_' | append: i %}
+        {% assign desktop_image = block.settings[desktop_key] %}
+          <div class="workplace-wellness-grid__item relative overflow-hidden">
+            {% if desktop_image != blank %}
+            {% render 'image', image: desktop_image, class: "workplace-wellness-grid__item--image w-full h-full block" %}
+            {% else %}
+            {{ 'image' | placeholder_svg_tag: 'workplace-wellness-grid__item--image  w-full h-full block object-cover' }}
+          {% endif %}
+          </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

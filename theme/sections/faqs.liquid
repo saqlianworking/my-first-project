@@ -1,0 +1,973 @@
+{% comment %}
+  ============================================================================
+  FAQ SECTION
+  ============================================================================
+
+  Accessible FAQ/Accordion component with collapsible questions and answers.
+
+  Key Features:
+  - Collapsible accordion with keyboard navigation
+  - Text highlight effects (underline, marker, color, shadow)
+  - Additional content area (image or text)
+  - Flexible layout options (1-2 columns)
+  - Full ARIA accessibility support
+  - Dark/light theme support
+
+  Dependencies:
+  - Styles: faqs.css
+
+  Accessibility:
+  - ARIA accordion pattern with proper roles and states
+  - Keyboard navigation (Enter/Space to toggle, Tab to navigate)
+  - Screen reader announcements for state changes
+  - Semantic HTML with proper heading hierarchy
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  INLINE STYLES
+  ============================================================================
+{% endcomment %}
+
+<style>
+  .faqs-{{ section.id }} {
+    --section-padding-top:{{ section.settings.padding_top }}px;
+    --section-padding-bottom:{{ section.settings.padding_bottom }}px;
+    --heading-size:{{section.settings.heading_size}}px;
+    {%- if section.settings.show_section_divider -%}
+      border-top:1px solid rgb(35 33 33 / 50%);
+    {%- endif -%}
+    /* Dark Primary */
+    {%- if section.settings.primary_dark_background_color contains '#' -%}
+      --primary-dark-background-color: {{ section.settings.primary_dark_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_button_text_color contains '#' -%}
+      --primary-dark-button-text-color: {{ section.settings.primary_dark_button_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_button_background_color contains '#' -%}
+      --primary-dark-button-background-color: {{ section.settings.primary_dark_button_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_heading_color contains '#' -%}
+      --primary-dark-heading-color: {{ section.settings.primary_dark_heading_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_text_color contains '#' -%}
+      --primary-dark-text-color: {{ section.settings.primary_dark_text_color }};
+    {%- endif -%}
+    /* Dark Secondary */
+    {%- if section.settings.secondary_dark_background_color contains '#' -%}
+      --secondary-dark-background-color: {{ section.settings.secondary_dark_background_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_dark_heading_color contains '#' -%}
+      --secondary-dark-heading-color: {{ section.settings.secondary_dark_heading_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_dark_text_color contains '#' -%}
+      --secondary-dark-text-color: {{ section.settings.secondary_dark_text_color }};
+    {%- endif -%}
+    /* Light Primary */
+    {%- if section.settings.primary_light_background_color contains '#' -%}
+      --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_button_text_color contains '#' -%}
+      --primary-light-button-text-color: {{ section.settings.primary_light_button_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_button_background_color contains '#' -%}
+      --primary-light-button-background-color: {{ section.settings.primary_light_button_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_heading_color contains '#' -%}
+      --primary-light-heading-color: {{ section.settings.primary_light_heading_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_text_color contains '#' -%}
+      --primary-light-text-color: {{ section.settings.primary_light_text_color }};
+    {%- endif -%}
+    /* Light Secondary */
+    {%- if section.settings.secondary_light_background_color contains '#' -%}
+      --secondary-light-background-color: {{ section.settings.secondary_light_background_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_light_heading_color contains '#' -%}
+      --secondary-light-heading-color: {{ section.settings.secondary_light_heading_color }};
+    {%- endif -%}
+    {%- if section.settings.secondary_light_text_color contains '#' -%}
+      --secondary-light-text-color: {{ section.settings.secondary_light_text_color }};
+    {%- endif -%}
+  }
+  .faqs-{{ section.id }} {
+    background:var(--primary-light-background-color);
+    padding-top:var(--section-padding-top);
+    padding-bottom:var(--section-padding-bottom);
+  }
+  .dark-theme .faqs-{{ section.id }} {
+    --primary-light-background-color:var(--primary-dark-background-color);
+    --secondary-light-background-color:var(--secondary-dark-background-color);
+    --primary-light-heading-color:var(--primary-dark-heading-color);
+    --secondary-light-heading-color:var(--secondary-dark-heading-color);
+    --primary-light-text-color:var(--primary-dark-text-color);
+    --secondary-light-text-color:var(--secondary-dark-text-color);
+    --primary-light-button-text-color:var(--primary-dark-button-text-color);
+    --primary-light-button-background-color:var(--primary-dark-button-background-color);
+  }
+  @media screen and (max-width:767px) {
+    .faqs-{{ section.id }} {
+      --section-padding-top:{{ section.settings.padding_top | times: 0.67 | round:0 }}px;
+      --section-padding-bottom:{{ section.settings.padding_bottom | times: 0.67 | round:0 }}px;
+    }
+  }
+</style>
+
+{{ 'faqs.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION & SETTINGS
+  ============================================================================
+{% endcomment %}
+
+{%- liquid
+  # Section configuration
+  assign heading_tag = section.settings.heading_tag
+  assign heading_alignment = section.settings.heading_alignment
+  assign heading_alignment_mobile = section.settings.heading_alignment_mobile
+  assign content_alignment = section.settings.content_alignment
+  assign highlight_effect = section.settings.highlight_effect
+  assign text_transform = section.settings.text_transform
+  assign view_button_position = section.settings.view_button_position
+  assign show_additional_content = section.settings.show_additional_content
+  assign accordion_column_desktop = section.settings.accordion_column_desktop
+  assign additional_content_position = section.settings.additional_content_position
+  assign desktop_image_height = section.settings.desktop_image_height
+  assign mobile_image_height = section.settings.mobile_image_height
+  assign additional_content_position_mobile = section.settings.additional_content_position_mobile
+  assign section_width = section.settings.section_width
+
+  # Map heading tag
+  case heading_tag
+    when 'h1'
+      assign heading_tag = 'h1'
+    when 'h2'
+      assign heading_tag = 'h2'
+    when 'h3'
+      assign heading_tag = 'h3'
+    when 'h4'
+      assign heading_tag = 'h4'
+    when 'h5'
+      assign heading_tag = 'h5'
+    when 'h6'
+      assign heading_tag = 'h6'
+    when 'p'
+      assign heading_tag = 'p'
+  endcase
+
+  # Map heading alignment for desktop
+  case heading_alignment
+    when 'left'
+      assign heading_alignment_class = 'md:text-left md:items-start md:justify-start'
+    when 'center'
+      assign heading_alignment_class = 'md:text-center md:items-center md:justify-center'
+    when 'right'
+      assign heading_alignment_class = 'md:text-right md:items-end md:justify-end'
+  endcase
+
+  # Map heading alignment for mobile
+  case heading_alignment_mobile
+    when 'left'
+      assign heading_alignment_mobile_class = 'text-left items-start justify-start'
+    when 'center'
+      assign heading_alignment_mobile_class = 'text-center items-center justify-center'
+    when 'right'
+      assign heading_alignment_mobile_class = 'text-right items-end justify-end'
+  endcase
+
+  # Map highlight effects to CSS classes
+  case highlight_effect
+    when 'underline'
+      assign highlight_effect = 'faqs__text--underline'
+    when 'marker'
+      assign highlight_effect = 'faqs__text--marker'
+    when 'text_color_change'
+      assign highlight_effect = 'faqs__text--text-color'
+    when 'shadow'
+      assign highlight_effect = 'faqs__text--shadow'
+  endcase
+
+  # Map text transform to CSS classes
+  case text_transform
+    when 'none'
+      assign text_transform = 'faqs__text--none'
+    when 'italic'
+      assign text_transform = 'faqs__text--italic'
+    when 'uppercase'
+      assign text_transform = 'faqs__text--uppercase'
+    when 'italic_and_uppercase'
+      assign text_transform = 'faqs__text--both'
+  endcase
+
+  # Map content alignment
+  case content_alignment
+    when 'left'
+      assign content_alignment_class = 'text-left items-start justify-start'
+    when 'center'
+      assign content_alignment_class = 'text-center items-center justify-center'
+    when 'right'
+      assign content_alignment_class = 'text-right items-end justify-end'
+  endcase
+
+  # Map accordion columns for desktop
+  case accordion_column_desktop
+    when '1'
+      assign accordion_column_desktop = 'md:grid-cols-1'
+    when '2'
+      assign accordion_column_desktop = 'md:grid-cols-2'
+  endcase
+
+  # Map additional content position for desktop
+  case additional_content_position
+    when 'left'
+      assign additional_content_position = 'faqs__sub-wrapper--row-reverse'
+    when 'right'
+      assign additional_content_position = 'faqs__sub-wrapper--row'
+  endcase
+
+  # Map desktop image height
+  case desktop_image_height
+    when '400px'
+      assign desktop_image_height = 'faqs__additional-info--image--height-four'
+    when '450px'
+      assign desktop_image_height = 'faqs__additional-info--image--height-four-plus'
+    when '550px'
+      assign desktop_image_height = 'faqs__additional-info--image--height-five-plus'
+    when 'natural'
+      assign desktop_image_height = 'aspect-square'
+    when 'adapt_to_content'
+      assign desktop_image_height = 'aspect-auto'
+  endcase
+
+  # Map mobile content position
+  case additional_content_position_mobile
+    when 'image_first'
+      assign additional_content_position_mobile = 'faqs__sub-wrapper--column-reverse'
+    when 'image_second'
+      assign additional_content_position_mobile = 'faqs__sub-wrapper--column'
+  endcase
+
+  # Map mobile image height
+  case mobile_image_height
+    when '250px'
+      assign mobile_image_height = 'faqs__additional-info--image--mobile-height-four'
+    when '300px'
+      assign mobile_image_height = 'faqs__additional-info--image--mobile-height-four-plus'
+    when '400px'
+      assign mobile_image_height = 'faqs__additional-info--image--mobile-height-five-plus'
+    when 'natural'
+      assign mobile_image_height = 'faqs__additional-info--image--mobile-aspect-auto'
+  endcase
+
+  # Map section width
+  case section_width
+    when 'page_width'
+      assign section_width = 'page-width'
+    when 'full_width'
+      assign section_width = 'px-5 md:px-8'
+  endcase
+-%}
+
+ {%- capture captured_icon -%}
+    <span class="block size-5">
+      {% render 'svg', icon_name: 'button-icon'  %}
+    </span>
+  {%- endcapture -%}
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+<div class="faqs faqs-{{ section.id }}" role="region" aria-label="Frequently asked questions"js-faqs-section>
+  <div class="{{section_width}}">
+    <div class="faqs__wrapper">
+
+      {% comment %} Section header with title and optional top button {% endcomment %}
+      <div class="faqs__header mb-4 md:mb-5">
+        <div class="faqs__header-inner flex {{ heading_alignment_class }} {{ heading_alignment_mobile_class }}">
+          <div class="faqs__header--content flex flex-col {{ heading_alignment_class }} {{ heading_alignment_mobile_class }}">
+            {%- comment %} Process title with highlight effects {% endcomment -%}
+            {%- assign opening_tag = '<span class="'
+              | append: highlight_effect
+              | append: ' '
+              | append: text_transform
+              | append: ' inline-block leading-tight">'
+            -%}
+            {%- assign closing_tag = '</span>' -%}
+            {%- assign section_title = section.settings.title
+              | replace: '[', opening_tag
+              | replace: ']', closing_tag
+            -%}
+            <{{ heading_tag }} class="faqs__title inline-block leading-tight font-medium">
+              {{ section_title }}
+            </{{ heading_tag }}>
+
+            {%- comment %} Optional "View all" button at top {% endcomment -%}
+              {%- if view_button_position == 'top' and section.settings.button_label != blank -%}
+                {% assign button_class = 'faqs__btn flex items-center gap-1' %}
+               {%- render 'button',
+                btn_label: section.settings.button_label,
+                link: section.settings.button_url,
+                show_arrow: section.settings.show_arrow,
+                attributes: 'role="button" aria-disabled="true"',
+                btn_icon: captured_icon,
+                open_in_new_tab: false,
+                class: button_class
+              -%}
+              {%- endif -%}
+          </div>
+        </div>
+      </div>
+
+      {% comment %} Main content area with FAQs and optional additional content {% endcomment %}
+      <div class="faqs__sub-wrapper flex {{ additional_content_position }} {{ additional_content_position_mobile }} gap-6 items-start">
+
+        {% comment %} FAQ Accordion Section {% endcomment %}
+        {%- if section.blocks.size > 0 -%}
+          <div
+            class="faqs__accordion flex-1 grid gap-2 md:gap-3{%- if section.settings.show_collapsible_tab %} items-start{% endif %} max-w-full w-full {{accordion_column_desktop}}"
+            {%- if section.settings.show_collapsible_tab %} data-accordion-group{% endif -%}
+          >
+            {%- render 'faqs-item', section: section -%}
+          </div>
+        {%- endif -%}
+
+        {% comment %} Additional Content Section (Image and/or Text) {% endcomment %}
+        {%- unless show_additional_content == 'none' -%}
+          <div class="faqs__additional-info{% if show_additional_content == 'image' %} md:sticky md:top-0{% endif %} w-full flex-1">
+            {% comment %} Image content {% endcomment %}
+            {%- if show_additional_content == 'image' or show_additional_content == 'both' -%}
+              {%- if section.settings.faqs_image != blank -%}
+                <div class="faqs__additional-info--image {{ desktop_image_height }} {{ mobile_image_height }}">
+                  {% render 'image',
+                    image: section.settings.faqs_image,
+                    class: 'size-full object-cover',
+                    alt: section.settings.faqs_image.alt,
+                    default_loading: 'eager'
+                  %}
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+
+            {% comment %} Text content {% endcomment %}
+            {%- if show_additional_content == 'additional_information' or show_additional_content == 'both' -%}
+              {%- if section.settings.additional_information_text != blank -%}
+                <div class="faqs__additional-info--inner {% if show_additional_content == 'both' and section.settings.faqs_image != blank %} mt-4 md:mt-5{% endif %} flex {{ content_alignment_class }}">
+                  <div class="faqs__additional-info--text leading-tight text-sm md:text-base flex flex-col gap-2 md:gap-3">
+                    {{- section.settings.additional_information_text -}}
+                  </div>
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+        {%- endunless -%}
+      </div>
+
+      {% comment %} Optional "View all" button at bottom {% endcomment %}
+      {%- if view_button_position == 'bottom' and section.settings.button_label != blank -%}
+        {% assign button_class = 'faqs__btn flex items-center gap-1' %}
+        {%- render 'button',
+          btn_label: section.settings.button_label,
+          link: section.settings.button_url,
+          show_arrow: section.settings.show_arrow,
+          attributes: 'role="button" aria-disabled="true"',
+          btn_icon: captured_icon,
+          open_in_new_tab: false,
+          class: button_class
+        -%}
+
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+<script src="{{ 'faqs.js' | asset_url }}" defer></script>
+
+{% comment %}
+  ============================================================================
+  SCHEMA
+  ============================================================================
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Heading",
+      "id": "title",
+      "info": "Wrap your text between [] to add text highlights. E.g: Adding [marker] will underline [highlight] text."
+    },
+    {
+      "type": "range",
+      "label": "Heading size",
+      "id": "heading_size",
+      "min": 24,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "label": "Heading tag",
+      "id": "heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "p",
+          "label": "P"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "label": "Heading alignment",
+      "id": "heading_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "label": "Heading alignment (mobile)",
+      "id": "heading_alignment_mobile",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "label": "Highlight effect",
+      "id": "highlight_effect",
+      "options": [
+        {
+          "value": "underline",
+          "label": "Underline"
+        },
+        {
+          "value": "marker",
+          "label": "Highlight"
+        },
+        {
+          "value": "text_color_change",
+          "label": "Text color change"
+        },
+        {
+          "value": "shadow",
+          "label": "Shadow"
+        }
+      ],
+      "default": "underline"
+    },
+    {
+      "type": "select",
+      "label": "Text transform",
+      "id": "text_transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "italic",
+          "label": "Italic"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "italic_and_uppercase",
+          "label": "Italic and Uppercase"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "checkbox",
+      "label": "Show in collapsible tab",
+      "id": "show_collapsible_tab",
+      "default": false
+    },
+    {
+      "type": "text",
+      "label": "'View all' button label",
+      "id": "button_label"
+    },
+    {
+      "type": "checkbox",
+      "label": "Show button Arrow",
+      "id": "show_arrow",
+      "visible_if": "{{ section.settings.button_label != blank }}"
+    },
+    {
+      "type": "select",
+      "label": "'View all' button position",
+      "id": "view_button_position",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "url",
+      "label": "'View all' button link",
+      "id": "button_url",
+      "info": "Choose an FAQ page."
+    },
+    {
+      "type": "select",
+      "label": "Show additional content",
+      "id": "show_additional_content",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        },
+        {
+          "value": "additional_information",
+          "label": "Additional information"
+        },
+        {
+          "value": "both",
+          "label": "Both"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "richtext",
+      "label": "Additional information",
+      "id": "additional_information_text"
+    },
+    {
+      "type": "select",
+      "label": "Content alignment",
+      "id": "content_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "image_picker",
+      "label": "Image",
+      "id": "faqs_image",
+      "info": "For recommended image sizes, check our user guide."
+    },
+    {
+      "type": "header",
+      "content": "Desktop layout"
+    },
+    {
+      "type": "select",
+      "label": "Number of columns",
+      "id": "accordion_column_desktop",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "label": "Additional content position",
+      "id": "additional_content_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "select",
+      "label": "Desktop image height",
+      "id": "desktop_image_height",
+      "options": [
+        {
+          "value": "400px",
+          "label": "400px"
+        },
+        {
+          "value": "450px",
+          "label": "450px"
+        },
+        {
+          "value": "550px",
+          "label": "550px"
+        },
+        {
+          "value": "natural",
+          "label": "Natural"
+        },
+        {
+          "value": "adapt_to_content",
+          "label": "Adapt to content"
+        }
+      ],
+      "default": "adapt_to_content"
+    },
+    {
+      "type": "header",
+      "content": "Mobile layout"
+    },
+    {
+      "type": "select",
+      "label": "Additional content position",
+      "id": "additional_content_position_mobile",
+      "options": [
+        {
+          "value": "image_first",
+          "label": "Image first"
+        },
+        {
+          "value": "image_second",
+          "label": "Image second"
+        }
+      ],
+      "default": "image_first"
+    },
+    {
+      "type": "select",
+      "label": "Mobile image height",
+      "id": "mobile_image_height",
+      "options": [
+        {
+          "value": "250px",
+          "label": "250px"
+        },
+        {
+          "value": "300px",
+          "label": "300px"
+        },
+        {
+          "value": "400px",
+          "label": "400px"
+        },
+        {
+          "value": "natural",
+          "label": "Natural"
+        }
+      ],
+      "default": "natural"
+    },
+    {
+      "type": "header",
+      "content": "Section layout"
+    },
+    {
+      "type": "select",
+      "label": "Section width",
+      "id": "section_width",
+      "options": [
+        {
+          "value": "page_width",
+          "label": "Page width"
+        },
+        {
+          "value": "full_width",
+          "label": "Full width"
+        },
+      ],
+      "default": "page_width"
+    },
+    {
+      "type": "range",
+      "label": "Top padding",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Bottom padding",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "label": "Show section divider",
+      "id": "show_section_divider",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Colors (Light Theme)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_light_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "primary_light_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "primary_light_button_text_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_light_text_color"
+    },
+    {
+      "type": "header",
+      "content": "Colors (Dark Theme)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_dark_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "primary_dark_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "primary_dark_button_text_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_dark_text_color"
+    },
+  ],
+  "blocks": [
+    {
+      "name": "Frequently asked question",
+      "type": "frequently_asked_question",
+      "settings": [
+        {
+          "type": "image_picker",
+          "label": "Custom icon image",
+          "id": "custom_icon_image"
+        },
+        {
+          "type": "html",
+          "label": "Use icon",
+          "id": "use_icon"
+        },
+        {
+          "type": "text",
+          "label": "Question",
+          "id": "faq_question"
+        },
+        {
+          "type": "richtext",
+          "label": "Answer",
+          "id": "faq_answer",
+          "info": "Wrap your text between [] to add text highlights. E.g: Adding [marker] will underline [highlight] text."
+        },
+        {
+          "type": "select",
+          "label": "Highlight effect",
+          "id": "highlight_effect",
+          "options": [
+            {
+              "value": "underline",
+              "label": "Underline"
+            },
+            {
+              "value": "marker",
+              "label": "Highlight"
+            },
+            {
+              "value": "text_color_change",
+              "label": "Text color change"
+            },
+            {
+              "value": "shadow",
+              "label": "Shadow"
+            }
+          ],
+          "default": "underline"
+        },
+        {
+          "type": "select",
+          "label": "Text transform",
+          "id": "text_transform",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "italic",
+              "label": "Italic"
+            },
+            {
+              "value": "uppercase",
+              "label": "Uppercase"
+            },
+            {
+              "value": "italic_and_uppercase",
+              "label": "Italic and Uppercase"
+            }
+          ],
+          "default": "none"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ"
+    }
+  ]
+}
+{% endschema %}

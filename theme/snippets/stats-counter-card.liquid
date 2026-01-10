@@ -1,0 +1,360 @@
+{% comment %}
+  ============================================================================
+  STATS COUNTER CARD SNIPPET
+  ============================================================================
+
+  Reusable snippet for rendering individual stat counter cards.
+
+  Parameters:
+  - block: Block object containing card settings
+  - stat_size_class: Tailwind class for stat size
+  - stat_style: Style type ('body' or 'heading')
+  - show_animation: Boolean for enabling animation
+  - stats_heading_style: Heading style type
+  - caption_style_class: CSS class for caption styling
+  - content_alignment_vertical_class: Vertical alignment class
+  - content_alignment_class: Horizontal alignment class
+{% endcomment %}
+
+{%- liquid
+  comment
+    Map block-specific settings to variables
+  endcomment
+  assign subheading_style = block.settings.subheading_style
+  assign button_size = block.settings.button_size
+  assign button_text_transform = block.settings.button_text_transform
+  assign button_style = block.settings.button_style
+  assign image_position = block.settings.image_position
+  assign image_aspect_ratio = block.settings.image_aspect_ratio
+  assign stats_counter_icon = block.settings.stats_counter_icon
+
+  comment
+    Map subheading style to CSS classes
+  endcomment
+  case subheading_style
+    when 'standard'
+      assign subheading_style_class = 'initial'
+    when 'subtitle'
+      assign subheading_style_class = 'capitalize'
+    when 'uppercase'
+      assign subheading_style_class = 'uppercase'
+  endcase
+
+  comment
+    Map stats counter icon background style to CSS classes
+  endcomment
+  case stats_counter_icon
+    when 'none'
+      assign stats_counter_icon_class = 'bg-transparent'
+    when 'circle'
+      assign stats_counter_icon_class = 'rounded-full'
+    when 'rounded'
+      assign stats_counter_icon_class = 'rounded-md'
+    when 'square'
+      assign stats_counter_icon_class = 'rounded-none'
+  endcase
+
+  comment
+    Map button size to Tailwind classes
+  endcomment
+  case button_size
+    when '2xs'
+      assign button_size_class = 'text-sm'
+      assign button_size_max_w = 'w-3.5'
+      assign button_size_max_h = 'h-3.5'
+    when 'xs'
+      assign button_size_class = 'text-base'
+      assign button_size_max_w = 'w-4'
+      assign button_size_max_h = 'h-4'
+    when 's'
+      assign button_size_class = 'text-lg'
+      assign button_size_max_w = 'w-4.5'
+      assign button_size_max_h = 'h-4.5'
+    when 'm'
+      assign button_size_class = 'text-xl'
+      assign button_size_max_w = 'w-5'
+      assign button_size_max_h = 'h-5'
+    when 'l'
+      assign button_size_class = 'text-2xl'
+      assign button_size_max_w = 'w-6'
+      assign button_size_max_h = 'h-6'
+    when 'xl'
+      assign button_size_class = 'text-3xl'
+      assign button_size_max_w = 'w-7.5'
+      assign button_size_max_h = 'h-7.5'
+    when '2xl'
+      assign button_size_class = 'text-4xl'
+      assign button_size_max_w = 'w-9'
+      assign button_size_max_h = 'h-9'
+  endcase
+
+  comment
+    Map button style to CSS text-transform
+  endcomment
+  case button_text_transform
+    when 'standard'
+      assign button_text_transform_class = 'initial pb-1'
+    when 'capitalize'
+      assign button_text_transform_class = 'capitalize'
+    when 'uppercase'
+      assign button_text_transform_class = 'uppercase'
+  endcase
+
+  comment
+    Map button style to CSS classes
+  endcomment
+  case button_style
+    when 'primary'
+      assign button_style_class = 'primary'
+    when 'secondary'
+      assign button_style_class = 'secondary'
+    when 'link'
+      assign button_style_class = 'link'
+  endcase
+
+  comment
+    Map image position to Flexbox classes
+  endcomment
+  case image_position
+    when 'below_text'
+      assign image_position_class = 'flex-col'
+    when 'above_text'
+      assign image_position_class = 'flex-col-reverse'
+  endcase
+
+  comment
+    Map image aspect ratio to CSS classes
+  endcomment
+  case image_aspect_ratio
+    when 'original'
+      assign image_aspect_ratio_class = 'aspect-auto'
+    when 'circle'
+      assign image_aspect_ratio_class = 'aspect-square'
+    when 'square(1:1)'
+      assign image_aspect_ratio_class = 'aspect-square'
+    when 'landscape(4:3)'
+      assign image_aspect_ratio_class = 'landscape-4-3'
+    when 'landscape(16:9)'
+      assign image_aspect_ratio_class = 'landscape-16-9'
+    when 'portrait(4:5)'
+      assign image_aspect_ratio_class = 'landscape-4-5'
+    when 'portrait(2:3)'
+      assign image_aspect_ratio_class = 'landscape-2-3'
+  endcase
+
+  comment
+    Check if card should render
+  endcomment
+  assign should_render = false
+  if block.settings.stat_subheading or block.settings.stat_counter or block.settings.stat_description or block.settings.stat_image != blank
+    assign should_render = true
+  endif
+-%}
+
+{%- if should_render -%}
+  {% comment %} Card wrapper - link or div {% endcomment %}
+  {% comment %}
+    {% if has_link != blank %}
+      <a
+        href="{{ block.settings.card_link }}"
+        class="stats-counter__item block-id-{{ block.id }} rounded-lg"
+        aria-label="{{ block.settings.stat_subheading | default: block.settings.stat_counter | strip_html }}"
+      >
+    {% else %}
+      <div
+        class="stats-counter__item block-id-{{ block.id }} rounded-lg"
+        role="article"
+        aria-label="{{ block.settings.stat_subheading | default: block.settings.stat_counter | strip_html }}"
+      >
+    {% endif %}
+  {% endcomment %}
+
+  <div
+    class="stats-counter__item block-id-{{ block.id }} rounded-lg"
+    role="article"
+    aria-label="{{ block.settings.stat_subheading | default: block.settings.stat_counter | strip_html }}"
+  >
+    <div class="stats-counter__item-inner rounded-md relative h-full">
+      <div class="h-full gap-3 flex-col flex {{ content_alignment_vertical_class }} {{ content_alignment_class }}">
+        {%- unless stats_counter_icon_name == 'none' -%}
+          <div class="stats-counter__icon-wrapper">
+        {%- endunless -%}
+        {%- unless stats_counter_icon_name == 'none' -%}
+          <div class="stats-counter__icon p-2 {{ stats_counter_icon_class }} flex items-center justify-center overflow-hidden">
+            {%- render 'stats-counter-icons', stats_counter_icon_name: stats_counter_icon_name -%}
+          </div>
+        {%- endunless -%}
+
+        {%- if block.settings.stat_caption != blank -%}
+          <span class="stats-counter__stat-caption block {{ caption_style_class }}">
+            {{- block.settings.stat_caption -}}
+          </span>
+        {%- endif -%}
+        {%- unless stats_counter_icon_name == 'none' -%}
+          </div>
+        {%- endunless -%}
+
+        {% comment %} Animated or static stat counter {% endcomment %}
+        {%- if block.settings.stat_counter != blank -%}
+          {%- if show_animation -%}
+            {% render 'stats-counter-animated',
+              stat_value: block.settings.stat_counter,
+              stat_style: stat_style,
+              stat_size_class: stat_size_class,
+              stat_size_mobile_class: stat_size_mobile_class
+            %}
+          {%- else -%}
+            {% render 'stats-counter-static',
+              stat_value: block.settings.stat_counter,
+              stat_style: stat_style,
+              stat_size_class: stat_size_class,
+              stat_size_mobile_class: stat_size_mobile_class
+            %}
+          {%- endif -%}
+        {%- endif -%}
+
+        {% comment %} Subheading {% endcomment %}
+        {%- if block.settings.stat_subheading != blank -%}
+          {% assign stat_subheading = block.settings.stat_subheading %}
+
+          {% if stat_subheading contains '[' and stat_subheading contains ']' %}
+            {% assign subheading_text_before = stat_subheading | split: '[' | first %}
+            {% assign stat_subheading_inside = stat_subheading | split: '[' | last | split: ']' | first %}
+            {% assign subheading_text_after = stat_subheading | split: ']' | slice: 1 | join: ']' %}
+            {% assign stat_subheading_words = stat_subheading_inside | split: '|' %}
+          {% endif %}
+          {%- case stats_heading_style -%}
+            {%- when 'body' -%}
+              <p
+                class="stats-counter__sub-heading flex flex-wrap gap-2 w-full font-normal {{ subheading_style_class }}"
+                js-stats-subheading
+              >
+                {%- if stat_subheading contains '[' and stat_subheading contains ']' -%}
+                  {{ subheading_text_before }}
+                  <span
+                    class="stats-counter__subheading--animation flex flex-col justify-center overflow-hidden relative"
+                    js-animation-words
+                  >
+                    {% for animated_word in stat_subheading_words %}
+                      <span class="stats-counter__subheading--animated-word block" js-animation-word>
+                        {{ animated_word }}
+                      </span>
+                    {% endfor %}
+                  </span>
+                  {{ subheading_text_after }}
+                {%- else -%}
+                  {{ stat_subheading }}
+                {% endif %}
+              </p>
+            {%- when 'heading' -%}
+              <h3
+                class="stats-counter__sub-heading flex flex-wrap gap-2 w-full font-extrabold {{ subheading_style_class }}"
+                js-stats-subheading
+              >
+                {%- if stat_subheading contains '[' and stat_subheading contains ']' -%}
+                  {{ subheading_text_before }}
+                  <span
+                    class="stats-counter__subheading--animation flex overflow-hidden flex-col justify-center relative"
+                    js-animation-words
+                  >
+                    {% for animated_word in stat_subheading_words %}
+                      <span class="stats-counter__subheading--animated-word block" js-animation-word>
+                        {{ animated_word }}
+                      </span>
+                    {% endfor %}
+                  </span>
+                  {{ subheading_text_after }}
+                {%- else -%}
+                  {{ stat_subheading }}
+                {%- endif -%}
+              </h3>
+          {%- endcase -%}
+        {%- endif -%}
+
+        {% comment %} Description and Image Container {% endcomment %}
+        <div class="flex gap-4 max-w-full w-full {{ content_alignment_class }} {{ image_position_class }}">
+          <div class="block">
+            {% comment %} Description {% endcomment %}
+            {%- if block.settings.stat_description != blank -%}
+              <div class="stats-counter__stat-description {% if block.settings.button_label != blank %} mb-2{% endif %}">
+                {{ block.settings.stat_description }}
+              </div>
+            {%- endif -%}
+
+            {% render 'default-button',
+              label: block.settings.button_label,
+              link: block.settings.button_link,
+              size: block.settings.button_size,
+              style: block.settings.button_style,
+              open_in_new_tab: block.settings.open_in_new_tab,
+              class: block.id
+            %}
+
+            {% comment %} Button or Link {% endcomment %}
+
+            {% comment %}
+              {%- if block.settings.button_label != blank -%}
+                {%- if has_link != blank -%}
+                  <div
+                    class="stats-counter__stat-btn flex gap-1 md:gap-2 max-w-fit items-center {{ button_style_class }}{% if button_style_class == 'primary' %} overflow-hidden rounded-lg p-4{% endif %}{% if button_style_class == 'secondary' %} overflow-hidden border p-4 rounded-lg bg-transparent{% endif %}"
+                    role="button"
+                    aria-label="{{ block.settings.button_label }}"
+                  >
+                    <span class="block {{ button_size_class }} {{ button_text_transform_class }}">
+                      {{- block.settings.button_label -}}
+                    </span>
+                    {%- if block.settings.show_arrow -%}
+                      <span class="flex {{ button_size_max_h }} {{ button_size_max_w }}" aria-hidden="true">
+                        {%- render 'svg', icon_name: 'button-icon' -%}
+                      </span>
+                    {%- endif -%}
+                  </div>
+                {%- else -%}
+                  {%- if block.settings.button_link or block.settings.button_label != blank -%}
+                    <a
+                      href="{{- block.settings.button_link -}}"
+                      class="stats-counter__stat-btn flex gap-1 md:gap-2 max-w-fit items-center {{ button_style_class }}{% if button_style_class == 'primary' %} overflow-hidden rounded-lg p-4{% endif %}{% if button_style_class == 'secondary' %} overflow-hidden border p-4 rounded-lg bg-transparent{% endif %}"
+                      aria-label="{{ block.settings.button_label }}"
+                    >
+                      <span class="block {{ button_size_class }} {{ button_text_transform_class }}">
+                        {{- block.settings.button_label -}}
+                      </span>
+                      {%- if block.settings.show_arrow -%}
+                        <span class="flex {{ button_size_max_h }} {{ button_size_max_w }}" aria-hidden="true">
+                          {%- render 'svg', icon_name: 'button-icon' -%}
+                        </span>
+                      {%- endif -%}
+                    </a>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endif -%}
+            {% endcomment %}
+          </div>
+
+          {% comment %} Image {% endcomment %}
+          <div class="stats-counter__image size-full{% if block.settings.image_aspect_ratio == 'circle' %} rounded-full{% else %} rounded-lg{% endif %} overflow-hidden {{ image_aspect_ratio_class }}">
+            {%- if block.settings.stat_image -%}
+              {%
+                render 'image',
+                image: block.settings.stat_image,
+                class: 'size-full object-cover',
+                alt: block.settings.stat_image.alt | default: block.settings.stat_subheading | default: 'Statistic illustration',
+                default_loading: 'eager'
+              %}
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'size-full object-cover block' }}
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% comment %} Close card wrapper {% endcomment %}
+  {% comment %}
+    {% if has_link != blank %}
+      </a>
+    {% else %}
+      </div>
+    {% endif %}
+  {% endcomment %}
+{%- endif -%}

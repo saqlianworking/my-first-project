@@ -1,0 +1,1103 @@
+{% comment %}
+  ============================================================================
+  TESTIMONIAL SECTION
+  ============================================================================
+
+  Displays customer testimonials in a carousel format with star ratings.
+
+  Key Features:
+  - Carousel slider with navigation and pagination
+  - Star ratings or quote icons
+  - Customer images with flexible styles (square/rounded)
+  - Featured product integration
+  - Single or multiple image views
+  - Full color theming (light/dark modes)
+  - Responsive design with mobile settings
+
+  Dependencies:
+  - Library: Splide.js (for carousel)
+
+  Related Files:
+  - src/styles/scss/sections/testimonial.scss (if created)
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION & SETTINGS
+  ============================================================================
+{% endcomment %}
+
+{% liquid
+  assign heading_alignment = section.settings.heading_alignment
+  assign heading_text = section.settings.heading_text
+  assign sub_heading_text = section.settings.sub_heading_text
+  assign sub_heading_tag = section.settings.sub_heading_tag
+  assign heading_tag = section.settings.heading_tag
+  assign page_width = section.settings.page_width
+  assign align_class = section.settings.align_class
+  assign justify_class = section.settings.justify_class
+  assign image_style = section.settings.image_style
+  assign image_postion = section.settings.image_postion
+
+  assign first_image_class = ''
+  assign second_image_class = ''
+  if section.settings.testimonial_view == 'multiple'
+    assign first_image_class = 'block'
+    assign second_image_class = 'hidden'
+  else
+    assign first_image_class = 'hidden'
+    assign second_image_class = 'block'
+  endif
+%}
+
+{% comment %}
+  ============================================================================
+  INLINE STYLES
+  ============================================================================
+{% endcomment %}
+
+<style>
+  #id_{{ section.id }}.testimonial {
+    --testimonial-top-padding: {{ section.settings.testimonial_top_padding }}px;
+    --testimonial-bottom-padding: {{ section.settings.testimonial_bottom_padding }}px;
+    --testimonial-top-padding-mobile: {{ section.settings.testimonial_top_padding_mobile }}px;
+    --testimonial-bottom-padding-mobile: {{ section.settings.testimonial_bottom_padding_mobile }}px;
+    --slide-bg-color-radius: {{ section.settings.slide__radius }}px;
+    --slide-gap: {{ section.settings.slide_gap }}px;
+    --splide-arrow-minus: -100%;
+    --splide-arrow-zero: 1rem;
+    --position-initial: initial;
+    --heading-font-family: {{ section.settings.heading_font_family }};
+    --desktop-heading-font-size: {{ section.settings.desktop_heading_font_size }}px;
+    --mobile-heading-font-size: {{ section.settings.mobile_heading_font_size }}px;
+    --desktop-sub-heading-font-size: {{ section.settings.desktop_sub_heading_font_size }}px;
+    --mobile-sub-heading-font-size: {{ section.settings.mobile_sub_heading_font_size }}px;
+    --heading-font-weight: {{ section.settings.heading_font_weight }};
+    --heading-line-height: {{ section.settings.heading_line_height }};
+    --heading-text-transform: {{ section.settings.heading_text_transform }};
+    --border-radius: {{ section.settings.border_radius }}px;
+    --border-radius-mob: {{ section.settings.border_radius_mob }}px;
+
+    /* Primary Light Theme Colors */
+    {% if section.settings.primary_light_background_color contains "#" %}
+      --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+    {% endif %}
+    {% if section.settings.primary_light_heading_color contains "#" %}
+      --primary-light-heading-color: {{ section.settings.primary_light_heading_color }};
+    {% endif %}
+    {% if section.settings.primary_light_text_color contains "#" %}
+      --primary-light-text-color: {{ section.settings.primary_light_text_color }};
+    {% endif %}
+
+    /* Primary Dark Theme Colors */
+    {% if section.settings.primary_dark_background_color contains "#" %}
+      --primary-dark-background-color: {{ section.settings.primary_dark_background_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_heading_color contains "#" %}
+      --primary-dark-heading-color: {{ section.settings.primary_dark_heading_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_text_color contains "#" %}
+      --primary-dark-text-color: {{ section.settings.primary_dark_text_color }};
+    {% endif %}
+
+    /* Section Styling */
+    background-color: var(--primary-light-background-color);
+    padding-top: var(--testimonial-top-padding);
+    padding-bottom: var(--testimonial-bottom-padding);
+  }
+
+  /* Block-specific color theming */
+  {% for block in section.blocks %}
+    {% if block.type == "testimonial" %}
+      #id_{{ section.id }}.testimonial .testimonial__slide--{{ block.id }} {
+        /* General Light Colors */
+        {% if block.settings.light_price_color contains "#" %}
+          --light-price-color: {{ block.settings.light_price_color }};
+        {% endif %}
+        {% if block.settings.light_sale_price_color contains "#" %}
+          --light-sale-price-color: {{ block.settings.light_sale_price_color }};
+        {% endif %}
+
+        /* General Dark Colors */
+        {% if block.settings.dark_price_color contains "#" %}
+          --dark-price-color: {{ block.settings.dark_price_color }};
+        {% endif %}
+        {% if block.settings.dark_sale_price_color contains "#" %}
+          --dark-sale-price-color: {{ block.settings.dark_sale_price_color }};
+        {% endif %}
+
+        /* Secondary Light Theme Colors */
+        {% if block.settings.secondary_light_background_color contains "#" %}
+          --secondary-light-background-color: {{ block.settings.secondary_light_background_color }};
+        {% endif %}
+        {% if block.settings.secondary_light_heading_color contains "#" %}
+          --secondary-light-heading-color: {{ block.settings.secondary_light_heading_color }};
+        {% endif %}
+        {% if block.settings.secondary_light_text_color contains "#" %}
+          --secondary-light-text-color: {{ block.settings.secondary_light_text_color }};
+        {% endif %}
+        {% if block.settings.secondary_light_button_background_color contains "#" %}
+          --secondary-light-button-background-color: {{ block.settings.secondary_light_button_background_color }};
+        {% endif %}
+        {% if block.settings.secondary_light_button_text_color contains "#" %}
+          --secondary-light-button-text-color: {{ block.settings.secondary_light_button_text_color }};
+        {% endif %}
+        {% if block.settings.secondary_light_button_border_color contains "#" %}
+          --secondary-light-button-border-color: {{ block.settings.secondary_light_button_border_color }};
+        {% endif %}
+        {% if block.settings.secondary_light_heading_highlight_color contains "#" %}
+          --secondary-light-heading-highlight-color: {{ block.settings.secondary_light_heading_highlight_color }};
+        {% endif %}
+
+        /* Secondary Dark Theme Colors */
+        {% if block.settings.secondary_dark_background_color contains "#" %}
+          --secondary-dark-background-color: {{ block.settings.secondary_dark_background_color }};
+        {% endif %}
+        {% if block.settings.secondary_dark_heading_color contains "#" %}
+          --secondary-dark-heading-color: {{ block.settings.secondary_dark_heading_color }};
+        {% endif %}
+        {% if block.settings.secondary_dark_text_color contains "#" %}
+          --secondary-dark-text-color: {{ block.settings.secondary_dark_text_color }};
+        {% endif %}
+        {% if block.settings.secondary_dark_button_background_color contains "#" %}
+          --secondary-dark-button-background-color: {{ block.settings.secondary_dark_button_background_color }};
+        {% endif %}
+        {% if block.settings.secondary_dark_button_text_color contains "#" %}
+          --secondary-dark-button-text-color: {{ block.settings.secondary_dark_button_text_color }};
+        {% endif %}
+        {% if block.settings.secondary_dark_button_border_color contains "#" %}
+          --secondary-dark-button-border-color: {{ block.settings.secondary_dark_button_border_color }};
+        {% endif %}
+        {% if block.settings.secondary_dark_heading_highlight_color contains "#" %}
+          --secondary-dark-heading-highlight-color: {{ block.settings.secondary_dark_heading_highlight_color }};
+        {% endif %}
+
+        /* Light Theme Application */
+        background-color: var(--secondary-light-background-color);
+      }
+
+      #id_{{ section.id }} .testimonial__slide--{{ block.id }} .testimonial__content-title {
+        color: var(--secondary-light-heading-color);
+      }
+      #id_{{ section.id }} .testimonial__slide--{{ block.id }} .testimonial__content-body {
+        color: var(--secondary-light-text-color);
+      }
+      #id_{{ section.id }} .testimonial__slide--{{ block.id }} .testimonial__author-info,
+      #id_{{ section.id }} .testimonial__slide--{{ block.id }} .testimonial__author-name {
+        color: var(--secondary-light-heading-highlight-color);
+      }
+      #id_{{ section.id }} .testimonial__slide--{{ block.id }} .testimonial__product {
+        background-color: var(--secondary-light-button-background-color);
+        border-color: var(--secondary-light-button-border-color);
+      }
+      #id_{{ section.id }} .testimonial__slide--{{ block.id }} .testimonial__product-title {
+        color: var(--secondary-light-button-text-color);
+      }
+      #id_{{ section.id }} .testimonial__slide--{{ block.id }} .testimonial__product-price {
+        color: var(--light-price-color);
+      }
+      #id_{{ section.id }} .testimonial__slide--{{ block.id }} .testimonial__product-compare-price {
+        color: var(--light-sale-price-color);
+      }
+
+      /* Dark Theme Overrides */
+      .dark-mode #id_{{ section.id }}.testimonial .testimonial__slide--{{ block.id }} {
+        --secondary-light-background-color: var(--secondary-dark-background-color);
+      }
+      .dark-mode #id_{{ section.id }} .testimonial__slide--{{ block.id }} .testimonial__content-title {
+        --secondary-light-heading-color: var(--secondary-dark-heading-color);
+      }
+      .dark-mode #id_{{ section.id }} .testimonial__slide--{{ block.id }} .testimonial__content-body {
+        --secondary-light-text-color: var(--secondary-dark-text-color);
+      }
+      .dark-mode #id_{{ section.id }} .testimonial__slide--{{ block.id }} .testimonial__author-info,
+      .dark-mode #id_{{ section.id }} .testimonial__slide--{{ block.id }} .testimonial__author-name {
+        --secondary-light-heading-highlight-color: var(--secondary-dark-heading-highlight-color);
+      }
+      .dark-mode #id_{{ section.id }} .testimonial__slide--{{ block.id }} .testimonial__product {
+        --secondary-light-button-background-color: var(--secondary-dark-button-background-color);
+        --secondary-light-button-border-color: var(--secondary-dark-button-border-color);
+      }
+      .dark-mode #id_{{ section.id }} .testimonial__slide--{{ block.id }} .testimonial__product-title {
+        --secondary-light-button-text-color: var(--secondary-dark-button-text-color);
+      }
+      .dark-mode #id_{{ section.id }} .testimonial__slide--{{ block.id }} .testimonial__product-price {
+        --light-price-color: var(--dark-price-color);
+      }
+      .dark-mode #id_{{ section.id }} .testimonial__slide--{{ block.id }} .testimonial__product-compare-price {
+        --light-sale-price-color: var(--dark-sale-price-color);
+      }
+    {% endif %}
+  {% endfor %}
+
+  /* Section Elements */
+  #id_{{ section.id }}.testimonial .testimonial__slide.row-reverse {
+    flex-direction: row-reverse;
+  }
+  #id_{{ section.id }}.testimonial .testimonial__hero-image,
+  #id_{{ section.id }}.testimonial .testimonial__slide {
+    border-radius: clamp(
+      var(--border-radius-mob),
+      2.5vw,
+      var(--border-radius)
+    );
+  }
+  #id_{{ section.id }}.testimonial .testimonial__heading {
+    color: var(--primary-light-heading-color);
+    font-family: var(--heading-font-family);
+    font-size: clamp(
+      var(--mobile-heading-font-size),
+      calc(5vw + 1px),
+      var(--desktop-heading-font-size)
+    );
+    font-weight: var(--heading-font-weight);
+    line-height: var(--heading-line-height);
+    text-transform: var(--heading-text-transform);
+  }
+  #id_{{ section.id }}.testimonial .testimonial__sub-heading {
+    color: var(--primary-light-text-color);
+    font-size: clamp(
+      var(--mobile-sub-heading-font-size),
+      calc(5vw + 1px),
+      var(--desktop-sub-heading-font-size)
+    );
+  }
+  .dark-mode #id_{{ section.id }}.testimonial {
+    --primary-light-background-color: var(--primary-dark-background-color);
+  }
+  .dark-mode #id_{{ section.id }}.testimonial .testimonial__heading {
+    --primary-light-heading-color: var(--primary-dark-heading-color);
+  }
+  .dark-mode #id_{{ section.id }}.testimonial .testimonial__sub-heading {
+    --primary-light-text-color: var(--primary-dark-text-color);
+  }
+
+  /* Splide Customization */
+  #id_{{ section.id }} .splide__pagination {
+    position: var(--position-initial);
+  }
+  #id_{{ section.id }} .splide__list {
+    grid-gap: var(--slide-gap);
+  }
+  #id_{{ section.id }} .splide__slide {
+    border-radius: var(--slide-bg-color-radius);
+  }
+  #id_{{ section.id }} .splide__arrow--prev {
+    left: var(--splide-arrow-minus);
+    transition: all 0.5s ease-in-out;
+  }
+  #id_{{ section.id }} .splide__arrow--next {
+    right: var(--splide-arrow-minus);
+    transition: all 0.5s ease-in-out;
+  }
+  @media screen and (max-width: 767px) {
+    #id_{{ section.id }}.testimonial {
+      padding-top: var(--testimonial-top-padding-mobile);
+      padding-bottom: var(--testimonial-bottom-padding-mobile);
+    }
+  }
+</style>
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+{{ "testimonial.css" |  asset_url |  stylesheet_tag }}
+<section
+  id="id_{{ section.id }}"
+  class="testimonial testimonial--animate"
+  aria-label="{% if heading_text != blank %}{{ heading_text }}{% else %}Customer testimonials{% endif %}"
+>
+  <div class="{{ page_width }} testimonial__container">
+    <div class="flex flex-col space-y-6 testimonial__wrapper">
+      {% comment %} Section Header {% endcomment %}
+      {% if heading_text != blank or sub_heading_text != blank %}
+        <header class="testimonial__header">
+          <div class="testimonial__header-content flex flex-col {{ heading_alignment }} page-width  space-y-2">
+            {% if heading_text != blank %}
+              <{{ heading_tag }} class="testimonial__heading text-4xl font-bold tracking-tight">
+                {{ heading_text }}
+              </{{ heading_tag }}>
+            {% endif %}
+
+            {% if sub_heading_text != blank %}
+              <{{ sub_heading_tag }} class="testimonial__sub-heading font-normal">
+                {{ sub_heading_text }}
+              </{{ sub_heading_tag }}>
+            {% endif %}
+          </div>
+        </header>
+      {% endif %}
+
+      {% comment %} Testimonial Carousel {% endcomment %}
+      <div
+        js-testimonial-splide
+        class="splide overflow-hidden testimonial__carousel"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Customer testimonials carousel with {{ section.blocks.size }} testimonials"
+      >
+        <div class="splide__track mb-4 testimonial__track">
+          <ul class="splide__list testimonial__list" role="list">
+            {% for block in section.blocks %}
+              {% if block.type == 'testimonial' %}
+                <li
+                  class="splide__slide testimonial__slide 
+                    flex flex-col
+                  {% if section.settings.mobile_image_position == 'top' %}
+                    flex-col-reverse
+                  {% endif %}
+                    md:flex-row
+                  {% if section.settings.desktop_image_position == 'right' %}
+                    md:flex-row-reverse
+                  {% endif %}
+                  testimonial__slide--{{ block.id }} cursor-grab gap-8 items-center md:flex-row p-0 md:p-2.5 lg:p-10 xl:p-20"
+                  id="id_{{ block.id }}"
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label="Testimonial {{ forloop.index }} of {{ section.blocks.size }}"
+                >
+                  <div class="testimonial__content flex flex-col space-y-4 flex-1 p-5 md:p-0 h-full {{ align_class }} {{ justify_class }}">
+                    <div class="flex flex-col space-y-1 {{ align_class }} {{ justify_class }} testimonial__rating-wrapper">
+                      {% comment %} Star Rating or Quote {% endcomment %}
+                      {% assign stars = block.settings.star_rating %}
+                      <div
+                        class="testimonial__rating flex items-center space-x-1"
+                        aria-label="{% if stars == 'quote' %}Customer quote{% elsif stars == 'none' %}No rating{% else %}{{ stars }} out of 5 stars{% endif %}"
+                      >
+                        {% case stars %}
+                          {% when 'none' %}
+                            {% comment %} No rating display {% endcomment %}
+
+                          {% when 'quote' %}
+                            <span aria-hidden="true">{% render 'svg', icon_name: 'quote-icon' %}</span>
+
+                          {% else %}
+                            {% assign count = stars | plus: 0 %}
+                            {% for i in (1..5) %}
+                              {% if i <= count %}
+                                <span aria-hidden="true">{% render 'svg', icon_name: 'star-icon' %}</span>
+                              {% endif %}
+                            {% endfor %}
+                        {% endcase %}
+                      </div>
+
+                      {% comment %} Testimonial Title {% endcomment %}
+                      {% if block.settings.title != blank %}
+                        <h3 class="testimonial__content-title text-xl font-semibold text-gray-900">
+                          {{ block.settings.title }}
+                        </h3>
+                      {% endif %}
+
+                      {% comment %} Testimonial Body {% endcomment %}
+                      {% if block.settings.richtext != blank %}
+                        <div class="testimonial__content-body prose prose-sm text-gray-700">
+                          {{ block.settings.richtext }}
+                        </div>
+                      {% endif %}
+
+                      {% comment %} Author Details {% endcomment %}
+                      <div class="testimonial__author flex flex-col gap-3 {{ align_class }} {{ justify_class }}">
+                        {% comment %} Author Image (shown in multiple view) {% endcomment %}
+                        <div class="testimonial__author-image-wrapper w-48 overflow-hidden aspect-square {{ image_style }} {{ first_image_class }} {% unless block.settings.show_image %}hidden{% endunless %}">
+                          {% if block.settings.image != blank %}
+                            {%
+                              render 'image',
+                              image: block.settings.image,
+                              class: 'w-full h-full object-cover block',
+                              alt: block.settings.caption | default: 'Customer photo'
+                            %}
+                          {% else %}
+                            <div aria-hidden="true">
+                              {{ 'image' | placeholder_svg_tag: 'w-full h-full' }}
+                            </div>
+                          {% endif %}
+                        </div>
+
+                        {% comment %} Author Text Info {% endcomment %}
+                        <div class="testimonial__author-text flex flex-col {{ align_class }} {{ justify_class }}">
+                          {% if block.settings.caption != blank %}
+                            <span class="testimonial__author-name block text-sm text-gray-500">
+                              {{- block.settings.caption -}}
+                            </span>
+                          {% endif %}
+
+                          {% if block.settings.additional_text != blank %}
+                            <div class="testimonial__author-info text-sm text-gray-600">
+                              {{ block.settings.additional_text }}
+                            </div>
+                          {% endif %}
+                        </div>
+                      </div>
+                    </div>
+
+                    {% comment %} Featured Product {% endcomment %}
+                    {% assign testimonial_product = all_products[block.settings.featured_product] %}
+                    {% if testimonial_product != blank %}
+                      <div class="testimonial__product max-w-50 bg-gray-50 p-3 rounded-lg shadow">
+                        <a
+                          href="{{ testimonial_product.url }}"
+                          class="testimonial__product-link flex"
+                          aria-label="View {{ testimonial_product.title }}"
+                        >
+                          {% if testimonial_product.featured_image %}
+                            <div class="aspect-square testimonial__product-image-wrapper">
+                              {% render 'image',
+                                image: testimonial_product.featured_image,
+                                class: 'testimonial__product-image',
+                                alt: testimonial_product.title
+                              %}
+                            </div>
+                          {% endif %}
+
+                          <div class="items-center ml-2 justify-center space-x-3 text-sm testimonial__product-details">
+                            {% if testimonial_product.title != blank %}
+                              <h4 class="text-sm mr-0 font-medium text-gray-900 truncate testimonial__product-title">
+                                {{ testimonial_product.title }}
+                              </h4>
+                            {% endif %}
+
+                            <div class="flex items-center space-x-3 testimonial__product-pricing">
+                              {% if testimonial_product.compare_at_price > testimonial_product.price %}
+                                <span class="text-gray-500 line-through testimonial__product-compare-price">
+                                  {{ testimonial_product.compare_at_price | money }}
+                                </span>
+                              {% endif %}
+                              <span class="font-semibold text-gray-800 testimonial__product-price">
+                                {{ testimonial_product.price | money }}
+                              </span>
+                            </div>
+                          </div>
+                        </a>
+                      </div>
+                    {% endif %}
+                  </div>
+
+                  {% comment %} Hero Image (shown in single view) {% endcomment %}
+                  <div class="testimonial__hero-image w-full md:max-w-sm flex-1 overflow-hidden {{ image_style }} {{ second_image_class }} {% unless block.settings.show_image %}hidden{% endunless %}">
+                    {% if block.settings.image != blank %}
+                      {%
+                        render 'image',
+                        image: block.settings.image,
+                        class: 'w-full h-full object-cover block',
+                        alt: block.settings.caption | default: 'Customer photo'
+                      %}
+                    {% else %}
+                      <div aria-hidden="true" class="w-full h-full">
+                        {{ 'image' | placeholder_svg_tag: 'w-full h-full' }}
+                      </div>
+                    {% endif %}
+                  </div>
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% comment %}
+  ============================================================================
+  JAVASCRIPT - CAROUSEL INITIALIZATION
+  ============================================================================
+{% endcomment %}
+
+<script>
+  window.TestimonialCarouselConfig = window.TestimonialCarouselConfig || {};
+  window.TestimonialCarouselConfig['{{ section.id }}'] = {
+    autoplay: {{ section.settings.enable_autoplay | json }},
+    pagination: {{ section.settings.show_pagination | json }},
+    autoplayMobile: {{ section.settings.enable_autoplay_mobile | json }},
+    paginationMobile: {{ section.settings.show_pagination_mobile | json }},
+  };
+</script>
+
+<script src="{{ 'testimonial.js' | asset_url }}" defer></script>
+{% comment %}
+  ============================================================================
+  SCHEMA
+  ============================================================================
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Testimonial",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "label": "Heading",
+      "id": "heading_text",
+      "default":"Heading Text"
+    },
+    {
+        "type": "font_picker",
+        "label": "Heading font family",
+        "id": "heading_font_family",
+        "default": "poppins_i5"
+    },
+    {
+        "type": "range",
+        "label": "Heading desktop font size",
+        "id": "desktop_heading_font_size",
+        "min": 16,
+        "max": 80,
+        "step": 2,
+        "default": 32
+    },
+    {
+        "type": "range",
+        "label": "Heading mobile font size",
+        "id": "mobile_heading_font_size",
+        "min": 16,
+        "max": 80,
+        "step": 2,
+        "default": 32
+    },
+    {
+        "type": "range",
+        "label": "Heading font weight",
+        "id": "heading_font_weight",
+        "min": 100,
+        "max": 900,
+        "step": 100,
+        "default": 500
+    },
+    {
+        "type": "range",
+        "label": "Heading line height",
+        "id": "heading_line_height",
+        "min": 1,
+        "max": 2,
+        "step": 0.1,
+        "default": 1.3
+    },
+    {
+        "type": "select",
+        "label": "Heading text transform",
+        "id": "heading_text_transform",
+        "options": [
+            {
+                "label": "Default",
+                "value": "default"
+            },
+            {
+                "label": "Capitalize",
+                "value": "capitalize"
+            },
+            {
+                "label": "Uppercase",
+                "value": "uppercase"
+            },
+            {
+                "label": "lowercase",
+                "value": "lowercase"
+            }
+        ],
+        "default": "uppercase"
+    },
+    {
+      "type": "select",
+      "label": "Heading Tag",
+      "id": "heading_tag",
+      "default": "h2",
+      "options": [
+        { "label": "H1", "value": "h1" },
+        { "label": "H2", "value": "h2" },
+        { "label": "H3", "value": "h3" },
+        { "label": "H4", "value": "h4" },
+        { "label": "H5", "value": "h5" },
+        { "label": "H6", "value": "h6" },
+        { "label": "Paragraph", "value": "p" }
+      ]
+    },
+    {
+      "type": "text",
+      "label": "Subheading",
+      "id": "sub_heading_text",
+      "default": "Subheading"
+    },
+    {
+      "type": "range",
+      "label": "Sub Heading desktop font size",
+      "id": "desktop_sub_heading_font_size",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "range",
+      "label": "Sub Heading  mobile font size",
+      "id": "mobile_sub_heading_font_size",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "default": 32
+    },
+    {
+      "type": "select",
+      "label": "Subheading Tag",
+      "id": "sub_heading_tag",
+      "options": [
+        { "label": "H1", "value": "h1" },
+        { "label": "H2", "value": "h2" },
+        { "label": "H3", "value": "h3" },
+        { "label": "H4", "value": "h4" },
+        { "label": "H5", "value": "h5" },
+        { "label": "H6", "value": "h6" },
+        { "label": "Paragraph", "value": "p" }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "select",
+      "label": "Heading Alignment",
+      "id": "heading_alignment",
+      "default": "items-center",
+      "options": [
+        { "label": "Left",   "value": "items-start" },
+        { "label": "Center", "value": "items-center" },
+        { "label": "Right",  "value": "items-end" }
+      ]
+    },
+    {
+      "type": "select",
+      "label": "Page Width",
+      "id": "page_width",
+      "default": "page-width",
+      "options": [
+        { "label": "Default (Page Width)", "value": "page-width" },
+        { "label": "Full Width", "value": "full-page-width" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "label": "Show Pagination",
+      "id": "show_pagination",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "label": "Enable Autoplay",
+      "id": "enable_autoplay",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "testimonial_view",
+      "label": "Testimonial View",
+      "options": [
+        { "value": "single", "label": "Single" },
+        { "value": "multiple", "label": "Multiple" }
+      ],
+      "default": "single"
+    },
+    {
+      "type": "select",
+      "label": "Image Style",
+      "id": "image_style",
+      "options": [
+        { "value": "h-full rounded-sm", "label": "Square" },
+        { "value": "aspect-square rounded-full", "label": "Rounded" }
+      ],
+      "default": "h-full rounded-sm"
+    },
+    {
+      "type": "select",
+      "label": "Horizontal Alignment",
+      "id": "align_class",
+      "options": [
+        { "value": "items-start", "label": "Left" },
+        { "value": "items-center", "label": "Center" },
+        { "value": "items-end", "label": "Right" }
+      ],
+      "default": "items-center"
+    },
+    {
+      "type": "select",
+      "label": "Vertical Alignment",
+      "id": "justify_class",
+      "options": [
+        { "value": "justify-start", "label": "Top" },
+        { "value": "justify-center", "label": "Center" },
+        { "value": "justify-end", "label": "Bottom" }
+      ],
+      "default": "justify-center"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Layout"
+    },
+    {
+      "type": "range",
+      "label": "Top Padding (px)",
+      "id": "testimonial_top_padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "label": "Bottom Padding (px)",
+      "id": "testimonial_bottom_padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "label": "Slide Border Radius (px)",
+      "id": "slide__radius",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "label": "Slide Gap (px)",
+      "id": "slide_gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Splide Slide Border Radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "desktop_image_position",
+      "label": "Desktop Image Position",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Image Left" },
+        { "value": "right", "label": "Image Right" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Mobile Layout"
+    },
+    {
+      "type": "checkbox",
+      "label": "Enable Autoplay (Mobile)",
+      "id": "enable_autoplay_mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "label": "Show Pagination (Mobile)",
+      "id": "show_pagination_mobile",
+      "default": true
+    },
+    {
+      "type": "range",
+      "label": "Mobile Top Padding (px)",
+      "id": "testimonial_top_padding_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "label": "Mobile Bottom Padding (px)",
+      "id": "testimonial_bottom_padding_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "border_radius_mob",
+      "label": "Splide Slide Border Radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "mobile_image_position",
+      "label": "Mobile Image Position",
+      "default": "top",
+      "options": [
+        { "value": "top", "label": "Image Top" },
+        { "value": "bottom", "label": "Image Bottom" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Colors (Light Theme)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_light_text_color"
+    },
+    {
+      "type": "header",
+      "content": "Colors (Dark Theme)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_dark_text_color"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Testimonial",
+      "type": "testimonial",
+      "settings": [
+        {
+          "type": "select",
+          "label": "Star Rating / Quote",
+          "id": "star_rating",
+          "default": "5",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "quote", "label": "Quote Icon" },
+            { "value": "1", "label": "1 Star" },
+            { "value": "2", "label": "2 Stars" },
+            { "value": "3", "label": "3 Stars" },
+            { "value": "4", "label": "4 Stars" },
+            { "value": "5", "label": "5 Stars" }
+          ]
+        },
+        {
+          "type": "text",
+          "label": "Title",
+          "id": "title",
+          "default": "Customer Review"
+        },
+        {
+          "type": "richtext",
+          "label": "Rich Text",
+          "id": "richtext",
+          "default": "<p>This product exceeded expectations! Great quality and amazing support.</p>"
+        },
+        {
+          "type": "image_picker",
+          "label": "Image",
+          "id": "image"
+        },
+        {
+          "type": "checkbox",
+          "label": "Show Image",
+          "id": "show_image",
+          "default": true
+        },
+        {
+          "type": "text",
+          "label": "Caption",
+          "id": "caption",
+          "default": "Verified Buyer"
+        },
+        {
+          "type": "text",
+          "label": "Additional Info (Address, Order, Product Link)",
+          "id": "additional_text",
+          "default": "Order #1234, Skardu"
+        },
+        {
+          "type": "product",
+          "label": "Select product",
+          "id": "featured_product"
+        },
+        {
+          "type": "header",
+          "content": "Colors (Light Theme)"
+        },
+        {
+          "type": "header",
+          "content": "General Colors"
+        },
+        {
+          "type": "color",
+          "label": "Price",
+          "id": "light_price_color"
+        },
+        {
+          "type": "color",
+          "label": "Sale price",
+          "id": "light_sale_price_color"
+        },
+        {
+          "type": "header",
+          "content": "Secondary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "secondary_light_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "secondary_light_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading highlight",
+          "id": "secondary_light_heading_highlight_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "secondary_light_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "secondary_light_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "secondary_light_button_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "secondary_light_button_border_color"
+        },
+        {
+          "type": "header",
+          "content": "Colors (Dark Theme)"
+        },
+        {
+          "type": "header",
+          "content": "General Colors"
+        },
+        {
+          "type": "color",
+          "label": "Price",
+          "id": "dark_price_color"
+        },
+        {
+          "type": "color",
+          "label": "Sale price",
+          "id": "dark_sale_price_color"
+        },
+        {
+          "type": "header",
+          "content": "Secondary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "secondary_dark_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "secondary_dark_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading highlight",
+          "id": "secondary_dark_heading_highlight_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "secondary_dark_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "secondary_dark_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "secondary_dark_button_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "secondary_dark_button_border_color"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonial",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "title": "Excellent Product!",
+            "richtext": "<p>I'm really happy with my purchase. The quality is top-notch!</p>",
+            "caption": "Ali Khan",
+            "additional_text": "Order #5678, Islamabad"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "title": "Highly Recommended!",
+            "richtext": "<p>The customer service was fantastic and the product was perfect.</p>",
+            "caption": "Sara Ahmed",
+            "additional_text": "Order #9101, Lahore"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "title": "Outstanding Experience!",
+            "richtext": "<p>I'll definitely order again. Delivery was fast and packaging was beautiful!</p>",
+            "caption": "Zain Raza",
+            "additional_text": "Order #1121, Karachi"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,112 @@
+{% comment %}
+  ============================================================================
+  Collection List Item Snippet
+  ============================================================================
+
+  Renders a single collection card item for the collection list section.
+
+  Parameters:
+  - block: The block object containing collection settings
+  - card_media: Card style class (media-card--standard, media-card--card, media-card--overlap)
+  - image_ratio: Aspect ratio class for images
+  - is_slider: Boolean - whether this is part of a slider
+  - show_image: Setting for which image to display ('collection' or 'first_product')
+  - is_mobile: Boolean - whether this is for mobile view
+{% endcomment %}
+
+{% liquid
+  assign collection = collections[block.settings.collection]
+%}
+
+{% comment %} Map content alignment to BEM modifier classes {% endcomment %}
+{% case block.settings.content_alignment %}
+  {% when 'left' %}
+    {% assign content_class = 'content--left justify-between items-center' %}
+  {% when 'center' %}
+    {% assign content_class = 'content--center md:justify-center md:items-center text-center items-center' %}
+  {% when 'right' %}
+    {% assign content_class = 'content--right justify-between items-center text-right' %}
+{% endcase %}
+
+<div class="collection-list__grid-item h-full block-id--{{ block.id }}">
+  <a
+    href="{{ collection.url }}"
+    class="collection-list__grid-inner {{ card_media }} {% if is_mobile %}rounded-xl{% else %}rounded-2xl{% endif %} overflow-hidden relative block"
+    aria-label="View {{ collection.title | default: 'collection' }} collection"
+  >
+    {% comment %} Collection Image {% endcomment %}
+    <div class="collection-list__image relative {{ image_ratio }}">
+      {% assign first_product = collection.products | first %}
+
+      {% if block.settings.image %}
+        {% render 'image',
+          image: block.settings.image,
+          class: 'size-full object-cover block',
+          alt: collection.title | default: block.settings.title
+        %}
+      {% elsif show_image == 'collection' and collection.image != blank %}
+        {% render 'image',
+          image: collection.image,
+          class: 'size-full object-cover block',
+          alt: collection.title | default: block.settings.title
+        %}
+      {% elsif show_image == 'first_product' and first_product.featured_image %}
+        {% render 'image',
+          image: first_product.featured_image,
+          class: 'size-full object-cover block',
+          alt: first_product.title | default: block.settings.title
+        %}
+      {% else %}
+        <div class="collection-list__placeholder w-full h-full flex items-center justify-center" aria-hidden="true">
+          {{ 'collection-1' | placeholder_svg_tag }}
+        </div>
+      {% endif %}
+
+      {% comment %} Image Overlay {% endcomment %}
+      {% if card_media == 'media-card--overlap' and overlay_opacity > 0%}
+        <div
+          class="collection-list__overlay absolute top-0 left-0 size-full z-1"
+          style="background: {{ overlay_color | color_modify: 'alpha', overlay_opacity }};"
+          aria-hidden="true"
+        ></div>
+      {% endif %}
+    </div>
+
+    {% comment %} Collection Content {% endcomment %}
+    <div
+      class="
+        collection-list__content z-2 w-full flex gap-3 md:gap-4 px-3 pb-5 md:px-4 md:pb-6 pt-5
+        {{ content_class }}
+      "
+    >
+      <div class="collection-list__info flex flex-1 flex-col {% if is_mobile %}gap-2{% else %}gap-3{% endif %}">
+        <h3 class="collection-list__title text-lg md:text-2xl leading-tight font-medium relative w-fit">
+          {% if block.settings.title != blank %}
+            {{ block.settings.title }}
+          {% elsif collection != blank and collection.title != blank %}
+            {{ collection.title }}
+          {% else %}
+            <div class="default-text text-black">Example Collection</div>
+          {% endif %}
+        </h3>
+
+        {% if block.settings.description != blank %}
+          <div class="collection-list__description text-sm md:text-base">
+            {{ block.settings.description }}
+          </div>
+        {% elsif collection.description != blank %}
+          <div class="collection-list__description text-sm md:text-base leading-medium">
+            {{ collection.description }}
+          </div>
+        {% endif %}
+      </div>
+
+      {% comment %} Arrow Icon (hidden for center alignment) {% endcomment %}
+      {% unless block.settings.content_alignment == 'center' %}
+        <div class="collection-list__arrow-icon" aria-hidden="true">
+          {% render 'svg', icon_name: 'collection-card-icon' %}
+        </div>
+      {% endunless %}
+    </div>
+  </a>
+</div>

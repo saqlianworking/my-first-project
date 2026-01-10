@@ -1,0 +1,27 @@
+.announcement-bar {
+  padding-top: var(--padding-top);
+  padding-bottom: var(--padding-bottom);
+
+  &__bg-layer {
+    background-color: var(--background-color);
+  }
+
+  .countdown {
+    display: flex;
+    gap: 6px;
+  }
+
+  .countdown-section {
+    padding: 2px 8px;
+  }
+
+  .countdown-amount {
+    font-weight: bold;
+    padding-right: 3px;
+  }
+}
+
+.announcement-bar__coupon-icon svg {
+  height: 16px;
+  width: 16px;
+}

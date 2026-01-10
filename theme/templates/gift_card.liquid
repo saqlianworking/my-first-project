@@ -1,0 +1,49 @@
+{% comment %}
+  ============================================================================
+  Gift Card Template
+  ============================================================================
+
+  Template for rendering Shopify gift cards sent to recipients.
+  Uses standalone layout (no theme header/footer).
+
+  Purpose:
+  - Display gift card code and value
+  - Provide redemption instructions
+  - Show recipient information
+
+  Accessibility:
+  - Uses semantic HTML structure
+  - lang attribute for language support
+  - Accessible color contrast for gift card display
+
+  Future Implementation:
+  - Add gift card code display with copy functionality
+  - Add recipient name and message
+  - Add redemption instructions
+  - Add QR code for mobile redemption
+  - Style with brand colors
+{% endcomment %}
+
+{% layout none %}
+
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+      {{ shop.name }}
+      Gift Card
+    </title>
+    {{ content_for_header }}
+  </head>
+
+  <body class="gift-card">
+    {% comment %} Main gift card content area {% endcomment %}
+    <main role="main">
+      <h1>Gift Card</h1>
+      {% comment %} Gift card implementation to be added {% endcomment %}
+      <p>gift card</p>
+    </main>
+  </body>
+</html>

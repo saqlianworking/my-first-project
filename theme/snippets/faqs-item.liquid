@@ -1,0 +1,296 @@
+{%- if section.blocks.size > 0 -%}
+  <div class="flex flex-col gap-2 md:gap-3">
+    {%- for block in section.blocks -%}
+      {%- assign index_number = forloop.index | modulo: 2 -%}
+      {%- if index_number == 1 -%}
+        {% assign loop_index = forloop.index0 %}
+        {% assign question_id = 'faq-question-'
+          | append: section.id
+          | append: '-'
+          | append: block.id
+          | append: loop_index
+        %}
+        {%- assign answer_id = 'faq-answer-'
+          | append: section.id
+          | append: '-'
+          | append: block.id
+          | append: loop_index
+        -%}
+        {%- if block.type == 'frequently_asked_question' -%}
+          {%- if block.settings.faq_answer != blank -%}
+            {% comment %} Map block-level highlight effects {% endcomment %}
+            {%- liquid
+              assign block_highlight_effect = block.settings.highlight_effect
+              assign block_text_transform = block.settings.text_transform
+
+              case block_highlight_effect
+                when 'underline'
+                  assign block_highlight_effect = 'faqs__text--underline'
+                when 'marker'
+                  assign block_highlight_effect = 'faqs__text--marker'
+                when 'text_color_change'
+                  assign block_highlight_effect = 'faqs__text--text-color'
+                when 'shadow'
+                  assign block_highlight_effect = 'faqs__text--shadow'
+              endcase
+
+              case block_text_transform
+                when 'none'
+                  assign block_text_transform = 'faqs__text--none'
+                when 'italic'
+                  assign block_text_transform = 'faqs__text--italic'
+                when 'uppercase'
+                  assign block_text_transform = 'faqs__text--uppercase'
+                when 'italic_and_uppercase'
+                  assign block_text_transform = 'faqs__text--both'
+              endcase
+            -%}
+
+            {% comment %} Generate unique IDs for ARIA relationships {% endcomment %}
+            {%- assign question_id = 'faq-question-'
+              | append: section.id
+              | append: '-'
+              | append: block.id
+              | append: '-'
+              | append: forloop.index
+            -%}
+            {%- assign answer_id = 'faq-answer-'
+              | append: section.id
+              | append: '-'
+              | append: block.id
+              | append: '-'
+              | append: forloop.index
+            -%}
+
+            <div class="faqs__accordion--inner overflow-hidden rounded-xl{% if section.settings.show_collapsible_tab %} faqs__accordion--border border{% endif %}">
+              {%- if block.settings.faq_question != blank -%}
+                {% comment %} Accordion button - clickable for collapsible mode {% endcomment %}
+                {% if section.settings.show_collapsible_tab %}
+                  <button
+                    class="faqs__accordion--header flex justify-between items-center p-3 w-full text-left cursor-pointer"
+                    type="button"
+                    id="{{ question_id }}"
+                    aria-expanded="false"
+                    aria-controls="{{ answer_id }}"
+                    data-accordion-trigger
+                  >
+                {% else %}
+                  <div
+                    class="faqs__accordion--header flex justify-between items-center p-3 w-full text-left"
+                  >
+                {% endif %}
+                <div class="faqs__image-wrapper flex items-center gap-2">
+                  {% comment %} Optional icon (HTML or image) {% endcomment %}
+                  {%- if block.settings.use_icon != blank -%}
+                    <span class="faqs__image-icon block w-4 h-4" aria-hidden="true">
+                      {{ block.settings.use_icon }}
+                    </span>
+                  {%- elsif block.settings.custom_icon_image != blank -%}
+                    <span class="faqs__image-icon block w-4 h-4" aria-hidden="true">
+                      {% render 'image',
+                        image: block.settings.custom_icon_image,
+                        class: 'size-full object-contain',
+                        alt: '',
+                        default_loading: 'eager'
+                      %}
+                    </span>
+                  {%- endif -%}
+
+                  <span class="faqs__question block font-medium leading-tight text-base md:text-lg {% unless section.settings.show_collapsible_tab %}font-bold{% endunless %}">
+                    {{- block.settings.faq_question -}}
+                  </span>
+                </div>
+
+                {% comment %} Toggle icon for collapsible mode {% endcomment %}
+                {%- if section.settings.show_collapsible_tab -%}
+                  <span class="faqs__icon block size-5" aria-hidden="true" js-faqs-icon>
+                    {%- render 'svg', icon_name: 'button-icon' -%}
+                  </span>
+                  <span class="sr-only" data-accordion-sr-text> Show answer </span>
+                {%- endif -%}
+                {% if section.settings.show_collapsible_tab %}
+                  </button>
+                {% else %}
+                  </div>
+                {% endif %}
+              {%- endif -%}
+
+              {% comment %} Process answer with highlight effects {% endcomment %}
+              {%- assign opening_tag = '<span class="'
+                | append: block_highlight_effect
+                | append: ' '
+                | append: block_text_transform
+                | append: '">'
+              -%}
+              {%- assign closing_tag = '</span>' -%}
+              {%- assign faq_answer = block.settings.faq_answer
+                | replace: '[', opening_tag
+                | replace: ']', closing_tag
+              -%}
+
+              {% comment %} Answer panel {% endcomment %}
+              <div
+                class="flex flex-col gap-2 md:gap-3 font-normal text-sm md:text-base leading-tight{% if section.settings.show_collapsible_tab %} faqs__panel{% else %}faqs__accordion--panel{% endif %} px-3 {% unless section.settings.show_collapsible_tab %}pb-2{% endunless %}"
+                {% if section.settings.show_collapsible_tab %}
+                  id="{{ answer_id }}"
+                  role="region"
+                  aria-labelledby="{{ question_id }}"
+                  data-accordion-content
+                {% endif %}
+              >
+                {{- faq_answer -}}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <div class="flex flex-col gap-2 md:gap-3">
+    {%- for block in section.blocks -%}
+      {%- assign index_number = forloop.index | modulo: 2 -%}
+      {%- if index_number == 0 -%}
+        {% assign loop_index = forloop.index0 %}
+        {% assign question_id = 'faq-question-'
+          | append: section.id
+          | append: '-'
+          | append: block.id
+          | append: loop_index
+        %}
+        {%- assign answer_id = 'faq-answer-'
+          | append: section.id
+          | append: '-'
+          | append: block.id
+          | append: loop_index
+        -%}
+        {%- if block.type == 'frequently_asked_question' -%}
+          {%- if block.settings.faq_answer != blank -%}
+            {% comment %} Map block-level highlight effects {% endcomment %}
+            {%- liquid
+              assign block_highlight_effect = block.settings.highlight_effect
+              assign block_text_transform = block.settings.text_transform
+
+              case block_highlight_effect
+                when 'underline'
+                  assign block_highlight_effect = 'faqs__text--underline'
+                when 'marker'
+                  assign block_highlight_effect = 'faqs__text--marker'
+                when 'text_color_change'
+                  assign block_highlight_effect = 'faqs__text--text-color'
+                when 'shadow'
+                  assign block_highlight_effect = 'faqs__text--shadow'
+              endcase
+
+              case block_text_transform
+                when 'none'
+                  assign block_text_transform = 'faqs__text--none'
+                when 'italic'
+                  assign block_text_transform = 'faqs__text--italic'
+                when 'uppercase'
+                  assign block_text_transform = 'faqs__text--uppercase'
+                when 'italic_and_uppercase'
+                  assign block_text_transform = 'faqs__text--both'
+              endcase
+            -%}
+
+            {% comment %} Generate unique IDs for ARIA relationships {% endcomment %}
+            {%- assign question_id = 'faq-question-'
+              | append: section.id
+              | append: '-'
+              | append: block.id
+              | append: '-'
+              | append: forloop.index
+            -%}
+            {%- assign answer_id = 'faq-answer-'
+              | append: section.id
+              | append: '-'
+              | append: block.id
+              | append: '-'
+              | append: forloop.index
+            -%}
+
+            <div class="faqs__accordion--inner overflow-hidden rounded-xl{% if section.settings.show_collapsible_tab %} faqs__accordion--border border{% endif %}">
+              {%- if block.settings.faq_question != blank -%}
+                {% comment %} Accordion button - clickable for collapsible mode {% endcomment %}
+                {% if section.settings.show_collapsible_tab %}
+                  <button
+                    class="faqs__accordion--header flex justify-between items-center p-3 w-full text-left cursor-pointer"
+                    type="button"
+                    id="{{ question_id }}"
+                    aria-expanded="false"
+                    aria-controls="{{ answer_id }}"
+                    data-accordion-trigger
+                  >
+                {% else %}
+                  <div
+                    class="faqs__accordion--header flex justify-between items-center p-3 w-full text-left"
+                  >
+                {% endif %}
+                <div class="faqs__image-wrapper flex items-center gap-2">
+                  {% comment %} Optional icon (HTML or image) {% endcomment %}
+                  {%- if block.settings.use_icon != blank -%}
+                    <span class="faqs__image-icon block w-4 h-4" aria-hidden="true">
+                      {{ block.settings.use_icon }}
+                    </span>
+                  {%- elsif block.settings.custom_icon_image != blank -%}
+                    <span class="faqs__image-icon block w-4 h-4" aria-hidden="true">
+                      {% render 'image',
+                        image: block.settings.custom_icon_image,
+                        class: 'size-full object-contain',
+                        alt: '',
+                        default_loading: 'eager'
+                      %}
+                    </span>
+                  {%- endif -%}
+
+                  <span class="faqs__question block font-medium leading-tight text-base md:text-lg {% unless section.settings.show_collapsible_tab %}font-bold{% endunless %}">
+                    {{- block.settings.faq_question -}}
+                  </span>
+                </div>
+
+                {% comment %} Toggle icon for collapsible mode {% endcomment %}
+                {%- if section.settings.show_collapsible_tab -%}
+                  <span class="faqs__icon block size-5" aria-hidden="true" js-faqs-icon>
+                    {%- render 'svg', icon_name: 'button-icon' -%}
+                  </span>
+                  <span class="sr-only" data-accordion-sr-text> Show answer </span>
+                {%- endif -%}
+                {% if section.settings.show_collapsible_tab %}
+                  </button>
+                {% else %}
+                  </div>
+                {% endif %}
+              {%- endif -%}
+
+              {% comment %} Process answer with highlight effects {% endcomment %}
+              {%- assign opening_tag = '<span class="'
+                | append: block_highlight_effect
+                | append: ' '
+                | append: block_text_transform
+                | append: '">'
+              -%}
+              {%- assign closing_tag = '</span>' -%}
+              {%- assign faq_answer = block.settings.faq_answer
+                | replace: '[', opening_tag
+                | replace: ']', closing_tag
+              -%}
+
+              {% comment %} Answer panel {% endcomment %}
+              <div
+                class="flex flex-col gap-2 md:gap-3 font-normal text-sm md:text-base leading-tight {% if section.settings.show_collapsible_tab %}faqs__panel{% else %}faqs__accordion--panel{% endif %} px-3 {% unless section.settings.show_collapsible_tab %}pb-2{% endunless %}"
+                {% if section.settings.show_collapsible_tab %}
+                  id="{{ answer_id }}"
+                  role="region"
+                  aria-labelledby="{{ question_id }}"
+                  data-accordion-content
+                {% endif %}
+              >
+                {{- faq_answer -}}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endif -%}

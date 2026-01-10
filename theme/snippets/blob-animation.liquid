@@ -1,0 +1,18 @@
+<span class="blob-animation__inner">
+  <span class="blob-animation__blobs">
+    <span class="blob-animation__blob"></span>
+    <span class="blob-animation__blob"></span>
+    <span class="blob-animation__blob"></span>
+    <span class="blob-animation__blob"></span>
+  </span>
+</span>
+
+<svg class="hidden" xmlns="http://www.w3.org/2000/svg" version="1.1">
+  <defs>
+    <filter id="blob">
+      <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="10"></feGaussianBlur>
+      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 21 -7" result="blob"></feColorMatrix>
+      <feBlend in2="blob" in="SourceGraphic" result="mix"></feBlend>
+    </filter>
+  </defs>
+</svg>

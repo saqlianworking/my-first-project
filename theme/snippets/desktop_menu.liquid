@@ -1,0 +1,124 @@
+{% comment %}
+  ============================================================================
+  Desktop Navigation Menu
+  ============================================================================
+
+  Renders multi-level dropdown navigation menu for desktop viewports.
+  Supports up to 3 levels of nesting (top-level, child, grand-child).
+
+  Menu Structure:
+  - Level 1: Top-level menu links
+  - Level 2: Dropdown child links (hover to reveal)
+  - Level 3: Nested grand-child links (hover to reveal)
+
+  Parameters:
+  - section.settings.menu: Shopify menu handle to render
+
+  Dependencies:
+  - Snippet: svg (caret-icon for dropdown indicators)
+  - Stylesheet: desktop-header.css
+
+  Accessibility:
+  - role="navigation" with descriptive aria-label
+  - aria-haspopup indicates dropdown presence
+  - aria-expanded tracks dropdown state (requires JS to toggle)
+  - aria-current="page" marks active links
+  - role="menu" and role="menuitem" for proper menu semantics
+  - Keyboard navigation support (requires JS for arrow keys)
+
+  Future Improvements:
+  - Add JavaScript for aria-expanded state management
+  - Implement keyboard navigation (arrow keys, Enter, Escape)
+  - Add focus management for dropdown menus
+  - Make submenus keyboard accessible (currently hover-only)
+{% endcomment %}
+
+{% assign menu = section.settings.menu %}
+{% if menu != blank %}
+  {% comment %} Main navigation wrapper {% endcomment %}
+  <nav class="flex justify-center items-center" role="navigation" aria-label="Main navigation">
+    <ul class="header__menu-list flex" role="list">
+      {%- for link in linklists[menu].links -%}
+        <li class="header__menu-item relative group/childlist">
+          {% comment %} Top-level menu link {% endcomment %}
+          <a
+            id="mega-menu-{{- link.title | handleize -}}"
+            class="header__menu-link inline-flex items-center justify-center text-base whitespace-nowrap"
+            {% if link.active %}
+              aria-current="page"
+            {% endif %}
+            {% if link.links != blank %}
+              aria-haspopup="true"
+              aria-expanded="false"
+            {% endif %}
+            href="{{ link.url }}"
+          >
+            {{ link.title }}
+            {% if link.links != blank %}
+              <span aria-hidden="true">
+                {% render 'svg', icon_name: 'caret-icon', classes: 'ml-1' %}
+              </span>
+            {% endif %}
+          </a>
+
+          {%- if link.links != blank -%}
+            {% comment %} Level 2: Child dropdown menu {% endcomment %}
+            <ul
+              class="header__menu-child-list absolute py-3 shadow-lg hidden group-hover/childlist:block"
+              role="menu"
+              aria-label="{{ link.title }} submenu"
+            >
+              {% for child_link in link.links %}
+                <li class="header__menu-child-item relative group/grandchildlist" role="none">
+                  <a
+                    class="header__menu-child-link inline-flex items-center justify-center text-base whitespace-nowrap px-4 py-1"
+                    {% if child_link.active %}
+                      aria-current="page"
+                    {% endif %}
+                    {% if child_link.links != blank %}
+                      aria-haspopup="true"
+                      aria-expanded="false"
+                    {% endif %}
+                    href="{{ child_link.url }}"
+                    role="menuitem"
+                  >
+                    {{ child_link.title }}
+                    {% if child_link.links != blank %}
+                      <span aria-hidden="true">
+                        {% render 'svg', icon_name: 'caret-icon', classes: 'ml-2 -rotate-[90deg]' %}
+                      </span>
+                    {% endif %}
+                  </a>
+
+                  {% if child_link.links != blank %}
+                    {% comment %} Level 3: Grand-child dropdown menu {% endcomment %}
+                    <ul
+                      class="header__menu-grand-child-list absolute py-3 left-full -top-3 shadow-lg hidden group-hover/grandchildlist:block"
+                      role="menu"
+                      aria-label="{{ child_link.title }} submenu"
+                    >
+                      {% for grand_child_link in child_link.links %}
+                        <li class="header__menu-grand-child-item" role="none">
+                          <a
+                            class="header__menu-grand-child-link inline-flex items-center justify-center text-base whitespace-nowrap px-4 py-1"
+                            {% if grand_child_link.active %}
+                              aria-current="page"
+                            {% endif %}
+                            href="{{ grand_child_link.url }}"
+                            role="menuitem"
+                          >
+                            {{ grand_child_link.title }}
+                          </a>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          {%- endif -%}
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}

@@ -1,0 +1,208 @@
+// ============================================================================
+// EMPLOYEE WELLNESS – SCSS
+// ----------------------------------------------------------------------------
+// Styles for Employee Wellness section with Splide slider
+// Overlay animation is synced with slider movement
+// Uses BEM (Block–Element–Modifier) naming convention
+//
+// Block   : .employee-wellness
+// Elements: __wrapper, __main-grid, __image, __img
+// Modifiers: .overlay-next, .overlay-prev, .is-overlay-moving, .overlay-reset
+// ============================================================================
+
+.employee-wellness {
+  [data-animate] {
+  opacity: 0;
+  transition: all 1s ease-in-out;
+}
+
+/* directions */
+[data-animate][data-direction='left'] {
+  transform: translateX(-100%);
+}
+
+[data-animate][data-direction='right'] {
+  transform: translateX(100%);
+}
+
+[data-animate][data-direction='up'] {
+  transform: translateY(100%);
+}
+
+[data-animate][data-direction='down'] {
+  transform: translateY(-100%);
+}
+
+[data-animate][data-direction='scale'] {
+  transform: scale(0);
+  opacity: 0; /* yeh bhi 0 hi rakho for consistency */
+}
+
+/* active slide */
+.splide__slide.is-active [data-animate] {
+  opacity: 1;
+  transform: translate(0) scale(1);
+}
+
+  // --------------------------------------------------------------------------
+  // Base Section Styles
+  // --------------------------------------------------------------------------
+  position: relative;
+  overflow: hidden;
+
+  // CSS variable synced from JavaScript
+  --overlay-duration: 1400ms;
+
+  // ==========================================================================
+  // SPLIDE NAVIGATION ARROWS
+  // ==========================================================================
+  .splide__arrow {
+    background: #97a3b8;
+    border-radius: 5px;
+    opacity: 1;
+    height: 4.5em;
+    width: 3em;
+    transition: all 0.3s ease-in-out;
+
+    svg {
+      fill: #eaedf1;
+      transition: all 0.3s ease-in-out;
+    }
+
+    &:hover {
+      background-color: #ffffff;
+
+      svg {
+        fill: #000000;
+      }
+    }
+
+  }
+  .splide__pagination {
+    display: none;
+  }
+  // Responsive arrow size (mobile)
+  @media screen and (max-width: 991px) {
+    .splide__arrows {
+      display: none;
+    }
+    .splide__pagination {
+      display: flex;
+    }
+  }
+  @media screen and (max-width: 767px) {
+    .splide__arrow {
+      height: 3em;
+      width: 2em;
+    }
+  }
+
+  // ==========================================================================
+  // SPLIDE STRUCTURE OVERRIDES
+  // ==========================================================================
+  .splide {
+    position: unset;
+  }
+
+  .splide__track {
+    position: unset;
+  }
+
+  // Hide inactive slides
+  // .splide__slide {
+  //   opacity: 0;
+  //   visibility: hidden;
+  // }
+
+  // Show active slide only
+  // .splide__slide.is-active.is-visible {
+  //   opacity: 1;
+  //   visibility: visible;
+  // }
+
+  // ==========================================================================
+  // CONTENT LAYOUT HELPERS
+  // ==========================================================================
+  .media__wrapper {
+    max-width: 1160px;
+  }
+
+  .workplace-wellness-grid__group {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+
+    @media screen and (max-width: 767px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  // ==========================================================================
+  // SECTION OVERLAY LAYERS
+  // ==========================================================================
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 120%;
+    pointer-events: none;
+    z-index: 20;
+    transform: translateX(120%);
+  }
+
+  // Primary overlay layer
+  &::after {
+    background: #212834;
+  }
+
+  // Optional secondary overlay (depth effect)
+  // &::before {
+  //   background: #ffffff;
+  //   opacity: 0.9;
+  // }
+
+  // ==========================================================================
+  // OVERLAY RESET STATE
+  // Forces overlay back to start position without animation
+  // ==========================================================================
+  &.overlay-reset::before,
+  &.overlay-reset::after {
+    transition: none !important;
+  }
+
+  // ==========================================================================
+  // NEXT SLIDE ANIMATION (Right → Left)
+  // ==========================================================================
+  &.overlay-next.overlay-reset::before,
+  &.overlay-next.overlay-reset::after {
+    transform: translateX(120%);
+  }
+
+  &.overlay-next.is-overlay-moving::after {
+    transition: transform var(--overlay-duration) linear;
+    transform: translateX(-120%);
+  }
+
+  &.overlay-next.is-overlay-moving::before {
+    transition: transform var(--overlay-duration) linear;
+    transform: translateX(-100%);
+  }
+
+  // ==========================================================================
+  // PREVIOUS SLIDE ANIMATION (Left → Right)
+  // ==========================================================================
+  &.overlay-prev.overlay-reset::before,
+  &.overlay-prev.overlay-reset::after {
+    transform: translateX(-120%);
+  }
+
+  &.overlay-prev.is-overlay-moving::after {
+    transition: transform var(--overlay-duration) linear;
+    transform: translateX(120%);
+  }
+
+  &.overlay-prev.is-overlay-moving::before {
+    transition: transform var(--overlay-duration) linear;
+    transform: translateX(100%);
+  }
+}

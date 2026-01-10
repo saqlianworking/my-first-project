@@ -1,0 +1,1290 @@
+{% comment %}
+  ============================================================================
+  PRODUCT MARKERS SECTION
+  ============================================================================
+
+  An interactive product showcase with clickable markers positioned on an
+  image. Hovering or clicking markers reveals product details in tooltips.
+
+  Key Features:
+  - Customizable product marker positions
+  - Interactive tooltips with product information
+  - Quick add to cart functionality
+  - Column or row layout options
+  - Light/dark theme support with customizable colors
+  - Image and product image aspect ratio controls
+  - Optional notebook-style grid background
+  - Responsive behavior for mobile and desktop
+
+  Dependencies:
+  - Styles: product-markers.css
+  - Script: Inline JavaScript for marker interaction
+
+  Accessibility:
+  - Semantic HTML with proper ARIA labels
+  - Keyboard accessible marker buttons
+  - Screen reader friendly product information
+  - Descriptive image alt text
+
+  Related Files:
+  - src/styles/scss/sections/product-markers.scss
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION
+  ============================================================================
+{% endcomment %}
+
+{% liquid
+  assign image_aspect_ratio = section.settings.image_aspect_ratio
+  assign product_image_aspect_ratio = section.settings.product_image_aspect_ratio
+  assign image_fit = section.settings.image_fit
+  assign product_image_fit = section.settings.product_image_fit
+  assign section_layout = section.settings.section_layout
+  assign heading_size = section.settings.heading_size
+  assign secondary_heading_size = section.settings.secondary_heading_size
+  assign heading_tag = section.settings.heading_tag
+  assign button_style = section.settings.button_style
+  assign button = section.settings.button
+  assign product_form_id = 'product-form-' | append: section.id
+%}
+{%- capture captured_icon -%}
+  <span>
+    {% render 'svg', icon_name: 'button-arrow-icon'  %}
+  </span>
+{%- endcapture -%}
+{% comment %}
+  ============================================================================
+  INLINE STYLES
+  ============================================================================
+{% endcomment %}
+
+<style>
+  {% comment %}
+    ==========================================================================
+    CSS CUSTOM PROPERTIES
+    ==========================================================================
+  {% endcomment %}
+
+  .product-markers--{{ section.id }} {
+    {% comment %} Spacing {% endcomment %}
+    --product-markers-top-padding: {{ section.settings.top_padding }}px;
+    --product-markers-bottom-padding: {{ section.settings.bottom_padding }}px;
+    --product-markers-top-padding-mobile: {{ section.settings.top_padding_mobile }}px;
+    --product-markers-bottom-padding-mobile: {{ section.settings.bottom_padding_mobile }}px;
+
+    {% comment %} Primary Light Theme Colors {% endcomment %}
+    {% if section.settings.primary_light_background_color contains "#" %}
+      --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+    {% endif %}
+    {% if section.settings.primary_light_heading_color contains "#" %}
+      --primary-light-heading-color: {{ section.settings.primary_light_heading_color }};
+    {% endif %}
+    {% if section.settings.primary_light_text_color contains "#" %}
+      --primary-light-text-color: {{ section.settings.primary_light_text_color }};
+    {% endif %}
+    {% if section.settings.primary_light_button_background_color contains "#" %}
+      --primary-light-button-background-color: {{ section.settings.primary_light_button_background_color }};
+    {% endif %}
+    {% if section.settings.primary_light_button_text_color contains "#" %}
+      --primary-light-button-text-color: {{ section.settings.primary_light_button_text_color }};
+    {% endif %}
+    {% if section.settings.primary_light_button_border_color contains "#" %}
+      --primary-light-button-border-color: {{ section.settings.primary_light_button_border_color }};
+    {% endif %}
+
+    {% comment %} Secondary Light Theme Colors {% endcomment %}
+    {% if section.settings.light_price_color contains "#" %}
+      --light-price-color: {{ section.settings.light_price_color }};
+    {% endif %}
+    {% if section.settings.light_sale_price_color contains "#" %}
+      --light-sale-price-color: {{ section.settings.light_sale_price_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_background_color contains "#" %}
+      --secondary-light-background-color: {{ section.settings.secondary_light_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_heading_color contains "#" %}
+      --secondary-light-heading-color: {{ section.settings.secondary_light_heading_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_text_color contains "#" %}
+      --secondary-light-text-color: {{ section.settings.secondary_light_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_button_background_color contains "#" %}
+      --secondary-light-button-background-color: {{ section.settings.secondary_light_button_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_button_text_color contains "#" %}
+      --secondary-light-button-text-color: {{ section.settings.secondary_light_button_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_light_button_border_color contains "#" %}
+      --secondary-light-button-border-color: {{ section.settings.secondary_light_button_border_color }};
+    {% endif %}
+
+    {% comment %} Primary Dark Theme Colors {% endcomment %}
+    {% if section.settings.primary_dark_background_color contains "#" %}
+      --primary-dark-background-color: {{ section.settings.primary_dark_background_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_heading_color contains "#" %}
+      --primary-dark-heading-color: {{ section.settings.primary_dark_heading_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_text_color contains "#" %}
+      --primary-dark-text-color: {{ section.settings.primary_dark_text_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_button_background_color contains "#" %}
+      --primary-dark-button-background-color: {{ section.settings.primary_dark_button_background_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_button_text_color contains "#" %}
+      --primary-dark-button-text-color: {{ section.settings.primary_dark_button_text_color }};
+    {% endif %}
+    {% if section.settings.primary_dark_button_border_color contains "#" %}
+      --primary-dark-button-border-color: {{ section.settings.primary_dark_button_border_color }};
+    {% endif %}
+
+    {% comment %} Secondary Dark Theme Colors {% endcomment %}
+    {% if section.settings.dark_price_color contains "#" %}
+      --dark-price-color: {{ section.settings.dark_price_color }};
+    {% endif %}
+    {% if section.settings.dark_sale_price_color contains "#" %}
+      --dark-sale-price-color: {{ section.settings.dark_sale_price_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_background_color contains "#" %}
+      --secondary-dark-background-color: {{ section.settings.secondary_dark_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_heading_color contains "#" %}
+      --secondary-dark-heading-color: {{ section.settings.secondary_dark_heading_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_text_color contains "#" %}
+      --secondary-dark-text-color: {{ section.settings.secondary_dark_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_button_background_color contains "#" %}
+      --secondary-dark-button-background-color: {{ section.settings.secondary_dark_button_background_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_button_text_color contains "#" %}
+      --secondary-dark-button-text-color: {{ section.settings.secondary_dark_button_text_color }};
+    {% endif %}
+    {% if section.settings.secondary_dark_button_border_color contains "#" %}
+      --secondary-dark-button-border-color: {{ section.settings.secondary_dark_button_border_color }};
+    {% endif %}
+  }
+
+  {% comment %}
+    ==========================================================================
+    SECTION STYLES
+    ==========================================================================
+  {% endcomment %}
+
+  {% comment %} Section padding and background {% endcomment %}
+  .product-markers--{{ section.id }} {
+    padding-top: var(--product-markers-top-padding);
+    padding-bottom: var(--product-markers-bottom-padding);
+    background-color: var(--primary-light-background-color);
+  }
+
+  {% comment %} Notebook grid background (row layout only) {% endcomment %}
+  {% if section.settings.enable_notebook %}
+    .product-markers--{{ section.id }}:has(.product-markers--row) {
+      background-image:
+        linear-gradient(rgba(35, 72, 64, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(35, 72, 64, 0.06) 1px, transparent 1px);
+      background-size: 55px 55px;
+    }
+  {% endif %}
+
+  {% comment %}
+    ==========================================================================
+    DARK THEME OVERRIDES
+    ==========================================================================
+    Map dark color variables to light variable names for theme switching
+  {% endcomment %}
+
+  .dark-theme .product-markers--{{ section.id }} {
+      --primary-light-background-color: var(--primary-dark-background-color);
+      --primary-light-heading-color: var(--primary-dark-heading-color);
+      --primary-light-text-color: var(--primary-dark-text-color);
+      --primary-light-button-background-color: var(--primary-dark-button-background-color);
+      --primary-light-button-text-color: var(--primary-dark-button-text-color);
+      --primary-light-button-border-color: var(--primary-dark-button-border-color);
+      --light-price-color: var(--dark-price-color);
+      --light-sale-price-color: var(--dark-sale-price-color);
+      --secondary-light-background-color: var(--secondary-dark-background-color);
+      --secondary-light-heading-color: var(--secondary-dark-heading-color);
+      --secondary-light-text-color: var(--secondary-dark-text-color);
+      --secondary-light-button-background-color: var(--secondary-dark-button-background-color);
+      --secondary-light-button-text-color: var(--secondary-dark-button-text-color);
+      --secondary-light-button-border-color: var(--secondary-dark-button-border-color);
+  }
+
+  {% comment %}
+    ==========================================================================
+    BLOCK-LEVEL STYLES
+    ==========================================================================
+    Dynamic positioning for each product marker
+  {% endcomment %}
+
+  {% for block in section.blocks %}
+    .block--{{ block.id }} {
+      --position-horizontal-desktop: {{ block.settings.position_horizontal_desktop }}%;
+      --position-vertical-desktop: {{ block.settings.position_vertical_desktop }}%;
+    }
+
+    {% comment %} Position product marker using CSS custom properties {% endcomment %}
+    .block--{{ block.id }}.product-markers__product-info {
+      left: var(--position-horizontal-desktop);
+      top: var(--position-vertical-desktop);
+      transform: translate(
+        calc(var(--position-horizontal-desktop) * -1),
+        calc(var(--position-vertical-desktop) * -1)
+      );
+    }
+  {% endfor %}
+  .product-markers--{{ section.id }} .product-markers__heading {
+      line-height: 1.2;
+      {% case heading_size %}
+        {% when 'small' %}
+          font-size: clamp(24px, 1.94vw, 32px);
+        {% when 'medium' %}
+          font-size: clamp(32px, 3.33vw, 56px);
+        {% when 'large' %}
+          font-size: clamp(36px, 4.3vw, 62px);
+        {% when 'extra_large' %}
+          font-size: clamp(42px, 5vw, 72px);
+      {% endcase %}
+    }
+
+  {% comment %} Show second product image on hover {% endcomment %}
+  {% if section.settings.show_image != blank %}
+    .product-markers__product-img:hover .media-img {
+      opacity: 1;
+    }
+  {% endif %}
+
+  {% comment %}
+    ==========================================================================
+    RESPONSIVE STYLES
+    ==========================================================================
+  {% endcomment %}
+
+  @media screen and (max-width: 767px) {
+    .product-markers--{{ section.id }} {
+      padding-top: var(--product-markers-top-padding-mobile);
+      padding-bottom: var(--product-markers-bottom-padding-mobile);
+    }
+  }
+</style>
+
+{{ 'product-markers.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION: ASPECT RATIOS
+  ============================================================================
+{% endcomment %}
+
+{% comment %} Main image aspect ratio {% endcomment %}
+{% case image_aspect_ratio %}
+  {% when 'adapt_to_image' %}
+    {% assign image_ratio = 'aspect-auto' %}
+  {% when 'square' %}
+    {% assign image_ratio = 'aspect-square' %}
+  {% when 'portrait' %}
+    {% assign image_ratio = 'aspect-[4/5]' %}
+  {% when 'landscape' %}
+    {% assign image_ratio = 'aspect-[8/6]' %}
+  {% when 'wide' %}
+    {% assign image_ratio = 'aspect-[16/9]' %}
+{% endcase %}
+
+{% comment %} Product image aspect ratio {% endcomment %}
+{% case product_image_aspect_ratio %}
+  {% when 'adapt_to_image' %}
+    {% assign product_image_ratio = 'aspect-auto' %}
+  {% when 'square' %}
+    {% assign product_image_ratio = 'aspect-square' %}
+  {% when 'portrait' %}
+    {% assign product_image_ratio = 'aspect-[4/5]' %}
+  {% when 'landscape' %}
+    {% assign product_image_ratio = 'aspect-[8/6]' %}
+  {% when 'wide' %}
+    {% assign product_image_ratio = 'aspect-[16/9]' %}
+{% endcase %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION: IMAGE FIT
+  ============================================================================
+{% endcomment %}
+
+{% case image_fit %}
+  {% when 'cover' %}
+    {% assign image_fit_class = 'image-cover' %}
+  {% when 'contain' %}
+    {% assign image_fit_class = 'image-contain' %}
+{% endcase %}
+
+{% case product_image_fit %}
+  {% when 'cover' %}
+    {% assign product_image_fit_class = 'image-cover' %}
+  {% when 'contain' %}
+    {% assign product_image_fit_class = 'image-contain' %}
+{% endcase %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION: TYPOGRAPHY
+  ============================================================================
+{% endcomment %}
+
+{% comment %} Heading size {% endcomment %}
+
+{% comment %} Secondary heading size {% endcomment %}
+{% case secondary_heading_size %}
+  {% when 'small' %}
+    {% assign size_class = 'text-base md:text-xl' %}
+  {% when 'medium' %}
+    {% assign size_class = 'text-xl md:text-2xl' %}
+  {% when 'large' %}
+    {% assign size_class = 'text-2xl md:text-3xl' %}
+{% endcase %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION: LAYOUT
+  ============================================================================
+{% endcomment %}
+
+{% case section_layout %}
+  {% when 'column' %}
+    {% assign layout_class = 'product-markers--column block' %}
+  {% when 'row' %}
+    {% assign layout_class = 'product-markers--row block md:flex' %}
+{% endcase %}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION: BUTTON STYLES
+  ============================================================================
+{% endcomment %}
+
+{% case button_style %}
+  {% when 'primary_button' %}
+    {% assign button_style_class = 'primary-button' %}
+  {% when 'secondary_button' %}
+    {% assign button_style_class = 'secondary-button' %}
+{% endcase %}
+
+{% case button %}
+  {% when 'primary_button' %}
+    {% assign button_class = 'primary-button' %}
+  {% when 'secondary_button' %}
+    {% assign button_class = 'secondary-button' %}
+{% endcase %}
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+{% if section.settings.image != blank or section.settings.heading != blank
+  or section.settings.secondary_heading != blank
+  or section.settings.description != blank
+  or section.blocks.size > 0
+%}
+  <section
+    class="product-markers product-markers--{{ section.id }}"
+    role="region"
+    aria-label="{% if section.settings.heading != blank %}{{ section.settings.heading }}{% else %}Product markers{% endif %}"
+    data-product-markers>
+    <div class="page-width">
+      <div class="product-markers__wrapper">
+        <div class="product-markers__flex {{ layout_class }} flex-wrap">
+          {% comment %}
+            ====================================================================
+            HEADER SECTION
+            ====================================================================
+            Contains heading, secondary heading, description, and optional CTA
+          {% endcomment %}
+
+          <header class="product-markers__header ss gap-3 md:gap-4 px-5 lg:pt-12 lg:pr-4 lg:pb-12 lg:pl-6 xl:pt-18 xl:pr-6 xl:pb-18 xl:pl-12">
+            {% comment %} Main heading {% endcomment %}
+            {% if section.settings.heading != blank %}
+              <{{ heading_tag }} class="product-markers__heading font-bold flex gap-x-2 flex-wrap" {% if section.settings.heading_animation == true %}js-heading-animated{% endif %}>
+                {{ section.settings.heading }}
+              </{{ heading_tag }}>
+            {% endif %}
+
+            {% comment %} Secondary heading {% endcomment %}
+            {% if section.settings.secondary_heading != blank %}
+              <p class="product-markers__sub_heading font-medium uppercase {{ size_class }}">
+                {{ section.settings.secondary_heading }}
+              </p>
+            {% endif %}
+
+            {% comment %} Description {% endcomment %}
+            {% if section.settings.description != blank %}
+              <div class="product-markers__description font-normal text-base md:text-lg md:mt-2">
+                {{ section.settings.description }}
+              </div>
+            {% endif %}
+
+            {% comment %} Call-to-action button {% endcomment %}
+            {% if section.settings.show_button != blank and section.settings.button_label != blank %}
+              {% assign button_class = 'product-markers__button flex items-center gap-1 ' | append: button_style_class %}
+              {% render 'button',
+                btn_label: section.settings.button_label,
+                link: section.settings.button_url,
+                show_arrow: section.settings.show_arrow,
+                btn_icon: captured_icon,
+                class: button_class,
+                open_in_new_tab: false,
+                attributes: 'role="button" aria-disabled="true"'
+              %}
+            {% endif %}
+          </header>
+
+          {% comment %}
+            ====================================================================
+            CONTENT SECTION
+            ====================================================================
+            Contains main image with product markers and tooltips
+          {% endcomment %}
+
+          <div class="product-markers__content">
+            {% if section.blocks.size > 0 %}
+              {% comment %}
+                ================================================================
+                MOBILE PRODUCT LIST
+                ================================================================
+                Mobile view shows products as a list instead of markers
+              {% endcomment %}
+
+              <div class="product-markers__item--mobile block lg:hidden">
+                {% for block in section.blocks %}
+                  {% if block.type == 'product_markers' %}
+                    {% assign product = all_products[block.settings.select_product] %}
+                    {% assign change_direction_desktop = block.settings.change_direction_desktop %}
+
+                    {% if product.featured_image != blank or product.title != blank %}
+                      <div
+                        class="product-markers__item-inner flex items-center justify-start p-4 gap-4 overflow-hidden {% if forloop.index0 == 1 %}active{% endif %} block--{{ block.id }}"
+                      js-product-markers-item>
+                        {% comment %} Product image {% endcomment %}
+                        <a
+                          href="{{ product.url }}"
+                          class="product-markers__product-img relative w-20 min-w-20 overflow-hidden rounded {{ product_image_ratio }} {{ product_image_fit_class }}"
+                          aria-label="View {{ product.title }}"
+                        >
+                          {% if product.featured_image %}
+                            {% render 'image',
+                              image: product.featured_image,
+                              class: 'size-full object-cover block transition-all',
+                              alt: product.title
+                            %}
+                          {% endif %}
+
+                          {% comment %} Second image on hover {% endcomment %}
+                          {% if product.media.size > 1 and product.media[1].media_type == 'image' %}
+                            {%
+                              render 'image',
+                              image: product.media[1],
+                              class: 'media-img size-full object-cover block absolute top-0 left-0 w-full z-1 transition-all opacity-0',
+                              alt: product.title | append: ' - alternate view'
+                            %}
+                          {% endif %}
+                        </a>
+
+                        {% comment %} Product information {% endcomment %}
+                        <div class="inner-wrap w-full flex gap-4 flex-wrap justify-between items-center">
+                          {% if product.vendor or product.title or product.price %}
+                            <a
+                              href="{{ product.url }}"
+                              class="product-markers__product-column flex flex-col gap-1"
+                              aria-label="View details for {{ product.title }}"
+                            >
+                              {% if product.vendor and section.settings.show_vender != blank %}
+                                <span class="product-markers__product-vendor text-sm">{{ product.vendor }}</span>
+                              {% endif %}
+                              {% if product.title %}
+                                <h4 class="product-markers__product-title font-medium">{{ product.title }}</h4>
+                              {% endif %}
+                              {% if product.price %}
+                                <div class="product-markers__product-price flex items-center gap-2">
+                                  {% if product.price %}
+                                    <div class="price sale-price text-sm">{{ product.price | money }}</div>
+                                  {% endif %}
+                                  {% if product.compare_at_price > product.price %}
+                                    <div class="price price-compare line-through text-sm">
+                                      {{ product.compare_at_price | money }}
+                                    </div>
+                                  {% endif %}
+                                </div>
+                              {% endif %}
+                            </a>
+                          {% endif %}
+
+                          {% comment %} Quick add to cart button {% endcomment %}
+                          {% if section.settings.show_add_to_cart_button != blank %}
+                            {%- form 'product',
+                              product,
+                              id: product_form_id,
+                              class: 'form',
+                              novalidate: 'novalidate',
+                              data-type: 'add-to-cart-form'
+                            -%}
+                              <input
+                                type="hidden"
+                                name="id"
+                                value="{{ product.selected_or_first_available_variant.id }}"
+                                disabled
+                                class="product-variant-id"
+                              >
+
+                              <button
+                                type="submit"
+                                class="product-markers__button text-nowrap cursor-pointer w-full max-w-fit text-center capitalize text-base font-medium py-2 px-4 md:py-2 md:px-5 mt-auto flex items-center justify-center gap-2 md:gap-3 rounded overflow-hidden border-1 {{ button_class }}"
+                                aria-label="Quick add {{ product.title }} to cart"
+                              >
+                                <span>Quick Add</span>
+                                {% render 'svg', icon_name: 'button-icon' %}
+                                <span class="btn-loading hidden animate-spin" aria-hidden="true">
+                                  {% render 'svg', icon_name: 'loader-icon' %}
+                                </span>
+                              </button>
+                            {%- endform -%}
+                          {% endif %}
+                        </div>
+                      </div>
+                    {% endif %}
+                  {% endif %}
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            {% comment %}
+              ================================================================
+              DESKTOP PRODUCT MARKERS
+              ================================================================
+              Desktop view shows interactive markers on main image
+            {% endcomment %}
+
+            <div class="product-markers__image {{ image_ratio }} {{ image_fit_class }} relative overflow-hidden">
+              {% for block in section.blocks %}
+                {% if block.type == 'product_markers' %}
+                  {% assign product = all_products[block.settings.select_product] %}
+                  {% assign change_direction_desktop = block.settings.change_direction_desktop %}
+
+                  {% comment %} Tooltip direction configuration {% endcomment %}
+                  {% case change_direction_desktop %}
+                    {% when 'top' %}
+                      {% assign direction_class = 'md:flex-col-reverse' %}
+                    {% when 'right' %}
+                      {% assign direction_class = 'md:flex-row' %}
+                    {% when 'bottom' %}
+                      {% assign direction_class = 'md:flex-col' %}
+                    {% when 'left' %}
+                      {% assign direction_class = 'md:flex-row-reverse' %}
+                  {% endcase %}
+
+                  {% if product.featured_image != blank or product.title != blank %}
+                    <div
+                      class="product-markers__product-info absolute z-1 flex items-center justify-center w-fit gap-3 md:gap-5 {{ direction_class }} block--{{ block.id }}"
+                    >
+                      {% comment %} Clickable marker button {% endcomment %}
+                      <button
+                        type="button"
+                        class="product-markers__item-number cursor-pointer transition-transform w-8 h-8 min-w-8 md:w-10 md:h-10 md:min-w-10 overflow-hidden rounded-full"
+                        aria-label="Show details for {{ product.title }}"
+                        aria-expanded="false"
+                        js-product-markers__item-button >
+                        {% render 'svg', icon_name: 'icon-pack-markers' %}
+                      </button>
+
+                      {% comment %} Product tooltip (desktop only) {% endcomment %}
+                      <div
+                        class="product-markers__item-inner hidden lg:flex items-center justify-center p-4 gap-4 overflow-hidden rounded"
+                        role="tooltip"
+                        aria-hidden="true"
+                        js-product-markers-item
+                      >
+                        {% comment %} Product image {% endcomment %}
+                        {% if product.featured_image %}
+                          <a
+                            href="{{ product.url }}"
+                            class="product-markers__product-img min-w-20 relative w-20 overflow-hidden rounded {{ product_image_ratio }} {{ product_image_fit_class }}"
+                            aria-label="View {{ product.title }}"
+                          >
+                            {% render 'image',
+                              image: product.featured_image,
+                              class: 'size-full object-cover block transition-all',
+                              alt: product.title
+                            %}
+
+                            {% comment %} Second image on hover {% endcomment %}
+                            {% if product.media.size > 1 and product.media[1].media_type == 'image' %}
+                              {%
+                                render 'image',
+                                image: product.media[1],
+                                class: 'media-img size-full object-cover block absolute top-0 left-0 w-full z-1 transition-all opacity-0',
+                                alt: product.title | append: ' - alternate view'
+                              %}
+                            {% endif %}
+                          </a>
+                        {% endif %}
+
+                        {% comment %} Product information {% endcomment %}
+                        {% if product.vendor or product.title or product.price %}
+                          <a
+                            href="{{ product.url }}"
+                            class="product-markers__product-column min-w-45 flex flex-col gap-1"
+                            aria-label="View details for {{ product.title }}"
+                          >
+                            {% if product.vendor and section.settings.show_vender != blank %}
+                              <span class="product-markers__product-vendor text-sm">{{ product.vendor }}</span>
+                            {% endif %}
+
+                            {% if product.title %}
+                              <h4 class="product-markers__product-title font-medium">{{ product.title }}</h4>
+                            {% endif %}
+
+                            {% if product.price or product.compare_at_price %}
+                              <div class="product-markers__product-price flex items-center gap-2">
+                                {% if product.price %}
+                                  <div class="price sale-price text-sm">{{ product.price | money }}</div>
+                                {% endif %}
+                                {% if product.compare_at_price %}
+                                  <div class="price price-compare line-through text-sm">
+                                    {{ product.compare_at_price | money }}
+                                  </div>
+                                {% endif %}
+                              </div>
+                            {% endif %}
+                          </a>
+                        {% endif %}
+
+                        {% comment %} Quick add to cart button {% endcomment %}
+                        {% if section.settings.show_add_to_cart_button != blank %}
+                          {%- form 'product',
+                            product,
+                            id: product_form_id,
+                            class: 'form',
+                            novalidate: 'novalidate',
+                            data-type: 'add-to-cart-form'
+                          -%}
+                            <input
+                              type="hidden"
+                              name="id"
+                              value="{{ product.selected_or_first_available_variant.id }}"
+                              disabled
+                              class="product-variant-id"
+                            >
+
+                            <button
+                              type="submit"
+                              class="product-markers__button text-nowrap cursor-pointer w-full max-w-fit text-center capitalize text-base font-medium py-2 px-4 md:py-2 md:px-5 mt-auto flex items-center justify-center gap-2 md:gap-3 rounded overflow-hidden border-1 {{ button_class }}"
+                              aria-label="Quick add {{ product.title }} to cart"
+                            >
+                              <span>Quick Add</span>
+                              {% render 'svg', icon_name: 'button-icon' %}
+                              <span class="btn-loading hidden animate-spin" aria-hidden="true">
+                                {% render 'svg', icon_name: 'loader-icon' %}
+                              </span>
+                            </button>
+                          {%- endform -%}
+                        {% endif %}
+                      </div>
+                    </div>
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+
+              {% comment %} Main background image {% endcomment %}
+              {% if section.settings.image != blank %}
+                {%
+                  render 'image',
+                  image: section.settings.image,
+                  class: 'size-full block',
+                  alt: section.settings.heading | default: 'Product showcase'
+                %}
+              {% else %}
+                <div class="placeholder-svg w-full h-full" aria-hidden="true">
+                  {{ 'image' | placeholder_svg_tag }}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+<script src="{{ 'product-markers.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Product Markers",
+  "settings": [
+    {
+      "type": "select",
+      "label": "Layout",
+      "id": "section_layout",
+      "options": [
+        {
+          "value": "column",
+          "label": "Column"
+        },
+        {
+          "value": "row",
+          "label": "Row"
+        }
+      ],
+      "default": "column"
+    },
+    {
+      "type": "checkbox",
+      "label": "Enable notebook canvas",
+      "id": "enable_notebook",
+      "info": "For 'Row' layout only"
+    },
+    {
+      "type": "inline_richtext",
+      "label": "Heading",
+      "id": "heading",
+      "info": "To add an underline effect, select the text and choose the B (bold) formatting option. The animation will work if Heading animation is enabled."
+    },
+    {
+      "type": "checkbox",
+      "label": "Enable Heading Animation",
+      "id": "heading_animation",
+      "default": true
+    },
+    {
+      "type": "select",
+      "label": "Heading tag",
+      "id": "heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "p",
+          "label": "Paragraph"
+        },
+        {
+          "value": "div",
+          "label": "Div"
+        },
+        {
+          "value": "span",
+          "label": "Span"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "label": "Heading Size",
+      "id": "heading_size",
+      "default": "medium",
+      "options": [
+        {
+          "label": "Small",
+          "value": "small"
+        },
+        {
+          "label": "Medium",
+          "value": "medium"
+        },
+        {
+          "label": "Large",
+          "value": "large"
+        },
+        {
+          "label": "Extra Large",
+          "value": "extra_large"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "label": "Secondary Heading",
+      "id": "secondary_heading"
+    },
+    {
+      "type": "select",
+      "label": "Secondary Heading Size",
+      "id": "secondary_heading_size",
+      "default": "medium",
+      "options": [
+        {
+          "label": "Small",
+          "value": "small"
+        },
+        {
+          "label": "Medium",
+          "value": "medium"
+        },
+        {
+          "label": "Large",
+          "value": "large"
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "label": "Description",
+      "id": "description"
+    },
+    {
+      "type": "header",
+      "content": "Image Options"
+    },
+    {
+      "type": "image_picker",
+      "label": "Image",
+      "id": "image"
+    },
+    {
+      "type": "select",
+      "label": "Image ratio",
+      "id": "image_aspect_ratio",
+      "options": [
+        {
+          "value": "adapt_to_image",
+          "label": "Adapt To Image"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape"
+        },
+        {
+          "value": "wide",
+          "label": "Wide"
+        }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "select",
+      "label": "Image fit",
+      "id": "image_fit",
+      "options": [
+        {
+          "value": "contain",
+          "label": "Contain"
+        },
+        {
+          "value": "cover",
+          "label": "Cover"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "header",
+      "content": "Product card"
+    },
+    {
+      "type": "select",
+      "label": "Image ratio",
+      "id": "product_image_aspect_ratio",
+      "options": [
+        {
+          "value": "adapt_to_image",
+          "label": "Adapt To Image"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape"
+        },
+        {
+          "value": "wide",
+          "label": "Wide"
+        }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "select",
+      "label": "Image fit",
+      "id": "product_image_fit",
+      "options": [
+        {
+          "value": "contain",
+          "label": "Contain"
+        },
+        {
+          "value": "cover",
+          "label": "Cover"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "checkbox",
+      "label": "Show Second image on hover",
+      "id": "show_image"
+    },
+    {
+      "type": "checkbox",
+      "label": "Show vendor",
+      "id": "show_vender"
+    },
+    {
+      "type": "checkbox",
+      "label": "Show button",
+      "id": "show_add_to_cart_button"
+    },
+    {
+      "type": "select",
+      "label": "Button Style",
+      "id": "button",
+      "visible_if": "{{ section.settings.show_add_to_cart_button == true }}",
+      "options": [
+        {
+          "label": "Primary",
+          "value": "primary_button"
+        },
+        {
+          "label": "Secondary",
+          "value": "secondary_button"
+        }
+      ],
+      "default": "secondary_button"
+    },
+    {
+      "type": "header",
+      "content": "Button options"
+    },
+    {
+      "type": "checkbox",
+      "label": "Show button",
+      "id": "show_button"
+    },
+    {
+      "type": "text",
+      "label": "Button Label",
+      "id": "button_label",
+      "visible_if": "{{ section.settings.show_button == true }}"
+    },
+    {
+      "type": "url",
+      "label": "Button Url",
+      "id": "button_url",
+      "visible_if": "{{ section.settings.show_button == true }}"
+    },
+    {
+      "type": "checkbox",
+      "label": "Show button Arrow",
+      "id": "show_arrow",
+      "visible_if": "{{ section.settings.show_button == true }}"
+    },
+    {
+      "type": "select",
+      "label": "Button Style",
+      "id": "button_style",
+      "visible_if": "{{ section.settings.show_button == true }}",
+      "options": [
+        {
+          "label": "Primary",
+          "value": "primary_button"
+        },
+        {
+          "label": "Secondary",
+          "value": "secondary_button"
+        }
+      ],
+      "default": "primary_button"
+    },
+    {
+      "type": "range",
+      "label": "Top padding (desktop)",
+      "id": "top_padding",
+      "default": 40,
+      "min": 0,
+      "max": 200,
+      "step": 4
+    },
+    {
+      "type": "range",
+      "label": "Bottom padding (desktop)",
+      "id": "bottom_padding",
+      "default": 40,
+      "min": 0,
+      "max": 200,
+      "step": 4
+    },
+    {
+      "type": "range",
+      "label": "Top padding (mobile)",
+      "id": "top_padding_mobile",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "step": 4
+    },
+    {
+      "type": "range",
+      "label": "Bottom padding (mobile)",
+      "id": "bottom_padding_mobile",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "step": 4
+    },
+    {
+      "type": "header",
+      "content": "Colors (Light Theme)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_light_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "primary_light_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "primary_light_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "primary_light_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Price",
+      "id": "light_price_color"
+    },
+    {
+      "type": "color",
+      "label": "Sale price",
+      "id": "light_sale_price_color"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_light_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "secondary_light_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "secondary_light_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "secondary_light_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Colors (Dark Theme)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_dark_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "primary_dark_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "primary_dark_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "primary_dark_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Price",
+      "id": "dark_price_color"
+    },
+    {
+      "type": "color",
+      "label": "Sale price",
+      "id": "dark_sale_price_color"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_dark_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "secondary_dark_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "secondary_dark_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "secondary_dark_button_border_color"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_markers",
+      "name": "Product markers",
+      "settings": [
+        {
+          "type": "product",
+          "label": "Product",
+          "id": "select_product"
+        },
+        {
+          "type": "range",
+          "id": "position_horizontal_desktop",
+          "label": "Position by horizontal for desktop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 20
+        },
+        {
+          "type": "range",
+          "id": "position_vertical_desktop",
+          "label": "Position by vertical for desktop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 40
+        },
+        {
+          "type": "select",
+          "label": "Desktop opening direction",
+          "id": "change_direction_desktop",
+          "options": [
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            }
+          ],
+          "default": "right"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Markers"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,90 @@
+// ============================================================================
+// IMAGE WITH TEXT SECTION
+// ============================================================================
+// Styles for the Image with Text section featuring dual overlapping images
+// with customizable text content and button
+
+// ============================================================================
+// MAIN BLOCK
+// ============================================================================
+
+.image-with-text {
+  // Description element
+  &__heading {
+    color: var(--primary-light-heading-color);
+  }
+
+  // Element: sub-heading
+  &__sub-heading,
+  &__description {
+    color: var(--primary-light-text-color);
+  }
+  &__description {
+    p {
+      margin: 0 0;
+    }
+  }
+
+  // ============================================================================
+  // CLIP PATH UTILITY CLASSES
+  // ============================================================================
+  // Custom image clip shapes applied to image containers
+
+  .clip-arch {
+    clip-path: ellipse(75% 100% at 50% 100%);
+  }
+
+  .clip-wave {
+    clip-path: polygon(0 10%, 25% 0, 50% 10%, 75% 0, 100% 10%, 100% 100%, 0 100%);
+  }
+
+  .clip-star {
+    clip-path: polygon(
+      50% 0%,
+      61% 35%,
+      98% 35%,
+      68% 57%,
+      79% 91%,
+      50% 70%,
+      21% 91%,
+      32% 57%,
+      2% 35%,
+      39% 35%
+    );
+  }
+}
+.image-with-text .image-with-text__button {
+  &.primary-button {
+    background: var(--primary-light-button-background-color);
+    color: var(--primary-light-button-text-color);
+    border-color: var(--primary-light-button-border-color);
+  }
+
+  &.secondary-button {
+    background: var(--seconday-light-button-background-color);
+    color: var(--seconday-light-button-text-color);
+    border-color: var(--seconday-light-button-border-color);
+  }
+}
+// ============================================================================
+// RESPONSIVE BREAKPOINTS
+// ============================================================================
+
+// Desktop (768px and above)
+@media (min-width: 768px) {
+  .image-with-text {
+    padding-top: var(--image-with-text-top-padding);
+    padding-bottom: var(--image-with-text-bottom-padding);
+  }
+}
+
+// Mobile (below 768px)
+@media (max-width: 767px) {
+  .image-with-text {
+    &__description {
+      p {
+        display: inline;
+      }
+    }
+  }
+}

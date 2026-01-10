@@ -1,0 +1,774 @@
+{% comment %}
+  ============================================================================
+  SHOP THE LOOK SECTION
+  ============================================================================
+
+  An interactive product showcase section featuring a large image with clickable
+  hotspots and a synchronized product carousel.
+
+  Key Features:
+  - Large hero image with interactive product hotspots
+  - Splide carousel displaying linked products
+  - Configurable desktop/mobile layouts (side-by-side or layered)
+  - Responsive hotspot positioning (separate desktop/mobile positions)
+  - Quick view functionality with hover overlay
+  - Customizable image ratios and product card sizes
+  - Pre-order badge display
+
+  Dependencies:
+  - Script: shop-the-look.js (Splide carousel initialization)
+  - Styles: shop-the-look-section.css
+  - Library: Splide (loaded globally via splide.min.js)
+
+  Related Files:
+  - src/scripts/shop-the-look.ts - TypeScript source
+  - src/styles/scss/sections/shop-the-look-section.scss - SCSS source
+  - theme/snippets/shop-the-look-product-card.liquid - Reusable product card
+
+  Accessibility:
+  - Semantic HTML (section, article)
+  - ARIA labels with unique IDs
+  - Carousel ARIA patterns (role="region", slide context)
+  - Screen reader-only headings when visual heading is blank
+  - Image lazy loading
+  - Keyboard accessible buttons with ARIA labels
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  INLINE STYLES
+  ============================================================================
+{% endcomment %}
+
+<style>
+  .shop-the-look  {
+    --heading-size-px: {{ section.settings.heading_size }}px;
+  }
+
+  {% comment %} Desktop hotspot positioning {% endcomment %}
+  .shop-the-look .hotspot {
+    top: var(--top-desktop);
+    left: var(--left-desktop);
+  }
+
+  {% comment %} Desktop wrapper height {% endcomment %}
+  .shop-the-look__wrapper-inner{
+    height: {{section.settings.desktop_height}};
+  }
+
+  {% comment %} Mobile responsive adjustments {% endcomment %}
+  @media (max-width: 767px) {
+    {% comment %} Mobile hotspot positioning {% endcomment %}
+    .hotspot {
+      top: var(--top-mobile);
+      left: var(--left-mobile);
+    }
+
+    {% comment %} Mobile padding overrides {% endcomment %}
+    .shop-the-look__wrapper {
+      padding-top: {{ section.settings.mobile_padding_top }}px !important;
+      padding-bottom: {{ section.settings.mobile_padding_bottom }}px !important;
+    }
+
+    {% comment %} Auto height for mobile {% endcomment %}
+    .shop-the-look__wrapper-inner{
+      height: auto;
+    }
+
+    {% comment %} Mobile image height {% endcomment %}
+    .shop-the-look__side-image {
+      height: {{section.settings.mobile_height}};
+    }
+  }
+</style>
+
+{% comment %}
+  ============================================================================
+  DEPENDENCIES
+  ============================================================================
+{% endcomment %}
+
+{{ 'shop-the-look-section.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION & SETTINGS
+  ============================================================================
+{% endcomment %}
+
+{%- liquid
+  # Section heading configuration
+  assign has_heading = false
+  if section.settings.heading != blank
+    assign has_heading = true
+  endif
+
+  # Generate unique ID for ARIA labelledby
+  assign section_id = 'shop-the-look-' | append: section.id
+
+  # Desktop layout classes
+  assign desktop_layout_class = 'md:flex-row'
+  if section.settings.desktop_image_alignment == 'row-reverse'
+    assign desktop_layout_class = 'md:flex-row-reverse'
+  endif
+
+  # Full width configuration
+  assign container_padding = 'md:px-32 px-0'
+  if section.settings.make_section_full_width
+    assign container_padding = ''
+  endif
+
+  # Side padding for full-width sections
+  assign side_padding_class = 'p-0'
+  if section.settings.side_padding
+    assign side_padding_class = 'p-5'
+  endif
+
+  # Desktop image alignment
+  assign is_layered = false
+  if section.settings.desktop_image_alignment == 'layered'
+    assign is_layered = true
+  endif
+-%}
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+<section
+  class="shop-the-look relative"
+  aria-labelledby="{{ section_id }}-heading"
+>
+  <div
+    style="
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    "
+    class="shop-the-look__wrapper {{ side_padding_class }}"
+  >
+    {% comment %}
+      ========================================================================
+      SECTION HEADING
+      ========================================================================
+    {% endcomment %}
+
+    <div class="{{ section.settings.heading_alignment }} mb-6">
+      {%- if section.settings.subHeading != blank -%}
+        <p class="text-sm font-bold">{{ section.settings.subHeading }}</p>
+      {%- endif -%}
+
+      {%- if has_heading -%}
+        <{{ section.settings.heading_tag }}
+          id="{{ section_id }}-heading"
+          style="font-size: {{ section.settings.heading_size }}px;"
+          class="font-medium"
+        >
+          {{- section.settings.heading -}}
+        </{{ section.settings.heading_tag }}>
+      {%- else -%}
+        {% comment %} Screen reader-only heading when visual heading is blank {% endcomment %}
+        <h2 id="{{ section_id }}-heading" class="sr-only">
+          Shop The Look
+        </h2>
+      {%- endif -%}
+    </div>
+
+    {% comment %}
+      ========================================================================
+      MAIN LAYOUT CONTAINER
+      ========================================================================
+    {% endcomment %}
+
+    <div class="flex-col w-full md:h-screen flex shop-the-look__wrapper-inner {{ desktop_layout_class }} {{ container_padding }}">
+      {% comment %}
+        ======================================================================
+        HERO IMAGE WITH HOTSPOTS
+        ======================================================================
+      {% endcomment %}
+
+      <div
+        class="
+          {% if is_layered %}
+            w-full
+          {% else %}
+            md:w-7/12 md:min-w-3/6 w-full shop-the-look__side-image
+          {% endif %}
+          md:h-screen h-full
+        "
+      >
+        <div class="size-full relative">
+          {%- if section.settings.image or section.settings.mobile_image -%}
+            {% comment %} Desktop Image {% endcomment %}
+            {% if section.settings.image != blank %}
+              <img
+                src="{{ section.settings.image | image_url: width: 1200 }}"
+                alt="{{ section.settings.image.alt | escape }}"
+                class="object-cover object-center w-full h-full md:block hidden"
+                loading="lazy"
+                width="1200"
+                height="auto"
+              >
+            {% endif %}
+
+            {% comment %} Mobile Image {% endcomment %}
+            {% if section.settings.mobile_image != blank %}
+              <img
+                src="{{ section.settings.mobile_image | image_url: width: 600 }}"
+                alt="{{ section.settings.mobile_image.alt | escape }}"
+                class="object-cover object-center md:hidden block w-full h-full"
+                loading="lazy"
+                width="600"
+                height="auto"
+              >
+            {% endif %}
+
+            {% comment %} Interactive Hotspots {% endcomment %}
+            <div class="absolute top-0 left-0 size-full" aria-hidden="true">
+              {%- for hotspot in section.blocks -%}
+                {% assign product_hotspot = hotspot.settings %}
+                {% if product_hotspot.product != blank %}
+                  <span
+                    class="hotspot absolute flex justify-center items-center size-5 cursor-pointer"
+                    style="
+                      --top-desktop: {{ product_hotspot.hotspot_desktop_vertical_position }}%;
+                      --left-desktop: {{ product_hotspot.hotspot_desktop_horizontal_position }}%;
+                      --top-mobile: {{ product_hotspot.hotspot_mobile_vertical_position }}%;
+                      --left-mobile: {{ product_hotspot.hotspot_mobile_horizontal_position }}%;
+                    "
+                  >
+                    {% comment %} Animated ping effect {% endcomment %}
+                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-gray-400 opacity-75"></span>
+
+                    {% comment %} Hotspot dot {% endcomment %}
+                    <span
+                      class="absolute inline-flex size-3 rounded-full"
+                      style="background-color: {{ product_hotspot.hotspot_color }};"
+                    ></span>
+                  </span>
+                {% endif %}
+              {%- endfor -%}
+            </div>
+
+          {%- else -%}
+            {% comment %} Fallback placeholder image {% endcomment %}
+            {%- render 'default_product_image' -%}
+          {%- endif -%}
+        </div>
+      </div>
+
+      {% comment %}
+        ======================================================================
+        PRODUCT CAROUSEL
+        ======================================================================
+      {% endcomment %}
+
+      <div class="md:h-vh h-auto md:w-5/12 w-full flex justify-center items-center md:mt-0 mt-6">
+        <div
+          class="
+            flex justify-center items-center flex-col w-full
+            {% if is_layered %}
+              hidden
+            {% endif %}
+          "
+        >
+          {% comment %} Splide Carousel Container {% endcomment %}
+          <div
+            class="splide"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Shop the look product carousel with {{ section.blocks.size }} slides"
+          >
+            <div class="splide__track max-w-4/5 mx-auto">
+              <ul class="splide__list">
+                {%- if section.blocks.size > 0 -%}
+                  {% comment %} Render product cards from blocks {% endcomment %}
+                  {%- for block in section.blocks limit: 5 -%}
+                    {%- render 'shop-the-look-product-card',
+                      product: block.settings.product,
+                      section: section,
+                      block: block,
+                      slide_index: forloop.index,
+                      total_slides: section.blocks.size
+                    -%}
+                  {%- endfor -%}
+                {%- else -%}
+                  {% comment %} Render placeholder cards when no blocks exist {% endcomment %}
+                  {% for i in (1..3) %}
+                    {%- render 'shop-the-look-product-card',
+                      product: blank,
+                      section: section,
+                      slide_index: forloop.index,
+                      total_slides: 3
+                    -%}
+                  {% endfor %}
+                {%- endif -%}
+              </ul>
+            </div>
+
+            {% comment %} Carousel Navigation Arrows {% endcomment %}
+            <div class="splide__arrows" role="group" aria-label="Carousel navigation">
+              <button
+                class="splide__arrow splide__arrow--prev"
+                type="button"
+                aria-label="Previous slide"
+              >
+                <svg
+                  class="rotate-180"
+                  style="fill: none"
+                  width="100%"
+                  height="100%"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M15.3783 21.9712L6.3173 12.9103C5.89423 12.4873 5.89423 11.8013 6.3173 11.3783L15.3783 2.3173C15.8013 1.89423 16.4873 1.89423 16.9103 2.3173C17.3334 2.74036 17.3334 3.42631 16.9103 3.84937L9.69873 11.0609C9.69873 11.0609 8.16661 12.0678 9.69869 13.2276L16.9103 20.4392C17.3334 20.8623 17.3334 21.5482 16.9103 21.9712C16.4873 22.3943 15.8013 22.3943 15.3783 21.9712Z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </button>
+              <button
+                class="splide__arrow splide__arrow--next"
+                type="button"
+                aria-label="Next slide"
+              >
+                <svg
+                  style="fill: none"
+                  width="100%"
+                  height="100%"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M8.84937 2.3173L17.9103 11.3783C18.3334 11.8013 18.3334 12.4873 17.9103 12.9103L8.84937 21.9712C8.4263 22.3944 7.74038 22.3944 7.31731 21.9712C6.89424 21.5482 6.89424 20.8623 7.31731 20.4392L14.5289 13.2276C14.5289 13.2276 16.061 12.2208 14.529 11.061L7.3173 3.84937C6.89423 3.4263 6.89423 2.74036 7.3173 2.3173C7.74037 1.89423 8.4263 1.89423 8.84937 2.3173Z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% comment %}
+  ============================================================================
+  DEPENDENCIES
+  ============================================================================
+{% endcomment %}
+
+<script src="{{ 'shop-the-look.js' | asset_url }}" defer></script>
+
+{% comment %}
+  ============================================================================
+  SCHEMA
+  ============================================================================
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Shop The Look",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "label": "Heading",
+      "id": "heading"
+    },
+    {
+      "type": "select",
+      "label": "Heading Alignment",
+      "id": "heading_alignment",
+      "options": [
+        {
+          "value": "text-right",
+          "label": "Right"
+        },
+        {
+          "value": "text-center",
+          "label": "Center"
+        },
+        {
+          "value": "text-left",
+          "label": "Left"
+        }
+      ],
+      "default": "text-center"
+    },
+    {
+      "type": "text",
+      "label": "Sub Heading",
+      "id": "subHeading"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading Tag",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "p",
+          "label": "Paragraph"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 16,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading Size",
+      "default": 40
+    },
+    {
+      "type": "image_picker",
+      "label": "Image",
+      "id": "image"
+    },
+    {
+      "type": "image_picker",
+      "label": "Mobile Image",
+      "id": "mobile_image"
+    },
+    {
+      "type": "header",
+      "content": "Product"
+    },
+
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image Ratio",
+      "default": "standard",
+      "options": [
+        {
+          "value": "square",
+          "label": "Square (1:1)"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape (4:3)"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait (3:4)"
+        },
+        {
+          "value": "wide",
+          "label": "Wide (16:9)"
+        },
+        {
+          "value": "standard",
+          "label": "Standard (4:5)"
+        },
+        {
+          "value": "auto",
+          "label": "Auto (No fixed ratio)"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content Alignment",
+      "options": [
+        {
+          "value": "text-right",
+          "label": "Right"
+        },
+        {
+          "value": "text-center",
+          "label": "Center"
+        },
+        {
+          "value": "text-left",
+          "label": "Left"
+        }
+      ],
+      "default": "text-center"
+    },
+    {
+      "type": "select",
+      "id": "desktop_size",
+      "label": "Desktop size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_view_button",
+      "label": "Show Quick View button",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Desktop Layout"
+    },
+    {
+      "type": "select",
+      "id": "desktop_image_alignment",
+      "label": "Desktop image alignment",
+      "info": "Image is always on top on mobile.",
+      "options": [
+        {
+          "value": "row",
+          "label": "Left"
+        },
+        {
+          "value": "row-reverse",
+          "label": "Right"
+        },
+        {
+          "value": "layered",
+          "label": "Layerd"
+        }
+      ],
+      "default": "row"
+    },
+    {
+      "type": "checkbox",
+      "id": "make_section_full_width",
+      "label": "Make section full width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "side_padding",
+      "label": "Enable side padding",
+      "default": false,
+      "info": "Add left and right padding when section is full-width.",
+      "visible_if": "{{section.settings.make_section_full_width == true}}"
+    },
+    {
+      "type": "select",
+      "id": "desktop_height",
+      "label": "Desktop Height",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Natural"
+        },
+        {
+          "value": "450px",
+          "label": "450 px "
+        },
+        {
+          "value": "550px",
+          "label": "550 px "
+        },
+        {
+          "value": "650px",
+          "label": "650 px "
+        },
+        {
+          "value": "750px",
+          "label": "750 px "
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile Layout"
+    },
+    {
+      "type": "select",
+      "id": "mobile_height",
+      "label": "Mobile Height",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Natural"
+        },
+        {
+          "value": "450px",
+          "label": "450 px "
+        },
+        {
+          "value": "550px",
+          "label": "550 px "
+        },
+        {
+          "value": "650px",
+          "label": "650 px "
+        },
+        {
+          "value": "750px",
+          "label": "750 px "
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_block",
+      "name": "Product Block",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        },
+        {
+          "type": "color",
+          "id": "hotspot_color",
+          "label": "Hotspot color",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "range",
+          "id": "hotspot_desktop_horizontal_position",
+          "label": "Hotspot desktop horizontal position",
+          "unit": "%",
+          "default": 25,
+          "min": 0,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "type": "range",
+          "id": "hotspot_desktop_vertical_position",
+          "label": "Hotspot desktop vertical position",
+          "unit": "%",
+          "default": 77,
+          "min": 0,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "type": "range",
+          "id": "hotspot_mobile_horizontal_position",
+          "label": "Hotspot mobile horizontal position",
+          "unit": "%",
+          "default": 57,
+          "min": 0,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "type": "range",
+          "id": "hotspot_mobile_vertical_position",
+          "label": "Hotspot mobile vertical position",
+          "unit": "%",
+          "default": 87,
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop The Look",
+      "blocks": [
+        {
+          "type": "product_block"
+        },
+        {
+          "type": "product_block"
+        },
+        {
+          "type": "product_block"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

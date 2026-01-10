@@ -1,0 +1,204 @@
+// ============================================================================
+// COLLECTION SHOWCASE SECTION
+// ============================================================================
+
+.collection-showcase {
+  // ============================================================================
+  // List Navigation Elements
+  // ============================================================================
+
+  &__list-button {
+    line-height: 1.1;
+    transform: skewX(0deg) translateY(0);
+    transition:
+      color 0.25s ease-out,
+      transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+    font-size: clamp(
+      var(--min-collection-title-font-size),
+      3vw,
+      var(--max-collection-title-font-size)
+    );
+
+    // Underline effect on hover/active
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -0.35rem;
+      height: 1px;
+      width: 100%;
+      background-color: currentColor;
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.35s ease-out;
+    }
+  }
+
+  &__list-item {
+    // Active state transformation
+    &.is-active .collection-showcase__list-button {
+      transform: translateY(-1px) skewX(-10deg);
+    }
+
+    // Underline reveal on hover, focus, and active states
+    &.is-active .collection-showcase__list-button::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+  }
+
+  &__index {
+    transition: color 0.25s ease-out;
+  }
+
+  // ============================================================================
+  // Content Panel Elements
+  // ============================================================================
+
+  &__panel {
+    // Active panel becomes visible
+    &.is-active {
+      display: grid;
+
+      // Animate media ratio on panel activation
+      .collection-showcase__media-ratio {
+        animation: showcaseMediaIn 0.5s cubic-bezier(0.26, 0.54, 0.32, 1) 0s forwards;
+      }
+
+      // Animate content on panel activation
+      .collection-showcase__content {
+        animation: showcaseContentIn 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) 0.08s forwards;
+      }
+
+      // Animate media wrapper on panel activation
+      .collection-showcase__media {
+        animation: showcaseMediaParentIn 0.55s cubic-bezier(0.26, 0.54, 0.32, 1) forwards;
+      }
+    }
+  }
+
+  &__content {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  &__content-heading {
+    font-size: clamp(
+      var(--min-collection-heading-font-size),
+      3vw,
+      var(--max-collection-heading-font-size)
+    );
+    line-height: 1.2;
+  }
+
+  // ============================================================================
+  // Media Elements
+  // ============================================================================
+
+  &__media {
+    opacity: 0;
+    transform: translateY(20px);
+    will-change: transform, opacity;
+  }
+
+  &__media-ratio {
+    // Aspect ratio padding technique
+    &::before {
+      content: '';
+      display: block;
+      padding-bottom: var(--media-padding-bottom);
+    }
+
+    // Absolute positioning for media children
+    > * {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    // SVG placeholder styling
+    svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+// ============================================================================
+// Utility Classes
+// ============================================================================
+
+.placeholder-svg {
+  background-color: rgba(34, 34, 34, 0.04);
+  color: rgba(34, 34, 34, 0.55);
+  fill: rgba(34, 34, 34, 0.55);
+}
+
+// ============================================================================
+// Animations
+// ============================================================================
+
+// Media parent container fade and slide in
+@keyframes showcaseMediaParentIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  40% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Media element scale animation
+@keyframes showcaseMediaIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+  10% {
+    opacity: 0.1;
+  }
+  20% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// Content slide in from right
+@keyframes showcaseContentIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// ============================================================================
+// Responsive Adjustments
+// ============================================================================
+
+@media (max-width: 767px) {
+  .collection-showcase {
+    &__panel {
+      &.is-active {
+        .collection-showcase__content {
+          // Faster animation on mobile
+          animation-duration: 0.45s;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+<style>
+  {% assign desktop_font_size =  desktop_font_size | times: settings.desktop_heading_font_size | times: 0.000225 %}
+  {% assign mobile_font_size =  mobile_font_size | times: settings.mobile_heading_font_size | times: 0.000225 %}
+
+  {% if block_id != blank %}
+    {% assign block_id = block_id | prepend: 'heading-'  %}
+  {% endif %}
+
+  {%  capture heading_styles %}
+    {% if light_color != blank %}
+    --heading-color: {{ light_color }};
+    {% endif %}
+    --desktop-heading-font-size: {{ desktop_font_size }};
+    --mobile-heading-font-size: {{ mobile_font_size }};
+    --desktop-heading-margin-bottom: {{ desktop_margin_bottom }};
+    --mobile-heading-margin-bottom: {{ mobile_margin_bottom }};
+    --highlights-heading-color: {{ light_highlights_color }};
+    max-width: calc({{ max_width }} / 16 * 1rem);
+  {% endcapture %}
+
+  {%  capture dark_heading_colors %}
+    --heading-color: {{ dark_color }};
+    --highlights-heading-color: {{ dark_highlights_color }};
+  {% endcapture %}
+
+  {% if block_id != blank %}
+    .{{ section_id }} .{{ block_id }} {
+      {{ heading_styles }}
+    }
+    .dark-theme .{{ section_id }} .{{ block_id }} {
+      {{ dark_heading_colors }}
+    }
+  {% else %}
+
+    {% assign section_id = section_id | prepend: 'heading-'  %}
+    {% if unique_class != blank %}
+      {% assign section_id = section_id | append: '-' | append: unique_class %}
+    {% endif %}
+
+    .{{ section_id }} {
+      {{ heading_styles }}
+    }
+    .dark-theme .{{ section_id }} {
+      {{ dark_heading_colors }}
+    }
+  {% endif %}
+</style>
+
+{% if settings.highlights_heading_style == 'animated_underline' %}
+  {% capture custom_underline %}
+    <span class="svg-highlight_wrapper absolute left-0  w-full top-full">
+      <svg class="svg-highlight svg-underline  w-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 13" fill="none" style="fill: none;" preserveAspectRatio="none">
+        <path d="M0.406646 9.68922C49.5975 4.73865 161.298 -2.39378 214.572 8.68106" vector-effect="non-scaling-stroke" stroke="var(--highlights-heading-color);" stroke-width="4px" style="stroke: var(--highlights-heading-color);"></path>
+      </svg>
+    </span>
+  {% endcapture %}
+{% endif %}
+
+{% if heading_text != blank %}
+  {% assign heading_text = heading_text
+    | replace: '[', '<span class="highlight relative heading-style">'
+    | replace: ']', '</span>'
+    | replace: 'heading-style', settings.highlights_heading_style
+  %}
+
+  {% if settings.highlights_heading_style == 'animated_underline' %}
+    {% assign custom_underline_with_span = custom_underline | append: '</span>' %}
+    {% assign heading_text = heading_text | replace: '</span>', custom_underline_with_span %}
+  {% endif %}
+
+  {% if block_id != blank %}
+    {% assign heading_id = block_id %}
+  {% else %}
+    {% assign heading_id = section_id %}
+  {% endif %}
+
+  <{{ heading_tag }} class="heading {{ class }} {{ heading_id }} leading-tight">
+    {{ heading_text }}
+  </{{ heading_tag }}>
+{% endif %}
+
+{% stylesheet %}
+  .heading {
+    font-size: calc(var(--mobile-heading-font-size) * 1rem);
+    margin-bottom: calc(var(--mobile-heading-margin-bottom) / 16 * 1rem);
+    color: var(--heading-color);
+    font-weight: var(--heading-font-weight);
+    font-family: var(--heading-font-family);
+    line-height: var(--heading-line-height);
+    letter-spacing: calc(var(--heading-letter-spacing) * 0.002rem);
+    text-transform: var(--heading-text-transform);
+  }
+  .heading .highlight {
+    color: var(--highlights-heading-color);
+    font-weight: var(--highlights-heading-font-weight);
+    font-family: var(--highlights-heading-font-family);
+  }  
+  @media (min-width: 768px) {      
+    .heading {
+      font-size: calc(var(--desktop-heading-font-size) * 1rem);
+      margin-bottom: calc(var(--desktop-heading-margin-bottom) / 16 * 1rem);
+    }
+  }
+{% endstylesheet %}
+   

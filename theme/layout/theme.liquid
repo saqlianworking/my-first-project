@@ -1,0 +1,123 @@
+{% comment %}
+  ============================================================================
+  Theme Layout
+  ============================================================================
+
+  Main layout template for the entire Shopify theme.
+  Serves as the foundation for all pages in the store.
+
+  Structure:
+  - Global styles and scripts
+  - Skip link for keyboard accessibility
+  - Header group sections (announcement bar, navigation)
+  - Main content area (page-specific content)
+  - Footer group sections
+  - Theme customization tools (dark/light mode switcher)
+
+  Dependencies:
+  - Snippet: global-styles (CSS variables and global stylesheets)
+  - Snippet: global-scripts (JavaScript libraries)
+  - Snippet: theme-editor (Theme customizer integration)
+  - Snippet: theme-swatcher-btn (Dark/light mode toggle)
+
+  Accessibility:
+  - Skip link allows keyboard users to bypass repetitive navigation
+  - role="main" identifies primary content region
+  - Semantic HTML structure (header, main, footer groups)
+{% endcomment %}
+
+<!doctype html>
+<html class="js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {{ content_for_header }}
+
+    {% comment %} Global CSS variables and stylesheets {% endcomment %}
+    {% render 'global-styles' %}
+    {% render 'button-styles' %}
+
+    {% comment %} Global JavaScript libraries {% endcomment %}
+    {% render 'global-scripts' %}
+
+    {% comment %} Theme editor integration (only in customizer) {% endcomment %}
+    {% if request.design_mode %}
+      {%- render 'theme-editor' -%}
+    {% endif %}
+
+    {% comment %}
+      <style>
+        iframe {
+          height: 100vh;
+          width: 100vw;
+        }
+      </style>
+    {% endcomment %}
+  </head>
+
+  <body>
+    {% comment %} Skip link for keyboard navigation accessibility {% endcomment %}
+    <a href="#main-content" class="skip-link"> Skip to main content </a>
+
+    {% comment %} Header sections (announcement bar, navigation, etc.) {% endcomment %}
+    {% sections 'header-group' %}
+
+    {% comment %} Main content area {% endcomment %}
+
+    <main id="main-content" role="main">
+      {% comment %}
+        <iframe
+          src="https://my.spline.design/browsermockupwithfloatingcomponents-okmbx9NZj2hOhG2CFRrJsJnt/"
+          frameborder="0"
+          width="100vw"
+          height="100vh"
+        ></iframe>
+      {% endcomment %}
+
+      {{ content_for_layout }}
+    </main>
+
+    {% comment %} Footer sections {% endcomment %}
+    {% sections 'footer-group' %}
+
+    {% comment %} Theme switcher button (dark/light mode toggle) {% endcomment %}
+    {% render 'theme-swatcher-btn' %}
+  </body>
+</html>
+
+<style>
+  {% comment %}
+    ============================================================================
+    Accessibility Utilities
+    ============================================================================
+  {% endcomment %}
+
+  {% comment %} Screen reader only utility - hides content visually but keeps it accessible {% endcomment %}
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  {% comment %} Skip link - hidden until focused by keyboard navigation {% endcomment %}
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: #000;
+    color: #fff;
+    padding: 8px 16px;
+    text-decoration: none;
+    z-index: 100;
+    transition: top 0.2s;
+  }
+
+  .skip-link:focus {
+    top: 0;
+  }
+</style>

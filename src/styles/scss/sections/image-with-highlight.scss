@@ -1,0 +1,84 @@
+// ============================================================================
+// Image with Highlight Section
+// ============================================================================
+
+.image-with-highlight {
+  // Animated Movement Effect
+  .animate-move-xy {
+    animation: move-xy 4s ease-in-out infinite alternate;
+  }
+
+  // Responsive Visibility - Desktop
+  .desktop-hidden {
+    display: none;
+  }
+  .image-with-highlight__image {
+    max-height: 90dvh;
+  }
+  .image-with-highlight__info.card-shadow {
+    box-shadow: 0 0 7px -4px #000;
+  }
+  // Splide Carousel Customization
+  .splide {
+    display: flex !important;
+    flex-direction: column-reverse !important;
+
+    // Carousel Navigation Arrows
+    &__arrows {
+      display: flex !important;
+      justify-content: end;
+      gap: 11px !important;
+      margin-top: 20px !important;
+    }
+
+    // Individual Arrow Buttons
+    &__arrow {
+      background: #5a9717 !important;
+      position: unset !important;
+      top: unset !important;
+      transform: unset !important;
+    }
+
+    // Hide Pagination Dots
+    &__pagination {
+      display: none !important;
+    }
+  }
+
+  // ============================================================================
+  // Responsive - Mobile
+  // ============================================================================
+  @media screen and (max-width: 1023px) {
+    .splide__slide {
+      padding: 3px;
+    }
+    .image-with-highlight__info.card-shadow {
+      box-shadow: 0 0 6px -4px #000;
+    }
+  }
+  @media screen and (max-width: 767px) {
+    // Hide on Mobile
+    .mobile-hidden {
+      display: none;
+    }
+
+    // Show on Mobile
+    .desktop-hidden {
+      display: block;
+    }
+  }
+}
+
+// ============================================================================
+// Animations
+// ============================================================================
+
+// Moving XY animation for background shapes
+@keyframes move-xy {
+  0% {
+    transform: translateX(0px) scale(1);
+  }
+  100% {
+    transform: translateX(200px) scale(1.2);
+  }
+}

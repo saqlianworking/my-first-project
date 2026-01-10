@@ -1,0 +1,37 @@
+.diagonal_close-animation {
+  &:before,
+  &:after {
+    content: "";
+    transition: 0.5s ease-in-out;
+    position: absolute;
+    inset: 0;
+  }
+
+  &:before {
+    right: calc(-50 / 16 * 1rem);
+    border-right: calc(50 / 16 * 1rem) solid transparent;
+    border-bottom: calc(var(--button-height) / 16 * 1rem) solid
+      var(--button-animation-background-color);
+    transform: translateX(-100%);
+  }
+
+  &:after {
+    left: calc(-50 / 16 * 1rem);
+    border-left: calc(50 / 16 * 1rem) solid transparent;
+    border-top: calc(var(--button-height) / 16 * 1rem) solid
+      var(--button-animation-background-color);
+    transform: translateX(100%);
+  }
+
+  &:hover {
+    color: var(--button-background-color);
+    transition: 0.3s ease-in-out;
+
+    &:before {
+      transform: translateX(-49%);
+    }
+    &:after {
+      transform: translateX(49%);
+    }
+  }
+}

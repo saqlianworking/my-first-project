@@ -1,0 +1,116 @@
+// ============================================================================
+// Stats Counter Section Styles
+// ============================================================================
+// BEM compliant styles for animated stats counter section
+// Related file: theme/sections/stats-counter.liquid
+
+.stats-counter {
+  // Digit element with animation delay for odd children
+  background-color: var(--background-color);
+  &__digit {
+    &:nth-child(odd) {
+      .stats-counter__sequence {
+        transition-delay: 0.1s;
+      }
+    }
+  }
+
+  &__background-overlay {
+    background-color: var(--background-overlay-color);
+    opacity: var(--bg-overlay-opacity);
+  }
+
+  &__item-inner {
+    background-color: var(--secondary-light-background-color);
+  }
+
+  &__stat-btn {
+    color: var(--secondary-light-button-text-color);
+    background-color: var(--secondary-light-button-background-color);
+    border-color: var(--secondary-light-button-border-color);
+  }
+
+  &__stat-btn.secondary.bg-transparent {
+    background: transparent;
+  }
+
+  &__stat-caption {
+    color: var(--secondary-light-text-color);
+    font-size: clamp(0.875rem, 1.67vw, 1.5rem);
+  }
+
+  &__sub-heading {
+    color: var(--secondary-light-heading-color);
+  }
+
+  &__stat-description {
+    color: var(--secondary-light-text-color);
+    font-size: clamp(0.875rem, 1.67vw, var(--stat-description-size));
+  }
+
+  &__stat-btn.link {
+    background-color: unset;
+  }
+
+  &__item {
+    min-height: var(--min-card-height-desktop);
+  }
+
+  &__grid-inner {
+    column-gap: var(--card-column-gap);
+    row-gap: var(--card-row-gap);
+  }
+
+  &__subheading--animation {
+    height: 1.4em;
+  }
+
+  &__subheading--animated-word {
+    height: 0;
+  }
+
+  &__subheading--animated-word.active {
+    height: auto;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+    color: currentColor;
+  }
+
+  &__icon {
+    width: var(--stats-counter-icon-width);
+    height: var(--stats-counter-icon-width);
+    background-color: var(--stats-counter-background-color);
+
+    .stroke-width-32 {
+      stroke-width: 32px;
+    }
+    .stroke-width-standard {
+      stroke-width: 24px;
+    }
+    svg {
+      fill: currentColor;
+      stroke: currentColor;
+      path {
+        stroke: var(--stats-counter-icon-color);
+      }
+    }
+  }
+  /*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiIiwic291cmNlcyI6WyJmaWxlOi8vL0M6L1VzZXJzL0thY2hvJTIwQXpoYXIvRGVza3RvcC9zaG9waWZ5JTIwcHJvamVjdHMvVGFpbHdpbmQlMjBQcm9qZWN0L1JpY2hUaGVtZSUyMDE2LTEyLTI1L1JpY2hUaGVtZS9zcmMvc3R5bGVzL3Njc3Mvc2VjdGlvbnMvc3RhdHMtY291bnRlci5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQVVNO0VBQ0U7O0FBT0o7RUFDRSJ9 */
+}
+
+// ============================================================================
+// RESPONSIVE BREAKPOINTS
+// ============================================================================
+
+// Mobile (below 768px)
+@media screen and (max-width: 767px) {
+  .stats-counter {
+    &__grid-inner {
+      column-gap: var(--card-column-gap-mobile);
+      row-gap: var(--card-row-gap-mobile);
+    }
+  }
+}

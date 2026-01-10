@@ -1,0 +1,45 @@
+{% comment %}
+  ============================================================================
+  STATS COUNTER STATIC SNIPPET
+  ============================================================================
+
+  Renders a static (non-animated) counter value.
+
+  Parameters:
+  - stat_value: The counter value to display
+  - stat_style: Style type ('body' or 'heading')
+  - stat_size_class: Tailwind class for stat size or 'custom'
+{% endcomment %}
+
+{%- liquid
+  assign stat_value_clean = stat_value | strip
+
+  comment
+    Determine stat size classes
+  endcomment
+  if stat_size_class == 'custom'
+    assign size_custom_classes = 'stats-counter__counter-text--custom-size'
+  else
+    assign size_classes = stat_size_class
+  endif
+
+  comment
+    Determine stat size classes on mobile
+  endcomment
+  if stat_size_mobile_class == 'custom'
+    assign size_mobile_classes = 'stats-counter__counter-text--custom-size--mobile'
+  else
+    assign size_mobile_classes = stat_size_mobile_class
+  endif
+-%}
+
+{%- case stat_style -%}
+  {%- when 'body' -%}
+    <p class="stats-counter__counter-text font-normal {{ size_mobile_classes }} {{ size_custom_classes }} md:{{ size_classes }}">
+      {{ stat_value_clean }}
+    </p>
+  {%- when 'heading' -%}
+    <h2 class="stats-counter__counter-text font-extrabold {{ size_mobile_classes }} {{ size_custom_classes }} md:{{ size_classes }}">
+      {{ stat_value_clean }}
+    </h2>
+{%- endcase -%}

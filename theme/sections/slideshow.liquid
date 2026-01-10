@@ -1,0 +1,119 @@
+{% comment %}
+  ============================================================================
+  Slideshow Section
+  ============================================================================
+
+  Full-screen image carousel/slider component for hero content.
+
+  Features:
+  - Full viewport height slides
+  - Responsive images (desktop and mobile variants)
+  - Auto-rotation capability
+  - Navigation controls
+  - Support for headings and content overlays
+
+  Dependencies:
+  - Snippet: picture (responsive images)
+  - Library: splide.js (carousel engine via slide-show web component)
+
+  Accessibility:
+  - role="region" with descriptive aria-label
+  - aria-roledescription="carousel" for screen reader context
+  - Each slide announces position (e.g., "Slide 2 of 5")
+  - Alt text uses heading or defaults to descriptive text
+  - Placeholder images have aria-label
+
+  Future Improvements:
+  - Add pause/play controls for auto-rotation
+  - Add aria-live announcements for slide changes
+  - Implement keyboard navigation (arrow keys)
+  - Add heading/CTA overlay support
+  - Add configurable slide duration
+{% endcomment %}
+
+{% comment %} Main slideshow wrapper with accessibility landmarks {% endcomment %}
+<slide-show
+  role="region"
+  aria-label="Hero slideshow"
+>
+  <div
+    js-slider
+    class="splide w-full h-screen"
+    role="group"
+    aria-roledescription="carousel"
+    aria-label="Hero image slideshow with {{ section.blocks.size }} slides"
+  >
+    <div class="splide__track">
+      <div class="splide__list">
+        {% for block in section.blocks %}
+          {% comment %} Individual slide with position announcement {% endcomment %}
+          <div
+            class="splide__slide"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="Slide {{ forloop.index }} of {{ section.blocks.size }}"
+          >
+            {% if block.settings.desktop_image != blank %}
+              <div class="size-full">
+                {%
+                  render 'picture',
+                  desktop_image: block.settings.desktop_image,
+                  mobile_image: block.settings.mobile_image,
+                  className: 'size-full object-cover',
+                  alt_text: block.settings.heading | default: 'Hero slideshow image'
+                %}
+              </div>
+            {% else %}
+              {% comment %} Placeholder image with accessible label {% endcomment %}
+              <div aria-label="Placeholder image for slide {{ forloop.index }}">
+                {{ 'lifestyle-1' | placeholder_svg_tag }}
+              </div>
+            {% endif %}
+
+            {% comment %} Slide content overlay (currently placeholder) {% endcomment %}
+            {% if block.settings.heading != blank %}
+              <div class="page-width">
+                <h2 class="slideshow__heading">{{ block.settings.heading }}</h2>
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% comment %} Future: Slider navigation controls will be added here {% endcomment %}
+  </div>
+</slide-show>
+
+{% schema %}
+{
+  "name": "SlideShow",
+  "tag": "section",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "label": "Desktop Image",
+          "id": "desktop_image"
+        },
+        {
+          "type": "image_picker",
+          "label": "Mobile Image",
+          "id": "mobile_image"
+        },
+        {
+          "type": "text",
+          "label": "Heading",
+          "id": "heading",
+          "info": "Also used as alt text for accessibility"
+        }
+      ]
+    }
+  ],
+  "presets": []
+}
+{% endschema %}

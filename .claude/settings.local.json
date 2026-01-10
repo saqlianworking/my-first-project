@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bun run:*)",
+      "Bash(ls:*)",
+      "Bash(tree:*)",
+      "Bash(cat:*)",
+      "Bash(bun add:*)",
+      "Bash(grep:*)",
+      "Bash(bun remove:*)",
+      "Bash(shopify theme dev:*)",
+      "Bash(chmod:*)",
+      "Bash(timeout 10 bun run dev:*)",
+      "Bash(timeout 12 bun run dev:*)"
+    ]
+  }
+}

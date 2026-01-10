@@ -1,0 +1,1142 @@
+{% comment %}
+  ============================================================================
+  PROMOTION GRID ADVANCED SECTION
+  ============================================================================
+
+  A flexible promotion grid system with support for multiple content types:
+  advanced banners, product showcases, collection displays, and simple banners.
+
+  Key Features:
+  - Responsive grid layout with customizable gaps
+  - Multiple block types (advanced, banner, product, collection)
+  - Light/dark theme support
+  - Customizable padding and colors
+  - Flexible width options (50% or 100%)
+
+  Dependencies:
+  - Styles: promotion-grid-advanced.css
+  - Snippets: promotion-grid-advanced, promotion-grid-banner,
+              promotion-grid-collection, promotion-grid-product
+
+  Related Files:
+  - src/styles/scss/sections/promotion-grid-advanced.scss
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  INLINE STYLES
+  ============================================================================
+{% endcomment %}
+
+<style>
+  {% comment %} Section-level CSS custom properties {% endcomment %}
+  .promotion-grid-advanced--{{ section.id }} {
+    --promotion-grid-advanced-top-padding: {{ section.settings.top_padding }}px;
+    --promotion-grid-advanced-bottom-padding: {{ section.settings.bottom_padding }}px;
+    --promotion-grid-advanced-top-padding-mobile: {{ section.settings.top_padding_mobile }}px;
+    --promotion-grid-advanced-bottom-padding-mobile: {{ section.settings.bottom_padding_mobile }}px;
+    --promotion-grid-advanced-column-gap: {{ section.settings.column_gap }}px;
+    --promotion-grid-advanced-row-gap: {{ section.settings.row_gap }}px;
+    {% if section.settings.light_background_color contains "#" %}
+      --light-background-color: {{ section.settings.light_background_color }};
+    {% endif %}
+    {% if section.settings.dark_background_color contains "#" %}
+      --dark-background-color: {{ section.settings.dark_background_color }};
+    {% endif %}
+  }
+
+  {% comment %} Section padding and background {% endcomment %}
+  .promotion-grid-advanced--{{ section.id }} {
+    padding-top: var(--promotion-grid-advanced-top-padding);
+    padding-bottom: var(--promotion-grid-advanced-bottom-padding);
+    background: var(--light-background-color);
+  }
+
+  {% comment %} Dark theme override {% endcomment %}
+  .dark-theme .promotion-grid-advanced--{{ section.id }} {
+    --light-background-color: var(--dark-background-color);
+  }
+
+  {% comment %} Mobile padding adjustments {% endcomment %}
+  @media screen and (max-width: 767px) {
+    .promotion-grid-advanced--{{ section.id }} {
+      padding-top: var(--promotion-grid-advanced-top-padding-mobile);
+      padding-bottom: var(--promotion-grid-advanced-bottom-padding-mobile);
+    }
+  }
+  {% comment %}
+    ============================================================================
+    BLOCK-LEVEL STYLES
+    ============================================================================
+    Dynamic styles for each promotion grid block
+  {% endcomment %}
+
+  {% for block in section.blocks %}
+    {% comment %} Block-specific CSS custom properties {% endcomment %}
+    .promotion-grid-advanced .block-id-{{ block.id }} {
+      --promotion-grid-advanced-content-width: {{ block.settings.content_width }}px;
+      --promotion-grid-advanced-image-height: {{ block.settings.image_height }}px;
+      --promotion-grid-advanced-image-height-mobile: {{ block.settings.image_height_mobile }}px;
+
+      {% comment %} Primary Light Theme Colors {% endcomment %}
+      {% if block.settings.primary_light_background_color contains "#" %}
+        --primary-light-background-color: {{ block.settings.primary_light_background_color }};
+      {% endif %}
+      {% if block.settings.primary_light_heading_color contains "#" %}
+        --primary-light-heading-color: {{ block.settings.primary_light_heading_color }};
+      {% endif %}
+      {% if block.settings.primary_light_text_color contains "#" %}
+        --primary-light-text-color: {{ block.settings.primary_light_text_color }};
+      {% endif %}
+      {% if block.settings.primary_light_button_background_color contains "#" %}
+        --primary-light-button-background-color: {{ block.settings.primary_light_button_background_color }};
+      {% endif %}
+      {% if block.settings.primary_light_button_text_color contains "#" %}
+        --primary-light-button-text-color: {{ block.settings.primary_light_button_text_color }};
+      {% endif %}
+      {% if block.settings.primary_light_button_border_color contains "#" %}
+        --primary-light-button-border-color: {{ block.settings.primary_light_button_border_color }};
+      {% endif %}
+
+      {% comment %} Secondary Light Theme Colors {% endcomment %}
+      {% if block.settings.light_sale_price_color contains "#" %}
+        --light-sale-price-color: {{ block.settings.light_sale_price_color }};
+      {% endif %}
+      {% if block.settings.secondary_light_background_color contains "#" %}
+        --secondary-light-background-color: {{ block.settings.secondary_light_background_color }};
+      {% endif %}
+      {% if block.settings.secondary_light_heading_color contains "#" %}
+        --secondary-light-heading-color: {{ block.settings.secondary_light_heading_color }};
+      {% endif %}
+      {% if block.settings.secondary_light_text_color contains "#" %}
+        --secondary-light-text-color: {{ block.settings.secondary_light_text_color }};
+      {% endif %}
+      {% if block.settings.secondary_light_button_background_color contains "#" %}
+        --secondary-light-button-background-color: {{ block.settings.secondary_light_button_background_color }};
+      {% endif %}
+      {% if block.settings.secondary_light_button_text_color contains "#" %}
+        --secondary-light-button-text-color: {{ block.settings.secondary_light_button_text_color }};
+      {% endif %}
+      {% if block.settings.secondary_light_button_border_color contains "#" %}
+        --secondary-light-button-border-color: {{ block.settings.secondary_light_button_border_color }};
+      {% endif %}
+
+      {% comment %} Primary Dark Theme Colors {% endcomment %}
+      {% if block.settings.primary_dark_background_color contains "#" %}
+        --primary-dark-background-color: {{ block.settings.primary_dark_background_color }};
+      {% endif %}
+      {% if block.settings.primary_dark_heading_color contains "#" %}
+        --primary-dark-heading-color: {{ block.settings.primary_dark_heading_color }};
+      {% endif %}
+      {% if block.settings.primary_dark_text_color contains "#" %}
+        --primary-dark-text-color: {{ block.settings.primary_dark_text_color }};
+      {% endif %}
+      {% if block.settings.primary_dark_button_background_color contains "#" %}
+        --primary-dark-button-background-color: {{ block.settings.primary_dark_button_background_color }};
+      {% endif %}
+      {% if block.settings.primary_dark_button_text_color contains "#" %}
+        --primary-dark-button-text-color: {{ block.settings.primary_dark_button_text_color }};
+      {% endif %}
+      {% if block.settings.primary_dark_button_border_color contains "#" %}
+        --primary-dark-button-border-color: {{ block.settings.primary_dark_button_border_color }};
+      {% endif %}
+
+      {% comment %} Secondary Dark Theme Colors {% endcomment %}
+      {% if block.settings.dark_sale_price_color contains "#" %}
+        --dark-sale-price-color: {{ block.settings.dark_sale_price_color }};
+      {% endif %}
+      {% if block.settings.secondary_dark_background_color contains "#" %}
+        --secondary-dark-background-color: {{ block.settings.secondary_dark_background_color }};
+      {% endif %}
+      {% if block.settings.secondary_dark_heading_color contains "#" %}
+        --secondary-dark-heading-color: {{ block.settings.secondary_dark_heading_color }};
+      {% endif %}
+      {% if block.settings.secondary_dark_text_color contains "#" %}
+        --secondary-dark-text-color: {{ block.settings.secondary_dark_text_color }};
+      {% endif %}
+      {% if block.settings.secondary_dark_button_background_color contains "#" %}
+        --secondary-dark-button-background-color: {{ block.settings.secondary_dark_button_background_color }};
+      {% endif %}
+      {% if block.settings.secondary_dark_button_text_color contains "#" %}
+        --secondary-dark-button-text-color: {{ block.settings.secondary_dark_button_text_color }};
+      {% endif %}
+      {% if block.settings.secondary_dark_button_border_color contains "#" %}
+        --secondary-dark-button-border-color: {{ block.settings.secondary_dark_button_border_color }};
+      {% endif %}
+    }
+
+    {% comment %} Dark theme: Map dark color variables to light variable names {% endcomment %}
+    .dark-theme .promotion-grid-advanced .block-id-{{ block.id }} {
+      --primary-light-background-color: var(--primary-dark-background-color);
+      --primary-light-heading-color: var(--primary-dark-heading-color);
+      --primary-light-text-color: var(--primary-dark-text-color);
+      --primary-light-button-background-color: var(--primary-dark-button-background-color);
+      --primary-light-button-text-color: var(--primary-dark-button-text-color);
+      --primary-light-button-border-color: var(--primary-dark-button-border-color);
+      --light-sale-price-color: var(--dark-sale-price-color);
+      --secondary-light-background-color: var(--secondary-dark-background-color);
+      --secondary-light-heading-color: var(--secondary-dark-heading-color);
+      --secondary-light-text-color: var(--secondary-dark-text-color);
+      --secondary-light-button-background-color: var(--secondary-dark-button-background-color);
+      --secondary-light-button-text-color: var(--secondary-dark-button-text-color);
+      --secondary-light-button-border-color: var(--secondary-dark-button-border-color);
+    }
+    {% comment %} Block background colors {% endcomment %}
+    .promotion-grid-advanced--{{ section.id }} .banner.block-id-{{ block.id }},
+    .promotion-grid-advanced--{{ section.id }} .product.block-id-{{ block.id }},
+    .promotion-grid-advanced--{{ section.id }} .block-id-{{ block.id }} {
+      background: var(--primary-light-background-color);
+    }
+
+    {% comment %} Secondary background colors {% endcomment %}
+    .block-id-{{ block.id }} .promotion-grid__badge,
+    .block-id-{{ block.id }} .promotion-grid-advanced__text-wrap {
+      background: var(--secondary-light-background-color);
+    }
+
+    {% comment %} Secondary heading and text colors {% endcomment %}
+    .block-id-{{ block.id }} .promotion-grid-advanced__sub-title,
+    .block-id-{{ block.id }} .promotion-grid-advanced__heading {
+      color: var(--secondary-light-heading-color);
+    }
+    {% comment %} Primary heading and text colors for banner and product blocks {% endcomment %}
+    .banner-block.block-id-{{ block.id }}, .promotion-grid-advanced__sub-title,
+    .product-block.block-id-{{ block.id }} .promotion-grid-advanced__sub-title,
+    .banner-block.block-id-{{ block.id }} .promotion-grid-advanced__heading,
+    .product-block.block-id-{{ block.id }} .promotion-grid-advanced__heading {
+      color: var(--primary-light-heading-color);
+    }
+    .block-id-{{ block.id }} .promotion-grid__badge,
+    .block-id-{{ block.id }} .promotion-grid-advanced__content {
+      color: var(--secondary-light-text-color);
+    }
+    .banner-block.block-id-{{ block.id }} .promotion-grid-advanced__content,
+    .product-block.block-id-{{ block.id }} .promotion-grid-advanced__content {
+      color: var(--primary-light-text-color);
+    }
+    {% comment %} Product price color {% endcomment %}
+    .block-id-{{ block.id }} .promotion-grid__inner-wrap .price {
+      color: var(--light-sale-price-color);
+    }
+
+    {% comment %} Button styles {% endcomment %}
+    .block-id-{{ block.id }} .promotion-grid-advanced__button.primary-button {
+      border: 1px solid var(--primary-light-button-border-color);
+      background: var(--primary-light-button-background-color);
+      color: var(--primary-light-button-text-color);
+    }
+    .block-id-{{ block.id }} .promotion-grid-advanced__button.secondary-button {
+      border: 1px solid var(--secondary-light-button-border-color);
+      background: var(--secondary-light-button-background-color);
+      color: var(--secondary-light-button-text-color);
+    }
+
+    .main-banner-block.block-id-{{ block.id }} .promotion-grid-advanced__main-image {
+      height: var(--promotion-grid-advanced-image-height);
+    }
+
+    {% comment %} Responsive content width for desktop {% endcomment %}
+    @media screen and (min-width: 768px) {
+      .block-id-{{ block.id }} .promotion-grid-advanced__text-wrap {
+        max-width: var(--promotion-grid-advanced-content-width);
+      }
+    }
+
+    {% comment %} Mobile image height adjustment {% endcomment %}
+    @media screen and (max-width: 767px) {
+      .main-banner-block.block-id-{{ block.id }} .promotion-grid-advanced__main-image {
+        height: var(--promotion-grid-advanced-image-height-mobile);
+      }
+    }
+  {% endfor %}
+</style>
+
+{{ 'promotion-grid-advanced.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+{% if section.blocks.size > 0 %}
+  <section
+    class="promotion-grid-advanced md:pb-0 md:bg-none promotion-grid-advanced--{{ section.id }}"
+    role="region"
+    aria-label="Promotional content grid"
+  >
+    <div class="page-width">
+      <div class="promotion-grid-advanced__wrapper flex flex-wrap" role="list">
+        {% comment %} Render each block based on its type {% endcomment %}
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'advanced' %}
+              {% render 'promotion-grid-advanced', block: block %}
+            {% when 'sale_collection' %}
+              {% render 'promotion-grid-collection', block: block %}
+            {% when 'banner' %}
+              {% render 'promotion-grid-banner', block: block %}
+            {% when 'product' %}
+              {% render 'promotion-grid-product', block: block %}
+          {% endcase %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+<script src="{{ 'promotion-grid-advanced.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Promotion Grid Advanced",
+  "settings": [
+    {
+      "type": "range",
+      "label": "Top padding (desktop)",
+      "id": "top_padding",
+      "default": 40,
+      "min": 0,
+      "max": 200,
+      "step": 4
+    },
+    {
+      "type": "range",
+      "label": "Bottom padding (desktop)",
+      "id": "bottom_padding",
+      "default": 40,
+      "min": 0,
+      "max": 200,
+      "step": 4
+    },
+    {
+      "type": "range",
+      "label": "Top padding (mobile)",
+      "id": "top_padding_mobile",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "step": 4
+    },
+    {
+      "type": "range",
+      "label": "Bottom padding (mobile)",
+      "id": "bottom_padding_mobile",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "step": 4
+    },
+    {
+      "type": "range",
+      "label": "Column Gap",
+      "id": "column_gap",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 2
+    },
+    {
+      "type": "range",
+      "label": "Row Gap",
+      "id": "row_gap",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "step": 2
+    },
+    {
+      "type": "color",
+      "label": "Light Background Color",
+      "id": "light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Dark Background Color",
+      "id": "dark_background_color"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "advanced",
+      "name": "Advanced",
+      "settings": [
+        {
+          "type": "text",
+          "label": "Sub Heading",
+          "id": "sub_heading"
+        },
+        {
+          "type": "text",
+          "label": "Heading",
+          "id": "heading"
+        },
+        {
+          "type": "richtext",
+          "label": "Content",
+          "id": "content"
+        },
+        {
+          "type": "text",
+          "label": "Button Label #1",
+          "id": "button_label_1"
+        },
+        {
+          "type": "url",
+          "label": "Button Url #1",
+          "id": "button_url_1"
+        },
+        {
+          "type": "text",
+          "label": "Button Label #2",
+          "id": "button_label_2"
+        },
+        {
+          "type": "url",
+          "label": "Button Url #2",
+          "id": "button_url_2"
+        },
+        {
+          "type": "select",
+          "label": "Button Style",
+          "id": "button_style",
+          "options": [
+            { "label": "Primary", "value": "primary_button" },
+            { "label": "Secondary", "value": "secondary_button" }
+          ],
+          "default": "primary_button"
+        },
+                {
+          "type": "range",
+          "label": "Content Width",
+          "id": "content_width",
+          "min": 350,
+          "max": 800,
+          "step": 5,
+          "unit": "px",
+          "default": 400
+        },
+        {
+          "type": "header",
+          "content": "Alignment"
+        },
+        {
+          "type": "select",
+          "label": "Content Position",
+          "id": "text_position",
+          "default": "top-left",
+          "options": [
+            { "label": "Top Left", "value": "top-left" },
+            { "label": "Top Center", "value": "top-center" },
+            { "label": "Top Right", "value": "top-right" },
+            { "label": "Center Left", "value": "center-left" },
+            { "label": "Center", "value": "center" },
+            { "label": "Center Right", "value": "center-right" },
+            { "label": "Bottom Left", "value": "bottom-left" },
+            { "label": "Bottom center", "value": "bottom-center" },
+            { "label": "Bottom Right", "value": "bottom-right" }
+          ]
+        },
+        {
+          "type": "select",
+          "label": "Content alignment",
+          "id": "text_alignment",
+          "default": "center",
+          "options": [
+            { "label": "Left", "value": "left" },
+            { "label": "Center", "value": "center" },
+            { "label": "Right", "value": "right" }
+          ]
+        },
+        {
+          "type": "image_picker",
+          "label": "Image (Desktop)",
+          "id": "image_desktop"
+        },
+        {
+          "type": "image_picker",
+          "label": "Image (Mobile)",
+          "id": "image_mobile"
+        },
+        {
+          "type": "video",
+          "label": "Video",
+          "id": "video"
+        },
+        {
+          "type": "select",
+          "label": "Width",
+          "id": "width",
+          "default": "100%",
+          "options": [
+            { "label": "50%", "value": "50%" },
+            { "label": "100%", "value": "100%" }
+          ]
+        },
+        {
+          "type": "range",
+          "label": "Image Height",
+          "id": "image_height",
+          "min": 500,
+          "max": 1000,
+          "step": 10,
+          "unit": "px",
+          "default": 700
+        },
+        {
+          "type": "range",
+          "label": "Image Height (Mobile)",
+          "id": "image_height_mobile",
+          "min": 200,
+          "max": 600,
+          "step": 5,
+          "unit": "px",
+          "default": 300
+        },
+        {
+          "type": "range",
+          "label": "Overlay",
+          "id": "overlay",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 5
+        },
+        {
+          "type": "header",
+          "content": "Colors (Light Theme)"
+        },
+        {
+          "type": "header",
+          "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "primary_light_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "primary_light_button_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "primary_light_button_border_color"
+        },
+        {
+          "type": "header",
+          "content": "Secondary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "secondary_light_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "secondary_light_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "secondary_light_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "secondary_light_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "secondary_light_button_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "secondary_light_button_border_color"
+        },
+        {
+          "type": "header",
+          "content": "Colors (Dark Theme)"
+        },
+        {
+          "type": "header",
+          "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "primary_dark_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "primary_dark_button_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "primary_dark_button_border_color"
+        },
+        {
+          "type": "header",
+          "content": "Secondary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "secondary_dark_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "secondary_dark_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "secondary_dark_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "secondary_dark_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "secondary_dark_button_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "secondary_dark_button_border_color"
+        }
+      ]
+    },
+    {
+      "type": "banner",
+      "name": "Banner",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Banner"
+        },
+        {
+          "type": "text",
+          "label": "Heading",
+          "id": "heading"
+        },
+        {
+          "type": "richtext",
+          "label": "Text",
+          "id": "content"
+        },
+        {
+          "type": "text",
+          "label": "Button Label",
+          "id": "button_label"
+        },
+        {
+          "type": "url",
+          "label": "Button Url",
+          "id": "button_url"
+        },
+        {
+          "type": "select",
+          "label": "Button Style",
+          "id": "button_style",
+          "options": [
+            { "label": "Primary", "value": "primary_button" },
+            { "label": "Secondary", "value": "secondary_button" }
+          ],
+          "default": "primary_button"
+        },
+        {
+          "type": "image_picker",
+          "label": "Select Image",
+          "id": "image"
+        },
+        {
+          "type": "select",
+          "label": "Width",
+          "id": "width",
+          "default": "100%",
+          "options": [
+            { "label": "50%", "value": "50%" },
+            { "label": "100%", "value": "100%" }
+          ]
+        },
+        {
+          "type": "select",
+          "label": "Content alignment",
+          "id": "text_alignment",
+          "default": "center",
+          "options": [
+            { "label": "Left", "value": "left" },
+            { "label": "Center", "value": "center" },
+            { "label": "Right", "value": "right" }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Colors (Light Theme)"
+        },
+        {
+          "type": "header",
+          "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "primary_light_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "primary_light_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "primary_light_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "primary_light_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "primary_light_button_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "primary_light_button_border_color"
+        },
+        {
+          "type": "header",
+          "content": "Secondary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "secondary_light_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "secondary_light_button_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "secondary_light_button_border_color"
+        },
+        {
+          "type": "header",
+          "content": "Colors (Dark Theme)"
+        },
+        {
+          "type": "header",
+          "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "primary_dark_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "primary_dark_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "primary_dark_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "primary_dark_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "primary_dark_button_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "primary_dark_button_border_color"
+        },
+        {
+          "type": "header",
+          "content": "Secondary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "secondary_dark_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "secondary_dark_button_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "secondary_dark_button_border_color"
+        }
+      ]
+    },
+    {
+      "type": "sale_collection",
+      "name": "Sale Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "label": "Choose Collection",
+          "id": "collection"
+        },
+        {
+          "type": "text",
+          "label": "Top Text",
+          "id": "top_text"
+        },
+        {
+          "type": "text",
+          "label": "Middle Text",
+          "id": "middle_text"
+        },
+        {
+          "type": "text",
+          "label": "Bottom Text",
+          "id": "bottom_text"
+        },
+        {
+          "type": "header",
+          "content": "Layout"
+        },
+        {
+          "type": "select",
+          "label": "Width",
+          "id": "width",
+          "default": "50%",
+          "options": [
+            { "label": "50%", "value": "50%" },
+            { "label": "100%", "value": "100%" }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Colors (Light Theme)"
+        },
+        {
+          "type": "header",
+          "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "primary_light_background_color"
+        },
+        {
+          "type": "header",
+          "content": "Secondary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "secondary_light_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "secondary_light_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "secondary_light_text_color"
+        },
+        {
+          "type": "header",
+          "content": "Colors (Dark Theme)"
+        },
+        {
+          "type": "header",
+          "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "primary_dark_background_color"
+        },
+        {
+          "type": "header",
+          "content": "Secondary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "secondary_dark_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "secondary_dark_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "secondary_dark_text_color"
+        }
+      ]
+    },
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "label": "Choose product",
+          "id": "product"
+        },
+        {
+          "type": "text",
+          "label": "Sub Heading",
+          "id": "sub_heading"
+        },
+        {
+          "type": "text",
+          "label": "Heading",
+          "id": "heading"
+        },
+        {
+          "type": "richtext",
+          "label": "Text",
+          "id": "content"
+        },
+        {
+          "type": "text",
+          "label": "Button Label",
+          "id": "button_label"
+        },
+        {
+          "type": "url",
+          "label": "Button Url",
+          "id": "button_url"
+        },
+        {
+          "type": "select",
+          "label": "Button Style",
+          "id": "button_style",
+          "options": [
+            { "label": "Primary", "value": "primary_button" },
+            { "label": "Secondary", "value": "secondary_button" }
+          ],
+          "default": "primary_button"
+        },
+        {
+          "type": "text",
+          "label": "Label",
+          "id": "label"
+        },
+        {
+          "type": "header",
+          "content": "Layout"
+        },
+        {
+          "type": "select",
+          "label": "Content alignment",
+          "id": "text_alignment",
+          "default": "center",
+          "options": [
+            { "label": "Left", "value": "left" },
+            { "label": "Center", "value": "center" },
+            { "label": "Right", "value": "right" }
+          ]
+        },
+        {
+          "type": "select",
+          "label": "Width",
+          "id": "width",
+          "default": "100%",
+          "options": [
+            { "label": "50%", "value": "50%" },
+            { "label": "100%", "value": "100%" }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "label": "Image Left",
+          "id": "image_left"
+        },
+        {
+          "type": "checkbox",
+          "label": "Show Price",
+          "id": "show_price"
+        },
+        {
+          "type": "header",
+          "content": "Colors (Light Theme)"
+        },
+        {
+          "type": "header",
+          "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "primary_light_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "primary_light_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "primary_light_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "primary_light_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "primary_light_button_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "primary_light_button_border_color"
+        },
+        {
+          "type": "header",
+          "content": "Secondary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Sale price",
+          "id": "light_sale_price_color"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "secondary_light_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "secondary_light_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "secondary_light_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "secondary_light_button_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "secondary_light_button_border_color"
+        },
+        {
+          "type": "header",
+          "content": "Colors (Dark Theme)"
+        },
+        {
+          "type": "header",
+          "content": "Primary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "primary_dark_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Heading",
+          "id": "primary_dark_heading_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "primary_dark_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "primary_dark_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "primary_dark_button_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "primary_dark_button_border_color"
+        },
+        {
+          "type": "header",
+          "content": "Secondary Colors"
+        },
+        {
+          "type": "color",
+          "label": "Sale price",
+          "id": "dark_sale_price_color"
+        },
+        {
+          "type": "color",
+          "label": "Background",
+          "id": "secondary_dark_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Text",
+          "id": "secondary_dark_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Background",
+          "id": "secondary_dark_button_background_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Text",
+          "id": "secondary_dark_button_text_color"
+        },
+        {
+          "type": "color",
+          "label": "Button Border",
+          "id": "secondary_dark_button_border_color"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promotion grid Advanced"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,37 @@
+{% comment %}
+  ============================================================================
+  Localization Button
+  ============================================================================
+
+  Renders a button for opening country/language selector.
+
+  Parameters:
+  - section.settings.show_country_selector: Toggle visibility
+
+  Dependencies:
+  - Snippet: svg (caret-icon)
+
+  Accessibility:
+  - aria-label describes button purpose
+  - Screen reader text provides additional context
+  - Icons marked as decorative with aria-hidden
+  - type="button" prevents form submission
+
+  Future Improvements:
+  - Make currency/language display dynamic (currently hardcoded PKR/EN)
+  - Add aria-expanded state management when dropdown is implemented
+  - Connect to actual Shopify localization selector
+{% endcomment %}
+
+{% if section.settings.show_country_selector %}
+  <button
+    type="button"
+    class="inline-flex items-center justify-center cursor-pointer"
+    aria-label="Change country or language"
+  >
+    <span aria-hidden="true">PKR/EN</span>
+    <span aria-hidden="true">
+      {% render 'svg', icon_name: 'caret-icon', classes: 'ml-1' %}
+    </span>
+  </button>
+{% endif %}

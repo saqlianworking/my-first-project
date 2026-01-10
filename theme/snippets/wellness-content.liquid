@@ -1,0 +1,92 @@
+{% comment %}
+  ============================================================================
+  Wellness Content Block
+  ============================================================================
+
+  Renders wellness section content with text and image.
+  Designed to work inside Splide slider or static grid.
+
+  Parameters (from block.settings):
+  - sub_title: Small label / badge text
+  - title: Main heading
+  - text: Description text
+  - image: Shopify image object
+
+  Features:
+  - Conditional rendering (only outputs if content exists)
+  - Uses reusable Shopify native image snippet
+  - Clean BEM-based class structure
+
+  Dependencies:
+  - image snippet (Shopify native responsive image renderer)
+
+  Layout:
+  - Left: Content (subtitle, title, text)
+  - Right: Image
+
+{% endcomment %}
+
+{% liquid
+  assign sub_title = block.settings.sub_title
+  assign title = block.settings.title
+  assign text = block.settings.text
+  assign image = block.settings.image
+  assign image_postion = block.settings.image_postion
+%}
+
+{% comment %}
+  ============================================================================
+  Render Block Only If Content Exists
+  ============================================================================
+{% endcomment %}
+
+{% if title != blank or text != blank or image != blank %}
+  <div class="wellness-content h-full flex items-center md:justify-center">
+    <div class="wellness-content__wrapper">
+      <div class="wellness-content__main-grid flex h-full items-center gap-5 {{ image_postion }}">
+        {% comment %}
+          ============================================================
+          Content Area
+          ============================================================
+        {% endcomment %}
+        <div class="wellness-content__contents flex-1">
+          {% if sub_title != blank %}
+            <span class="wellness-content__sub-title inline-block mb-2.5 md:mb-4 text-sm md:text-base font-semibold leading-tight px-2 py-1.5 md:px-3.5 md:py-2.5 rounded-full" data-animate data-direction= 'right' data-delay="0.1">
+              {{ sub_title }}
+            </span>
+          {% endif %}
+          {% if title != blank %}
+            <h2 class="wellness-content__title" data-animate data-direction= 'right' data-delay="0.2">
+              {{ title }}
+            </h2>
+          {% endif %}
+          {% if text != blank %}
+            <div class="wellness-content__text text-base md:text-xl font-normal text-left leading-relaxed mt-4 max-w-2xl" data-animate data-direction = 'right' data-delay="0.3">
+              {{ text }}
+            </div>
+          {% endif %}
+        </div>
+        {% comment %}
+          ============================================================
+          Image Area
+          ============================================================
+
+          Uses Shopify native responsive image snippet.
+          Supports aspect ratio control via block.settings.image_ratio
+        {% endcomment %}
+        <div class="wellness-content__image relative overflow-hidden">
+          {% if image != blank %}
+            {% render 'image',
+              image: image,
+              class: 'wellness-content__img',
+              default_loading: 'lazy',
+              block: block
+            %}
+            {% else %}
+              {{ 'image' | placeholder_svg_tag: 'wellness-content__img w-full h-full block' }}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}

@@ -1,0 +1,117 @@
+// ============================================================================
+// Blob Button Animation
+// ============================================================================
+
+.blob-animation {
+  // ============================================================================
+  // Base Styles
+  // ============================================================================
+
+  position: relative;
+  border: 2px solid var(--button-background-color);
+  overflow: hidden;
+
+  // ============================================================================
+  // Pseudo Elements
+  // ============================================================================
+
+  &::before {
+    content: "";
+    z-index: 1;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &::after {
+    content: "";
+    z-index: -2;
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 100%;
+    height: 100%;
+    transition: all 0.3s 0.2s;
+  }
+
+  // ============================================================================
+  // Hover State
+  // ============================================================================
+
+  &:hover {
+    color: var(--button-background-color);
+
+    &::after {
+      transition: all 0.3s;
+      left: 0;
+      top: 0;
+    }
+
+    .blob-animation__blob {
+      transform: translateZ(0) scale(1.7);
+
+      @supports (filter: url("#blob")) {
+        transform: translateZ(0) scale(1.4);
+      }
+    }
+  }
+
+  // ============================================================================
+  // Elements
+  // ============================================================================
+
+  &__inner {
+    z-index: -1;
+    overflow: hidden;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__blobs {
+    position: relative;
+    display: block;
+    height: 100%;
+    filter: url("#blob");
+  }
+
+  &__blob {
+    position: absolute;
+    top: 2px;
+    width: 25%;
+    height: 100%;
+    background: var(--button-animation-background-color);
+    border-radius: 100%;
+    transform: translate3d(0, 150%, 0) scale(1.7);
+    transition: transform 0.45s;
+
+    @supports (filter: url("#blob")) {
+      transform: translate3d(0, 150%, 0) scale(1.4);
+    }
+
+    // Blob positioning and animation delays
+    &:nth-child(1) {
+      left: 0%;
+      transition-delay: 0s;
+    }
+
+    &:nth-child(2) {
+      left: 30%;
+      transition-delay: 0.08s;
+    }
+
+    &:nth-child(3) {
+      left: 60%;
+      transition-delay: 0.16s;
+    }
+
+    &:nth-child(4) {
+      left: 90%;
+      transition-delay: 0.24s;
+    }
+  }
+}

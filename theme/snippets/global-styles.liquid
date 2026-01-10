@@ -1,0 +1,118 @@
+{% style %}
+  :root {
+    {% comment %} ========================================================================== {% endcomment %}
+    {% comment %} Typography Variables {% endcomment %}
+    {% comment %} ========================================================================== {% endcomment %}
+
+    /* Heading Typography */
+    --heading-font-family: {{ settings.heading_font_family.family }}, {{ settings.heading_font_family.fallback_families  }};
+    --highlights-heading-font-family: {{ settings.highlights_heading_font_family.family }}, {{ settings.highlights_heading_font_family.fallback_families  }};
+    --desktop-heading-font-size: {{ settings.desktop_heading_font_size }};
+    --mobile-heading-font-size: {{ settings.mobile_heading_font_size }};
+    --heading-font-weight: {{ settings.heading_font_weight }};
+    --highlights-heading-font-weight: {{ settings.highlights_heading_font_weight }};
+    --heading-line-height: {{ settings.heading_line_height }};
+    --heading-text-transform: {{ settings.heading_text_transform }};
+    --heading-letter-spacing: {{ settings.heading_letter_spacing }};
+
+    /* Body Typography */
+    --body-font-family: {{ settings.body_font_family.family }}, {{ settings.body_font_family.fallback_families }};
+    --desktop-body-font-size: {{ settings.desktop_body_font_size }};
+    --mobile-body-font-size: {{ settings.mobile_body_font_size }};
+    --body-font-weight: {{ settings.body_font_weight }};
+    --body-line-height: {{ settings.body_line_height }};
+    --body-letter-spacing: {{ settings.body_letter_spacing }};
+
+    {% comment %} ========================================================================== {% endcomment %}
+    {% comment %} Semantic Colors (Light Mode) {% endcomment %}
+    {% comment %} ========================================================================== {% endcomment %}
+
+    /* Light Mode - Semantic Colors */
+    --price-color: {{ settings.light_price_color }};
+    --sale-price-color: {{ settings.light_sale_price_color }};
+    --error-color: {{ settings.light_error_color }};
+    --success-color: {{ settings.light_success_color }};
+
+  }
+
+  .dark-theme {
+
+    {% comment %} ========================================================================== {% endcomment %}
+    {% comment %} Semantic Colors (Dark Mode) {% endcomment %}
+    {% comment %} ========================================================================== {% endcomment %}
+
+    /* Dark Mode - Semantic Colors */
+    --price-color: {{ settings.dark_price_color }};
+    --sale-price-color: {{ settings.dark_sale_price_color }};
+    --error-color: {{ settings.dark_error_color }};
+    --success-color: {{ settings.dark_success_color }};
+
+  }
+
+  .primary {
+
+    {% comment %} ========================================================================== {% endcomment %}
+    {% comment %} Primary Color Scheme (Light Mode) {% endcomment %}
+    {% comment %} ========================================================================== {% endcomment %}
+
+    /* Light Mode - Primary Colors */
+    --heading-color: {{ settings.primary_light_heading_color }};
+    --highlights-heading-color: {{ settings.primary_light_highlights_heading_color }};
+    --background-color: {{ settings.primary_light_background_color }};
+    --text-color: {{ settings.primary_light_text_color }};
+    --text-link-color: {{ settings.primary_light_text_link_color }};
+
+  }
+
+  .secondary {
+
+    {% comment %} ========================================================================== {% endcomment %}
+    {% comment %} Secondary Color Scheme (Light Mode) {% endcomment %}
+    {% comment %} ========================================================================== {% endcomment %}
+
+    /* Light Mode - Secondary Colors */
+    --heading-color: {{ settings.secondary_light_heading_color }};
+    --highlights-heading-color: {{ settings.secondary_light_highlights_heading_color }};
+    --background-color: {{ settings.secondary_light_background_color }};
+    --text-color: {{ settings.secondary_light_text_color }};
+    --light-text-link-color: {{ settings.secondary_light_text_link_color }};
+  }
+
+  .dark-theme .primary {
+    {% comment %} ========================================================================== {% endcomment %}
+    {% comment %} Primary Color Scheme (Dark Mode) {% endcomment %}
+    {% comment %} ========================================================================== {% endcomment %}
+
+    /* Dark Mode - Primary Colors */
+    --heading-color: {{ settings.primary_dark_heading_color }};
+    --highlights-heading-color: {{ settings.primary_dark_highlights_heading_color }};
+    --background-color: {{ settings.primary_dark_background_color }};
+    --text-color: {{ settings.primary_dark_text_color }};
+    --text-link-color: {{ settings.primary_dark_text_link_color }};
+
+  }
+
+  .dark-theme .secondary {
+
+    {% comment %} ========================================================================== {% endcomment %}
+    {% comment %} Secondary Color Scheme (Dark Mode) {% endcomment %}
+    {% comment %} ========================================================================== {% endcomment %}
+
+    /* Dark Mode - Secondary Colors */
+    --heading-color: {{ settings.secondary_dark_heading_color }};
+    --highlights-heading-color: {{ settings.secondary_dark_highlights_heading_color }};
+    --background-color: {{ settings.secondary_dark_background_color }};
+    --text-color: {{ settings.secondary_dark_text_color }};
+    --text-link-color: {{ settings.secondary_dark_text_link_color }};
+  }
+{% endstyle %}
+
+{% comment %} Preload and load global stylesheet {% endcomment %}
+{{ 'global.css' | asset_url | preload_tag: as: 'style' }}
+{{ 'global.css' | asset_url | stylesheet_tag }}
+
+{% comment %} Preload and load Splide carousel library styles {% endcomment %}
+{{ 'splide.min.css' | asset_url | preload_tag: as: 'style' }}
+{{ 'splide.min.css' | asset_url | stylesheet_tag }}
+
+<span class="hidden grid-cols-1 grid-cols-2 lg:grid-cols-3 lg:grid-cols-4 md:grid-cols-2"></span>

@@ -1,0 +1,50 @@
+// ============================================================================
+// REVEAL IMAGE ON SCROLL - SCSS
+// ============================================================================
+// Styles for the reveal-image-on-scroll section with stacking card animation
+// Uses BEM (Block–Element–Modifier) naming convention
+//
+// Block: .reveal-image-on-scroll
+// Modifiers: --stretch, --contain-fit
+// ============================================================================
+
+.reveal-image-on-scroll {
+  // ============================================================================
+  // CSS Custom Properties
+  // ============================================================================
+  --stack-cards-gap: 24px;
+  --stack-cards-top: 80px;
+
+  // ============================================================================
+  // Individual Stack Card
+  // ============================================================================
+  &__stack-card {
+    position: sticky;
+    top: var(--stack-cards-top);
+    transform-origin: center top;
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease;
+
+    &:not(:last-child) {
+      margin-bottom: var(--stack-cards-gap);
+    }
+  }
+
+  // ============================================================================
+  // Modifiers
+  // ============================================================================
+  // Note: Modifier-specific styles are handled in the Liquid file's inline styles
+  // These modifiers control the reveal animation behavior
+}
+
+// ============================================================================
+// Responsive Breakpoints
+// ============================================================================
+
+@media screen and (max-width: 767px) {
+  .reveal-image-on-scroll {
+    --stack-cards-gap: 14px;
+    --stack-cards-top: 56px;
+  }
+}

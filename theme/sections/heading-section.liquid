@@ -1,0 +1,467 @@
+{% assign section_id = 'heading-section-id-' | append: section.id %}
+
+<style>
+  .{{ section_id }} {
+    {% if section.settings.light_section_background_color != blank %}
+      --background-color: {{ section.settings.light_section_background_color }};
+    {% endif %}
+    padding-top: calc({{ section.settings.section_desktop_padding_top }} / 16 * 1rem);
+    padding-bottom: calc({{ section.settings.section_desktop_padding_bottom }} / 16 * 1rem);
+  }
+
+  {% if section.settings.dark_section_background_color != blank %}
+  .dark-theme .{{ section_id }} {
+    --background-color: {{ section.settings.dark_section_background_color }};
+  }
+  {% endif %}
+
+   @media (max-width: 767px) {
+    .{{ section_id }} {
+      padding-top: calc({{ section.settings.section_mobile_padding_top }} / 16 * 1rem);
+      padding-bottom: calc({{ section.settings.section_mobile_padding_bottom }} / 16 * 1rem);
+    }
+  }
+</style>
+
+{% stylesheet %}
+  .heading-section {
+    background-color: var(--background-color);
+  }
+{% endstylesheet %}
+
+{% liquid
+  case section.settings.desktop_contents_alignment
+    when 'center'
+      assign desktop_contents_alignment = 'md:text-center md:items-center'
+    when 'right'
+      assign desktop_contents_alignment = 'md:text-right md:items-end'
+    else
+      assign desktop_contents_alignment = 'md:text-left md:items-start'
+  endcase
+%}
+
+{% liquid
+  case section.settings.mobile_contents_alignment
+    when 'center'
+      assign mobile_contents_alignment = 'text-center items-center'
+    when 'right'
+      assign mobile_contents_alignment = 'text-right items-end'
+    else
+      assign mobile_contents_alignment = 'text-left items-start'
+  endcase
+%}
+
+<div class="{{ section_id }} heading-section primary">
+  <div class="page-width">
+    <div class="flex flex-col {{ desktop_contents_alignment }} {{ mobile_contents_alignment }}">
+      {% for block in section.blocks %}
+        {% if block.type == 'heading' %}
+          {% render 'heading',
+            heading_tag: block.settings.heading_tag,
+            heading_text: block.settings.heading,
+            desktop_margin_bottom: block.settings.desktop_heading_margin_bottom,
+            mobile_margin_bottom: block.settings.mobile_heading_margin_bottom,
+            desktop_font_size: block.settings.desktop_heading_font_size,
+            mobile_font_size: block.settings.mobile_heading_font_size,
+            light_color: block.settings.light_heading_color,
+            dark_color: block.settings.dark_heading_color,
+            light_highlights_color: block.settings.light_highlights_heading_color,
+            dark_highlights_color: block.settings.dark_highlights_heading_color,
+            max_width: block.settings.heading_max_width,
+            section_id: section_id,
+            block_id: block.id
+          %}
+        {% endif %}
+        {% if block.type == 'subheading' %}
+          {% render 'heading',
+            heading_tag: block.settings.subheading_tag,
+            heading_text: block.settings.subheading,
+            desktop_margin_bottom: block.settings.desktop_subheading_margin_bottom,
+            mobile_margin_bottom: block.settings.mobile_subheading_margin_bottom,
+            desktop_font_size: block.settings.desktop_subheading_font_size,
+            mobile_font_size: block.settings.mobile_subheading_font_size,
+            light_color: block.settings.light_subheading_color,
+            dark_color: block.settings.dark_subheading_color,
+            max_width: block.settings.subheading_max_width,
+            section_id: section_id,
+            block_id: block.id
+          %}
+        {% endif %}
+      {% endfor %}
+
+      <div class="inline-flex md:gap-4 gap-3 items-end">
+        {% for block in section.blocks %}
+          {% if block.type == 'button' %}
+            {% render 'default-button',
+              label: block.settings.button_label,
+              link: block.settings.button_link,
+              size: block.settings.button_size,
+              style: block.settings.button_style,
+              open_in_new_tab: block.settings.open_in_new_tab,
+              class: block.id
+            %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Heading Section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_desktop_padding_top",
+      "label": "Desktop padding top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_desktop_padding_bottom",
+      "label": "Desktop padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_mobile_padding_top",
+      "label": "Mobile padding top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_mobile_padding_bottom",
+      "label": "Mobile padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 40
+    },
+    {
+      "type": "color",
+      "id": "light_section_background_color",
+      "label": "Background color (Light mode)"
+    },
+    {
+      "type": "color",
+      "id": "dark_section_background_color",
+      "label": "Background color (Dark mode)"
+    },
+    {
+      "type": "text_alignment",
+      "id": "desktop_contents_alignment",
+      "label": "Desktop contents alignment",
+      "default": "right"
+    },
+    {
+      "type": "text_alignment",
+      "id": "mobile_contents_alignment",
+      "label": "Mobile contents alignment",
+      "default": "left"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Heading Settings"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "info": "Wrap your text between [] to add heading highlights. E.g: Adding [marker] will underline [highlight] text."
+        },
+        {
+          "type": "range",
+          "id": "desktop_heading_font_size",
+          "label": "Desktop Heading Size",
+          "min": 50,
+          "max": 250,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        },
+        {
+          "type": "range",
+          "id": "mobile_heading_font_size",
+          "label": "Mobile Heading Size",
+          "min": 50,
+          "max": 200,
+          "step": 5,
+          "unit": "%",
+          "default": 80
+        },
+        {
+          "type": "range",
+          "id": "heading_max_width",
+          "label": "Heading max-width",
+          "min": 400,
+          "max": 1000,
+          "step": 10,
+          "unit": "px",
+          "default": 600
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Heading tag",
+          "options": [
+            {
+              "label": "H1",
+              "value": "h1"
+            },
+            {
+              "label": "H2",
+              "value": "h2"
+            },
+            {
+              "label": "H3",
+              "value": "h3"
+            },
+            {
+              "label": "H4",
+              "value": "h4"
+            }
+          ],
+          "default": "h2"
+        },
+        {
+          "type": "range",
+          "id": "desktop_heading_margin_bottom",
+          "label": "Desktop Heading Margin Bottom",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "mobile_heading_margin_bottom",
+          "label": "Mobile Heading Margin Bottom",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "color",
+          "id": "light_heading_color",
+          "label": "Heading Color (Light Mode)"
+        },
+        {
+          "type": "color",
+          "id": "dark_heading_color",
+          "label": "Heading Color (Dark Mode)"
+        },
+        {
+          "type": "color",
+          "id": "light_highlights_heading_color",
+          "label": "Highlights Heading Color (Light Mode)"
+        },
+        {
+          "type": "color",
+          "id": "dark_highlights_heading_color",
+          "label": "Highlights Heading Color (Dark Mode)"
+        }
+      ]
+    },
+    {
+      "type": "subheading",
+      "name": "Subheading",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "subheading",
+          "label": "Subheading"
+        },
+        {
+          "type": "range",
+          "id": "desktop_subheading_font_size",
+          "label": "Desktop subheading font size",
+          "min": 50,
+          "max": 200,
+          "step": 2,
+          "unit": "%",
+          "default": 120
+        },
+        {
+          "type": "range",
+          "id": "mobile_subheading_font_size",
+          "label": "Mobile subheading font size",
+          "min": 50,
+          "max": 150,
+          "step": 1,
+          "unit": "%",
+          "default": 100
+        },
+        {
+          "type": "range",
+          "id": "subheading_max_width",
+          "label": "Subheading max-width",
+          "min": 400,
+          "max": 1000,
+          "step": 10,
+          "unit": "px",
+          "default": 600
+        },
+        {
+          "type": "select",
+          "id": "subheading_tag",
+          "label": "Subheading tag",
+          "options": [
+            {
+              "label": "H2",
+              "value": "h2"
+            },
+            {
+              "label": "H3",
+              "value": "h3"
+            },
+            {
+              "label": "H4",
+              "value": "h4"
+            },
+            {
+              "label": "P",
+              "value": "p"
+            }
+          ],
+          "default": "h3"
+        },
+        {
+          "type": "range",
+          "id": "desktop_subheading_margin_bottom",
+          "label": "Desktop Subheading Margin Bottom",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "unit": "px",
+          "default": 30
+        },
+        {
+          "type": "range",
+          "id": "mobile_subheading_margin_bottom",
+          "label": "Mobile Subheading Margin Bottom",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "color",
+          "id": "subheading_light_color",
+          "label": "Subheading Color (Light Mode)"
+        },
+        {
+          "type": "color",
+          "id": "subheading_dark_color",
+          "label": "Subheading Color (Dark Mode)"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "select",
+          "id": "button_size",
+          "label": "Button Size",
+          "options": [
+            {
+              "label": "2XS",
+              "value": "XXS"
+            },
+            {
+              "label": "XS",
+              "value": "XS"
+            },
+            {
+              "label": "S",
+              "value": "S"
+            },
+            {
+              "label": "M",
+              "value": "M"
+            },
+            {
+              "label": "L",
+              "value": "L"
+            },
+            {
+              "label": "XL",
+              "value": "XL"
+            },
+            {
+              "label": "2XL",
+              "value": "XXL"
+            }
+          ],
+          "default": "M"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button style",
+          "options": [
+            {
+              "label": "Primary",
+              "value": "primary"
+            },
+            {
+              "label": "Secondary",
+              "value": "secondary"
+            },
+            {
+              "label": "Text link",
+              "value": "text_link"
+            }
+          ],
+          "default": "primary"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_in_new_tab",
+          "label": "Open this link in a new window",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Heading Section"
+    }
+  ]
+}
+{% endschema %}

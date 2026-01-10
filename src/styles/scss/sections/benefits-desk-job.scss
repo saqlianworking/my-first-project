@@ -1,0 +1,118 @@
+/* =====================================================
+   Employee Wellness – Benefits (Desk Job Section)
+   Layout container & content sizing
+   ===================================================== */
+
+  .employee-wellness {
+    .benefits-wrapper {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      gap: 80px;
+    }
+
+    /* Left content (heading + description + button)
+       - Fixed width for better readability
+    */
+    .benefits_content {
+      max-width: 684px;
+      flex: 684px;
+    }
+/* ==========================================================================
+   BENEFITS SECTION – INITIAL STATE
+   Smooth cinematic entrance
+   ========================================================================== */
+
+.benefits {
+
+  /* LEFT TEXT BLOCK */
+  .benefits-alpha {
+    opacity: 0;
+    transform: translateY(33vw);
+    transition:
+      opacity 1.4s ease,
+      transform 1.4s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: transform, opacity;
+  }
+
+  /* RIGHT ITEMS – ALL START FROM BOTTOM */
+  .benefits_content-inner {
+    opacity: 0;
+    transform: translateY(33vw);
+    transition:
+      opacity 1.25s ease,
+      transform 1.25s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: transform, opacity;
+  }
+}
+
+/* ==========================================================================
+   WHEN SLIDE IS ACTIVE
+   ========================================================================== */
+
+.splide__slide.is-active.is-visible {
+
+  /* STEP 1 – LEFT CONTENT FIRST */
+  .benefits-alpha {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.2s;
+  }
+
+  /* STEP 2 – RIGHT CONTENT (BOTTOM → TOP, ONE BY ONE) */
+
+  .benefits_content-inner:nth-child(1) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.5s;
+  }
+
+  .benefits_content-inner:nth-child(2) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.7s;
+  }
+
+  .benefits_content-inner:nth-child(3) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.9s;
+  }
+
+  .benefits_content-inner:nth-child(4) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 1.1s;
+  }
+
+  .benefits_content-inner:nth-child(5) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 1.3s;
+  }
+
+  .benefits_content-inner:nth-child(6) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 1.5s;
+  }
+}
+  @media screen and (max-width:1279px) {
+  .benefits_content {
+      max-width: 50%;
+      flex: 50%;
+    }
+    .benefits-wrapper {
+      grid-gap: 40px;
+    }
+  }
+  @media screen and (max-width:767px) {
+    .benefits-wrapper {
+      flex-direction: column;
+    }
+    .benefits_content {
+      max-width: 100%;
+      flex: 100%;
+    }
+  }
+}

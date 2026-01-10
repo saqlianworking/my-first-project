@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+bun.lockb
+
+# Build outputs
+theme/assets/*.js
+theme/assets/*.js.map
+theme/assets/*.css
+theme/snippets/*.css.liquid
+
+# Minified files (should not be formatted)
+**/*.min.js
+**/*.min.css
+
+# Environment
+.env
+.env.local
+
+# Git
+.git/
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store

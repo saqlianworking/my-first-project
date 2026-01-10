@@ -1,0 +1,22 @@
+{
+  "categories": {},
+  "content": {
+    "logo": "Logo"
+  },
+  "html_defaults": {},
+  "info": {},
+  "names": {
+    "header": "Header"
+  },
+  "options": {
+    "left": "Left",
+    "center": "Center",
+    "right": "Right"
+  },
+  "settings": {
+    "show_search": "Show search icon",
+    "show_cart": "Show cart icon",
+    "position": "Position"
+  },
+  "text_defaults": {}
+}

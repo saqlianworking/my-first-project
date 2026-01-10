@@ -1,0 +1,1050 @@
+{% comment %}
+  ============================================================================
+  REVEAL IMAGE ON SCROLL SECTION
+  ============================================================================
+
+  A dynamic section that reveals stacked images/videos with scroll-based
+  animation, creating an engaging visual storytelling experience.
+
+  Key Features:
+  - Stacking card animation that reveals content on scroll
+  - Support for both images and videos
+  - Two reveal styles: stretch and contain-fit
+  - Customizable overlay with highlight content
+  - Responsive with separate desktop/mobile heights
+  - Accessible with semantic HTML, ARIA labels, and keyboard navigation
+  - Respects prefers-reduced-motion for accessibility
+
+  Dependencies:
+  - Styles: reveal-image-on-scroll.css
+  - Custom element: stack-cards (defined in inline script)
+
+  Related Files:
+  - src/styles/scss/sections/reveal-image-on-scroll.scss
+
+  Accessibility Features:
+  - Semantic HTML structure (section, header, article)
+  - ARIA labels for screen readers
+  - Keyboard navigation support
+  - Reduced motion support
+  - Descriptive alt text for images
+  - Video accessibility attributes
+{% endcomment %}
+
+{% comment %}
+  ============================================================================
+  INLINE STYLES
+  ============================================================================
+{% endcomment %}
+
+<style>
+  {% comment %} Color Theme Variables {% endcomment %}
+  #reveal-image-on-scroll-{{ section.id }} {
+    {% comment %} Light Theme Colors {% endcomment %}
+    {%- if section.settings.primary_light_background_color contains "#" -%}
+      --primary-light-background-color:{{ section.settings.primary_light_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_heading_color contains "#" -%}
+      --primary-light-heading-color:{{ section.settings.primary_light_heading_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_text_color contains "#" -%}
+      --primary-light-text-color:{{ section.settings.primary_light_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_heading_highlight_color contains "#" -%}
+      --primary-light-heading-highlight-color:{{ section.settings.primary_light_heading_highlight_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_light_text_link_color contains "#" -%}
+      --primary-light-text-link-color:{{ section.settings.primary_light_text_link_color }};
+    {%- endif -%}
+
+    {% comment %} Dark Theme Colors {% endcomment %}
+    {%- if section.settings.primary_dark_background_color contains "#" -%}
+      --primary-dark-background-color:{{ section.settings.primary_dark_background_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_heading_color contains "#" -%}
+      --primary-dark-heading-color:{{ section.settings.primary_dark_heading_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_text_color contains "#" -%}
+      --primary-dark-text-color:{{ section.settings.primary_dark_text_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_heading_highlight_color contains "#" -%}
+      --primary-dark-heading-highlight-color:{{ section.settings.primary_dark_heading_highlight_color }};
+    {%- endif -%}
+    {%- if section.settings.primary_dark_text_link_color contains "#" -%}
+      --primary-dark-text-link-color:{{ section.settings.primary_dark_text_link_color }};
+    {%- endif -%}
+  }
+
+  {% comment %} Dark Theme Color Mapping {% endcomment %}
+  .dark-theme #reveal-image-on-scroll-{{ section.id }} {
+    --primary-light-background-color: var(--primary-dark-background-color);
+    --primary-light-heading-color: var(--primary-dark-heading-color);
+    --primary-light-text-color: var(--primary-dark-text-color);
+    --primary-light-heading-highlight-color: var(--primary-dark-heading-highlight-color);
+    --primary-light-text-link-color: var(--primary-dark-text-link-color);
+  }
+
+  {% comment %} Section Layout Styles {% endcomment %}
+  #reveal-image-on-scroll-{{ section.id }} .reveal-image-on-scroll {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: var(--primary-light-background-color);
+  }
+
+  {% comment %} Typography Styles {% endcomment %}
+  #reveal-image-on-scroll-{{ section.id }} .reveal-image-on-scroll__heading {
+    color: var(--primary-light-heading-color);
+  }
+
+  #reveal-image-on-scroll-{{ section.id }} .reveal-image-on-scroll__description {
+    color: var(--primary-light-text-color);
+  }
+
+  #reveal-image-on-scroll-{{ section.id }} .reveal-image-on-scroll__highlight-title {
+    color: var(--primary-light-heading-highlight-color);
+  }
+
+  #reveal-image-on-scroll-{{ section.id }} .reveal-image-on-scroll__highlight-link {
+    color: var(--primary-light-text-link-color);
+  }
+
+  #reveal-image-on-scroll-{{ section.id }} .reveal-image-on-scroll__highlight-svg svg path {
+    fill: var(--primary-light-text-link-color);
+  }
+
+  {% comment %} Card Media Styles {% endcomment %}
+  #reveal-image-on-scroll-{{ section.id }} .reveal-image-on-scroll__card-media {
+    padding-bottom: {{ section.settings.desktop_height }}%;
+  }
+
+  #reveal-image-on-scroll-{{ section.id }} .reveal-image-on-scroll__overlay {
+    background-color: {{ section.settings.overlay_color }};
+  }
+
+  {% comment %} Dynamic Card Positioning for Stretch Mode {% endcomment %}
+  {%- assign total_cards = section.blocks.size -%}
+  {%- for i in (1..total_cards) -%}
+    {%- assign index = i | minus: 1 -%}
+    {%- assign top_value = index | times: 30 -%}
+    #reveal-image-on-scroll-{{ section.id }} .reveal-image-on-scroll--stretch .reveal-image-on-scroll__stack-card:nth-child({{ i }}) {
+      transform: translateY({{ top_value }}px);
+    }
+  {%- endfor -%}
+
+  {% comment %} Mobile Responsive Styles {% endcomment %}
+  @media screen and (max-width: 767px) {
+    #reveal-image-on-scroll-{{ section.id }} .reveal-image-on-scroll__card-media {
+      padding-bottom: {{ section.settings.mobile_height }}%;
+    }
+  }
+</style>
+
+{{ 'reveal-image-on-scroll.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  ============================================================================
+  CONFIGURATION & SETTINGS
+  ============================================================================
+{% endcomment %}
+
+{%- liquid
+  assign blocks = section.blocks
+
+  # Section Visibility
+  case section.settings.section_visibility
+    when 'small'
+      assign visibility_class = 'block md:hidden'
+    when 'large'
+      assign visibility_class = 'hidden md:block'
+    when 'always'
+      assign visibility_class = ''
+    else
+      assign visibility_class = ''
+  endcase
+
+  # Heading Size
+  case section.settings.heading_size
+    when 'x_small'
+      assign heading_size_class = 'text-base'
+    when 'small'
+      assign heading_size_class = 'text-lg'
+    when 'normal'
+      assign heading_size_class = 'text-2xl'
+    when 'medium'
+      assign heading_size_class = 'text-2xl md:text-4xl'
+    when 'large'
+      assign heading_size_class = 'text-4xl md:text-5xl'
+    when 'extra_large'
+      assign heading_size_class = 'text-4xl md:text-6xl'
+    when 'double_extra_large'
+      assign heading_size_class = 'text-4xl md:text-7xl'
+    else
+      assign heading_size_class = 'text-2xl'
+  endcase
+
+  # Description Size
+  case section.settings.description_size
+    when 'x_small'
+      assign description_size_class = 'text-xs'
+    when 'small'
+      assign description_size_class = 'text-sm'
+    when 'normal'
+      assign description_size_class = 'text-sm md:text-base'
+    when 'medium'
+      assign description_size_class = 'text-sm md:text-lg'
+    when 'large'
+      assign description_size_class = 'text-sm md:text-xl'
+    when 'extra_large'
+      assign description_size_class = 'text-sm md:text-2xl'
+  endcase
+
+  # Content Alignment
+  case section.settings.content_alignment
+    when 'left'
+      assign content_alignment_class = 'text-start'
+    when 'center'
+      assign content_alignment_class = 'text-center'
+    when 'right'
+      assign content_alignment_class = 'text-end'
+  endcase
+
+  # Heading Transform
+  case section.settings.heading_transform
+    when 'lowercase'
+      assign heading_transform_class = 'lowercase'
+    when 'capitalized'
+      assign heading_transform_class = 'capitalize'
+    when 'uppercase'
+      assign heading_transform_class = 'uppercase'
+    else
+      assign heading_transform_class = 'normal-case'
+  endcase
+
+  # Reveal Style
+  case section.settings.reveal_style
+    when 'reveal-stretch'
+      assign reveal_class = 'reveal-image-on-scroll--stretch'
+    when 'reveal-contain_fit'
+      assign reveal_class = 'reveal-image-on-scroll--contain-fit'
+    else
+      assign reveal_class = ''
+  endcase
+-%}
+
+{% comment %}
+  ============================================================================
+  MAIN CONTENT RENDERING
+  ============================================================================
+{% endcomment %}
+
+<section
+  id="reveal-image-on-scroll-{{ section.id }}"
+  class="dark-theme {{ visibility_class }}"
+  aria-label="{{ section.settings.heading | default: 'Reveal images on scroll' }}"
+>
+  <div class="reveal-image-on-scroll {{ reveal_class }}">
+    <div class="reveal-image-on-scroll__container page-width">
+      {% comment %} Section Header {% endcomment %}
+      <header class="reveal-image-on-scroll__content max-w-full lg:max-w-6xl mx-auto">
+        {%- if section.settings.heading != blank -%}
+          <{{ section.settings.heading_tag }}
+            class="reveal-image-on-scroll__heading mb-4 md:mb-6 {{ heading_size_class }} {{ heading_transform_class }} {{ content_alignment_class }}"
+          >
+            {{- section.settings.heading -}}
+          </{{ section.settings.heading_tag }}>
+        {%- endif -%}
+
+        {%- if section.settings.description != blank -%}
+          <div class="reveal-image-on-scroll__description {{ description_size_class }} {{ content_alignment_class }}">
+            {{ section.settings.description }}
+          </div>
+        {%- endif -%}
+      </header>
+
+      {% comment %} Stack Cards Container {% endcomment %}
+      <div class="reveal-image-on-scroll__wrapper mt-8 md:mt-12">
+        <stack-cards
+          class="reveal-image-on-scroll__stack-cards"
+          data-images-style="contain"
+          role="region"
+          aria-label="Image gallery with {{ blocks.size }} items"
+        >
+          {%- for block in blocks -%}
+            {%- liquid
+              assign block_index = forloop.index
+              assign has_highlight_content = false
+              if block.settings.heighlight_heading != blank or block.settings.link_text != blank
+                assign has_highlight_content = true
+              endif
+            -%}
+
+            <article
+              class="reveal-image-on-scroll__stack-card"
+              data-stack-slide
+              tabindex="0"
+              role="group"
+              aria-label="Slide {{ block_index }} of {{ blocks.size }}"
+            >
+              <div class="reveal-image-on-scroll__card-media relative overflow-hidden">
+                {% comment %} Overlay {% endcomment %}
+                <div
+                  class="reveal-image-on-scroll__overlay absolute bottom-0 left-0 block h-full w-full z-10 opacity-40"
+                  aria-hidden="true"
+                ></div>
+
+                {% comment %} Highlight Content Overlay {% endcomment %}
+                {%- if has_highlight_content -%}
+                  <div class="reveal-image-on-scroll__info w-full absolute bottom-0 left-0 p-5 md:p-14 z-10">
+                    {%- if block.settings.heighlight_heading != blank -%}
+                      <h3 class="reveal-image-on-scroll__highlight-title text-2xl mb-2 lg:text-5xl md:mb-5">
+                        {{ block.settings.heighlight_heading }}
+                      </h3>
+                    {%- endif -%}
+
+                    {%- if block.settings.link_text != blank -%}
+                      <a
+                        href="{{ block.settings.link_url }}"
+                        class="reveal-image-on-scroll__highlight-link flex items-center gap-3 text-sm group"
+                        aria-label="{{ block.settings.link_text }}{% if block.settings.heighlight_heading != blank %} - {{ block.settings.heighlight_heading }}{% endif %}"
+                      >
+                        {{- block.settings.link_text }}
+                        <span
+                          class="reveal-image-on-scroll__highlight-svg flex w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-1"
+                          aria-hidden="true"
+                        >
+                          <svg viewBox="0 0 23 18" fill="none" class="icon-button-arrow">
+                            <path
+                              fill-rule="evenodd"
+                              clip-rule="evenodd"
+                              d="M21.1093 7.75079C18.0862 7.75079 15.3309 4.97453 15.3309 1.92578V0.675781H12.8509V1.92578C12.8509 4.14328 13.8156 6.22328 15.3297 7.75079H0.0292969V10.2508H15.3297C13.8156 11.7783 12.8509 13.8583 12.8509 16.0758V17.3258H15.3309V16.0758C15.3309 13.027 18.0862 10.2508 21.1093 10.2508H22.3493V7.75079H21.1093Z"
+                              fill="currentColor"
+                            ></path>
+                          </svg>
+                        </span>
+                      </a>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+
+                {% comment %} Media Content (Video or Image) {% endcomment %}
+                {%- if block.settings.media_video != blank -%}
+                  {% comment %} Video Background {% endcomment %}
+                  {{
+                    block.settings.media_video
+                    | video_tag:
+                      controls: false,
+                      autoplay: true,
+                      loop: true,
+                      muted: true,
+                      playsinline: true,
+                      class: 'absolute top-0 left-0 w-full h-full object-cover',
+                      title: block.settings.heighlight_heading | default: 'Background video'
+                  }}
+                {%- else -%}
+                  {% comment %} Image Background {% endcomment %}
+                  {{
+                    block.settings.media_image
+                    | image_url: width: 2000
+                    | image_tag:
+                      class: 'absolute top-0 left-0 w-full h-full object-cover',
+                      alt: block.settings.heighlight_heading | default: 'Slide image',
+                      loading: 'lazy'
+                  }}
+                {%- endif -%}
+              </div>
+            </article>
+          {%- endfor -%}
+        </stack-cards>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% comment %}
+  ============================================================================
+  JAVASCRIPT - STACK CARDS WEB COMPONENT
+  ============================================================================
+
+  Custom web component that handles the stack cards scroll animation.
+
+  Features:
+  - Intersection Observer for performance optimization
+  - Respects prefers-reduced-motion
+  - Keyboard navigation support with focus management
+  - Smooth scroll behavior
+  - Dynamic scaling animation
+  - Responsive resize handling
+{% endcomment %}
+
+<script>
+  (function () {
+    // Only initialize if section is enabled
+    if (typeof __sections__ !== 'undefined') {
+      if (!__sections__['reveal-images'] && !Shopify.designMode) return;
+    }
+
+    try {
+      /**
+       * StackCards Web Component
+       * Manages scroll-based reveal animation for stacked cards
+       */
+      class StackCards extends HTMLElement {
+        constructor() {
+          super();
+
+          // State
+          this.items = [];
+          this.scrollingFn = null;
+          this.scrolling = false;
+
+          // Dimensions
+          this.marginY = 0;
+          this.elementHeight = 0;
+          this.cardTop = 0;
+          this.cardHeight = 0;
+          this.windowHeight = 0;
+
+          // Observers
+          this._intersectionObserver = null;
+          this._resizeTimeout = null;
+
+          // Animation style
+          this.Imagestyle = null;
+
+          // Bind methods
+          this._onScroll = this._onScroll.bind(this);
+          this._onResize = this._onResize.bind(this);
+          this._onIntersection = this._onIntersection.bind(this);
+          this._onFocusIn = this._onFocusIn.bind(this);
+        }
+
+        /**
+         * Called when element is added to the DOM
+         */
+        connectedCallback() {
+          this.items = Array.from(this.querySelectorAll('.reveal-image-on-scroll--contain-fit [data-stack-slide]'));
+          if (this.items.length === 0) return;
+
+          // Respect user's motion preferences
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+          // Setup intersection observer for performance
+          if ('IntersectionObserver' in window) {
+            this._intersectionObserver = new IntersectionObserver(this._onIntersection, {
+              root: null,
+              rootMargin: '0px 0px -40% 0px',
+              threshold: 0.1,
+            });
+            this._intersectionObserver.observe(this);
+          }
+
+          // Setup event listeners
+          window.addEventListener('resize', this._onResize, { passive: true });
+          this.addEventListener('focusin', this._onFocusIn);
+
+          // Initialize
+          this.Imagestyle = this.getAttribute('data-images-style');
+          this._setStackCards();
+        }
+
+        /**
+         * Called when element is removed from the DOM
+         */
+        disconnectedCallback() {
+          if (this._intersectionObserver) this._intersectionObserver.disconnect();
+          window.removeEventListener('resize', this._onResize);
+          this.removeEventListener('focusin', this._onFocusIn);
+          this._removeScrollListener();
+        }
+
+        /**
+         * Handle intersection observer callbacks
+         */
+        _onIntersection(entries) {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              this._addScrollListener();
+              this._animateStackCards();
+            } else {
+              this._removeScrollListener();
+              this.items.forEach(item => item.classList.remove('is-focused'));
+            }
+          });
+        }
+
+        /**
+         * Add scroll event listener
+         */
+        _addScrollListener() {
+          if (!this.scrollingFn) {
+            this.scrollingFn = this._onScroll;
+            window.addEventListener('scroll', this.scrollingFn, { passive: true });
+          }
+        }
+
+        /**
+         * Remove scroll event listener
+         */
+        _removeScrollListener() {
+          if (this.scrollingFn) {
+            window.removeEventListener('scroll', this.scrollingFn);
+            this.scrollingFn = null;
+          }
+        }
+
+        /**
+         * Handle scroll events with requestAnimationFrame
+         */
+        _onScroll() {
+          if (!this.scrolling) {
+            this.scrolling = true;
+            window.requestAnimationFrame(() => this._animateStackCards());
+          }
+        }
+
+        /**
+         * Handle window resize with debouncing
+         */
+        _onResize() {
+          clearTimeout(this._resizeTimeout);
+          this._resizeTimeout = setTimeout(() => {
+            this._setStackCards();
+            this._animateStackCards();
+          }, 250);
+        }
+
+        /**
+         * Calculate and set card dimensions and spacing
+         */
+        _setStackCards() {
+          // Get gap from CSS custom property
+          let marginYValue = getComputedStyle(this).getPropertyValue('--stack-cards-gap');
+          this.marginY = this._parseCssSizeToPx(marginYValue.trim());
+
+          this.elementHeight = this.offsetHeight;
+
+          // Get card dimensions
+          if (this.items.length > 0) {
+            const cardStyle = getComputedStyle(this.items[0]);
+            this.cardTop = Math.floor(parseFloat(cardStyle.getPropertyValue('top'))) || 0;
+            this.cardHeight = Math.floor(parseFloat(cardStyle.getPropertyValue('height'))) || 0;
+          }
+
+          this.windowHeight = window.innerHeight;
+
+          // Set padding bottom for scroll space
+          this.style.paddingBottom = isNaN(this.marginY) ? '0px' : `${this.marginY * (this.items.length - 1)}px`;
+
+          // Reset card transforms
+          this.items.forEach((item, i) => {
+            item.style.transform = isNaN(this.marginY) ? 'none' : `translateY(${this.marginY * i}px)`;
+            item.classList.remove('is-focused');
+          });
+        }
+
+        /**
+         * Parse CSS size values to pixels
+         */
+        _parseCssSizeToPx(value) {
+          if (!value) return NaN;
+          if (value.endsWith('px')) return parseInt(value, 10);
+          if (value.endsWith('rem') || value.endsWith('em')) return parseFloat(value) * 16;
+          return NaN;
+        }
+
+        /**
+         * Animate stack cards based on scroll position
+         */
+        _animateStackCards() {
+          if (isNaN(this.marginY)) {
+            this.scrolling = false;
+            return;
+          }
+
+          const top = this.getBoundingClientRect().top;
+
+          // Stop animating if scrolled past element
+          if (
+            this.cardTop -
+              top +
+              this.windowHeight -
+              this.elementHeight -
+              this.cardHeight +
+              this.marginY +
+              this.marginY * this.items.length >
+            0
+          ) {
+            this.scrolling = false;
+            return;
+          }
+
+          const minScale = 0.6;
+          const maxScale = 1;
+
+          // Animate each card
+          this.items.forEach((item, i) => {
+            const scrolling = this.cardTop - top - i * (this.cardHeight + this.marginY);
+
+            if (scrolling > 0) {
+              // Calculate scale for cards in view
+              let scaling =
+                i === this.items.length - 1 ? maxScale : (this.cardHeight - scrolling * 0.15) / this.cardHeight;
+
+              scaling = Math.max(minScale, Math.min(maxScale, scaling));
+
+              const translateY = this.marginY * i;
+
+              // Apply transform based on image style
+              if (this.Imagestyle === 'contain') {
+                item.style.transform = `translateY(${translateY}px) scale(${scaling})`;
+              } else {
+                item.style.transform = `translateY(${translateY}px)`;
+              }
+            } else {
+              item.style.transform = `translateY(${this.marginY * i}px) scale(${maxScale})`;
+            }
+          });
+
+          this.scrolling = false;
+        }
+
+        /**
+         * Handle keyboard navigation and focus management
+         */
+        _onFocusIn(event) {
+          const focusedItem = event.target.closest('[data-stack-slide]');
+          if (!focusedItem) return;
+
+          // Update focus state
+          this.items.forEach(item => item.classList.remove('is-focused'));
+          focusedItem.classList.add('is-focused');
+
+          // Calculate scroll position
+          const get_offsettop = focusedItem.offsetTop;
+          const itemRect = focusedItem.getBoundingClientRect();
+          const get_height = itemRect.height / 2;
+          const i = this.items.indexOf(focusedItem);
+          const getnew = get_height + this.marginY * i;
+
+          const isLast = focusedItem === this.items[this.items.length - 1];
+          const isBackward = event.shiftKey === true;
+
+          if (isBackward) {
+            // Handle backward tab navigation
+            const containerTop = this.getBoundingClientRect().top;
+            const stickyTop = this.cardTop || 0;
+            const targetTopInViewport = focusedItem.getBoundingClientRect().top;
+            const delta = targetTopInViewport - (containerTop + stickyTop);
+
+            window.scrollBy({ top: delta, behavior: 'smooth' });
+
+            const handleScrollProgress = () => {
+              if (!this.scrolling) {
+                this.scrolling = true;
+                window.requestAnimationFrame(() => this._animateStackCards());
+              }
+            };
+
+            window.addEventListener('scroll', handleScrollProgress, {
+              once: true,
+              passive: true,
+            });
+
+            setTimeout(handleScrollProgress, 200);
+          } else {
+            // Handle forward tab navigation
+            if (isLast) {
+              window.scrollTo({ top: get_offsettop, behavior: 'smooth' });
+            } else {
+              window.scrollTo({
+                top: get_offsettop - getnew,
+                behavior: 'smooth',
+              });
+            }
+          }
+
+          this._animateStackCards();
+        }
+      }
+
+      // Register custom element
+      customElements.define('stack-cards', StackCards);
+    } catch (e) {
+      console.error('StackCards initialization error:', e);
+    }
+  })();
+</script>
+
+{% comment %}
+  ============================================================================
+  SCHEMA
+  ============================================================================
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Reveal image on scroll",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Layout"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 50
+    },
+    {
+      "type": "select",
+      "id": "section_visibility",
+      "label": "Section visibility",
+      "options": [
+        {
+          "value": "always",
+          "label": "Always"
+        },
+        {
+          "value": "small",
+          "label": "Small screens only"
+        },
+        {
+          "value": "large",
+          "label": "Large screens only"
+        }
+      ],
+      "default": "always"
+    },
+    {
+      "type": "header",
+      "content": "Reveal Animation"
+    },
+    {
+      "type": "select",
+      "id": "reveal_style",
+      "label": "Image transform style",
+      "info": "Choose how images reveal on scroll",
+      "options": [
+        {
+          "value": "reveal-stretch",
+          "label": "Stretch"
+        },
+        {
+          "value": "reveal-contain_fit",
+          "label": "Contain (fit inside)"
+        }
+      ],
+      "default": "reveal-contain_fit"
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "min": 20,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Desktop height",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "min": 20,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Mobile height",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Overlay"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay color",
+      "info": "Applied over images/videos",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        {
+          "value": "double_extra_large",
+          "label": "Double extra large"
+        },
+        {
+          "value": "extra_large",
+          "label": "Extra large"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "x_small",
+          "label": "Extra small"
+        }
+      ],
+      "default": "extra_large"
+    },
+    {
+      "type": "select",
+      "id": "heading_transform",
+      "label": "Heading text transform",
+      "options": [
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "capitalized",
+          "label": "Capitalized"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "normal-case",
+          "label": "Normal case"
+        }
+      ],
+      "default": "capitalized"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading SEO tag",
+      "info": "Select the appropriate heading level for SEO",
+      "options": [
+        {
+          "value": "div",
+          "label": "div"
+        },
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        },
+        {
+          "value": "span",
+          "label": "Span"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "select",
+      "id": "description_size",
+      "label": "Description size",
+      "options": [
+        {
+          "value": "extra_large",
+          "label": "Extra large"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "x_small",
+          "label": "Extra small"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Colors - Light Theme"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_light_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading highlight",
+      "id": "primary_light_heading_highlight_color"
+    },
+    {
+      "type": "color",
+      "label": "Link color",
+      "id": "primary_light_text_link_color"
+    },
+    {
+      "type": "header",
+      "content": "Colors - Dark Theme"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_dark_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading highlight",
+      "id": "primary_dark_heading_highlight_color"
+    },
+    {
+      "type": "color",
+      "label": "Link color",
+      "id": "primary_dark_text_link_color"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Media",
+      "type": "block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "media_image",
+          "label": "Image"
+        },
+        {
+          "type": "video",
+          "id": "media_video",
+          "label": "Video",
+          "info": "Video takes priority over image if both are selected"
+        },
+        {
+          "type": "text",
+          "id": "heighlight_heading",
+          "label": "Overlay heading"
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link text"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reveal image on scroll"
+    }
+  ]
+}
+{% endschema %}

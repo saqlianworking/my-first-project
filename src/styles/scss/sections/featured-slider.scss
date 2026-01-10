@@ -1,0 +1,264 @@
+// ============================================================================
+// FEATURED SLIDER SECTION
+// ============================================================================
+
+.featured-slider {
+  // ============================================================================
+  // Typography Elements
+  // ============================================================================
+
+  &__title {
+    font-size: clamp(36px, 5.7vw, 82px);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  &__price {
+    font-size: clamp(32px, 3.33vw, 48px);
+  }
+
+  &__description {
+    font-size: clamp(14px, 1.25vw, 18px);
+
+    * {
+      font-size: inherit;
+      line-height: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+    }
+
+    strong {
+      font-weight: 600;
+    }
+
+    > * {
+      margin: 0 0 4px;
+    }
+
+    > :last-child {
+      margin: 0;
+    }
+  }
+
+  &__logo-text {
+    font-size: clamp(16px, 1.67vw, 24px);
+  }
+
+  &__qr-text {
+    font-size: clamp(14px, 1vw, 16px);
+  }
+
+  &__button {
+    font-size: clamp(14px, 1vw, 18px);
+  }
+  &__image {
+    max-height: 85vh;
+  }
+
+  // ============================================================================
+  // Blink Animation Wrapper
+  // ============================================================================
+
+  &__blink-wrapper {
+    width: 400px;
+    height: 400px;
+  }
+
+  &__blink-ring {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    opacity: 0;
+    transform: scale(0.7);
+    animation: blink-ring 2.8s ease-out infinite;
+  }
+  &__blink-ring.blink-ring--1 {
+    animation-delay: 0s;
+  }
+
+  &__blink-ring.blink-ring--2 {
+    animation-delay: 0.6s;
+  }
+
+  &__blink-ring.blink-ring--3 {
+    animation-delay: 1.2s;
+  }
+
+  // ============================================================================
+  // Logo Icon
+  // ============================================================================
+
+  &__logo-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  // ============================================================================
+  // Splide Carousel Customization
+  // ============================================================================
+
+  .splide__pagination {
+    position: unset;
+    margin-top: 20px;
+    gap: 4px;
+
+    .splide__pagination__page {
+      background: transparent !important;
+      border-radius: unset;
+      display: flex;
+      align-items: center;
+      height: fit-content;
+      margin: 0;
+      opacity: 0.7;
+      padding: 0;
+      width: fit-content;
+      font-size: clamp(13px, 1vw, 14px);
+
+      &.is-active {
+        opacity: 1;
+        transform: unset !important;
+      }
+    }
+  }
+
+  .splide__arrow {
+    background-color: transparent;
+    width: 56px;
+    height: 56px;
+    border: 1px solid #fff;
+    border-radius: 50%;
+
+    svg {
+      fill: #fff;
+    }
+  }
+
+  // ============================================================================
+  // Slider Items
+  // ============================================================================
+
+  &__image {
+    aspect-ratio: 1 / 1.41967;
+  }
+
+  &__item {
+    max-height: 96vh;
+  }
+
+  // ============================================================================
+  // Active State for In-View Animation
+  // ============================================================================
+
+  &.is-inview .splide__slide.is-active [data-animate] {
+    opacity: 1;
+    transform: translate(0);
+  }
+}
+
+// ============================================================================
+// Blink Ring Animation Keyframes
+// ============================================================================
+
+@keyframes blink-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  40% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+// ============================================================================
+// Data Attribute Animation States
+// ============================================================================
+
+.featured-slider {
+  /* Default hidden state */
+  [data-animate] {
+    opacity: 0;
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+
+  /* Animation directions */
+  [data-animate][data-direction='left'] {
+    transform: translateX(-100%);
+  }
+
+  [data-animate][data-direction='right'] {
+    transform: translateX(100%);
+  }
+
+  [data-animate][data-direction='up'] {
+    transform: translateY(100%);
+  }
+
+  [data-animate][data-direction='down'] {
+    transform: translateY(-100%);
+  }
+}
+
+// ============================================================================
+// Media Queries
+// ============================================================================
+@media screen and (max-width: 1260px) {
+  .featured-slider {
+    &__image {
+      max-height: 80vh;
+    }
+  }
+}
+@media screen and (max-width: 1024px) {
+  .featured-slider {
+    &__blink-wrapper {
+      width: 300px;
+      height: 300px;
+    }
+    &__image {
+      max-height: 80vh;
+    }
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .featured-slider {
+    &__blink-wrapper {
+      width: 200px;
+      height: 200px;
+    }
+
+    .splide__arrow {
+      width: 46px;
+      height: 46px;
+      top: 45%;
+    }
+
+    .splide__pagination {
+      gap: 4px;
+    }
+
+    &__item {
+      max-height: 100%;
+    }
+    &__image {
+      max-height: 56vh;
+    }
+  }
+}

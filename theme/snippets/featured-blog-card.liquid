@@ -1,0 +1,152 @@
+{% comment %}
+  Renders a blog article card with image, metadata, title, and excerpt
+
+  Accepts:
+  - article: {Object} Article object from blog (optional, uses placeholder if not provided)
+  - content_layout: {String} Layout variant (layout-1, layout-2, layout-3, layout-4)
+  - show_featured_image: {Boolean} Whether to show the featured image
+  - show_tags: {Boolean} Whether to show article tags
+  - show_date: {Boolean} Whether to show publish date
+  - show_author: {Boolean} Whether to show author name
+  - show_excerpt: {Boolean} Whether to show article excerpt
+  - overlay_quality: {Boolean} Whether to show overlay (layout-2 only)
+  - placeholder_index: {Number} Index number for placeholder cards (optional)
+
+  Usage:
+  {% render 'featured-blog-card',
+    article: article,
+    content_layout: 'layout-1',
+    show_featured_image: true,
+    show_tags: true,
+    show_date: true,
+    show_author: false,
+    show_excerpt: true,
+    overlay_quality: false
+  %}
+{% endcomment %}
+
+{%- liquid
+  assign is_placeholder = false
+  if article == blank
+    assign is_placeholder = true
+  endif
+-%}
+
+<article class="featured-blog__article group {% if content_layout == 'layout-4' %}flex flex-col h-full{% endif %} {% if content_layout == 'layout-2' %}relative overflow-hidden rounded-lg{% endif %}">
+  {%- comment %} Featured Image {% endcomment -%}
+  {% if show_featured_image %}
+    <div class="featured-blog__image-wrapper {% if content_layout == 'layout-4' %}h-64 flex-shrink-0{% endif %} {% if content_layout == 'layout-2' %}h-80{% else %}h-64{% endif %} overflow-hidden rounded-lg mb-4 {% unless article.image %}bg-gray-100 flex items-center justify-center{% endunless %}">
+      {% if is_placeholder or article.image == blank %}
+        {%- comment %} Placeholder image {% endcomment -%}
+        <div class="text-gray-400 text-center p-4">
+          <svg
+            class="w-16 h-16 mx-auto mb-2"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1"
+              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+            ></path>
+          </svg>
+          <span class="text-sm block">
+            {%- if is_placeholder -%}
+              Blog Image {{ placeholder_index }}
+            {%- else -%}
+              Blog Image
+            {%- endif -%}
+          </span>
+        </div>
+      {% else %}
+        {%- comment %} Article image {% endcomment -%}
+        {{
+          article.image
+          | image_url: width: 600
+          | image_tag:
+            class: 'size-full object-cover group-hover:scale-105 transition-transform duration-300',
+            loading: 'lazy'
+        }}
+      {% endif %}
+
+      {%- comment %} Overlay for layout-2 {% endcomment -%}
+      {% if content_layout == 'layout-2' and overlay_quality %}
+        <div class="absolute inset-0 bg-black bg-opacity-20" aria-hidden="true"></div>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {%- comment %} Article Content {% endcomment -%}
+  <div class="featured-blog__content {% if content_layout == 'layout-4' %}flex flex-col flex-1 p-6 bg-white{% endif %} {% if content_layout == 'layout-2' %}absolute bottom-0 left-0 right-0 p-6 text-white{% endif %}">
+    {%- comment %} Metadata (tags, date, author) {% endcomment -%}
+    <div class="featured-blog__meta flex flex-wrap items-center gap-3 text-sm mb-3 {% if content_layout == 'layout-2' %}text-white{% else %}text-gray-500{% endif %}">
+      {% if show_tags %}
+        {% if is_placeholder or article.tags.size == 0 %}
+          <span class="featured-blog__tag px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs">
+            TAG
+          </span>
+        {% else %}
+          <span class="featured-blog__tag px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs">
+            {{ article.tags.first }}
+          </span>
+        {% endif %}
+      {% endif %}
+
+      {% if show_date %}
+        <time
+          class="featured-blog__date"
+          {% unless is_placeholder %}datetime="{{ article.published_at | date: '%Y-%m-%d' }}"{% endunless %}
+        >
+          {%- if is_placeholder -%}
+            Aug. 1, 2004
+          {%- else -%}
+            {{ article.published_at | date: '%b %d, %Y' }}
+          {%- endif -%}
+        </time>
+      {% endif %}
+
+      {% if show_author %}
+        <span class="featured-blog__author">
+          By
+          {%- if is_placeholder -%}
+            Admin
+          {%- else -%}
+            {{ article.author | default: 'Admin' }}
+          {%- endif -%}
+        </span>
+      {% endif %}
+    </div>
+
+    {%- comment %} Article Title {% endcomment -%}
+    <h3 class="featured-blog__article-title text-xl font-bold mb-3 {% if content_layout == 'layout-2' %}text-white{% else %}text-gray-900{% endif %} group-hover:text-blue-600 transition-colors">
+      {% if is_placeholder %}
+        <span>
+          {% if placeholder_index == 1 %}BLOG POST{% else %}Blog Post {{ placeholder_index }}{% endif %}
+        </span>
+      {% else %}
+        <a href="{{ article.url }}" class="no-underline">
+          {{ article.title }}
+          <span class="sr-only">- Read full article</span>
+        </a>
+      {% endif %}
+    </h3>
+
+    {%- comment %} Article Excerpt {% endcomment -%}
+    {% if show_excerpt %}
+      <div class="featured-blog__excerpt text-base {% if content_layout == 'layout-2' %}text-gray-200{% else %}text-gray-600{% endif %} leading-relaxed {% if content_layout == 'layout-4' %}flex-1{% endif %}">
+        {% if is_placeholder %}
+          Give your customers a summary of your blog post...
+        {% else %}
+          {% if article.excerpt != blank %}
+            {{ article.excerpt | strip_html | truncatewords: 20 }}
+          {% else %}
+            {{ article.content | strip_html | truncatewords: 20 }}
+          {% endif %}
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</article>

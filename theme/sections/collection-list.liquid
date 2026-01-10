@@ -1,0 +1,984 @@
+{% comment %}
+  ============================================================================
+  COLLECTION LIST SECTION
+  ============================================================================
+
+  Displays a grid or carousel of collection cards with customizable styling.
+
+  Key Features:
+  - Desktop and mobile carousel support
+  - Multiple card styles (standard, card, overlap)
+  - Customizable image ratios
+  - Flexible content alignment
+  - Full color theming (light/dark modes)
+  - Responsive layouts
+
+  Dependencies:
+  - Stylesheet: collection-list.css
+  - Snippet: collection-list-item.liquid
+  - Library: Splide.js (for carousels)
+
+  Related Files:
+  - theme/snippets/collection-list-item.liquid
+  - src/styles/scss/sections/collection-list.scss
+{% endcomment %}
+
+{% if section.settings.sub_heading != blank
+  or section.settings.heading != blank
+  or section.settings.description != blank
+  or section.blocks.size > 0
+%}
+  {% comment %}
+    ============================================================================
+    CONFIGURATION & SETTINGS
+    ============================================================================
+  {% endcomment %}
+
+  {% liquid
+    assign slider_desktop = section.settings.slider_desktop
+    assign slider_mobile = section.settings.slider_mobile
+    assign card_style = section.settings.card_style
+    assign image_aspect_ratio = section.settings.image_aspect_ratio
+    assign columns_on_mobile = section.settings.columns_on_mobile
+    assign heading_size = section.settings.heading_size
+    assign heading_tag = section.settings.heading_tag
+    assign text_alignment = section.settings.text_alignment
+    assign button_style = section.settings.button_style
+    assign total_blocks = section.blocks | size
+    assign show_image = section.settings.show_image
+    assign overlay_color = section.settings.overlay_color
+    assign overlay_opacity = section.settings.overlay | divided_by: 100.0
+  %}
+
+  {% comment %} Map card style to BEM class {% endcomment %}
+  {% case card_style %}
+    {% when 'standard' %}
+      {% assign card_media = 'media-card--standard' %}
+    {% when 'card' %}
+      {% assign card_media = 'media-card--card' %}
+    {% when 'overlap' %}
+      {% assign card_media = 'media-card--overlap' %}
+  {% endcase %}
+
+  {% comment %} Map image aspect ratio to Tailwind class {% endcomment %}
+  {% case image_aspect_ratio %}
+    {% when 'adapt_to_image' %}
+      {% assign image_ratio = 'aspect-auto' %}
+    {% when 'square' %}
+      {% assign image_ratio = 'aspect-square' %}
+    {% when 'portrait' %}
+      {% assign image_ratio = 'aspect-[4/5]' %}
+    {% when 'landscape' %}
+      {% assign image_ratio = 'aspect-[8/6]' %}
+    {% when 'wide' %}
+      {% assign image_ratio = 'aspect-[16/9]' %}
+  {% endcase %}
+
+  {% comment %} Map mobile columns to BEM modifier {% endcomment %}
+  {% case columns_on_mobile %}
+    {% when '1_column' %}
+      {% assign number_of_mobile = 'mobile-column-1' %}
+    {% when '2_column' %}
+      {% assign number_of_mobile = 'mobile-column-2' %}
+  {% endcase %}
+
+  {% comment %} Map text alignment to layout classes {% endcomment %}
+  {% case text_alignment %}
+    {% when 'left' %}
+      {% assign alignment = 'flex-col md:flex-row md:justify-between items-end text-left md:gap-10' %}
+    {% when 'center' %}
+      {% assign alignment = 'flex-col justify-center items-center text-center md:gap-4' %}
+    {% when 'right' %}
+      {% assign alignment = 'flex-col md:flex-row-reverse md:justify-between items-end text-right md:gap-10' %}
+  {% endcase %}
+
+  {% comment %} Map button style to BEM class {% endcomment %}
+  {% case button_style %}
+    {% when 'primary_button' %}
+      {% assign button_style_class = 'primary-button' %}
+    {% when 'secondary_button' %}
+      {% assign button_style_class = 'secondary-button' %}
+  {% endcase %}
+  {%- capture captured_icon -%}
+    <span>
+      {% render 'svg', icon_name: 'button-arrow-icon'  %}
+    </span>
+  {%- endcapture -%}
+
+  {% comment %}
+    ============================================================================
+    INLINE STYLES
+    ============================================================================
+  {% endcomment %}
+
+  <style>
+     .collection-list--{{ section.id }} {
+       --collection-list-top-padding: {{ section.settings.top_padding }}px;
+       --collection-list-bottom-padding: {{ section.settings.bottom_padding }}px;
+       --collection-list-top-padding-mobile: {{ section.settings.top_padding_mobile }}px;
+       --collection-list-bottom-padding-mobile: {{ section.settings.bottom_padding_mobile }}px;
+       --collection-list-columns-on-desktop: {{ section.settings.columns_on_desktop }};
+       --collection-list-columns-on-mobile: {{ section.settings.columns_on_mobile }};
+
+       /* Primary Light Theme Colors */
+       {% if section.settings.primary_light_background_color contains '#' %}
+         --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+       {% endif %}
+       {% if section.settings.primary_light_heading_color contains '#' %}
+         --primary-light-heading-color: {{ section.settings.primary_light_heading_color }};
+       {% endif %}
+       {% if section.settings.primary_light_text_color contains '#' %}
+         --primary-light-text-color: {{ section.settings.primary_light_text_color }};
+       {% endif %}
+       {% if section.settings.primary_light_button_background_color contains '#' %}
+         --primary-light-button-background-color: {{ section.settings.primary_light_button_background_color }};
+       {% endif %}
+       {% if section.settings.primary_light_button_text_color contains '#' %}
+         --primary-light-button-text-color: {{ section.settings.primary_light_button_text_color }};
+       {% endif %}
+       {% if section.settings.primary_light_button_border_color contains '#' %}
+         --primary-light-button-border-color: {{ section.settings.primary_light_button_border_color }};
+       {% endif %}
+
+       /* Primary Dark Theme Colors */
+       {% if section.settings.primary_dark_background_color contains '#' %}
+         --primary-dark-background-color: {{ section.settings.primary_dark_background_color }};
+       {% endif %}
+       {% if section.settings.primary_dark_heading_color contains '#' %}
+         --primary-dark-heading-color: {{ section.settings.primary_dark_heading_color }};
+       {% endif %}
+       {% if section.settings.primary_dark_text_color contains '#' %}
+         --primary-dark-text-color: {{ section.settings.primary_dark_text_color }};
+       {% endif %}
+       {% if section.settings.primary_dark_button_background_color contains '#' %}
+         --primary-dark-button-background-color: {{ section.settings.primary_dark_button_background_color }};
+       {% endif %}
+       {% if section.settings.primary_dark_button_text_color contains '#' %}
+         --primary-dark-button-text-color: {{ section.settings.primary_dark_button_text_color }};
+       {% endif %}
+       {% if section.settings.primary_dark_button_border_color contains '#' %}
+         --primary-dark-button-border-color: {{ section.settings.primary_dark_button_border_color }};
+       {% endif %}
+
+       /* Secondary Light Theme Colors */
+       {% if section.settings.secondary_light_background_color contains '#' %}
+         --secondary-light-background-color: {{ section.settings.secondary_light_background_color }};
+       {% endif %}
+       {% if section.settings.secondary_light_heading_color contains '#' %}
+         --secondary-light-heading-color: {{ section.settings.secondary_light_heading_color }};
+       {% endif %}
+       {% if section.settings.secondary_light_text_color contains '#' %}
+         --secondary-light-text-color: {{ section.settings.secondary_light_text_color }};
+       {% endif %}
+       {% if section.settings.secondary_light_button_background_color contains '#' %}
+         --secondary-light-button-background-color: {{ section.settings.secondary_light_button_background_color }};
+       {% endif %}
+       {% if section.settings.secondary_light_button_text_color contains '#' %}
+         --secondary-light-button-text-color: {{ section.settings.secondary_light_button_text_color }};
+       {% endif %}
+       {% if section.settings.secondary_light_button_border_color contains '#' %}
+         --secondary-light-button-border-color: {{ section.settings.secondary_light_button_border_color }};
+       {% endif %}
+
+       /* Secondary Dark Theme Colors */
+       {% if section.settings.secondary_dark_background_color contains '#' %}
+         --secondary-dark-background-color: {{ section.settings.secondary_dark_background_color }};
+       {% endif %}
+       {% if section.settings.secondary_dark_heading_color contains '#' %}
+         --secondary-dark-heading-color: {{ section.settings.secondary_dark_heading_color }};
+       {% endif %}
+       {% if section.settings.secondary_dark_text_color contains '#' %}
+         --secondary-dark-text-color: {{ section.settings.secondary_dark_text_color }};
+       {% endif %}
+       {% if section.settings.secondary_dark_button_background_color contains '#' %}
+         --secondary-dark-button-background-color: {{ section.settings.secondary_dark_button_background_color }};
+       {% endif %}
+       {% if section.settings.secondary_dark_button_text_color contains '#' %}
+         --secondary-dark-button-text-color: {{ section.settings.secondary_dark_button_text_color }};
+       {% endif %}
+       {% if section.settings.secondary_dark_button_border_color contains '#' %}
+         --secondary-dark-button-border-color: {{ section.settings.secondary_dark_button_border_color }};
+       {% endif %}
+     }
+
+     /* Dark Theme Color Overrides */
+     .dark-theme .collection-list--{{ section.id }} {
+       --primary-light-background-color: var(--primary-dark-background-color);
+       --primary-light-heading-color: var(--primary-dark-heading-color);
+       --primary-light-text-color: var(--primary-dark-text-color);
+       --primary-light-button-background-color: var(--primary-dark-button-background-color);
+       --primary-light-button-text-color: var(--primary-dark-button-text-color);
+       --primary-light-button-border-color: var(--primary-dark-button-border-color);
+       --secondary-light-background-color: var(--secondary-dark-background-color);
+       --secondary-light-heading-color: var(--secondary-dark-heading-color);
+       --secondary-light-text-color: var(--secondary-dark-text-color);
+       --secondary-light-button-background-color: var(--secondary-dark-button-background-color);
+       --secondary-light-button-text-color: var(--secondary-dark-button-text-color);
+       --secondary-light-button-border-color: var(--secondary-dark-button-border-color);
+     }
+
+     /* Section Spacing */
+     .collection-list--{{ section.id }} {
+       padding-top: var(--collection-list-top-padding);
+       padding-bottom: var(--collection-list-bottom-padding);
+       background: var(--primary-light-background-color);
+     }
+
+     @media screen and (max-width: 767px) {
+       .collection-list--{{ section.id }} {
+         padding-top: var(--collection-list-top-padding-mobile);
+         padding-bottom: var(--collection-list-bottom-padding-mobile);
+       }
+
+       {% if section.settings.text_alignment == 'left' %}
+         .collection-list__header {
+           align-items: flex-start;
+         }
+       {% endif %}
+     }
+
+     /* Hide carousel until initialized to prevent layout shift */
+     {% if slider_desktop %}
+       .collection-list .splide {
+         visibility: hidden;
+       }
+     {% endif %}
+     {% comment %} Map heading size to Tailwind classes {% endcomment %}
+    .collection-list--{{ section.id }} .collection-list__heading {
+       line-height: 1.2;
+       {% case heading_size %}
+         {% when 'small' %}
+           font-size: clamp(24px, 1.94vw, 32px);
+         {% when 'medium' %}
+           font-size: clamp(32px, 3.33vw, 56px);
+         {% when 'large' %}
+           font-size: clamp(36px, 4.3vw, 72px);
+         {% when 'extra_large' %}
+           font-size: clamp(42px, 5vw, 80px);
+       {% endcase %}
+     }
+  </style>
+
+  {% comment %}
+    ============================================================================
+    DEPENDENCIES
+    ============================================================================
+  {% endcomment %}
+
+  {{ 'collection-list.css' | asset_url | stylesheet_tag }}
+
+  {% comment %}
+    ============================================================================
+    MAIN CONTENT RENDERING
+    ============================================================================
+  {% endcomment %}
+
+  <section
+    class="collection-list collection-list--{{ section.id }}"
+    aria-label="{% if section.settings.heading != blank %}{{ section.settings.heading }}{% else %}Collection list{% endif %}"
+  >
+    <div class="page-width">
+      <div class="collection-list__wrapper">
+        {% comment %} Section Header {% endcomment %}
+        {% if section.settings.sub_heading != blank
+          or section.settings.heading != blank
+          or section.settings.description != blank
+        %}
+          <header class="collection-list__header flex gap-4 mb-8 md:mb-9 {{ alignment }}">
+            <div class="collection-list__row flex-1 flex flex-col gap-4 md:max-w-4xl">
+              {% if section.settings.sub_heading != blank %}
+                <div class="collection-list__sub-heading font-medium text-base md:text-xl uppercase">
+                  {{ section.settings.sub_heading }}
+                </div>
+              {% endif %}
+
+              {% if section.settings.heading != blank %}
+                <{{ heading_tag }} class="collection-list__heading font-bold">
+                  {{ section.settings.heading }}
+                </{{ heading_tag }}>
+              {% endif %}
+
+              {% if section.settings.description != blank %}
+                <div class="collection-list__description font-normal text-base md:text-lg md:mt-2">
+                  {{ section.settings.description }}
+                </div>
+              {% endif %}
+            </div>
+
+            {% comment %} Desktop Carousel Navigation {% endcomment %}
+            {% if slider_desktop %}
+              <div
+                class="collection-list__slider-arrow gap-3 hidden md:flex"
+                role="group"
+                aria-label="Carousel navigation"
+              ></div>
+            {% endif %}
+
+            {% comment %} View All Button (shown when not using desktop slider) {% endcomment %}
+            {% if slider_desktop == false
+              and section.settings.enable_button
+              and section.settings.button_label != blank
+              and total_blocks < 50
+            %}
+            {% assign button_class = 'collection-list__button flex gap-1 items-center ' | append: button_style_class %}
+              {% render 'button',
+                btn_label: section.settings.button_label,
+                link: section.settings.button_url,
+                show_arrow: section.settings.show_arrow,
+                btn_icon: captured_icon,
+                class: button_class,
+                open_in_new_tab: false,
+                attributes: 'aria-label="View all collections"'
+              %}
+            {% endif %}
+          </header>
+        {% endif %}
+
+        {% comment %} Desktop Collection Grid/Carousel {% endcomment %}
+        <div
+          class="splide desktop {% if slider_desktop %}opacity-0{% endif %}"
+          js-collection-list-slider-desktop
+          data-desktop-enabled="{{ slider_desktop }}"
+          {% if slider_desktop %}
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Collections carousel with {{ total_blocks }} items"
+          {% endif %}
+        >
+          <div class="splide__track">
+            <div
+              class="
+                collection-list__grid {{ number_of_mobile }}
+                {% if slider_desktop %}
+                  splide__list gap-0 md:gap-0
+                {% else %}
+                  grid gap-3 md:gap-5
+                {% endif %}
+              "
+              {% if slider_desktop %}
+                role="list"
+              {% endif %}
+            >
+              {% for block in section.blocks limit: 50 %}
+                {% if block.type == 'collection_list' %}
+                  <div
+                    class="{% if slider_desktop %} splide__slide h-auto{% endif %}"
+                    {% if slider_desktop %}
+                      role="group" aria-label="Item {{ forloop.index }} of {{ total_blocks }}"
+                    {% endif %}
+                  >
+                    {% render 'collection-list-item',
+                      block: block,
+                      card_media: card_media,
+                      image_ratio: image_ratio,
+                      is_slider: slider_desktop,
+                      show_image: show_image,
+                      overlay_color: overlay_color,
+                      overlay_opacity: overlay_opacity,
+                      is_mobile: false
+                    %}
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        {% comment %} Mobile Collection Grid/Carousel {% endcomment %}
+        <div
+          class="splide mobile {% if slider_mobile %}opacity-0{% endif %}"
+          js-collection-list-slider-mobile
+          {% if slider_mobile %}
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Collections carousel with {{ total_blocks }} items"
+          {% endif %}
+        >
+          <div class="splide__track">
+            <div
+              class="
+                collection-list__grid {{ number_of_mobile }}
+                {% if slider_mobile %}
+                  splide__list gap-0 md:gap-0
+                {% else %}
+                  grid gap-3 md:gap-5
+                {% endif %}
+              "
+              {% if slider_mobile %}
+                role="list"
+              {% endif %}
+            >
+              {% for block in section.blocks limit: 50 %}
+                {% if block.type == 'collection_list' %}
+                  <div
+                    class="{% if slider_mobile %} splide__slide h-auto{% endif %}"
+                    {% if slider_mobile %}
+                      role="group" aria-label="Item {{ forloop.index }} of {{ total_blocks }}"
+                    {% endif %}
+                  >
+                    {% render 'collection-list-item',
+                      block: block,
+                      card_media: card_media,
+                      image_ratio: image_ratio,
+                      is_slider: slider_mobile,
+                      show_image: show_image,
+                      overlay_color: overlay_color,
+                      overlay_opacity: overlay_opacity,
+                      is_mobile: true
+                    %}
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        {% comment %} View All Button (shown with desktop slider) {% endcomment %}
+        {% if slider_desktop
+          and section.settings.button_label != blank
+          and section.settings.enable_button
+          and total_blocks < 50
+        %}
+        {% assign button_class = 'collection-list__button flex gap-1 items-center ' | append: button_style_class %}
+          {% render 'button',
+            btn_label: section.settings.button_label,
+            link: section.settings.button_url,
+            show_arrow: section.settings.show_arrow,
+            btn_icon: captured_icon,
+            class: button_class,
+            open_in_new_tab: false,
+            attributes: 'aria-label="View all collections"'
+          %}
+        {% endif %}
+      </div>
+    </div>
+  </section>
+  <script src="{{ 'collection-list.js' | asset_url }}" defer></script>
+{% endif %}
+
+{% comment %}
+  ============================================================================
+  SCHEMA
+  ============================================================================
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Collection List",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Cards Layout"
+    },
+    {
+      "type": "select",
+      "label": "Style",
+      "id": "card_style",
+      "default": "standard",
+      "options": [
+        {
+          "label": "Standard",
+          "value": "standard"
+        },
+        {
+          "label": "Card",
+          "value": "card"
+        },
+        {
+          "label": "Overlap",
+          "value": "overlap"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "show_image",
+      "label": "Image",
+      "options": [
+        { "value": "collection", "label": "Collection image" },
+        { "value": "first_product", "label": "First product" }
+      ],
+      "default": "collection"
+    },
+    {
+      "type": "select",
+      "label": "Image ratio",
+      "id": "image_aspect_ratio",
+      "options": [
+        {
+          "value": "adapt_to_image",
+          "label": "Adapt To Image"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape"
+        },
+        {
+          "value": "wide",
+          "label": "Wide"
+        }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "range",
+      "label": "Number of columns on desktop",
+      "id": "columns_on_desktop",
+      "default": 3,
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    {
+      "type": "checkbox",
+      "label": "Enable carousel on desktop",
+      "id": "slider_desktop"
+    },
+    {
+      "type": "header",
+      "content": "Card Overly"
+    },
+    {
+      "type": "color",
+      "label": "Overlay color",
+      "id": "overlay_color"
+    },
+    {
+      "type": "range",
+      "label": "Overlay opacity",
+      "id": "overlay",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Mobile layout"
+    },
+    {
+      "type": "select",
+      "label": "Number of columns on Mobile",
+      "id": "columns_on_mobile",
+      "options": [
+        {
+          "value": "1_column",
+          "label": "1 column"
+        },
+        {
+          "value": "2_column",
+          "label": "2 column"
+        }
+      ],
+      "default": "1_column"
+    },
+    {
+      "type": "checkbox",
+      "label": "Enable swipe on mobile",
+      "id": "slider_mobile"
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "label": "Sub Heading",
+      "id": "sub_heading"
+    },
+    {
+      "type": "text",
+      "label": "Heading",
+      "id": "heading"
+    },
+    {
+      "type": "select",
+      "label": "Heading Size",
+      "id": "heading_size",
+      "default": "medium",
+      "options": [
+        {
+          "label": "Small",
+          "value": "small"
+        },
+        {
+          "label": "Medium",
+          "value": "medium"
+        },
+        {
+          "label": "Large",
+          "value": "large"
+        },
+        {
+          "label": "Extra Large",
+          "value": "extra_large"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "label": "Content alignment",
+      "id": "text_alignment",
+      "default": "center",
+      "options": [
+        {
+          "label": "Left",
+          "value": "left"
+        },
+        {
+          "label": "Center",
+          "value": "center"
+        },
+        {
+          "label": "Right",
+          "value": "right"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "label": "Heading tag",
+      "id": "heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "p",
+          "label": "Paragraph"
+        },
+        {
+          "value": "div",
+          "label": "Div"
+        },
+        {
+          "value": "span",
+          "label": "Span"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "richtext",
+      "label": "Description",
+      "id": "description"
+    },
+    {
+      "type": "checkbox",
+      "label": "Enable 'View all' button",
+      "id": "enable_button",
+      "info": "If list includes more collections than shown."
+    },
+    {
+      "type": "text",
+      "label": "Button Label",
+      "id": "button_label",
+      "visible_if": "{{ section.settings.enable_button == true }}"
+    },
+    {
+      "type": "url",
+      "label": "Button Url",
+      "id": "button_url",
+      "visible_if": "{{ section.settings.enable_button == true }}"
+    },
+    {
+      "type": "checkbox",
+      "label": "Show button Arrow",
+      "id": "show_arrow",
+      "visible_if": "{{ section.settings.enable_button == true }}"
+    },
+    {
+      "type": "select",
+      "label": "Button Style",
+      "id": "button_style",
+      "visible_if": "{{ section.settings.enable_button == true }}",
+      "options": [
+        {
+          "label": "Primary",
+          "value": "primary_button"
+        },
+        {
+          "label": "Secondary",
+          "value": "secondary_button"
+        }
+      ],
+      "default": "primary_button"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "label": "Top padding (desktop)",
+      "id": "top_padding",
+      "default": 40,
+      "min": 0,
+      "max": 200,
+      "step": 4
+    },
+    {
+      "type": "range",
+      "label": "Bottom padding (desktop)",
+      "id": "bottom_padding",
+      "default": 40,
+      "min": 0,
+      "max": 200,
+      "step": 4
+    },
+    {
+      "type": "range",
+      "label": "Top padding (mobile)",
+      "id": "top_padding_mobile",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "step": 2
+    },
+    {
+      "type": "range",
+      "label": "Bottom padding (mobile)",
+      "id": "bottom_padding_mobile",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "step": 2
+    },
+    {
+      "type": "header",
+      "content": "Colors (Light Theme)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_light_text_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_light_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_light_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_light_text_color"
+    },
+    {
+      "type": "header",
+      "content": "Button Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "primary_light_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "primary_light_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "primary_light_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Button Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "secondary_light_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "secondary_light_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "secondary_light_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Colors (Dark Theme)"
+    },
+    {
+      "type": "header",
+      "content": "Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "primary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "primary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "primary_dark_text_color"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Background",
+      "id": "secondary_dark_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Heading",
+      "id": "secondary_dark_heading_color"
+    },
+    {
+      "type": "color",
+      "label": "Text",
+      "id": "secondary_dark_text_color"
+    },
+    {
+      "type": "header",
+      "content": "Button Primary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "primary_dark_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "primary_dark_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "primary_dark_button_border_color"
+    },
+    {
+      "type": "header",
+      "content": "Button Secondary Colors"
+    },
+    {
+      "type": "color",
+      "label": "Button Background",
+      "id": "secondary_dark_button_background_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Text",
+      "id": "secondary_dark_button_text_color"
+    },
+    {
+      "type": "color",
+      "label": "Button Border",
+      "id": "secondary_dark_button_border_color"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_list",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "label": "Collection",
+          "id": "collection"
+        },
+        {
+          "type": "image_picker",
+          "label": "Image",
+          "id": "image"
+        },
+        {
+          "type": "text",
+          "label": "Title",
+          "id": "title"
+        },
+        {
+          "type": "richtext",
+          "label": "Description",
+          "id": "description"
+        },
+        {
+          "type": "select",
+          "label": "Content alignment",
+          "id": "content_alignment",
+          "default": "left",
+          "options": [
+            {
+              "label": "Left",
+              "value": "left"
+            },
+            {
+              "label": "Center",
+              "value": "center"
+            },
+            {
+              "label": "Right",
+              "value": "right"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection List"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,136 @@
+{% comment %}
+  ============================================================================
+  FLOW MEDIA SNIPPET
+  ============================================================================
+
+  Reusable snippet for rendering media (image, video, or placeholder) in flow section.
+
+  Parameters:
+  - block: Block object containing media settings
+  - block_type: Type of block ('media-block', 'collection-block', or 'product-block')
+  - media_content: Product or collection object (for product/collection blocks)
+{% endcomment %}
+
+{%- liquid
+  assign block_id = block.id
+  assign autoplay_value = false
+  assign muted_value = false
+  assign control_value = true
+
+  comment
+    Configure video autoplay and controls
+  endcomment
+  if section.settings.enable_auto_play == true or section.settings.enable_auto_play == 'true'
+    assign autoplay_value = true
+    assign control_value = false
+    assign muted_value = true
+  endif
+
+-%}
+
+
+<div
+  class="flow-image__container absolute top-0 left-0 w-full h-full hidden group overflow-hidden"
+  id="flow-content-{{ block_id }}"
+  role="img"
+  aria-label="{% if block_type == 'media-block' and block.settings.title != blank %}{{ block.settings.title | strip_html }}{% elsif block_type == 'collection-block' and media_content %}{{ media_content.title | strip_html }}{% elsif block_type == 'product-block' and media_content %}{{ media_content.title | strip_html }}{% else %}Media content{% endif %}"
+>
+  {%- comment -%} Media Block - Image, Video, or URL {%- endcomment -%}
+  {%- if block_type == 'media-block' -%}
+    {% if block.settings.media_video != blank %}
+      {%- comment -%} Shopify-hosted video {%- endcomment -%}
+      {%- assign video_alt = block.settings.video_alt | default: block.settings.title | default: 'Video content' | escape -%}
+      {{
+        block.settings.media_video
+        | video_tag:
+          autoplay: autoplay_value,
+          loop: true,
+          muted: muted_value,
+          controls: control_value,
+          alt: video_alt,
+          class: 'block w-full h-full object-cover'
+      }}
+
+
+      {%- comment -%} External video (YouTube or Vimeo) {%- endcomment -%}
+      {% comment %} {% elsif block.settings.video_url != blank %}
+      {% assign video_url = block.settings.video_url %}
+      {% assign video_title = block.settings.title | default: 'Video content' | escape %}
+      {% if video_url contains 'youtube.com' or video_url contains 'youtu.be' %}
+        {% assign video_id = video_url | replace: 'https://www.youtube.com/watch?v=', '' | replace: 'https://youtu.be/', '' %}
+        <iframe
+          src="https://www.youtube.com/embed/{{ video_id }}?autoplay=1&mute=1&loop=1&playlist={{ video_id }}"
+          title="{{ video_title }}"
+          frameborder="0"
+          allow="autoplay; encrypted-media"
+          allowfullscreen
+          loading="lazy"
+          class="block object-cover w-full h-full"
+        ></iframe>
+
+        {% elsif video_url contains 'vimeo.com' %}
+        {% assign vimeo_id = video_url | split: '/' | last %}
+        <iframe
+          src="https://player.vimeo.com/video/{{ vimeo_id }}?autoplay=1&muted=1&loop=1&background=1"
+          title="{{ video_title }}"
+          frameborder="0"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowfullscreen
+          loading="lazy"
+          class="block object-cover w-full h-full"
+        ></iframe>
+      {% endif %} {% endcomment %}
+
+      {%- comment -%} custom image {%- endcomment -%}
+      {% elsif block.settings.media_image != blank %}
+      {%- assign image_alt = block.settings.title | default: 'Flow section image' | escape -%}
+      <img
+        class="block object-cover w-full h-full duration-500 ease-out group-hover:scale-105"
+        src="{{ block.settings.media_image | image_url: width: 1200 }}"
+        alt="{{ image_alt }}"
+        width="1200"
+        height="auto"
+        loading="lazy"
+      >
+    {%- comment -%} place holder svg {%- endcomment -%}
+    {%- else -%}
+      <div aria-label="Placeholder image">
+        {{ 'image' | placeholder_svg_tag: 'block object-cover w-full h-full text-gray-400' }}
+      </div>
+    {% endif %}
+
+  {%- elsif block_type == 'collection-block' and media_content -%}
+    {%- comment -%} Collection featured image {%- endcomment -%}
+    {% if media_content.featured_image != blank %}
+      <img
+        class="block object-cover w-full h-full duration-500 ease-out group-hover:scale-105"
+        src="{{ media_content.featured_image | image_url: width: 1200 }}"
+        alt="{{ media_content.title | escape }}"
+        width="1200"
+        height="auto"
+        loading="lazy"
+      >
+    {%- else -%}
+      <div aria-label="Collection placeholder image">
+        {{ 'collection-1' | placeholder_svg_tag: 'absolute top-0 left-0 w-full h-full block object-cover text-gray-400' }}
+      </div>
+    {% endif %}
+
+  {%- elsif block_type == 'product-block' and media_content -%}
+    {%- comment -%} Product featured image {%- endcomment -%}
+    {% if media_content.featured_image != blank %}
+      <img
+        class="block object-cover w-full h-full duration-500 ease-out group-hover:scale-105"
+        src="{{ media_content.featured_image | image_url: width: 1200 }}"
+        alt="{{ media_content.title | escape }}"
+        width="1200"
+        height="auto"
+        loading="lazy"
+      >
+    {%- else -%}
+      <div aria-label="Product placeholder image">
+        {{ 'product-1' | placeholder_svg_tag: 'absolute top-0 left-0 block object-cover w-full h-full text-gray-400' }}
+      </div>
+    {% endif %}
+  {%- endif -%}
+</div>
