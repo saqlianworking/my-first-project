@@ -1,0 +1,576 @@
+{{ 'custom-video-banner.css' | asset_url | stylesheet_tag }}
+
+<style>
+  {% for block in section.blocks %}
+    .block-{{ block.id }} {
+      font-size: {{ block.settings.font_size }}px;   
+    }
+  {% endfor %}
+</style>
+
+{% liquid
+  assign section_height = section.settings.section_height
+  assign container_width = section.settings.container_width
+  assign video_position = section.settings.video_position
+  assign content_alignment = section.settings.content_alignment
+%}   
+
+{%- case section_height -%}
+  {% when 'full_height' %}{% assign section_height_value = '100vh' %}
+  {% when 'three_quater' %}{% assign section_height_value = '75vh' %}
+  {% when 'two_third' %}{% assign section_height_value = '66vh' %} 
+  {% when 'one_half' %}{% assign section_height_value = '50vh' %}
+  {% when 'one_third' %}{% assign section_height_value = '33vh' %}
+  {% when 'one_fifth' %}{% assign section_height_value = '20vh' %}
+  {% when '800px' %}{% assign section_height_value = '800px' %}  
+  {% when '650px' %}{% assign section_height_value = '650px' %}
+  {% else %}
+  {% assign section_height_value = '60vh' %}
+{%- endcase -%}
+
+{%- case container_width -%}
+  {% when 'narrow' %}{% assign container_class = 'max-w-4xl mx-auto px-4' %}
+  {% when 'page' %}{% assign container_class = 'page-width' %}
+  {% when 'wide' %}{% assign container_class = 'max-w-7xl mx-auto px-6' %}
+  {% else %}{% assign container_class = 'w-full px-0' %}
+{%- endcase -%}
+
+{%- case video_position -%}
+  {% when 'top' %}{% assign video_position_class = 'object-top' %}
+  {% when 'bottom' %}{% assign video_position_class = 'object-bottom' %}
+  {% when 'left' %}{% assign video_position_class = 'object-left' %}
+  {% when 'right' %}{% assign video_position_class = 'object-right' %}
+  {% else %}
+  {% assign video_position_class = 'object-center' %}
+{%- endcase -%}
+
+{%- case content_alignment -%}   
+  {% when 'top_left' %}
+    {% assign vertical_class = 'items-start' %}
+    {% assign horizontal_class = 'justify-start' %}
+    {% assign text_align_class = 'text-left' %}
+  {% when 'top_center' %}
+    {% assign vertical_class = 'items-start' %}
+    {% assign horizontal_class = 'justify-center' %}
+    {% assign text_align_class = 'text-center' %}
+  {% when 'top_right' %}
+    {% assign vertical_class = 'items-start' %}
+    {% assign horizontal_class = 'justify-end' %}
+    {% assign text_align_class = 'text-right' %}
+  {% when 'middle_left' %}
+    {% assign vertical_class = 'items-center' %}
+    {% assign horizontal_class = 'justify-start' %}
+    {% assign text_align_class = 'text-left' %}
+  {% when 'middle_center' %}
+    {% assign vertical_class = 'items-center' %}
+    {% assign horizontal_class = 'justify-center' %}
+    {% assign text_align_class = 'text-center' %}
+  {% when 'middle_right' %}
+    {% assign vertical_class = 'items-center' %}
+    {% assign horizontal_class = 'justify-end' %}
+    {% assign text_align_class = 'text-right' %}
+  {% when 'bottom_left' %}
+    {% assign vertical_class = 'items-end' %}
+    {% assign horizontal_class = 'justify-start' %}
+    {% assign text_align_class = 'text-left' %}
+  {% when 'bottom_center' %}
+    {% assign vertical_class = 'items-end' %}
+    {% assign horizontal_class = 'justify-center' %}
+    {% assign text_align_class = 'text-center' %}
+  {% when 'bottom_right' %}
+    {% assign vertical_class = 'items-end' %}
+    {% assign horizontal_class = 'justify-end' %}
+    {% assign text_align_class = 'text-right' %}
+  {% else %}
+    {% assign vertical_class = 'items-center' %}
+    {% assign horizontal_class = 'justify-center' %}
+    {% assign text_align_class = 'text-center' %}
+{%- endcase -%}
+
+<div  
+  class="custom-video-banner relative overflow-hidden"
+  style="height: {{ section_height_value }};"
+>
+  <div class="absolute inset-0 z-0">
+    {% if section.settings.video_url != blank %}
+      {{ section.settings.video_url
+        | video_tag: 
+          autoplay: true,
+          muted: true,
+          loop: true,
+          playsinline: true,
+          controls: false,
+          class: 'w-full h-full object-cover ' | append: video_position_class
+      }}
+    {% elsif section.settings.image != blank %}
+      <img src="{{ section.settings.image | image_url: width: 2000 }}"
+           class="w-full h-full object-cover">
+    {% else %}
+      {{ 'lifestyle-1' | placeholder_svg_tag }}
+    {% endif %}
+  </div>
+  <div class="absolute inset-0 z-10"
+       style="background: {{ section.settings.overlay_color }};
+        opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};">
+  </div>
+  <div class="relative z-20 h-full w-full flex {{ vertical_class }} {{ horizontal_class }}">
+    <div class="{{ container_class }} w-full">
+      <div class="custom-video__content space-y-5 text-white {{ text_align_class }}">
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'kicker' %}
+              {% render 'heading',
+                heading_tag: block.settings.heading_tag,
+                heading_text: block.settings.heading,
+                desktop_margin_bottom: block.settings.desktop_heading_margin_bottom,
+                mobile_margin_bottom: block.settings.mobile_heading_margin_bottom,
+                desktop_font_size: block.settings.desktop_heading_font_size,
+                mobile_font_size: block.settings.mobile_heading_font_size,
+                light_color: block.settings.light_heading_color,
+                dark_color: block.settings.dark_heading_color,
+                light_highlights_color: block.settings.light_highlights_heading_color,
+                dark_highlights_color: block.settings.dark_highlights_heading_color,
+                block_id: block_id
+              %} 
+            {% when 'heading' %}
+              <h2 style="font-size:{{ block.settings.font_size }}px">
+                {{ block.settings.title }}
+              </h2>
+            {% when 'text' %}
+              <div style="font-size:{{ block.settings.font_size }}px">
+                {{ block.settings.title }}
+              </div>
+            {% when 'video_popup' %}
+              <div
+                class="custom-video__popup cursor-pointer flex items-center gap-3 inline-flex"
+                data-popup="popup-{{ block.id }}"
+              >
+                <div
+                  class="flex items-center justify-center rounded-full"
+                  style="
+                    width: {{ block.settings.svg_size }}px;
+                    height: {{ block.settings.svg_size }}px;
+                    background: {{ block.settings.popup_text_color }};  
+                  "
+                >
+                  <svg viewBox="0 0 20 20" style="width:60%; fill:#000">
+                    <path d="M7.86 12.891V7.198l5.346 2.846z"></path>
+                  </svg>
+                </div>
+                {% if block.settings.text != blank %}
+                  <span style="color:{{ block.settings.popup_text_color }}">
+                    {{ block.settings.text }}
+                  </span>
+                {% endif %}
+              </div>
+              <div
+                id="popup-{{ block.id }}"
+                class="video-popup fixed inset-0 hidden z-50 flex items-center justify-center bg-black/80"
+              >
+                <div class="relative w-full max-w-4xl aspect-video px-4">
+                  <button
+                    class="absolute -top-10 right-0 text-white text-3xl font-bold z-10 hover:opacity-70"
+                    data-close
+                  >
+                    &times;
+                  </button>     
+                  {% if block.settings.popup_video.type == 'youtube' %}
+                    <iframe
+                      src="https://www.youtube.com/embed/{{ block.settings.popup_video.id }}?autoplay=1&mute=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1"
+                      class="w-full h-full rounded-lg shadow-2xl"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                      allowfullscreen
+                      loading="lazy">
+                    </iframe>
+                  {% elsif block.settings.popup_video.type == 'vimeo' %}
+                    <iframe
+                      src="https://player.vimeo.com/video/{{ block.settings.popup_video.id }}?autoplay=1&muted=1&autopause=0"
+                      class="w-full h-full rounded-lg shadow-2xl"
+                      allow="autoplay; fullscreen; picture-in-picture"
+                      allowfullscreen
+                      loading="lazy">
+                    </iframe>
+                  {% endif %}
+                </div>
+              </div>
+            {% when 'button' %}   
+              {% if block.settings.btn_1_text != blank %}   
+                <a href="{{ block.settings.btn_1_link }}"
+                   class="inline-block px-6 py-3 border"
+                   style="border-color:{{ block.settings.btn_1_color }};
+                          color:{{ block.settings.btn_1_color }}">
+                  {{ block.settings.btn_1_text }}
+                </a>    
+              {% endif %}
+          {% endcase %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+
+    document.querySelectorAll('[data-popup]').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const popupId = trigger.dataset.popup;
+        const popup = document.getElementById(popupId);
+        popup.classList.remove('hidden');
+      });
+    });
+
+    document.querySelectorAll('.video-popup').forEach(popup => {
+      popup.addEventListener('click', e => {
+        if (e.target === popup || e.target.hasAttribute('data-close')) {
+          const iframe = popup.querySelector('iframe');
+          if (iframe) {
+            iframe.src = iframe.src; // Reload to stop video
+          }
+          popup.classList.add('hidden');
+        }
+      });
+    });
+
+  });
+</script>  
+
+{% schema %}
+{
+  "name": "Custom Video Banner",
+  "settings": [
+    {
+      "type": "select",
+      "id": "section_height",
+      "label": "Section height",
+      "default": "full_height",
+      "options": [
+        { "value": "full_height", "label": "Full height" },
+        { "value": "three_quater", "label": "Three quarter" },
+        { "value": "two_third", "label": "Two third" },
+        { "value": "one_half", "label": "One half" },
+        { "value": "one_third", "label": "One third" },
+        { "value": "one_fifth", "label": "One fifth" },
+        { "value": "800px", "label": "800px" },
+        { "value": "650px", "label": "650px" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "container_width",
+      "label": "Content width",
+      "default": "page",
+      "options": [
+        { "value": "narrow", "label": "Narrow" },
+        { "value": "page", "label": "Page width" },
+        { "value": "wide", "label": "Wide" },
+        { "value": "full", "label": "Full width" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Background Video"
+    },  
+    {  
+      "type": "video",
+      "id": "video_url",
+      "label": "Background video"
+    },   
+    {
+      "type": "select",
+      "id": "video_position",
+      "label": "Video position",
+      "default": "center",
+      "options": [
+        { "value": "center", "label": "Center" },
+        { "value": "top", "label": "Top" },
+        { "value": "bottom", "label": "Bottom" },
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",   
+      "label": "Fallback image"
+    },
+    {
+      "type": "header",
+      "content": "Text Alignment"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content alignment",
+      "default": "middle_center",
+      "options": [
+        { "value": "top_left", "label": "Top left" },
+        { "value": "top_center", "label": "Top center" },
+        { "value": "top_right", "label": "Top right" },
+
+        { "value": "middle_left", "label": "Middle left" },
+        { "value": "middle_center", "label": "Middle center" },
+        { "value": "middle_right", "label": "Middle right" },
+
+        { "value": "bottom_left", "label": "Bottom left" },
+        { "value": "bottom_center", "label": "Bottom center" },
+        { "value": "bottom_right", "label": "Bottom right" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "kicker",
+      "name": "Kicker",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Heading Settings"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "info": "Wrap your text between [] to add heading highlights. E.g: Adding [marker] will underline [highlight] text."
+        },
+        {
+          "type": "range",
+          "id": "desktop_heading_font_size",
+          "label": "Desktop Heading Size",
+          "min": 50,
+          "max": 250,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        },
+        {
+          "type": "range",
+          "id": "mobile_heading_font_size",
+          "label": "Mobile Heading Size",
+          "min": 50,
+          "max": 200,
+          "step": 5,
+          "unit": "%",
+          "default": 80
+        },
+        {
+          "type": "range",
+          "id": "heading_max_width",
+          "label": "Heading max-width",
+          "min": 400,
+          "max": 1000,
+          "step": 10,
+          "unit": "px",
+          "default": 600
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Heading tag",
+          "options": [
+            {
+              "label": "H1",
+              "value": "h1"
+            },
+            {
+              "label": "H2",
+              "value": "h2"
+            },
+            {
+              "label": "H3",
+              "value": "h3"
+            },
+            {
+              "label": "H4",
+              "value": "h4"
+            }
+          ],
+          "default": "h2"
+        },
+        {
+          "type": "range",
+          "id": "desktop_heading_margin_bottom",
+          "label": "Desktop Heading Margin Bottom",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "mobile_heading_margin_bottom",
+          "label": "Mobile Heading Margin Bottom",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "color",
+          "id": "light_heading_color",
+          "label": "Heading Color (Light Mode)"
+        },
+        {
+          "type": "color",
+          "id": "dark_heading_color",
+          "label": "Heading Color (Dark Mode)"
+        },
+        {
+          "type": "color",
+          "id": "light_highlights_heading_color",
+          "label": "Highlights Heading Color (Light Mode)"
+        },
+        {
+          "type": "color",
+          "id": "dark_highlights_heading_color",
+          "label": "Highlights Heading Color (Dark Mode)"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading" },
+        {
+          "type": "range",
+          "id": "font_size",
+          "label": "Font size",
+          "min": 16,
+          "max": 80,
+          "step": 1,
+          "default": 36
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        { "type": "richtext", "id": "title", "label": "Text" },
+        {
+          "type": "range",
+          "id": "font_size",
+          "label": "Font size",
+          "min": 12,
+          "max": 40,
+          "step": 1,
+          "default": 16
+        }
+      ]
+    },
+    {
+      "type": "video_popup",
+      "name": "Video Popup",
+      "settings": [
+        {
+          "type": "video_url",
+          "id": "popup_video",
+          "label": "Popup video (YouTube / Vimeo)",  
+          "accept": ["youtube", "vimeo"]
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Popup text"
+        },
+        {
+          "type": "color",
+          "id": "popup_text_color",
+          "label": "Color",
+          "default": "#fff"
+        },
+        {
+          "type": "range",
+          "id": "svg_size",
+          "label": "Icon size",
+          "min": 20,
+          "max": 200,
+          "step": 2,
+          "default": 80,
+          "unit": "px"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Buttons",
+      "settings": [
+        {
+          "type": "text",
+          "id": "btn_1_text",
+          "label": "Button 1 text",
+          "default": "View products"
+        },
+        {
+          "type": "url",
+          "id": "btn_1_link",
+          "label": "Button 1 link"
+        },
+        {
+          "type": "select",  
+          "id": "btn_1_size",
+          "label": "Button 1 size",
+          "default": "medium",
+          "options": [
+            { "value": "small", "label": "Small" },
+            { "value": "medium", "label": "Medium" },
+            { "value": "large", "label": "Large" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "btn_1_style",
+          "label": "Button 1 style",
+          "default": "outlined",
+          "options": [
+            { "value": "solid", "label": "Solid" },
+            { "value": "outlined", "label": "Outlined" }
+          ]
+        },
+        {
+          "type": "color",
+          "id": "btn_1_color",
+          "label": "Button 1 color",
+          "default": "#000000"
+        }
+      ]
+    }
+  ],
+  "presets": [  
+    { 
+      "name": "Custom Video Banner",
+       "blocks": [
+        { "type": "heading" },
+        { "type": "video_popup" }
+       ]
+      }
+    ] 
+}
+{% endschema %}   

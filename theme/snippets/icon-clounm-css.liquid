@@ -1,0 +1,60 @@
+<style>
+    .icon-columns--{{ section.id }} {
+        /*  Primary Light*/
+        {% if section.settings.primary_light_background_color contains "#" %}
+            --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+        {% endif %}
+        {% if section.settings.primary_light_heading_color contains "#" %}
+            --primary-light-heading-color: {{ section.settings.primary_light_heading_color }};
+        {% endif %}
+        /*  Secondary Light*/
+        {% if section.settings.secondary_light_heading_color contains "#" %}
+            --secondary-light-heading-color: {{ section.settings.secondary_light_heading_color }};
+        {% endif %}
+        {% if section.settings.secondary_light_text_color contains "#" %}
+            --secondary-light-text-color: {{ section.settings.secondary_light_text_color }};
+        {% endif %}
+
+        --icon-cloumn-top-padding: {{ section.settings.top_padding }}px;
+        --icon-cloumn-bottom-padding: {{ section.settings.bottom_padding }}px;
+        --icon-cloumn-top-padding-mobile: {{ section.settings.top_padding_mobile }}px;
+        --icon-cloumn-bottom-padding-mobile: {{ section.settings.bottom_padding_mobile }}px;
+
+    }  
+    .icon-columns--{{ section.id }} {
+        background-color: var(--primary-light-background-color);
+        padding-top: var(--icon-cloumn-top-padding);
+        padding-bottom: var(--icon-cloumn-bottom-padding);  
+    }
+    .icon-colunms__heading {
+        color: var(--primary-light-heading-color);
+    }
+    .icon-colunms__title {
+        color: var(--secondary-light-heading-color);
+    }
+    .icon-colunms__text {
+        color: var(--secondary-light-text-color);
+    }
+    .icon-columns__wrap .hide-scrollbar {    
+        -ms-overflow-style: none; 
+        scrollbar-width: none; 
+    }
+    .icon-columns__wrap .hide-scrollbar::-webkit-scrollbar {
+        display: none;   
+    }
+   
+    @media screen and (max-width:768px){
+        .icon-columns--{{ section.id }} {
+            padding-top: var(--icon-cloumn-top-padding-mobile);
+            padding-bottom: var(--icon-cloumn-bottom-padding-mobile);   
+        }
+        .icon-columns__wrap {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .icon-columns__item {
+            flex: 0 0 auto;
+            width: 66%;    
+        }
+    }  
+</style>

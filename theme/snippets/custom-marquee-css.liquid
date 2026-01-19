@@ -1,0 +1,68 @@
+<style>
+  @keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+} 
+  .section-id-{{ section.id }} {
+    {% if section.settings.primary_light_background_color contains "#" %}
+      --primary-light-background-color: {{ section.settings.primary_light_background_color }};
+    {% endif %}
+    {% if section.settings.primary_light_heading_color contains "#" %}
+      --primary-light-heading-color: {{ section.settings.primary_light_heading_color }};
+    {% endif %}
+  
+    --padding-top: {{ section.settings.padding_top }}px;
+    --padding-bottom: {{ section.settings.padding_bottom }}px;
+    --marquee-speed: {{ section.settings.marquee_speed }}s;
+    --logo-gap: {{ section.settings.logo_gap }}px;
+  }
+  
+  .section-id-{{ section.id }} {
+    background-color: var(--primary-light-background-color);
+    padding-top: var(--padding-top);
+    padding-bottom: var(--padding-bottom);
+  }
+  .marquee-section__heading {
+    color: var(--primary-light-heading-color);
+  }
+.section-id-{{ section.id }} .marquee {
+  overflow: hidden; 
+  width: 100%;
+}
+  .section-id-{{ section.id }} .marquee-inner {
+    display: flex;  
+    align-items: center;
+    gap: var(--logo-gap);
+    width: max-content;    
+  }
+ 
+  {% if section.settings.enable_marquee %}
+    .section-id-{{ section.id }} .marquee-inner {
+      animation: marquee-scroll var(--marquee-speed) linear infinite;
+    }
+    .section-id-{{ section.id }} .marquee-inner:hover {
+      animation-play-state: paused;
+    }
+  {% endif %}
+
+
+  .section-id-{{ section.id }} .logo-item {
+    width: var(--logo-size);
+    height: var(--logo-height);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  {% for block in section.blocks %}
+    .section-id-{{ section.id }} .block-id-{{ block.id }} {
+      --logo-size: {{ block.settings.logo_width | default: 140 }}px;
+      --logo-height: {{ block.settings.logo_height | default: 140 }}px;
+    }
+  {% endfor %}
+</style>

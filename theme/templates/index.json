@@ -115,7 +115,11 @@
           }
         }
       },
-      "block_order": ["grid_item_cQUJrb", "grid_item_4kf64N", "grid_item_Wc6WgL"],
+      "block_order": [
+        "grid_item_cQUJrb",
+        "grid_item_4kf64N",
+        "grid_item_Wc6WgL"
+      ],
       "name": "Promotion grid",
       "settings": {
         "heading": "Promotion Grid <em>hello</em>",
@@ -269,10 +273,9 @@
         "subheading": "lorem ipsum",
         "heading_text": "Main Title",
         "heading_tag": "h2",
+        "heading_size": "medium",
         "description": "<p><em>Lorem ipsum is placeholder text</em>commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.</p>",
-        "image_one": "shopify://shop_images/199564aa3f909608241f4f60b03d640a0600c153.webp",
         "image_one_shape": "none",
-        "image_two": "shopify://shop_images/Group_5.webp",
         "image_two_shape": "square",
         "image_size": "medium",
         "image_position": "right",
@@ -281,9 +284,24 @@
         "button_label": "Read more",
         "button_link": "",
         "button_style": "primary",
-        "background_color": "",
-        "heading_color": "",
-        "text_color": "",
+        "primary_light_background_color": "",
+        "primary_light_heading_color": "",
+        "primary_light_text_color": "",
+        "primary_light_button_background_color": "",
+        "primary_light_button_text_color": "",
+        "primary_light_button_border_color": "",
+        "secondary_light_button_background_color": "",
+        "secondary_light_button_text_color": "",
+        "secondary_light_button_border_color": "",
+        "primary_dark_background_color": "",
+        "primary_dark_heading_color": "",
+        "primary_dark_text_color": "",
+        "primary_dark_button_background_color": "",
+        "primary_dark_button_text_color": "",
+        "primary_dark_button_border_color": "",
+        "secondary_dark_button_background_color": "",
+        "secondary_dark_button_text_color": "",
+        "secondary_dark_button_border_color": "",
         "top_padding": 80,
         "bottom_padding": 80,
         "top_padding_mobile": 40,
@@ -297,7 +315,6 @@
           "type": "collection_list",
           "settings": {
             "collection": "frontpage",
-            "image": "shopify://shop_images/Rectangle_5.png",
             "title": "Home page",
             "description": "<p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</p>",
             "content_alignment": "left"
@@ -307,14 +324,16 @@
           "type": "collection_list",
           "settings": {
             "collection": "frontpage",
-            "image": "shopify://shop_images/Frame_1197136779_2.png",
             "title": "About",
             "description": "<p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</p>",
             "content_alignment": "left"
           }
         }
       },
-      "block_order": ["collection_list_M4FEk3", "collection_list_4nmLgy"],
+      "block_order": [
+        "collection_list_M4FEk3",
+        "collection_list_4nmLgy"
+      ],
       "name": "Collection List",
       "settings": {
         "card_style": "standard",
@@ -374,7 +393,6 @@
           "type": "accordion_block",
           "settings": {
             "sub_title": "What is Lorem Ipsum?",
-            "image": "shopify://shop_images/Group_5.webp",
             "text": "<p>Lorem Ipsum<strong> </strong>is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book</p>",
             "page_content": "",
             "button_label": "Read more",
@@ -387,7 +405,6 @@
           "type": "accordion_block",
           "settings": {
             "sub_title": "What is Lorem Ipsum?",
-            "image": "shopify://shop_images/199564aa3f909608241f4f60b03d640a0600c153.webp",
             "text": "<p>Lorem Ipsum<strong> </strong>is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book</p>",
             "page_content": "",
             "button_label": "",
@@ -409,7 +426,11 @@
           }
         }
       },
-      "block_order": ["accordion_block_ARWy4K", "accordion_block_yepD6F", "accordion_block_wCVcqR"],
+      "block_order": [
+        "accordion_block_ARWy4K",
+        "accordion_block_yepD6F",
+        "accordion_block_wCVcqR"
+      ],
       "name": "Image with Collapsed Rows",
       "settings": {
         "heading_text": "Image with collapsed row",
@@ -431,16 +452,303 @@
         "secondary_light_background_color": "rgba(0,0,0,0)",
         "secondary_light_heading_color": "#232323",
         "secondary_light_text_color": "#232323",
+        "primary_light_button_background_color": "",
+        "primary_light_button_text_color": "",
+        "primary_light_button_border_color": "",
+        "secondary_light_button_background_color": "",
+        "secondary_light_button_text_color": "",
+        "secondary_light_button_border_color": "",
         "primary_dark_background_color": "#232323",
         "primary_dark_heading_color": "#ffffff",
         "primary_dark_text_color": "#ffffff",
         "secondary_dark_background_color": "#232323",
         "secondary_dark_heading_color": "",
         "secondary_dark_text_color": "",
+        "primary_dark_button_background_color": "",
+        "primary_dark_button_text_color": "",
+        "primary_dark_button_border_color": "",
+        "secondary_dark_button_background_color": "",
+        "secondary_dark_button_text_color": "",
+        "secondary_dark_button_border_color": "",
         "top_padding": 80,
         "bottom_padding": 80,
         "top_padding_mobile": 40,
         "bottom_padding_mobile": 40
+      }
+    },
+    "icon_cloumn_raLibm": {
+      "type": "icon-cloumn",
+      "blocks": {
+        "icon_column_nffzcD": {
+          "type": "icon_column",
+          "settings": {
+            "icon": "shipment",
+            "alt_icon": "shopify://shop_images/Chat-Support.webp",
+            "icon_color": "#8e4b4b",
+            "heading": "headaing",
+            "desktop_heading_font_size": 55,
+            "mobile_heading_font_size": 80,
+            "heading_max_width": 600,
+            "heading_tag": "h4",
+            "desktop_heading_margin_bottom": 12,
+            "mobile_heading_margin_bottom": 13,
+            "text": "<p>Returns within 30 days receive a full refund.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "icon_column_EH8zmU": {
+          "type": "icon_column",
+          "settings": {
+            "icon": "shipment",
+            "icon_color": "#8e4b4b",
+            "heading": "heading2",
+            "desktop_heading_font_size": 100,
+            "mobile_heading_font_size": 80,
+            "heading_max_width": 600,
+            "heading_tag": "h2",
+            "desktop_heading_margin_bottom": 0,
+            "mobile_heading_margin_bottom": 20,
+            "text": "<p>Returns within 30 days receive a full refund.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "icon_column_dMigRY": {
+          "type": "icon_column",
+          "settings": {
+            "icon": "shipment",
+            "icon_color": "#8e4b4b",
+            "heading": "",
+            "desktop_heading_font_size": 100,
+            "mobile_heading_font_size": 80,
+            "heading_max_width": 600,
+            "heading_tag": "h2",
+            "desktop_heading_margin_bottom": 0,
+            "mobile_heading_margin_bottom": 20,
+            "text": "<p>Returns within 30 days receive a full refund.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "icon_column_nffzcD",
+        "icon_column_EH8zmU",
+        "icon_column_dMigRY"
+      ],
+      "name": "Icon Columns",
+      "settings": {
+        "heading": "Icon Columns",
+        "desktop_heading_font_size": 140,
+        "mobile_heading_font_size": 80,
+        "heading_max_width": 600,
+        "heading_tag": "h2",
+        "desktop_heading_margin_bottom": 0,
+        "mobile_heading_margin_bottom": 20,
+        "light_heading_color": "",
+        "dark_heading_color": "",
+        "light_highlights_heading_color": "",
+        "dark_highlights_heading_color": "",
+        "section_width": "page",
+        "text_alignment": "center",
+        "top_padding": 40,
+        "bottom_padding": 40,
+        "top_padding_mobile": 20,
+        "bottom_padding_mobile": 20,
+        "icon_size": 40,
+        "primary_light_background_color": "",
+        "primary_light_heading_color": "",
+        "secondary_light_heading_color": "",
+        "secondary_light_text_color": ""
+      }
+    },
+    "custom_marquee_VdGphY": {
+      "type": "custom-marquee",
+      "blocks": {
+        "logo_K7DLbr": {
+          "type": "logo",
+          "settings": {
+            "logo_width": 130,
+            "logo_height": 140,
+            "logo_link": "",
+            "open_new_tab": false
+          }
+        },
+        "logo_aYEgVG": {
+          "type": "logo",
+          "settings": {
+            "logo_width": 130,
+            "logo_height": 140,
+            "logo_link": "",
+            "open_new_tab": false
+          }
+        },
+        "logo_fUXiwd": {
+          "type": "logo",
+          "settings": {
+            "logo_width": 130,
+            "logo_height": 140,
+            "logo_link": "",
+            "open_new_tab": false
+          }
+        },
+        "logo_77QRpT": {
+          "type": "logo",
+          "settings": {
+            "logo_width": 130,
+            "logo_height": 140,
+            "logo_link": "",
+            "open_new_tab": false
+          }
+        },
+        "logo_zCkQEF": {
+          "type": "logo",
+          "settings": {
+            "logo_width": 130,
+            "logo_height": 140,
+            "logo_link": "",
+            "open_new_tab": false
+          }
+        },
+        "logo_n8YbPf": {
+          "type": "logo",
+          "settings": {
+            "logo_width": 130,
+            "logo_height": 140,
+            "logo_link": "",
+            "open_new_tab": false
+          }
+        },
+        "logo_GLtxrC": {
+          "type": "logo",
+          "settings": {
+            "logo_width": 130,
+            "logo_height": 140,
+            "logo_link": "",
+            "open_new_tab": false
+          }
+        },
+        "logo_TWn7WH": {
+          "type": "logo",
+          "settings": {
+            "logo_width": 130,
+            "logo_height": 140,
+            "logo_link": "",
+            "open_new_tab": false
+          }
+        },
+        "logo_Hnhkij": {
+          "type": "logo",
+          "settings": {
+            "logo_width": 130,
+            "logo_height": 140,
+            "logo_link": "",
+            "open_new_tab": false
+          }
+        },
+        "logo_YAAgwp": {
+          "type": "logo",
+          "settings": {
+            "logo_width": 130,
+            "logo_height": 140,
+            "logo_link": "",
+            "open_new_tab": false
+          }
+        },
+        "logo_AxFQKn": {
+          "type": "logo",
+          "settings": {
+            "logo_width": 130,
+            "logo_height": 140,
+            "logo_link": "",
+            "open_new_tab": false
+          }
+        },
+        "logo_q63iAn": {
+          "type": "logo",
+          "settings": {
+            "logo_width": 130,
+            "logo_height": 140,
+            "logo_link": "",
+            "open_new_tab": false
+          }
+        },
+        "logo_FxUb9b": {
+          "type": "logo",
+          "settings": {
+            "logo_width": 130,
+            "logo_height": 140,
+            "logo_link": "",
+            "open_new_tab": false
+          }
+        },
+        "logo_d6LPV9": {
+          "type": "logo",
+          "settings": {
+            "logo_width": 130,
+            "logo_height": 140,
+            "logo_link": "",
+            "open_new_tab": false
+          }
+        },
+        "logo_UQJEDY": {
+          "type": "logo",
+          "settings": {
+            "logo_width": 130,
+            "logo_height": 140,
+            "logo_link": "",
+            "open_new_tab": false
+          }
+        },
+        "logo_FgP6jN": {
+          "type": "logo",
+          "settings": {
+            "logo_width": 130,
+            "logo_height": 140,
+            "logo_link": "",
+            "open_new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "logo_K7DLbr",
+        "logo_aYEgVG",
+        "logo_fUXiwd",
+        "logo_77QRpT",
+        "logo_zCkQEF",
+        "logo_n8YbPf",
+        "logo_GLtxrC",
+        "logo_TWn7WH",
+        "logo_Hnhkij",
+        "logo_YAAgwp",
+        "logo_AxFQKn",
+        "logo_q63iAn",
+        "logo_FxUb9b",
+        "logo_d6LPV9",
+        "logo_UQJEDY",
+        "logo_FgP6jN"
+      ],
+      "name": "Scrolling logo marquee",
+      "settings": {
+        "heading": "Scrolling marquee",
+        "desktop_heading_font_size": 100,
+        "mobile_heading_font_size": 80,
+        "heading_max_width": 600,
+        "heading_tag": "h2",
+        "desktop_heading_margin_bottom": 0,
+        "mobile_heading_margin_bottom": 20,
+        "light_heading_color": "",
+        "dark_heading_color": "",
+        "light_highlights_heading_color": "",
+        "dark_highlights_heading_color": "",
+        "primary_light_background_color": "#d8caca",
+        "enable_marquee": true,
+        "marquee_speed": 30,
+        "container_width": "page",
+        "logo_gap": 40,
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     }
   },
@@ -449,6 +757,8 @@
     "collection_showcase_gkQ4wr",
     "image_with_text_mgidt9",
     "collection_list_TjKBw9",
-    "image_with_collapsed_rows_wEWYqK"
+    "image_with_collapsed_rows_wEWYqK",
+    "icon_cloumn_raLibm",
+    "custom_marquee_VdGphY"
   ]
 }

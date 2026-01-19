@@ -54,7 +54,7 @@
             aria-label="Slide {{ forloop.index }} of {{ section.blocks.size }}"
           >
             {% if block.settings.desktop_image != blank %}
-              <div class="size-full">
+              <div class="size-full">  
                 {%
                   render 'picture',
                   desktop_image: block.settings.desktop_image,
