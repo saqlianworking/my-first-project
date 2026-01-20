@@ -1,0 +1,177 @@
+{{ 'process-step.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="process-steps"
+  style="
+    --pt-desktop: {{ section.settings.padding_top_desktop }}px;
+    --pb-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    --pt-mobile: {{ section.settings.padding_top_mobile }}px;
+    --pb-mobile: {{ section.settings.padding_bottom_mobile }}px;
+  "
+>
+  <div class="page-width">
+    <div class="process-step__wrapper">
+      {% if section.settings.heading != blank %}
+        <h2 class="process-steps__heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+      <div class="process-steps__grid">
+        {% for block in section.blocks %}
+          {%- if block.settings.image != blank or block.settings.step_title != blank -%}
+            <div class="process-steps__item" {{ block.shopify_attributes }}>
+              <div class="process-steps__image-wrap">
+                {% if block.settings.image != blank %}
+                  <img
+                    src="{{ block.settings.image | img_url: '400x400' }}"
+                    alt="{{ block.settings.step_title }}"
+                    class="process-steps__image"
+                  >
+                {% endif %}
+              </div>
+              <div class="process-steps__content">
+                <div class="process-steps__badge--wrap">
+                  <div class="process-step__svg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+                      <path d="M40 20C39.9994 18.5917 39.5592 17.2187 38.7408 16.0726C37.9225 14.9265 36.7668 14.0643 35.435 13.6065C36.0533 12.3409 36.2611 10.9138 36.0293 9.52449C35.7975 8.13513 35.1377 6.85281 34.142 5.85649C33.1457 4.8608 31.8634 4.20102 30.474 3.96923C29.0847 3.73743 27.6576 3.94518 26.392 4.5635C25.934 3.23223 25.072 2.07705 23.9262 1.25901C22.7804 0.44097 21.4079 0.000843707 20 0C18.5917 0.000639031 17.2187 0.440835 16.0726 1.25918C14.9265 2.07752 14.0643 3.23321 13.6065 4.565C12.3409 3.94669 10.9138 3.73893 9.52449 3.97073C8.13513 4.20253 6.85281 4.86231 5.8565 5.858C4.86081 6.85431 4.20102 8.13663 3.96922 9.52599C3.73742 10.9153 3.94518 12.3424 4.5635 13.608C3.23223 14.066 2.07704 14.928 1.259 16.0738C0.440964 17.2196 0.000843707 18.5921 0 20C0.000639031 21.4083 0.440835 22.7813 1.25918 23.9274C2.07752 25.0735 3.2332 25.9357 4.565 26.3935C3.94668 27.6591 3.73893 29.0862 3.97072 30.4755C4.20252 31.8649 4.86231 33.1472 5.858 34.1435C6.85431 35.1392 8.13664 35.799 9.52599 36.0308C10.9153 36.2626 12.3424 36.0548 13.608 35.4365C14.066 36.7678 14.928 37.923 16.0738 38.741C17.2196 39.559 18.5921 39.9992 20 40C21.4083 39.9994 22.7813 39.5592 23.9274 38.7408C25.0735 37.9225 25.9357 36.7668 26.3935 35.435C27.6591 36.0533 29.0862 36.2611 30.4755 36.0293C31.8649 35.7975 33.1472 35.1377 34.1435 34.142C35.1392 33.1457 35.799 31.8634 36.0308 30.474C36.2626 29.0846 36.0548 27.6576 35.4365 26.392C36.7678 25.934 37.923 25.072 38.741 23.9262C39.559 22.7804 39.9992 21.4079 40 20Z" fill="#FF009C"/>
+                    </svg>
+                    <span class="process-steps__step-number">{{ forloop.index }}</span>
+                  </div>
+                  {% if block.settings.step_title != blank %}
+                    <h3 class="process-steps__title">{{ block.settings.step_title }}</h3>
+                  {% endif %}
+                </div>
+                {% if block.settings.step_description != blank %}
+                  <p class="process-steps__description">{{ block.settings.step_description }}</p>
+                {% endif %}
+              </div>
+            </div>
+          {%- endif -%}
+        {% endfor %}
+      </div>
+      {% if section.settings.button_text != blank %}
+        <div class="process-steps__action">
+          <a href="{{ section.settings.button_url }}" class="process-steps__button">
+            {{ section.settings.button_text }}
+          </a>
+          {% if section.settings.link_text != blank %}
+            <p class="process-steps__link">
+              {{ section.settings.link_prefix }}
+              <a href="{{ section.settings.link_url }}">{{ section.settings.link_text }}</a>
+            </p>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Process Steps",
+  "tag": "section",
+  "class": "section-process-steps",
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding Top (Desktop)",
+      "min": 40,
+      "max": 160,
+      "step": 10,
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom (Desktop)",
+      "min": 40,
+      "max": 160,
+      "step": 10,
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top (Mobile)",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom (Mobile)",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "default": 60
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "How it works"
+    },
+    {
+      "type": "header",
+      "content": "Call to Action"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "APPLY HERE"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "text",
+      "id": "link_prefix",
+      "label": "Link Prefix Text",
+      "default": "Already an ambassador?"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link Text",
+      "default": "Log in here"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Step Image"
+        },
+        {
+          "type": "text",
+          "id": "step_title",
+          "label": "Step Title"
+        },
+        {
+          "type": "textarea",
+          "id": "step_description",
+          "label": "Step Description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Process Steps"
+    }
+  ]
+}
+{% endschema %}
